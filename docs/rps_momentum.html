@@ -70,14 +70,14 @@ tbody tr.isnew td:first-child{box-shadow:inset 2px 0 0 var(--orange)}
 </div>
 <div id="wrap">
   <div class="hint">正在抓取全市场实时截面…<br>
-  口径：RPS 为该股今日（RPS1）/5/10/20 日涨跌幅在全市场（约 5000 只）中的排名百分位（100=最强）；ΔRPS=与上一次快照相比的排名变化，正值=转强。<br>
-  快照自动保存在浏览器本地，每 30 分钟自动刷新一次，也可点「立即刷新」；手动刷新只更新行情与资金，不重置 Δ 基准。</div>
+  口径：RPS 为该股今日（RPS1）/5/10/20 日涨跌幅在全市场（约 5000 只）中的排名百分位（100=最强）；ΔRPS=相对上一个「行情时刻」截面的排名变化，正值=转强。<br>
+  快照自动保存在浏览器本地，每 30 分钟自动刷新一次，也可点「立即刷新」；只有行情真正前进才轮换基准，收盘/休市时反复刷新（含手动）显示的 Δ 完全一致。</div>
 </div>
 <p class="foot">数据源：东方财富 clist（全市场行情分页抓取）+ ulist（批量实时涨幅与主力资金），纯前端直连、无后端。<br>
 股票池：已剔除 ST/*ST（按名称含 ST）与科创板 688/689，RPS 截面按剩余约 5000 只计算。<br>
 今日RPS（RPS1）= 今日涨跌幅的全市场排名百分位（100=今日最强），随行情实时截面更新、只反映当日、不参与 ΔRPS 快照对比。<br>
 默认转强榜 = ΔRPS5 降序前 30；表头点击排序（再点切换升/降序），RPS 与 ΔRPS 列对全市场排序取前 30，涨幅与资金列仅对当前 30 只排序。行高亮 = ΔRPS5 为正（当日短线转强）。<br>
-ΔRPS 基准由自动刷新（含页面加载，每 30 分钟）轮换保存；手动「立即刷新」只更新行情与资金、不重置基准，两个入口的 Δ 因此同一口径（相对上一次 30 分钟基准，基准时间见顶部）。<br>
+ΔRPS 基准 = 上一个「行情时刻」的全市场截面（行情时间取东财 f124）：自动刷新只在行情真正前进时轮换基准；行情不变（收盘/休市/同一时刻）时反复刷新（含手动）看到的 Δ 完全一致，不会塌成 0。基准的行情时间显示在顶部。<br>
 「新」标记 = 相对上一次自动运行（每 30 分钟）新进入 ΔRPS5 前 30 的股票（橙标+左侧竖线）；只在默认 ΔRPS5 降序、以及涨幅/资金排序（底池同为该前 30）时显示。<br>
 资金口径：净额=主力（超大单+大单）净流入，亿元；5日/10日窗口为东财官方口径（含当日实时值）。收盘后行情截面不变，此时手动刷新前后 Δ 完全一致。</p>
 <script>
@@ -85,7 +85,7 @@ var UT='b2884a393a59ad64002292a3e90d46a5';
 var CLIST_URL='https://push2.eastmoney.com/api/qt/clist/get';
 var ULIST_URL='https://push2.eastmoney.com/api/qt/ulist.np/get';
 var STOCK_FS='m:0+t:6,m:0+t:80,m:1+t:2,m:1+t:23,m:0+t:81+s:2048';
-var RPS_FIELDS='f12,f13,f14,f109,f160,f110,f3';
+var RPS_FIELDS='f12,f13,f14,f109,f160,f110,f3,f124';
 var MF_FIELDS='f12,f14,f2,f3,f62,f184,f164,f165,f174,f175,f124';
 var PERIODS=[[5,'f109'],[10,'f160'],[20,'f110']];
 var REFRESH_MS=30*60*1000;
@@ -173,11 +173,12 @@ function keepStock(r){
 function computeRps(rows){
   var raw=rows.length;
   rows=rows.filter(keepStock);
-  var cols={},names={},c3=[];
+  var cols={},names={},c3=[],dt=0;
   PERIODS.forEach(function(x){cols[x[1]]=[]});
   rows.forEach(function(r){
     PERIODS.forEach(function(x){var v=r[x[1]];if(typeof v==='number')cols[x[1]].push(v)});
     if(typeof r.f3==='number')c3.push(r.f3);
+    if(typeof r.f124==='number'&&r.f124>dt)dt=r.f124;
     names[r.f12]={n:r.f14||r.f12,m:r.f13==null?0:r.f13};
   });
   PERIODS.forEach(function(x){cols[x[1]].sort(function(a,b){return a-b})});
@@ -195,34 +196,46 @@ function computeRps(rows){
     out[r.f12]=vals;
     out1[r.f12]=pct(r.f3,c3); // 今日RPS：今日涨跌幅的全市场排名百分位，不进快照
   });
-  return {rps:out,rps1:out1,names:names,excluded:raw-rows.length};
+  return {rps:out,rps1:out1,names:names,excluded:raw-rows.length,dt:dt||null};
 }
 
-// ── 快照存取（localStorage，按日存放，保留3天） ──
-function loadPrevSnap(){
+// ── 快照存取（localStorage，按日存放 {cur,prev} 双行情时刻；行情时间取 f124） ──
+function loadSnap(){
   var d=new Date();
-  try{
-    var cur=localStorage.getItem(LS_PREFIX+dateKey(d));
-    if(cur)return {snap:JSON.parse(cur),sameDay:true};
-  }catch(e){}
-  for(var i=1;i<=3;i++){
+  for(var i=0;i<=7;i++){
     var dd=new Date();dd.setDate(dd.getDate()-i);
+    var k=LS_PREFIX+dateKey(dd);
     try{
-      var s=localStorage.getItem(LS_PREFIX+dateKey(dd));
-      if(s)return {snap:JSON.parse(s),sameDay:false,key:dateKey(dd)};
+      var o=JSON.parse(localStorage.getItem(k)||'null');
+      if(!o)continue;
+      if(!o.cur)o={cur:{ts:o.ts,dt:null,rps:o.rps},prev:null}; // 旧单快照格式迁移
+      return {key:k,snap:o};
     }catch(e){}
   }
   return null;
 }
-function saveSnap(tKey,snap){
-  try{localStorage.setItem(LS_PREFIX+tKey,JSON.stringify(snap))}
+function saveSnap(k,pair){
+  try{localStorage.setItem(k,JSON.stringify(pair))}
   catch(e){
-    for(var i=3;i<=6;i++){
+    for(var i=4;i<=8;i++){
       var dd=new Date();dd.setDate(dd.getDate()-i);
       try{localStorage.removeItem(LS_PREFIX+dateKey(dd))}catch(e2){}
     }
-    try{localStorage.setItem(LS_PREFIX+tKey,JSON.stringify(snap))}catch(e3){}
+    try{localStorage.setItem(k,JSON.stringify(pair))}catch(e3){}
   }
+}
+// 时间标签：当天只显示 HH:mm，跨日显示 MM-DD HH:mm
+function fmtDt(m){
+  if(!m)return '—';
+  var useDt=typeof m.dt==='number'&&m.dt>0;
+  var t=new Date(useDt?m.dt*1000:m.ts);
+  var same=dateKey(t)===dateKey(new Date());
+  return (same?'':(pad2(t.getMonth()+1)+'-'+pad2(t.getDate())+' '))+pad2(t.getHours())+':'+pad2(t.getMinutes());
+}
+// 基准标签：优先显示行情时间(dt)，旧快照没有 dt 时退回快照时间
+function baseLabel(m){
+  if(!m)return '—';
+  return fmtDt(m)+((typeof m.dt==='number'&&m.dt>0)?' 行情':' 快照');
 }
 
 // ── 运行记录：上次运行的前 30（用于「新」标记，只在自动/加载刷新时轮换） ──
@@ -240,7 +253,7 @@ function saveLastRun(codes){
 }
 
 // ── 状态 ──
-var state={rps:null,rps1:null,names:null,prev:null,prevMeta:null,sortKey:'d5',sortDir:-1,allRows:null,shown:null,nextAt:0,busy:false,money:null,newSet:null,runMeta:null};
+var state={rps:null,rps1:null,names:null,curDt:null,prev:null,prevMeta:null,sortKey:'d5',sortDir:-1,allRows:null,shown:null,nextAt:0,busy:false,money:null,newSet:null,runMeta:null};
 var wrapEl=document.getElementById('wrap');
 var stEl=document.getElementById('st');
 var baseEl=document.getElementById('base');
@@ -269,14 +282,19 @@ function refresh(isManual){
       return;
     }
     var comp=computeRps(uni.rows);
-    var tKey=dateKey(new Date());
-    var prevInfo=loadPrevSnap();
+    var tKey=LS_PREFIX+dateKey(new Date());
+    var stored=loadSnap();
+    var cur=stored?stored.snap.cur:null;
+    // 只有行情时间(f124)真正前进才轮换基准：收盘/休市时行情不动，反复刷新(含手动)都对比同一份更早截面，Δ 不会塌成 0
+    var rotate=!isManual&&(!cur||cur.dt==null||comp.dt==null||comp.dt>cur.dt);
+    var base=rotate?cur:(stored?stored.snap.prev:null);
     state.rps=comp.rps;state.rps1=comp.rps1;state.names=comp.names;
-    state.prev=prevInfo?prevInfo.snap:null;state.prevMeta=prevInfo;
+    state.curDt=comp.dt;
+    state.prev=base||null;state.prevMeta=base?{ts:base.ts,dt:base.dt}:null;
     state.money=null;state.shown=null;
-    // 基准快照只由自动/加载刷新轮换；手动刷新只更新行情与资金，保证两个入口的 Δ 口径一致
-    if(!isManual){saveSnap(tKey,{ts:Date.now(),rps:comp.rps});state.nextAt=Date.now()+REFRESH_MS}
-    setStatus((isManual?'手动刷新 · 基准不变 · ':'')+'截面 N='+Object.keys(comp.rps).length+'（已剔除 ST/科创 '+comp.excluded+' 只）'+(uni.miss?('（缺'+uni.miss+'页）'):'')+' · 抓取 '+hms(Date.now())+' · 用时 '+((Date.now()-t0)/1000).toFixed(1)+'s');
+    if(rotate)saveSnap(tKey,{cur:{ts:Date.now(),dt:comp.dt,rps:comp.rps},prev:cur?{ts:cur.ts,dt:cur.dt,rps:cur.rps}:null});
+    if(!isManual)state.nextAt=Date.now()+REFRESH_MS;
+    setStatus((isManual?'手动刷新 · 基准不变 · ':'')+'截面 N='+Object.keys(comp.rps).length+'（已剔除 ST/科创 '+comp.excluded+' 只）'+(uni.miss?('（缺'+uni.miss+'页）'):'')+(comp.dt?(' · 行情 '+fmtDt({dt:comp.dt})):'')+' · 抓取 '+hms(Date.now())+' · 用时 '+((Date.now()-t0)/1000).toFixed(1)+'s');
     renderRank(isManual);
   });
 }
@@ -331,17 +349,15 @@ var applySeq=0;
 function renderRank(isManual){
   if(!state.prev){
     if(newInfoEl)newInfoEl.textContent='';
-    if(isManual){
-      showHint('还没有可对比的基准快照。<br>基准只由自动刷新（含页面加载）建立：≤30 分钟内会自动重试，之后手动刷新只更新行情、不会重置基准。');
-    }else{
-      showHint('已记录第一份快照 <b>'+hms(Date.now())+'</b>（RPS 5/10/20 全市场截面，已剔除 ST/科创）。<br>'
-        +'ΔRPS 需要与上一份快照对比：等下一次自动刷新（≤30 分钟）出排行。手动「立即刷新」只更新行情与资金，不建立基准。');
-    }
-    baseEl.textContent='基准：暂无上一份快照';
+    showHint('ΔRPS 需要两个不同「行情时刻」的全市场截面作对比。本次截面已记录'
+      +(state.curDt?('（行情时间 '+fmtDt({dt:state.curDt})+'）'):'')
+      +'，但暂时没有更早的行情截面。'
+      +(isManual?'手动刷新只更新行情、不建立基准。':'')
+      +'<br>休市时行情不推进，会一直显示这条提示；行情一更新（开盘后）自动出榜。');
+    baseEl.textContent='基准：暂无更早的行情截面';
     return;
   }
-  var pm=state.prevMeta;
-  baseEl.textContent='基准：'+(pm.sameDay?'':'昨日 ')+(pm.key?pm.key+' ':'')+hm(state.prev.ts)+' 快照';
+  baseEl.textContent='基准：'+baseLabel(state.prevMeta);
   state.allRows=buildAll();
   if(!state.allRows.length){
     showHint('上一份快照中没有可对比的股票（截面代码不重叠或全部缺数据），等下一轮快照。');
