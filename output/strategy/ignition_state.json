@@ -25,7 +25,8 @@
       "entry_price": 11.19,
       "status": "holding",
       "last_close": 15.91,
-      "last_date": "2026-11-27"
+      "last_date": "2026-11-27",
+      "flow_alert": "主力净流出18.4%"
     },
     {
       "code": "603960",
@@ -38,7 +39,8 @@
       "entry_price": 20.2,
       "status": "holding",
       "last_close": 22.51,
-      "last_date": "2026-11-27"
+      "last_date": "2026-11-27",
+      "flow_alert": "主力净流出11.2%"
     },
     {
       "code": "301391",
@@ -90,7 +92,8 @@
       "entry_price": 7.74,
       "status": "holding",
       "last_close": 11.42,
-      "last_date": "2026-11-27"
+      "last_date": "2026-11-27",
+      "flow_alert": "主力净流出13.4%"
     },
     {
       "code": "603030",

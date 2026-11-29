@@ -495,6 +495,7 @@
         <li><b class="cond">买入: 信号次日开盘；一字板(开盘≥涨跌幅×0.95)顺延</b></li>
         <li><b class="sort">持有: RPS10≥80 且 收盘≥MA20</b></li>
         <li><b class="signal-sell">卖出: RPS10&lt;80 或 收盘&lt;MA20 或 RPS60&lt;70 → 次日开盘卖，跌停开盘顺延</b></li>
+        <li><b class="sort">🟠 主力净流出提示: 主力净占比≤-10% → 仅标注提示，不改状态机（样本外趋势内该信号后5日68%仍上涨）</b></li>
       </ul>
     </div>
   </div>
@@ -504,7 +505,7 @@
     <label style="margin-left:12px">点火:</label><select id="ignition-type-select"><option value="">全部</option><option value="E1">E1 放量</option><option value="E2">E2 缩量板</option></select>
     <span style="margin-left:auto"><input class="search-input" id="ignition-search" type="search" placeholder="搜索代码或名称…"></span>
   </div>
-  <h3 style="margin:18px 0 10px;color:var(--red)">🔴 卖出警报（次日开盘卖，跌停开盘顺延）</h3>
+  <h3 style="margin:18px 0 10px;color:var(--red)">🔴 卖出警报（结构信号→次日开盘卖 / 🟠 主力净流出≥10%→仅提示，非机械卖点）</h3>
   <div id="ignition-sell-area"><div class="loading">加载中</div></div>
   <h3 style="margin:18px 0 10px;color:var(--green)">📦 持仓跟踪（按模型口径记录，非实盘账本）</h3>
   <div id="ignition-pos-area"><div class="loading">加载中</div></div>
@@ -636,7 +637,8 @@ const _ignType=v=>v==='E2'?'E2缩量板':'E1放量';
 const _ignStatus=v=>({pending_buy:'🟡待买',holding:'🟢持有',pending_sell:'🔴待卖'})[v]||v;
 const ignBuyF=[{key:'mf_today_yi',label:'主力今(亿)',format:_mfYi},{key:'mf_today_pct',label:'主力净占比',format:_mfPct},{key:'mcap_yi',label:'市值',format:_mcapF},{key:'type',label:'点火',format:_ignType},{key:'t60',label:'T60量',format:v=>(v!=null&&typeof v==='number')?v.toFixed(2):v},{key:'rps5',label:'RPS5',format:v=>(v!=null&&typeof v==='number')?v.toFixed(1):v},{key:'rps10',label:'RPS10',format:v=>(v!=null&&typeof v==='number')?v.toFixed(1):v},{key:'rps60',label:'RPS60',format:v=>(v!=null&&typeof v==='number')?v.toFixed(1):v},{key:'rps120',label:'RPS120',format:v=>(v!=null&&typeof v==='number')?v.toFixed(1):'-'},{key:'score',label:'⭐RPS5+10',format:v=>(v!=null&&typeof v==='number')?'★'+v.toFixed(1):v},{key:'chg_pct',label:'当日涨幅',format:v=>(v!=null&&typeof v==='number')?(v>=0?'+':'')+v.toFixed(2)+'%':'-'},{key:'close',label:'收盘价',format:v=>typeof v==='number'?v.toFixed(2):v},{key:'date',label:'信号日'}];
 const ignPosF=[{key:'status',label:'状态',format:_ignStatus},{key:'mf_today_yi',label:'主力今(亿)',format:_mfYi},{key:'mf_today_pct',label:'主力净占比',format:_mfPct},{key:'mcap_yi',label:'市值',format:_mcapF},{key:'chg_pct',label:'当日涨幅',format:v=>(v!=null&&typeof v==='number')?(v>=0?'+':'')+v.toFixed(2)+'%':'-'},{key:'pnl_pct',label:'浮动盈亏',format:v=>(v!=null&&typeof v==='number')?(v>=0?'+':'')+v.toFixed(2)+'%':'-'},{key:'rps5',label:'RPS5',format:v=>(v!=null&&typeof v==='number')?v.toFixed(1):'-'},{key:'rps10',label:'RPS10',format:v=>(v!=null&&typeof v==='number')?v.toFixed(1):v},{key:'rps60',label:'RPS60',format:v=>(v!=null&&typeof v==='number')?v.toFixed(1):'-'},{key:'ma20',label:'MA20',format:v=>(v!=null&&typeof v==='number')?v.toFixed(2):'-'},{key:'type',label:'点火',format:_ignType},{key:'entry_date',label:'买入日',format:v=>v||'-'},{key:'entry_price',label:'买入价',format:v=>(v!=null&&typeof v==='number')?v.toFixed(2):'-'},{key:'close',label:'收盘价',format:v=>typeof v==='number'?v.toFixed(2):v},{key:'date',label:'日期'}];
-const ignSellF=[{key:'reason',label:'触发条件'},{key:'mf_today_yi',label:'主力今(亿)',format:_mfYi},{key:'mf_today_pct',label:'主力净占比',format:_mfPct},{key:'mcap_yi',label:'市值',format:_mcapF},{key:'chg_pct',label:'当日涨幅',format:v=>(v!=null&&typeof v==='number')?(v>=0?'+':'')+v.toFixed(2)+'%':'-'},{key:'pnl_pct',label:'当前盈亏',format:v=>(v!=null&&typeof v==='number')?(v>=0?'+':'')+v.toFixed(2)+'%':'-'},{key:'rps5',label:'RPS5',format:v=>(v!=null&&typeof v==='number')?v.toFixed(1):'-'},{key:'entry_date',label:'买入日',format:v=>v||'-'},{key:'entry_price',label:'买入价',format:v=>(v!=null&&typeof v==='number')?v.toFixed(2):'-'},{key:'close',label:'收盘价',format:v=>typeof v==='number'?v.toFixed(2):v},{key:'signal_date',label:'信号日'}];
+const _ignKind=v=>v==='alert'?'🟠 仅提示':'🔴 次日开盘卖';
+const ignSellF=[{key:'reason',label:'触发条件'},{key:'kind',label:'动作',format:_ignKind},{key:'mf_today_yi',label:'主力今(亿)',format:_mfYi},{key:'mf_today_pct',label:'主力净占比',format:_mfPct},{key:'mcap_yi',label:'市值',format:_mcapF},{key:'chg_pct',label:'当日涨幅',format:v=>(v!=null&&typeof v==='number')?(v>=0?'+':'')+v.toFixed(2)+'%':'-'},{key:'pnl_pct',label:'当前盈亏',format:v=>(v!=null&&typeof v==='number')?(v>=0?'+':'')+v.toFixed(2)+'%':'-'},{key:'rps5',label:'RPS5',format:v=>(v!=null&&typeof v==='number')?v.toFixed(1):'-'},{key:'entry_date',label:'买入日',format:v=>v||'-'},{key:'entry_price',label:'买入价',format:v=>(v!=null&&typeof v==='number')?v.toFixed(2):'-'},{key:'close',label:'收盘价',format:v=>typeof v==='number'?v.toFixed(2):v},{key:'signal_date',label:'信号日'}];
 
 const _sortState={};
 function _sortRows(arr,key,dir){
@@ -788,14 +790,15 @@ async function refreshIgnition(dk){
   if(!d){sum.innerHTML='';['ignition-sell-area','ignition-pos-area','ignition-buy-area'].forEach(id=>document.getElementById(id).innerHTML='<div class="empty">暂无数据</div>');return}
   _curIgnBuy=d.buys||d.stocks||[];
   _curIgnPos=d.positions||[];
-  _curIgnSell=d.sells||[];
+  _curIgnSell=[...(d.sells||[]).map(x=>({...x,kind:x.kind||'exit'})),...(d.alerts||[]).map(x=>({...x,kind:'alert'}))];
   const nHold=_curIgnPos.filter(p=>p.status==='holding').length;
   const nPend=_curIgnPos.filter(p=>p.status==='pending_buy').length;
-  const nSellP=_curIgnPos.filter(p=>p.status==='pending_sell').length;
+  const nSellP=_curIgnSell.filter(p=>p.kind==='exit').length;
+  const nAlert=_curIgnSell.filter(p=>p.kind==='alert').length;
   sum.innerHTML=`<div class="stat-card green"><div class="num">${_curIgnBuy.length}</div><div class="label">今日买入候选</div></div>`+
     `<div class="stat-card blue"><div class="num">${nHold}</div><div class="label">持仓中</div></div>`+
     `<div class="stat-card amber"><div class="num">${nPend}</div><div class="label">待成交买入</div></div>`+
-    `<div class="stat-card red"><div class="num">${_curIgnSell.length}</div><div class="label">卖出警报(待卖${nSellP})</div></div>`+
+    `<div class="stat-card red"><div class="num">${nSellP}<span style="font-size:1rem">+${nAlert}提示</span></div><div class="label">卖出警报(待卖${nSellP})</div></div>`+
     `<div class="stat-card"><div class="num" style="font-size:1rem;padding-top:.45rem">${d.market_date||'-'}</div><div class="label">信号日 ${d.session==='final'?'(收盘定版)':'(盘中)'}</div></div>`;
   renderIgnitionTables(document.getElementById('ignition-search').value);
 }
