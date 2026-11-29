@@ -43,7 +43,7 @@ HOST_HIS = "push2his.eastmoney.com"
 FFLOW_URL = f"https://{HOST_HIS}/api/qt/stock/fflow/daykline/get"
 HOST_RT = "push2.eastmoney.com"
 RT_URL = f"https://{HOST_RT}/api/qt/ulist.np/get"
-RT_FIELDS = "f12,f14,f3,f62,f184,f164,f174,f124,f116,f117"
+RT_FIELDS = "f12,f14,f3,f62,f184,f164,f165,f174,f175,f124,f116,f117"
 DC_URL = "https://datacenter-web.eastmoney.com/api/data/v1/get"
 DC_REPORT = "RPT_DMSK_TS_STOCKNEW"
 DC_COLUMNS = ("SECURITY_CODE,SECURITY_NAME_ABBR,CLOSE_PRICE,CHANGE_RATE,PRIME_INFLOW,"
@@ -184,7 +184,8 @@ def _in_session():
 def fetch_flow_realtime(codes, chunk=60):
     """
     盘中实时主力资金(clist 口径): f62 当日净额(元) / f184 净占比(×100)
-    / f164 5日净额 / f174 10日净额 / f3 涨跌幅(×100)。含当天未收盘值。
+    / f164 5日净额 / f165 5日净占比 / f174 10日净额 / f175 10日净占比
+    / f3 涨跌幅(×100)。含当天未收盘值。
     """
     out = {}
     for i in range(0, len(codes), chunk):
@@ -206,12 +207,15 @@ def fetch_flow_realtime(codes, chunk=60):
                 continue
             pct, d5, d10, chg = (_num(d.get("f184")), _num(d.get("f164")),
                                  _num(d.get("f174")), _num(d.get("f3")))
+            p5, p10 = _num(d.get("f165")), _num(d.get("f175"))
             tot_cap, float_cap = _num(d.get("f116")), _num(d.get("f117"))
             out[c] = {
                 "mf_today_yi": round(v / 1e8, 4),
                 "mf_today_pct": None if pct is None else round(pct / 100, 2),
                 "mf_5d_yi": None if d5 is None else round(d5 / 1e8, 4),
+                "mf_5d_pct": None if p5 is None else round(p5 / 100, 2),
                 "mf_10d_yi": None if d10 is None else round(d10 / 1e8, 4),
+                "mf_10d_pct": None if p10 is None else round(p10 / 100, 2),
                 "chg_pct": None if chg is None else round(chg / 100, 2),
                 "mcap_yi": None if not tot_cap else round(tot_cap / 1e8, 2),
                 "float_mcap_yi": None if not float_cap else round(float_cap / 1e8, 2),
@@ -220,13 +224,28 @@ def fetch_flow_realtime(codes, chunk=60):
     return out
 
 
-def fetch_flow(codes, lmt=12, pause=0.05):
+def _window_flow(days, n):
+    """最近 n 个交易日: (主力净额合计亿, 净占比%)。
+    净占比 = 净额合计 / 成交额合计; 成交额用 日净额/(日净占比/100) 反推
+    (日占比=净额/成交额, 与官方同口径, 不需要额外拉成交额)。"""
+    w = days[-n:]
+    net = sum(d["prime_yi"] for d in w)
+    amt = sum(d["prime_yi"] / (d["main_pct"] / 100.0)
+              for d in w if d["main_pct"] and d["prime_yi"])
+    return round(net, 4), (round(net / amt * 100, 2) if amt else None)
+
+
+def fetch_flow(codes, lmt=25, pause=0.05):
     """
     批量取候选票资金面。返回 ({code: {...}}, reason)。
       mf_today_yi   当日主力净流入净额(亿)
       mf_today_pct  当日主力净流入净占比(%)  —— 东财官方口径
       mf_5d_yi      最近5个交易日日额累加     —— 与东财 5 日排行榜同口径
+      mf_5d_pct     最近5日净占比(%)         —— 官方 5 日占比(实时)或同口径累加
       mf_10d_yi     最近10个交易日日额累加
+      mf_10d_pct    最近10日净占比(%)
+      mf_20d_yi     最近20个交易日日额累加
+      mf_20d_pct    最近20日净占比(%)        —— 东财无官方20日字段, 按同口径累加
       mf_5d_prev_yi 截至上一交易日收盘的5日累加(剔掉未收盘的今天)
       chg_pct       当日涨跌幅(%)，与资金数据同一交易日
       flow_partial  最新一行是否还没收盘
@@ -245,18 +264,24 @@ def fetch_flow(codes, lmt=12, pause=0.05):
             if not r:
                 errs += 1
                 continue
-            out[c] = {**r, "mf_5d_prev_yi": None, "flow_days": 0, "flow_partial": True}
+            out[c] = {**r, "mf_20d_yi": None, "mf_20d_pct": None,
+                      "mf_5d_prev_yi": None, "flow_days": 0, "flow_partial": True}
             continue
-        n5 = sum(d["prime_yi"] for d in days[-5:])
-        n10 = sum(d["prime_yi"] for d in days[-10:])
+        n5, p5 = _window_flow(days, 5)
+        n10, p10 = _window_flow(days, 10)
+        n20, p20 = _window_flow(days, 20)
         tail = [d for d in days if d["date"] != today]        # 只用已收盘的交易日
         n5_prev = sum(d["prime_yi"] for d in tail[-5:])
         last = days[-1]
         row = {
             "mf_today_yi": round(last["prime_yi"], 4),
             "mf_today_pct": last["main_pct"],
-            "mf_5d_yi": round(n5, 4),
-            "mf_10d_yi": round(n10, 4),
+            "mf_5d_yi": n5,
+            "mf_5d_pct": p5,
+            "mf_10d_yi": n10,
+            "mf_10d_pct": p10,
+            "mf_20d_yi": n20,
+            "mf_20d_pct": p20,
             "mf_5d_prev_yi": round(n5_prev, 4),
             "chg_pct": last["chg_pct"],
             "mcap_yi": None,
@@ -266,7 +291,8 @@ def fetch_flow(codes, lmt=12, pause=0.05):
         }
         r = rt.get(c)
         if r:                      # 盘中: 日线最后一行是昨收, 当天数字用实时值覆盖
-            for k in ("mf_today_yi", "mf_today_pct", "mf_5d_yi", "mf_10d_yi", "chg_pct", "mcap_yi"):
+            for k in ("mf_today_yi", "mf_today_pct", "mf_5d_yi", "mf_5d_pct",
+                      "mf_10d_yi", "mf_10d_pct", "chg_pct", "mcap_yi"):
                 if r.get(k) is not None:
                     row[k] = r[k]
             row["flow_date"] = r["flow_date"]
