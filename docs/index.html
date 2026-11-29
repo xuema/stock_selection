@@ -501,6 +501,7 @@
 </div>
   <div class="history-row">
     <label>日期:</label><select id="ignition-date-select"><option value="latest">✨ 最新</option></select>
+    <label style="margin-left:12px">点火:</label><select id="ignition-type-select"><option value="">全部</option><option value="E1">E1 放量</option><option value="E2">E2 缩量板</option></select>
     <span style="margin-left:auto"><input class="search-input" id="ignition-search" type="search" placeholder="搜索代码或名称…"></span>
   </div>
   <h3 style="margin:18px 0 10px;color:var(--red)">🔴 卖出警报（次日开盘卖，跌停开盘顺延）</h3>
@@ -630,11 +631,12 @@ const poolSellF=[{key:'date',label:'日期'},{key:'close',label:'收盘',format:
 const midcapF=[{key:'date',label:'日期'},{key:'close',label:'收盘价',format:v=>typeof v==='number'?v.toFixed(2):v},{key:'pct',label:'涨幅%',format:v=>typeof v==='number'?(v>=0?'+':'')+v.toFixed(2)+'%':v},{key:'turnover_pct',label:'换手率%',format:v=>typeof v==='number'?v.toFixed(2)+'%':v},{key:'v_ratio',label:'量比',format:v=>typeof v==='number'?v.toFixed(2):v},{key:'board',label:'板块',format:v=>v==='mb'?'主板':'双创'},{key:'mcap_yi',label:'市值(亿)',format:v=>(v!=null&&typeof v==='number')?Math.round(v)+'亿':'-'}];
 const _mfYi=v=>(v!=null&&typeof v==='number')?(v>=0?'+':'')+v.toFixed(2):'-';
 const _mfPct=v=>(v!=null&&typeof v==='number')?(v>=0?'+':'')+v.toFixed(2)+'%':'-';
+const _mcapF=v=>(v!=null&&typeof v==='number')?Math.round(v)+'亿':'-';
 const _ignType=v=>v==='E2'?'E2缩量板':'E1放量';
 const _ignStatus=v=>({pending_buy:'🟡待买',holding:'🟢持有',pending_sell:'🔴待卖'})[v]||v;
-const ignBuyF=[{key:'mf_today_yi',label:'主力今(亿)',format:_mfYi},{key:'mf_today_pct',label:'主力净占比',format:_mfPct},{key:'type',label:'点火',format:_ignType},{key:'t60',label:'T60量',format:v=>(v!=null&&typeof v==='number')?v.toFixed(2):v},{key:'rps5',label:'RPS5',format:v=>(v!=null&&typeof v==='number')?v.toFixed(1):v},{key:'rps10',label:'RPS10',format:v=>(v!=null&&typeof v==='number')?v.toFixed(1):v},{key:'rps60',label:'RPS60',format:v=>(v!=null&&typeof v==='number')?v.toFixed(1):v},{key:'rps120',label:'RPS120',format:v=>(v!=null&&typeof v==='number')?v.toFixed(1):'-'},{key:'score',label:'⭐RPS5+10',format:v=>(v!=null&&typeof v==='number')?'★'+v.toFixed(1):v},{key:'chg_pct',label:'当日涨幅',format:v=>(v!=null&&typeof v==='number')?(v>=0?'+':'')+v.toFixed(2)+'%':'-'},{key:'close',label:'收盘价',format:v=>typeof v==='number'?v.toFixed(2):v},{key:'date',label:'信号日'}];
-const ignPosF=[{key:'status',label:'状态',format:_ignStatus},{key:'mf_today_yi',label:'主力今(亿)',format:_mfYi},{key:'mf_today_pct',label:'主力净占比',format:_mfPct},{key:'pnl_pct',label:'浮动盈亏',format:v=>(v!=null&&typeof v==='number')?(v>=0?'+':'')+v.toFixed(2)+'%':'-'},{key:'rps10',label:'RPS10',format:v=>(v!=null&&typeof v==='number')?v.toFixed(1):v},{key:'rps60',label:'RPS60',format:v=>(v!=null&&typeof v==='number')?v.toFixed(1):'-'},{key:'ma20',label:'MA20',format:v=>(v!=null&&typeof v==='number')?v.toFixed(2):'-'},{key:'type',label:'点火',format:_ignType},{key:'entry_date',label:'买入日',format:v=>v||'-'},{key:'entry_price',label:'买入价',format:v=>(v!=null&&typeof v==='number')?v.toFixed(2):'-'},{key:'close',label:'收盘价',format:v=>typeof v==='number'?v.toFixed(2):v},{key:'date',label:'日期'}];
-const ignSellF=[{key:'reason',label:'触发条件'},{key:'mf_today_yi',label:'主力今(亿)',format:_mfYi},{key:'mf_today_pct',label:'主力净占比',format:_mfPct},{key:'pnl_pct',label:'当前盈亏',format:v=>(v!=null&&typeof v==='number')?(v>=0?'+':'')+v.toFixed(2)+'%':'-'},{key:'entry_date',label:'买入日',format:v=>v||'-'},{key:'entry_price',label:'买入价',format:v=>(v!=null&&typeof v==='number')?v.toFixed(2):'-'},{key:'close',label:'收盘价',format:v=>typeof v==='number'?v.toFixed(2):v},{key:'signal_date',label:'信号日'}];
+const ignBuyF=[{key:'mf_today_yi',label:'主力今(亿)',format:_mfYi},{key:'mf_today_pct',label:'主力净占比',format:_mfPct},{key:'mcap_yi',label:'市值',format:_mcapF},{key:'type',label:'点火',format:_ignType},{key:'t60',label:'T60量',format:v=>(v!=null&&typeof v==='number')?v.toFixed(2):v},{key:'rps5',label:'RPS5',format:v=>(v!=null&&typeof v==='number')?v.toFixed(1):v},{key:'rps10',label:'RPS10',format:v=>(v!=null&&typeof v==='number')?v.toFixed(1):v},{key:'rps60',label:'RPS60',format:v=>(v!=null&&typeof v==='number')?v.toFixed(1):v},{key:'rps120',label:'RPS120',format:v=>(v!=null&&typeof v==='number')?v.toFixed(1):'-'},{key:'score',label:'⭐RPS5+10',format:v=>(v!=null&&typeof v==='number')?'★'+v.toFixed(1):v},{key:'chg_pct',label:'当日涨幅',format:v=>(v!=null&&typeof v==='number')?(v>=0?'+':'')+v.toFixed(2)+'%':'-'},{key:'close',label:'收盘价',format:v=>typeof v==='number'?v.toFixed(2):v},{key:'date',label:'信号日'}];
+const ignPosF=[{key:'status',label:'状态',format:_ignStatus},{key:'mf_today_yi',label:'主力今(亿)',format:_mfYi},{key:'mf_today_pct',label:'主力净占比',format:_mfPct},{key:'mcap_yi',label:'市值',format:_mcapF},{key:'chg_pct',label:'当日涨幅',format:v=>(v!=null&&typeof v==='number')?(v>=0?'+':'')+v.toFixed(2)+'%':'-'},{key:'pnl_pct',label:'浮动盈亏',format:v=>(v!=null&&typeof v==='number')?(v>=0?'+':'')+v.toFixed(2)+'%':'-'},{key:'rps5',label:'RPS5',format:v=>(v!=null&&typeof v==='number')?v.toFixed(1):'-'},{key:'rps10',label:'RPS10',format:v=>(v!=null&&typeof v==='number')?v.toFixed(1):v},{key:'rps60',label:'RPS60',format:v=>(v!=null&&typeof v==='number')?v.toFixed(1):'-'},{key:'ma20',label:'MA20',format:v=>(v!=null&&typeof v==='number')?v.toFixed(2):'-'},{key:'type',label:'点火',format:_ignType},{key:'entry_date',label:'买入日',format:v=>v||'-'},{key:'entry_price',label:'买入价',format:v=>(v!=null&&typeof v==='number')?v.toFixed(2):'-'},{key:'close',label:'收盘价',format:v=>typeof v==='number'?v.toFixed(2):v},{key:'date',label:'日期'}];
+const ignSellF=[{key:'reason',label:'触发条件'},{key:'mf_today_yi',label:'主力今(亿)',format:_mfYi},{key:'mf_today_pct',label:'主力净占比',format:_mfPct},{key:'mcap_yi',label:'市值',format:_mcapF},{key:'chg_pct',label:'当日涨幅',format:v=>(v!=null&&typeof v==='number')?(v>=0?'+':'')+v.toFixed(2)+'%':'-'},{key:'pnl_pct',label:'当前盈亏',format:v=>(v!=null&&typeof v==='number')?(v>=0?'+':'')+v.toFixed(2)+'%':'-'},{key:'rps5',label:'RPS5',format:v=>(v!=null&&typeof v==='number')?v.toFixed(1):'-'},{key:'entry_date',label:'买入日',format:v=>v||'-'},{key:'entry_price',label:'买入价',format:v=>(v!=null&&typeof v==='number')?v.toFixed(2):'-'},{key:'close',label:'收盘价',format:v=>typeof v==='number'?v.toFixed(2):v},{key:'signal_date',label:'信号日'}];
 
 const _sortState={};
 function _sortRows(arr,key,dir){
@@ -712,6 +714,7 @@ document.getElementById('midcap-search').addEventListener('input',e=>renderTable
 document.getElementById('pool-search').addEventListener('input',e=>renderTable('pool-table-area',_curPool,poolF,e.target.value));
 document.getElementById('poolsell-search').addEventListener('input',e=>renderTable('poolsell-table-area',_curPoolSell,poolSellF,e.target.value));
 document.getElementById('ignition-search').addEventListener('input',e=>renderIgnitionTables(e.target.value));
+document.getElementById('ignition-type-select').addEventListener('change',()=>renderIgnitionTables(document.getElementById('ignition-search').value));
 
 // date selects
 document.getElementById('rsp-date-select').addEventListener('change',e=>refreshRsp(e.target.value));
@@ -772,9 +775,11 @@ async function refreshPool(dk){const fn=dk==='latest'?POOLF+'latest.json':POOLF+
 async function refreshPoolSell(dk){const fn=dk==='latest'?POOLSELLF+'latest.json':POOLSELLF+dk+'.json';const d=await loadJSON(fn);_curPoolSell=(d&&d.stocks)?d.stocks:(Array.isArray(d)?d:[]);summary('poolsell-summary',_curPoolSell,'🚪 周线RSI死叉卖出提示','red');renderTable('poolsell-table-area',_curPoolSell,poolSellF,document.getElementById('poolsell-search').value);showScreenshot('poolsell-table-area','poolsell',dk);showDownload('poolsell','poolsell',dk);}
 
 function renderIgnitionTables(q){
-  renderTable('ignition-sell-area',_curIgnSell,ignSellF,q);
-  renderTable('ignition-pos-area',_curIgnPos,ignPosF,q);
-  renderTable('ignition-buy-area',_curIgnBuy,ignBuyF,q);
+  const typ=document.getElementById('ignition-type-select').value;
+  const f=arr=>typ?arr.filter(x=>(x.type||'')===typ):arr;
+  renderTable('ignition-sell-area',f(_curIgnSell),ignSellF,q);
+  renderTable('ignition-pos-area',f(_curIgnPos),ignPosF,q);
+  renderTable('ignition-buy-area',f(_curIgnBuy),ignBuyF,q);
 }
 async function refreshIgnition(dk){
   const fn=dk==='latest'?IGNF+'latest.json':IGNF+dk+'.json';

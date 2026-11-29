@@ -43,7 +43,7 @@ HOST_HIS = "push2his.eastmoney.com"
 FFLOW_URL = f"https://{HOST_HIS}/api/qt/stock/fflow/daykline/get"
 HOST_RT = "push2.eastmoney.com"
 RT_URL = f"https://{HOST_RT}/api/qt/ulist.np/get"
-RT_FIELDS = "f12,f14,f3,f62,f184,f164,f174,f124"
+RT_FIELDS = "f12,f14,f3,f62,f184,f164,f174,f124,f116,f117"
 DC_URL = "https://datacenter-web.eastmoney.com/api/data/v1/get"
 DC_REPORT = "RPT_DMSK_TS_STOCKNEW"
 DC_COLUMNS = ("SECURITY_CODE,SECURITY_NAME_ABBR,CLOSE_PRICE,CHANGE_RATE,PRIME_INFLOW,"
@@ -206,12 +206,15 @@ def fetch_flow_realtime(codes, chunk=60):
                 continue
             pct, d5, d10, chg = (_num(d.get("f184")), _num(d.get("f164")),
                                  _num(d.get("f174")), _num(d.get("f3")))
+            tot_cap, float_cap = _num(d.get("f116")), _num(d.get("f117"))
             out[c] = {
                 "mf_today_yi": round(v / 1e8, 4),
                 "mf_today_pct": None if pct is None else round(pct / 100, 2),
                 "mf_5d_yi": None if d5 is None else round(d5 / 1e8, 4),
                 "mf_10d_yi": None if d10 is None else round(d10 / 1e8, 4),
                 "chg_pct": None if chg is None else round(chg / 100, 2),
+                "mcap_yi": None if not tot_cap else round(tot_cap / 1e8, 2),
+                "float_mcap_yi": None if not float_cap else round(float_cap / 1e8, 2),
                 "flow_date": date.today().isoformat(),
             }
     return out
@@ -256,13 +259,14 @@ def fetch_flow(codes, lmt=12, pause=0.05):
             "mf_10d_yi": round(n10, 4),
             "mf_5d_prev_yi": round(n5_prev, 4),
             "chg_pct": last["chg_pct"],
+            "mcap_yi": None,
             "flow_date": last["date"],
             "flow_days": len(days),
             "flow_partial": (last["date"] == today and not closed_now),
         }
         r = rt.get(c)
         if r:                      # 盘中: 日线最后一行是昨收, 当天数字用实时值覆盖
-            for k in ("mf_today_yi", "mf_today_pct", "mf_5d_yi", "mf_10d_yi", "chg_pct"):
+            for k in ("mf_today_yi", "mf_today_pct", "mf_5d_yi", "mf_10d_yi", "chg_pct", "mcap_yi"):
                 if r.get(k) is not None:
                     row[k] = r[k]
             row["flow_date"] = r["flow_date"]
