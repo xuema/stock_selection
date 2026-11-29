@@ -70,11 +70,11 @@ tbody tr.isnew td:first-child{box-shadow:inset 2px 0 0 var(--orange)}
 </div>
 <div id="wrap">
   <div class="hint">正在抓取全市场实时截面…<br>
-  口径：RPS 为该股今日（RPS1）/5/10/20 日涨跌幅在全市场（约 5000 只）中的排名百分位（100=最强）；ΔRPS=相对上一个「行情时刻」截面的排名变化，正值=转强。<br>
+  口径：RPS 为该股今日（RPS1）/5/10/20 日涨跌幅在全市场（约 4600 只）中的排名百分位（100=最强）；ΔRPS=相对上一个「行情时刻」截面的排名变化，正值=转强。<br>
   快照自动保存在浏览器本地，每 30 分钟自动刷新一次，也可点「立即刷新」；只有行情真正前进才轮换基准，收盘/休市时反复刷新（含手动）显示的 Δ 完全一致。</div>
 </div>
 <p class="foot">数据源：东方财富 clist（全市场行情分页抓取）+ ulist（批量实时涨幅与主力资金），纯前端直连、无后端。<br>
-股票池：已剔除 ST/*ST（按名称含 ST）与科创板 688/689，RPS 截面按剩余约 5000 只计算。<br>
+股票池：已剔除 ST/*ST（按名称含 ST）、科创板 688/689 与北交所（43/81/83/87/88/92 开头，含 920xxx），RPS 截面按剩余约 4600 只计算。<br>
 今日RPS（RPS1）= 今日涨跌幅的全市场排名百分位（100=今日最强），随行情实时截面更新、只反映当日、不参与 ΔRPS 快照对比。<br>
 默认转强榜 = ΔRPS5 降序前 30；表头点击排序（再点切换升/降序），RPS 与 ΔRPS 列对全市场排序取前 30，涨幅与资金列仅对当前 30 只排序。行高亮 = ΔRPS5 为正（当日短线转强）。<br>
 ΔRPS 基准 = 上一个「行情时刻」的全市场截面（行情时间取东财 f124）：自动刷新只在行情真正前进时轮换基准；行情不变（收盘/休市/同一时刻）时反复刷新（含手动）看到的 Δ 完全一致，不会塌成 0。基准的行情时间显示在顶部。<br>
@@ -168,6 +168,7 @@ function fetchUniverse(onProgress,cb){
 function keepStock(r){
   var code=String(r.f12||'');
   if(code.indexOf('688')===0||code.indexOf('689')===0)return false; // 科创板
+  if(/^(43|81|83|87|88|92)/.test(code))return false; // 北交所（920xxx 及 43/8x 老代码）
   return String(r.f14||'').indexOf('ST')<0; // ST/*ST
 }
 function computeRps(rows){
@@ -294,7 +295,7 @@ function refresh(isManual){
     state.money=null;state.shown=null;
     if(rotate)saveSnap(tKey,{cur:{ts:Date.now(),dt:comp.dt,rps:comp.rps},prev:cur?{ts:cur.ts,dt:cur.dt,rps:cur.rps}:null});
     if(!isManual)state.nextAt=Date.now()+REFRESH_MS;
-    setStatus((isManual?'手动刷新 · 基准不变 · ':'')+'截面 N='+Object.keys(comp.rps).length+'（已剔除 ST/科创 '+comp.excluded+' 只）'+(uni.miss?('（缺'+uni.miss+'页）'):'')+(comp.dt?(' · 行情 '+fmtDt({dt:comp.dt})):'')+' · 抓取 '+hms(Date.now())+' · 用时 '+((Date.now()-t0)/1000).toFixed(1)+'s');
+    setStatus((isManual?'手动刷新 · 基准不变 · ':'')+'截面 N='+Object.keys(comp.rps).length+'（已剔除 ST/科创/北交所 '+comp.excluded+' 只）'+(uni.miss?('（缺'+uni.miss+'页）'):'')+(comp.dt?(' · 行情 '+fmtDt({dt:comp.dt})):'')+' · 抓取 '+hms(Date.now())+' · 用时 '+((Date.now()-t0)/1000).toFixed(1)+'s');
     renderRank(isManual);
   });
 }
