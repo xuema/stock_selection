@@ -577,9 +577,20 @@ def calculate_rps(kline_data, board_info, periods=ALL_PERIODS):
                 row[f"ret_{p}"] = round((latest - past) / past * 100, 2)
             else:
                 row[f"ret_{p}"] = np.nan
+        # 把最近一根日线单独拆出来：普涨日里"5日走强"多半是当天 beta，前4日的超额才是真领涨
+        if len(close) >= 6:
+            row["ret_d1"] = round((latest / close.iloc[-2] - 1) * 100, 2)
+            row["ret_pre4"] = round((close.iloc[-2] / close.iloc[-6] - 1) * 100, 2)
+        else:
+            row["ret_d1"] = np.nan
+            row["ret_pre4"] = np.nan
         results.append(row)
 
     rps_df = pd.DataFrame(results)
+
+    for src, out in (("ret_d1", "ex_d1"), ("ret_pre4", "ex_pre4")):
+        med = rps_df[src].median()
+        rps_df[out] = (rps_df[src] - med).round(2) if pd.notna(med) else np.nan
 
     # 计算RPS排名
     for p in periods:
@@ -1076,6 +1087,10 @@ def main():
             **{f"RPS{p}": num(f"RPS{p}") for p in RPS_PERIODS},
             **{f"ret_{p}": num(f"ret_{p}", 2, None) for p in RPS_PERIODS_TDX if p not in RPS_PERIODS},
             **{f"RPS{p}": num(f"RPS{p}", 1, None) for p in RPS_PERIODS_TDX if p not in RPS_PERIODS},
+            "ret_d1": num("ret_d1", 2, None),
+            "ret_pre4": num("ret_pre4", 2, None),
+            "ex_d1": num("ex_d1", 2, None),
+            "ex_pre4": num("ex_pre4", 2, None),
             "RPS_avg": num("RPS_avg"),
             "RPS_tdx": num("RPS_tdx", 1, None),
             "RPS_5v10": num("RPS_5v10"),

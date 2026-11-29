@@ -49,7 +49,7 @@ h1{font-size:1.4rem;margin-bottom:2px}
 .heatmap tr:hover td:first-child{background:#1e2530}
 .h0{background:#1a2e25}.h30{background:#2a4a35}.h50{background:#3a6a3a}.h70{background:#5a9a3a}.h90{background:#8bc34a;color:#000}
 .detail-wrap{overflow-x:auto;margin-top:12px}
-.detail-table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--border);border-radius:10px;overflow:hidden;font-size:.82rem;min-width:1520px}
+.detail-table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--border);border-radius:10px;overflow:hidden;font-size:.82rem;min-width:1680px}
 .detail-table th,.detail-table td{padding:7px 10px;text-align:left;white-space:nowrap}
 .detail-table th{background:#1c222c;color:var(--muted);font-weight:600;border-bottom:1px solid var(--border);cursor:pointer;user-select:none}
 .detail-table th:hover{color:var(--lime)}
@@ -93,6 +93,9 @@ h1{font-size:1.4rem;margin-bottom:2px}
 <div class="filter-bar">
   <button class="filter-btn active" data-f="all">全部</button>
   <button class="filter-btn" data-f="turn15" title="转强候选：先筛 RPS5&gt;RPS10（短线强度已越过 10 日位置），再按 Δ5-10 降序取前 15（同分按 RPS5 高者优先，保证切榜可复现）。68 个交易日回测：入选后 5 日相对全体概念板块超额 +0.58pp（t=3.0，45/68 天跑赢），且上涨市况(+0.97pp)与下跌市况(+0.33pp)都为正；对照「综合RPS TOP20」同期 −0.64pp、「持续走强」−0.45pp。默认按 Δ5-10 排序，资金三态看「转强+资金确认/背离」。">转强候选 TOP15</button>
+  <button class="filter-btn" data-f="corelead" title="走强核心：阶梯上行（RPS5≥80 且 RPS5&gt;RPS20&gt;RPS60）+ 转强（RPS5&gt;RPS10）+ 今日/5日/10日三个资金窗口净占比全为正。按 Δ5-10 降序。这是「持续走强」加资金三窗口确认后的从严版。">走强核心</button>
+  <button class="filter-btn" data-f="truelead" title="真领涨：在「走强核心」基础上，再要求前 4 日涨幅跑赢全市场中位 +0.5pp（ex_pre4）且最近一日仍有正超额（ex_d1&gt;0）——即普涨日之前就已经在走强，不是当天才被大盘抬起来的。按前4日超额降序。">真领涨</button>
+  <button class="filter-btn" data-f="betapop" title="纯 beta 脉冲：前 4 日落后全市场中位 1pp 以上（ex_pre4&lt;−1）、最近一日却跑赢中位 4pp 以上（ex_d1&gt;4）——单日暴涨但之前没有强度积累，弹性大、持续性差，只适合短打并设止损。按当日超额降序。">纯beta脉冲</button>
   <button class="filter-btn" data-f="rising">活跃提升</button>
   <button class="filter-btn" data-f="turnhi">转强·峰值&gt;95</button>
   <button class="filter-btn" data-f="turn">RPS5&gt;RPS10</button>
@@ -135,7 +138,7 @@ h1{font-size:1.4rem;margin-bottom:2px}
       未转强但5日主力资金分位≥85
       <span style="display:inline-block;width:10px;height:10px;background:rgba(139,195,74,.16);border-right:5px solid var(--lime);border-left:none;vertical-align:-1px;margin-left:8px"></span>
       资金厚实：5日资金分位≥90 且 5日净额≥5亿</span></h3>
-  <div class="caliber" style="margin-top:-6px"><b>三个资金窗口</b>都取东财同一接口：<b>今日</b>（净额 f62 / 占比 f184）、<b>5日</b>（f164 / f165）、<b>10日</b>（f174 / f175）。「净额」单位亿元；「净占比」= 该窗口主力净额 ÷ 该窗口板块成交额，已按体量归一，可跨板块横向比。切到历史日期时「今日」= <b>该交易日</b>，与下拉框日期同一天。<b>「5日资金分位」排的是 5 日净占比、不是金额</b>（与净占比 Spearman=1.00、与净额只有 0.60），所以大盘板块金额最大而分位可能平庸，小盘板块金额很小却能分位登顶。三列一起看：<b>净额看有没有真钱、净占比看相对体量强度、跨窗口对比（今日 vs 5日 vs 10日）看是不是最近才进</b>——今日为正而 10 日为负 = 新进但中期仍在流出。<span style="color:var(--lime)">资金厚实</span>高亮用来挡掉小盘噪声：<b>5日资金分位 ≥ 90 且 5日净额 ≥ 5 亿</b>，两个条件同时成立才亮。</div>
+  <div class="caliber" style="margin-top:-6px"><b>三个资金窗口</b>都取东财同一接口：<b>今日</b>（净额 f62 / 占比 f184）、<b>5日</b>（f164 / f165）、<b>10日</b>（f174 / f175）。「净额」单位亿元；「净占比」= 该窗口主力净额 ÷ 该窗口板块成交额，已按体量归一，可跨板块横向比。切到历史日期时「今日」= <b>该交易日</b>，与下拉框日期同一天。<b>「5日资金分位」排的是 5 日净占比、不是金额</b>（与净占比 Spearman=1.00、与净额只有 0.60），所以大盘板块金额最大而分位可能平庸，小盘板块金额很小却能分位登顶。三列一起看：<b>净额看有没有真钱、净占比看相对体量强度、跨窗口对比（今日 vs 5日 vs 10日）看是不是最近才进</b>——今日为正而 10 日为负 = 新进但中期仍在流出。<span style="color:var(--lime)">资金厚实</span>高亮用来挡掉小盘噪声：<b>5日资金分位 ≥ 90 且 5日净额 ≥ 5 亿</b>，两个条件同时成立才亮。<b>「前4超额」「当日超额」</b>（单位 pp）= 该板块前 4 个交易日 / 最近一个交易日的涨幅 − 当天全市场中位涨幅，用来在普涨日里剥掉 beta：<b>前4超额 &gt; 0 才说明它在大盘还没动的时候就已经在走强</b>；当日超额大但前4超额为负，就是单日脉冲。三个走强页签就是按这个口径分的（核心 = 阶梯上行+转强+资金三窗口全正；真领涨 = 核心 + 前4超额&gt;0.5 且当日超额&gt;0；纯beta = 前4超额&lt;−1 且当日超额&gt;4）。</div>
   <div class="detail-wrap"><table class="detail-table" id="detail-table"><tbody><tr><td class="empty">加载中</td></tr></tbody></table></div>
 </div>
 
@@ -150,6 +153,14 @@ function isWeak(s){return s.RPS5!=null&&s.RPS20!=null&&s.RPS5<40&&s.RPS5<s.RPS20
 function isTurn(s){return s.RPS5!=null&&s.RPS10!=null&&s.RPS5>s.RPS10}
 function isPeak95(s){return s.RPS5>95||s.RPS10>95||s.RPS20>95}
 function isTurnHi(s){return isTurn(s)&&isPeak95(s)}
+
+// 走强分层：普涨日里 Δ5-10>0 能命中一半板块，必须用「超额涨幅」把 beta 剥掉
+// ex_pre4 = 前4日涨幅 − 全市场中位；ex_d1 = 最近一日涨幅 − 全市场中位，由 Python 端每日算好
+function money3(s){return s.mf_today_pct!=null&&s.mf_today_pct>0&&s.mf_5_pct!=null&&s.mf_5_pct>0&&s.mf_10_pct!=null&&s.mf_10_pct>0}
+function isStair(s){return isStrong(s)}                       // RPS5≥80 且 RPS5>RPS20>RPS60
+function isCoreLead(s){return isStair(s)&&isTurn(s)&&money3(s)}  // 走强核心：阶梯上行+转强+三窗口资金全正
+function isTrueLead(s){return isCoreLead(s)&&s.ex_pre4!=null&&s.ex_pre4>0.5&&s.ex_d1!=null&&s.ex_d1>0}
+function isBetaPop(s){return s.ex_pre4!=null&&s.ex_pre4<-1&&s.ex_d1!=null&&s.ex_d1>4}
 
 // 资金交叉：以 Python 端 money_sig 为准，旧快照缺字段时按同口径就地推导
 function mfKnown(s){return s.mf_5_pct!=null}
@@ -178,6 +189,9 @@ function applyFilter(){
         return t!==0?t:(b.RPS5||0)-(a.RPS5||0);             // 同分时短线位置高者优先，切前15才有确定性
       }).slice(0,15);
   else if(curFilter==='top20')d.sort(function(a,b){return(b.RPS_avg||0)-(a.RPS_avg||0)}).slice(0,20);
+  else if(curFilter==='corelead')d=d.filter(isCoreLead);
+  else if(curFilter==='truelead')d=d.filter(isTrueLead);
+  else if(curFilter==='betapop')d=d.filter(isBetaPop);
   else if(curFilter==='weak')d=d.filter(isWeak);
   if(q)d=d.filter(function(s){return(s.name||'').toLowerCase().includes(q)||(s.code||'').toLowerCase().includes(q)});
   filtered=d;
@@ -283,7 +297,7 @@ function renderTable(d){
     return curSortDir==='asc'?(av-bv):(bv-av);
   });
 
-  var cols=[['mf_today','今日净额(亿)'],['mf_today_pct','今日净占比'],['mf_5','5日净额(亿)'],['mf_5_pct','5日净占比'],['MF5_rank','5日资金分位'],['mf_10','10日净额(亿)'],['mf_10_pct','10日净占比'],['RPS5','RPS5'],['RPS10','RPS10'],['RPS_5v10','Δ5-10'],['RPS20','RPS20'],['RPS30','RPS30'],['RPS60','RPS60'],['RPS120','RPS120'],['RPS_avg','均值'],['RPS_5v20','5v20']];
+  var cols=[['mf_today','今日净额(亿)'],['mf_today_pct','今日净占比'],['mf_5','5日净额(亿)'],['mf_5_pct','5日净占比'],['MF5_rank','5日资金分位'],['mf_10','10日净额(亿)'],['mf_10_pct','10日净占比'],['RPS5','RPS5'],['RPS10','RPS10'],['RPS_5v10','Δ5-10'],['RPS20','RPS20'],['RPS30','RPS30'],['RPS60','RPS60'],['RPS120','RPS120'],['RPS_avg','均值'],['RPS_5v20','5v20'],['ex_pre4','前4超额'],['ex_d1','当日超额']];
 
   var h='<thead><tr><th style="width:40px">#</th><th>板块</th>';
   cols.forEach(function(c){
@@ -307,7 +321,7 @@ function renderTable(d){
     h+='<tr'+(rc.length?' class="'+rc.join(' ')+'"':'')+'><td>'+(i+1)+'</td>';
     h+='<td style="font-weight:600">'+s.name+chip+'<br><span style="font-size:.7rem;color:var(--muted)">'+s.code+'</span></td>';
 
-    ['mf_today','mf_today_pct','mf_5','mf_5_pct','MF5_rank','mf_10','mf_10_pct','RPS5','RPS10','RPS_5v10','RPS20','RPS30','RPS60','RPS120','RPS_avg','RPS_5v20'].forEach(function(k){
+    ['mf_today','mf_today_pct','mf_5','mf_5_pct','MF5_rank','mf_10','mf_10_pct','RPS5','RPS10','RPS_5v10','RPS20','RPS30','RPS60','RPS120','RPS_avg','RPS_5v20','ex_pre4','ex_d1'].forEach(function(k){
       var v=s[k];
       var mny=(k==='MF5_rank'||k==='mf_5'||k==='mf_5_pct')&&thick;
       var td=mny?' class="mf-thick"':'';
@@ -315,6 +329,9 @@ function renderTable(d){
       else if(k==='RPS_5v20'||k==='RPS_5v10'){
         var c=v>=0?'var(--green)':'var(--red)';
         h+='<td style="color:'+c+';font-weight:700">'+(v>=0?'+':'')+v.toFixed(1)+'</td>';
+      }else if(k==='ex_pre4'||k==='ex_d1'){
+        var c=v>0?'var(--green)':v<0?'var(--red)':'var(--muted)';
+        h+='<td style="color:'+c+';font-weight:600">'+(v>=0?'+':'')+v.toFixed(1)+'</td>';
       }else if(k==='mf_today'||k==='mf_5'||k==='mf_10'){
         var hl=(k==='mf_5')&&thick;
         var c=v>=0?(hl?'var(--lime)':'var(--green)'):'var(--red)';
@@ -354,6 +371,9 @@ document.querySelectorAll('.filter-btn').forEach(function(btn){
     btn.classList.add('active');
     curFilter=btn.dataset.f;
     if(curFilter==='turn15'){curSort='RPS_5v10';curSortDir='desc'}   // 候选榜按 Δ5-10 定序，否则被全局排序打乱
+    if(curFilter==='corelead'){curSort='RPS_5v10';curSortDir='desc'}
+    if(curFilter==='truelead'){curSort='ex_pre4';curSortDir='desc'}
+    if(curFilter==='betapop'){curSort='ex_d1';curSortDir='desc'}
     applyFilter();render();
   });
 });
