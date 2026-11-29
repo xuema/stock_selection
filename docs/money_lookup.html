@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>主力资金查询</title>
+<style>
+:root{--bg:#0d1117;--card:#161b22;--border:#30363d;--text:#e6edf3;--muted:#8b949e;--green:#3fb950;--red:#f85149;--orange:#d29922;--lime:#8bc34a}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans SC',sans-serif;background:var(--bg);color:var(--text);padding:20px;max-width:860px;margin:0 auto}
+.header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+h1{font-size:1.4rem}
+.badge{background:var(--border);padding:4px 12px;border-radius:20px;font-size:.82rem;color:var(--muted)}
+.back-link{margin-left:auto;color:var(--lime);text-decoration:none;font-size:.9rem;opacity:.8}
+.back-link:hover{opacity:1}
+.search-wrap{position:relative;margin-bottom:20px}
+#q{width:100%;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:14px 16px;font-size:1rem;outline:none}
+#q:focus{border-color:var(--lime)}
+#q::placeholder{color:var(--muted)}
+.sug{position:absolute;left:0;right:0;top:calc(100% + 4px);background:var(--card);border:1px solid var(--border);border-radius:10px;overflow:hidden;display:none;z-index:20;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.sug.open{display:block}
+.sug-item{padding:10px 14px;cursor:pointer;display:flex;align-items:center;gap:10px;font-size:.92rem}
+.sug-item:hover,.sug-item.active{background:rgba(139,195,74,.12)}
+.sug-item .nm{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sug-item .cd{color:var(--muted);font-size:.8rem}
+.tag{font-size:.68rem;padding:1px 8px;border-radius:10px;border:1px solid var(--border);color:var(--muted);flex-shrink:0}
+.tag.b{color:var(--orange);border-color:rgba(210,153,34,.5)}
+.tag.s{color:#5b8db8;border-color:rgba(91,141,184,.5)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:16px}
+.card .title{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.card .title .name{font-size:1.3rem;font-weight:700}
+.card .title .code{color:var(--muted);font-size:.9rem}
+.card .quote{color:var(--muted);font-size:.88rem;margin-bottom:16px}
+.card .quote b{font-weight:600}
+.flows{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.flow{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:14px}
+.flow .lab{color:var(--muted);font-size:.78rem;margin-bottom:6px}
+.flow .amt{font-size:1.35rem;font-weight:700}
+.flow .pct{font-size:.82rem;margin-top:3px;color:var(--muted)}
+.flow .pct b{font-weight:600}
+.meta{font-size:.78rem;color:var(--muted);margin-top:14px;line-height:1.7}
+.err{background:rgba(248,81,73,.08);border:1px solid rgba(248,81,73,.4);border-radius:10px;padding:16px;color:var(--red);font-size:.9rem}
+.hint{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px;color:var(--muted);font-size:.86rem;line-height:1.8}
+.loading{color:var(--muted);font-size:.9rem;padding:16px 0}
+.foot{font-size:.75rem;color:var(--muted);line-height:1.7;margin-top:18px}
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>主力资金查询</h1>
+  <span class="badge">今日 / 5日 / 10日 主力净流入</span>
+  <a class="back-link" href="sector_rps.html">← 板块RPS</a>
+</div>
+<div class="search-wrap">
+  <input id="q" autocomplete="off" spellcheck="false"
+         placeholder="股票代码 / 名称 / 拼音首字母 / 板块名，如 600519、茅台、gzmt、CPO概念">
+  <div id="sug" class="sug"></div>
+</div>
+<div id="out"><div class="hint">输入代码、名称或拼音首字母后选择结果；也可直接输入 6 位代码或 BK 板块代码回车。<br>
+数据实时取自东财行情接口：<b>盘中为截至此刻的累计值</b>，开盘前或休市日为最近一个交易日的收盘值（以页面「资金日期」为准）。</div></div>
+<p class="foot">口径：净额=主力（超大单+大单）净流入金额，单位亿元，正=流入；净占比=主力净额÷当日成交额。5日/10日窗口为东财官方口径（含当日实时值）。
+数据源：东方财富 push2 / suggest 接口，页面不经过任何服务器中转。</p>
+<script>
+var UT='b2884a393a59ad64002292a3e90d46a5';
+var SUG_URL='https://searchapi.eastmoney.com/api/suggest/get';
+var ULIST_URL='https://push2.eastmoney.com/api/qt/ulist.np/get';
+var FIELDS='f12,f14,f13,f2,f3,f62,f184,f164,f165,f174,f175,f124';
+var seq=0;
+
+function jsonp(url,params,cb,timeoutMs){
+  var name='mql_cb_'+(++seq)+'_'+Date.now();
+  var s=document.createElement('script'),done=false;
+  var timer=setTimeout(function(){fin(false)},timeoutMs||12000);
+  function fin(ok,data){
+    if(done)return;done=true;clearTimeout(timer);
+    try{delete window[name]}catch(e){window[name]=null}
+    if(s.parentNode)s.parentNode.removeChild(s);
+    cb(ok,data);
+  }
+  window[name]=function(js){fin(true,js)};
+  s.onerror=function(){fin(false)};
+  var qs=Object.keys(params).map(function(k){return encodeURIComponent(k)+'='+encodeURIComponent(params[k])}).join('&');
+  s.src=url+'?'+qs+'&cb='+name;
+  document.head.appendChild(s);
+}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function fmtAmt(v){ // 元 → 亿元
+  if(v==null||isNaN(v))return null;
+  var yi=v/1e8;
+  return (yi>=0?'+':'')+yi.toFixed(2)+'亿';
+}
+function fmtPct(v){ // 已是 ×100 整数 → %
+  if(v==null||isNaN(v))return null;
+  var p=v/100;
+  return (p>=0?'+':'')+p.toFixed(2)+'%';
+}
+function colorOf(v){return v==null?'var(--muted)':(v>0?'var(--green)':v<0?'var(--red)':'var(--muted)')}
+function fmtTs(ts){
+  if(!ts||isNaN(ts))return null;
+  var d=new Date(ts*1000);
+  function p(n){return n<10?'0'+n:''+n}
+  return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes());
+}
+
+var out=document.getElementById('out'),inp=document.getElementById('q'),sugBox=document.getElementById('sug');
+var items=[],active=-1,sugTimer=null,lastRaw='';
+
+function setOut(html){out.innerHTML=html}
+function showErr(msg){setOut('<div class="err">'+esc(msg)+'</div>')}
+
+// ── 名称/代码 → 候选 ──
+function searchSuggest(q,cb){
+  jsonp(SUG_URL,{input:q,type:'14',token:'D43BF722C8E33BDC906FB84D85E326E8',count:'10'},function(ok,js){
+    if(!ok||!js||!js.QuotationCodeTable){cb([]);return}
+    var seen={},rows=[];
+    (js.QuotationCodeTable.Data||[]).forEach(function(x){
+      var mk=String(x.MktNum),code=String(x.Code||'');
+      if(mk==='90'){ if(!/^BK\d+$/.test(code))return; }
+      else if(mk==='0'||mk==='1'){ if(!/^\d{6}$/.test(code))return; }
+      else return;
+      if(seen[code])return;seen[code]=1;
+      rows.push({code:code,name:String(x.Name||''),market:parseInt(mk,10),kind:mk==='90'?'B':'S'});
+    });
+    cb(rows);
+  });
+}
+
+function renderSug(rows){
+  items=rows;active=-1;
+  if(!rows.length){sugBox.className='sug';sugBox.innerHTML='';return}
+  var h='';
+  rows.forEach(function(r,i){
+    h+='<div class="sug-item" data-i="'+i+'"><span class="tag '+(r.kind==='B'?'b':'s')+'">'+(r.kind==='B'?'板块':'个股')+'</span>'
+      +'<span class="nm">'+esc(r.name)+'</span><span class="cd">'+esc(r.code)+'</span></div>';
+  });
+  sugBox.innerHTML=h;sugBox.className='sug open';
+  Array.prototype.forEach.call(sugBox.children,function(el){
+    el.addEventListener('mousedown',function(e){e.preventDefault();pick(parseInt(this.dataset.i,10))});
+  });
+}
+function closeSug(){sugBox.className='sug';items=[];active=-1}
+
+function pick(i){
+  var it=items[i];if(!it)return;
+  closeSug();inp.value=it.name+' '+it.code;lookup(it);
+}
+
+// ── 直接输入代码：BKxxxx / 6位数字 ──
+function directItem(raw){
+  var s=raw.trim();
+  var m=s.match(/^BK(\d{3,4})$/i);
+  if(m)return{code:'BK'+m[1],name:'',market:90,kind:'B'};
+  m=s.match(/^(sh|sz|bj)?(\d{6})$/i);
+  if(m){
+    var code=m[2],ex=(m[1]||'').toLowerCase();
+    var market=ex==='sh'?1:ex==='sz'?0:ex==='bj'?0:(code.charAt(0)==='6'?1:0);
+    return{code:code,name:'',market:market,kind:'S'};
+  }
+  return null;
+}
+
+// ── 取资金 ──
+function lookup(it){
+  setOut('<div class="loading">查询中…</div>');
+  var secid=it.market+'.'+it.code;
+  jsonp(ULIST_URL,{secids:secid,ut:UT,fields:FIELDS},function(ok,js){
+    var d=ok&&js&&js.data&&js.data.diff&&js.data.diff[0];
+    if(!d||!d.f12){showErr('资金接口无响应或未找到该代码（'+secid+'）。东财 push2 接口可能暂时不可用，稍后重试。');return}
+    render(d,it);
+  });
+}
+
+function render(d,it){
+  var kind=d.f13===90?'B':'S';
+  var name=d.f14||it.name||'',code=d.f12||it.code;
+  var px=d.f2!=null&&!isNaN(d.f2)?(d.f2/100).toFixed(2):'—';
+  var chg=d.f3!=null&&!isNaN(d.f3)?d.f3/100:null;
+  var imgs='';
+  var wins=[['今日主力净额',d.f62,d.f184],['5日主力净额',d.f164,d.f165],['10日主力净额',d.f174,d.f175]];
+  wins.forEach(function(w){
+    var amt=fmtAmt(w[1]),pct=fmtPct(w[2]);
+    imgs+='<div class="flow"><div class="lab">'+w[0]+'</div>'
+      +'<div class="amt" style="color:'+colorOf(w[1])+'">'+(amt==null?'无数据':amt)+'</div>'
+      +'<div class="pct">净占比 <b style="color:'+colorOf(w[2])+'">'+(pct==null?'-':pct)+'</b></div></div>';
+  });
+  var fdate=fmtTs(d.f124);
+  var now=new Date();
+  function p(n){return n<10?'0'+n:''+n}
+  var fetched=now.getFullYear()+'-'+p(now.getMonth()+1)+'-'+p(now.getDate())+' '+p(now.getHours())+':'+p(now.getMinutes());
+  var h='<div class="card"><div class="title"><span class="name">'+esc(name)+'</span>'
+    +'<span class="code">'+esc(code)+'</span><span class="tag '+(kind==='B'?'b':'s')+'">'+(kind==='B'?'板块':'个股')+'</span></div>'
+    +'<div class="quote">现价 <b>'+px+'</b>　涨跌幅 <b style="color:'+colorOf(chg)+'">'+(chg==null?'—':(chg>=0?'+':'')+chg.toFixed(2)+'%')+'</b></div>'
+    +'<div class="flows">'+imgs+'</div>'
+    +'<div class="meta">资金日期 '+(fdate?esc(fdate):'未知')+'　·　抓取 '+fetched
+    +(kind==='B'?'　·　板块资金为东财板块口径（成分股合计）':'')
+    +'</div></div>';
+  setOut(h);
+}
+
+// ── 事件 ──
+inp.addEventListener('input',function(){
+  var v=this.value.trim();
+  clearTimeout(sugTimer);
+  if(!v){closeSug();return}
+  sugTimer=setTimeout(function(){searchSuggest(v,function(rows){if(inp.value.trim()===v)renderSug(rows)})},280);
+});
+inp.addEventListener('keydown',function(e){
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+    if(!items.length)return;
+    e.preventDefault();
+    active=(active+(e.key==='ArrowDown'?1:-1)+items.length)%items.length;
+    Array.prototype.forEach.call(sugBox.children,function(el,i){el.className='sug-item'+(i===active?' active':'')});
+    return;
+  }
+  if(e.key==='Enter'){
+    e.preventDefault();
+    if(items.length){pick(active>=0?active:0);return}
+    var direct=directItem(inp.value);
+    if(direct){lookup(direct);return}
+    var v=inp.value.trim();
+    if(!v)return;
+    searchSuggest(v,function(rows){
+      if(rows.length){pick(0);return}
+      showErr('没找到「'+v+'」对应的股票或板块，换个名称/代码试试。');
+    });
+  }
+  if(e.key==='Escape')closeSug();
+});
+document.addEventListener('click',function(e){
+  if(!e.target.closest('.search-wrap'))closeSug();
+});
+
+// ── 深链 ?q=600519 或 #q=600519 ──
+(function(){
+  var m=location.search.match(/[?&]q=([^&]+)/)||location.hash.match(/[#&]q=([^&]+)/);
+  if(!m)return;
+  var q=decodeURIComponent(m[1].replace(/\+/g,' '));
+  inp.value=q;
+  var direct=directItem(q);
+  if(direct){lookup(direct);return}
+  searchSuggest(q,function(rows){
+    if(rows.length){pick(0);return}
+    showErr('没找到「'+q+'」对应的股票或板块。');
+  });
+})();
+</script>
+</body>
+</html>
