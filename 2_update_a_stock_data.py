@@ -55,6 +55,7 @@ BATCH_SIZE = 50         # 每 N 只打印进度
 BATCH_SLEEP = 2         # 每 N 只暂停秒数
 YF_TIMEOUT = 20         # 单次下载超时秒数
 INCREMENTAL_LOOKBACK = 30  # 增量下载向前看N天（避免漏数据）
+REWRITE_DAYS = 15          # 合并时用新数据覆盖最近N个自然日（盘中快照→收盘定版）
 
 # ── 批量下载配置 ──
 YF_DOWNLOAD_BATCH = 30  # yfinance 每批下载的最大股票数
@@ -321,20 +322,28 @@ def save_csv(ticker, df, code_str):
         df.to_csv(file_path, index=False, encoding="utf-8-sig")
         return {"status": "ok", "msg": f"首次保存 {len(df)} 行"}
 
-    # 合并
+    # 合并: 最近 REWRITE_DAYS 天用新数据整段覆盖
+    # (13:50 首写的是盘中快照, 收盘后重跑靠这里把旧行替换成官方日线)
     try:
         old_df = pd.read_csv(file_path)
         old_df = clean_old_csv(old_df)
         old_df["Date"] = pd.to_datetime(old_df["Date"])
         latest = old_df["Date"].max()
-        new_rows = df[df["Date"] > latest]
-        if not new_rows.empty:
-            updated = pd.concat([old_df, new_rows], ignore_index=True)
-            updated = updated.drop_duplicates(subset=["Date"]).sort_values("Date")
-            updated.to_csv(file_path, index=False, encoding="utf-8-sig")
-            return {"status": "ok",
-                    "msg": f"更新 {len(new_rows)} 行 → {updated['Date'].max().date()}"}
-        return {"status": "sync", "msg": f"已同步 ({latest.date()})"}
+        cutoff = latest - pd.Timedelta(days=REWRITE_DAYS)
+        fresh = df[df["Date"] > cutoff]
+        if fresh.empty:
+            return {"status": "sync", "msg": f"已同步 ({latest.date()})"}
+        fresh_dates = set(fresh["Date"])
+        keep = old_df[(old_df["Date"] <= cutoff) | (~old_df["Date"].isin(fresh_dates))]
+        updated = pd.concat([keep, fresh], ignore_index=True)
+        updated = updated.drop_duplicates(subset=["Date"], keep="last").sort_values("Date")
+        updated.to_csv(file_path, index=False, encoding="utf-8-sig")
+        n_new = int((fresh["Date"] > latest).sum())
+        n_over = len(fresh) - n_new
+        return {"status": "ok",
+                "msg": f"更新 {n_new} 行"
+                       + (f" + 覆盖 {n_over} 行" if n_over else "")
+                       + f" → {updated['Date'].max().date()}"}
     except Exception:
         # 旧文件损坏 → 直接覆盖
         df.to_csv(file_path, index=False, encoding="utf-8-sig")
@@ -446,12 +455,7 @@ def update_batch_incremental(batch_codes, today, pad_days=INCREMENTAL_LOOKBACK):
                         df_single = _yf_download_retry(yt, start_inc, end_inc)
                         norm = _normalize_single(df_single, yt)
                         if norm is not None and not norm.empty:
-                            latest = norm["Date"].max().date()
-                            if latest > cd:
-                                results[cs] = save_csv(yt, norm, cs)
-                            else:
-                                results[cs] = {"status": "sync",
-                                               "msg": f"已同步 (Yahoo: {latest} CSV: {cd})"}
+                            results[cs] = save_csv(yt, norm, cs)
                         else:
                             results[cs] = {"status": "skip",
                                            "msg": f"无更新 (本地: {cd})"}
@@ -462,12 +466,8 @@ def update_batch_incremental(batch_codes, today, pad_days=INCREMENTAL_LOOKBACK):
 
             for cs, yt, cd in sub_items:
                 if yt in bulk:
-                    latest = bulk[yt]["Date"].max().date()
-                    if latest > cd:
-                        results[cs] = save_csv(yt, bulk[yt], cs)
-                    else:
-                        results[cs] = {"status": "sync",
-                                       "msg": f"已同步 (Yahoo: {latest} CSV: {cd})"}
+                    # 不按“有新日期”门槛跳过: 同一天也要覆盖(盘中快照→收盘定版)
+                    results[cs] = save_csv(yt, bulk[yt], cs)
                 else:
                     results[cs] = {"status": "skip",
                                    "msg": f"无数据 (本地: {cd})"}
