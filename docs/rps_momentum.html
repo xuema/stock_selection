@@ -20,14 +20,15 @@ h1{font-size:1.4rem}
 #btn-refresh{background:rgba(139,195,74,.12);border:1px solid rgba(139,195,74,.45);color:var(--lime);border-radius:8px;padding:6px 14px;font-size:.85rem;cursor:pointer}
 #btn-refresh:hover{background:rgba(139,195,74,.2)}
 #btn-refresh:disabled{opacity:.4;cursor:default}
-.toggle{display:flex;align-items:center;gap:8px;margin-bottom:12px;font-size:.85rem;color:var(--muted)}
-.toggle button{background:var(--card);border:1px solid var(--border);color:var(--muted);border-radius:8px;padding:6px 14px;font-size:.85rem;cursor:pointer}
-.toggle button.on{background:rgba(139,195,74,.12);border-color:rgba(139,195,74,.55);color:var(--lime);font-weight:600}
+.toggle{display:flex;align-items:center;gap:8px;margin-bottom:12px;font-size:.82rem;color:var(--muted)}
+.toggle .kbd{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:1px 7px;font-size:.75rem;color:var(--lime)}
 .tblwrap{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:auto}
 table{width:100%;border-collapse:collapse;font-size:.84rem;white-space:nowrap}
 thead th{position:sticky;top:0;background:var(--card);color:var(--muted);font-weight:500;text-align:right;padding:11px 10px;border-bottom:1px solid var(--border);font-size:.78rem}
 thead th.l{text-align:left}
-thead th.cur{color:var(--lime)}
+thead th.s{text-align:right;cursor:pointer;user-select:none}
+thead th.s:hover{color:var(--text)}
+thead th.act{color:var(--lime)}
 tbody td{padding:9px 10px;text-align:right;border-bottom:1px solid rgba(48,54,61,.5)}
 tbody td.l{text-align:left}
 tbody tr:last-child td{border-bottom:none}
@@ -60,10 +61,8 @@ tbody tr:hover{background:rgba(139,195,74,.06)}
   <span id="countdown"></span>
 </div>
 <div class="toggle">
-  按增福排序：
-  <button data-p="5" class="on">RPS5 ▲</button>
-  <button data-p="10">RPS10 ▲</button>
-  <button data-p="20">RPS20 ▲</button>
+  <span class="kbd">表头可点击排序</span>
+  <span>RPS / ΔRPS 列在全市场内排（取前 30）；资金三列在当前榜单 30 只内排</span>
   <span id="money-asof"></span>
 </div>
 <div id="wrap">
@@ -72,7 +71,8 @@ tbody tr:hover{background:rgba(139,195,74,.06)}
   快照自动保存在浏览器本地，每 30 分钟自动刷新一次，也可点「立即刷新」。</div>
 </div>
 <p class="foot">数据源：东方财富 clist（全市场行情分页抓取）+ ulist（批量主力资金），纯前端直连、无后端。<br>
-转强榜 = 按所选周期 ΔRPS 降序的前 30 名（Δ 为负时说明同期全市场在退潮，取"跌得少"的靠前）；行高亮 = ΔRPS 为正。<br>
+股票池：已剔除 ST/*ST（按名称含 ST）与科创板 688/689，RPS 截面按剩余约 5200 只计算。<br>
+默认转强榜 = ΔRPS5 降序前 30；表头点击排序（再点切换升/降序），RPS 与 ΔRPS 列对全市场排序取前 30，资金列仅对当前 30 只排序。行高亮 = ΔRPS5 为正（当日短线转强）。<br>
 资金口径：净额=主力（超大单+大单）净流入，亿元；5日/10日窗口为东财官方口径（含当日实时值）。非交易时段涨幅截面不变，ΔRPS 会全部为 0。</p>
 <script>
 var UT='b2884a393a59ad64002292a3e90d46a5';
@@ -159,7 +159,14 @@ function fetchUniverse(onProgress,cb){
     }
   }
 }
+function keepStock(r){
+  var code=String(r.f12||'');
+  if(code.indexOf('688')===0||code.indexOf('689')===0)return false; // 科创板
+  return String(r.f14||'').indexOf('ST')<0; // ST/*ST
+}
 function computeRps(rows){
+  var raw=rows.length;
+  rows=rows.filter(keepStock);
   var cols={},names={};
   PERIODS.forEach(function(x){cols[x[1]]=[]});
   rows.forEach(function(r){
@@ -179,7 +186,7 @@ function computeRps(rows){
     });
     out[r.f12]=vals;
   });
-  return {rps:out,names:names};
+  return {rps:out,names:names,excluded:raw-rows.length};
 }
 
 // ── 快照存取（localStorage，按日存放，保留3天） ──
@@ -210,7 +217,7 @@ function saveSnap(tKey,snap){
 }
 
 // ── 状态 ──
-var state={rps:null,names:null,prev:null,prevMeta:null,order:5,nextAt:0,busy:false,money:null,list:null};
+var state={rps:null,names:null,prev:null,prevMeta:null,sortKey:'d5',sortDir:-1,allRows:null,shown:null,nextAt:0,busy:false,money:null};
 var wrapEl=document.getElementById('wrap');
 var stEl=document.getElementById('st');
 var baseEl=document.getElementById('base');
@@ -242,29 +249,47 @@ function refresh(){
     var prevInfo=loadPrevSnap();
     state.rps=comp.rps;state.names=comp.names;
     state.prev=prevInfo?prevInfo.snap:null;state.prevMeta=prevInfo;
-    state.money=null;state.list=null;
+    state.money=null;state.shown=null;
     saveSnap(tKey,{ts:Date.now(),rps:comp.rps});
     state.nextAt=Date.now()+REFRESH_MS;
-    setStatus('截面 N='+uni.rows.length+(uni.miss?('（缺'+uni.miss+'页）'):'')+' · 抓取 '+hms(Date.now())+' · 用时 '+((Date.now()-t0)/1000).toFixed(1)+'s');
+    setStatus('截面 N='+Object.keys(comp.rps).length+'（已剔除 ST/科创 '+comp.excluded+' 只）'+(uni.miss?('（缺'+uni.miss+'页）'):'')+' · 抓取 '+hms(Date.now())+' · 用时 '+((Date.now()-t0)/1000).toFixed(1)+'s');
     renderRank();
   });
 }
 
-// ── 排行 + 资金 ──
-function buildList(order){
-  var rps=state.rps,prev=state.prev;
-  var idx=order===5?0:order===10?1:2;
-  if(!prev||!prev.rps)return [];
-  var rows=[];
+// ── 排行（表头点击排序）+ 资金 ──
+var SORTS={
+  r5:{get:function(x){return x.now[0]}},
+  r10:{get:function(x){return x.now[1]}},
+  r20:{get:function(x){return x.now[2]}},
+  d5:{get:function(x){return x.d[0]}},
+  d10:{get:function(x){return x.d[1]}},
+  d20:{get:function(x){return x.d[2]}},
+  mf0:{get:function(x){var m=state.money&&state.money[x.code];return m&&typeof m.f62==='number'?m.f62:null}},
+  mf5:{get:function(x){var m=state.money&&state.money[x.code];return m&&typeof m.f164==='number'?m.f164:null}},
+  mf10:{get:function(x){var m=state.money&&state.money[x.code];return m&&typeof m.f174==='number'?m.f174:null}}
+};
+var SORT_LABELS={r5:'RPS5',r10:'RPS10',r20:'RPS20',d5:'ΔRPS5',d10:'ΔRPS10',d20:'ΔRPS20',mf0:'今日主力净额',mf5:'5日净额',mf10:'10日净额'};
+function isMoneyKey(k){return k.charAt(0)==='m'}
+function buildAll(){
+  var rps=state.rps,prev=state.prev,rows=[];
+  if(!prev||!prev.rps)return rows;
   for(var code in rps){
     var now=rps[code],old=prev.rps[code];
     if(!old)continue;
-    var d=[now[0]-old[0],now[1]-old[1],now[2]-old[2]];
-    if(d[idx]==null||isNaN(d[idx]))continue;
-    rows.push({code:code,now:now,d:d});
+    rows.push({code:code,now:now,d:[now[0]-old[0],now[1]-old[1],now[2]-old[2]]});
   }
-  rows.sort(function(a,b){return b.d[idx]-a.d[idx]});
-  return rows.slice(0,30);
+  return rows;
+}
+function sortBy(rows,key,dir){
+  var get=SORTS[key].get;
+  return rows.slice().sort(function(a,b){
+    var va=get(a),vb=get(b);
+    if(va==null&&vb==null)return 0;
+    if(va==null)return 1;
+    if(vb==null)return -1;
+    return (va-vb)*dir;
+  });
 }
 function fetchMoney(codes,cb){
   if(!codes.length){cb({});return}
@@ -276,45 +301,62 @@ function fetchMoney(codes,cb){
     cb(map);
   });
 }
+var applySeq=0;
 function renderRank(){
   if(!state.prev){
-    showHint('已记录第一份快照 <b>'+hms(Date.now())+'</b>（RPS 5/10/20 全市场截面）。<br>'
+    showHint('已记录第一份快照 <b>'+hms(Date.now())+'</b>（RPS 5/10/20 全市场截面，已剔除 ST/科创）。<br>'
       +'ΔRPS 需要与上一份快照对比：等 30 分钟后自动刷新，或点上方「立即刷新」再看排行。');
     baseEl.textContent='基准：暂无上一份快照';
     return;
   }
   var pm=state.prevMeta;
   baseEl.textContent='基准：'+(pm.sameDay?'':'昨日 ')+(pm.key?pm.key+' ':'')+hm(state.prev.ts)+' 快照';
-  var list=buildList(state.order);
-  state.list=list;
-  if(!list.length){
+  state.allRows=buildAll();
+  if(!state.allRows.length){
     showHint('上一份快照中没有可对比的股票（截面代码不重叠或全部缺数据），等下一轮快照。');
     return;
   }
   wrapEl.innerHTML='<div class="tblwrap"><table><thead><tr>'
     +'<th class="l">#</th><th class="l">股票</th>'
-    +'<th>RPS5</th><th>RPS10</th><th>RPS20</th>'
-    +'<th class="'+(state.order===5?'cur':'')+'">ΔRPS5</th>'
-    +'<th class="'+(state.order===10?'cur':'')+'">ΔRPS10</th>'
-    +'<th class="'+(state.order===20?'cur':'')+'">ΔRPS20</th>'
-    +'<th>今日主力净额</th><th>5日净额</th><th>10日净额</th>'
-    +'</tr></thead><tbody id="tb"><tr><td colspan="11" class="loading">加载资金数据…</td></tr></tbody></table></div>';
-  fetchMoney(list.map(function(x){return x.code}),function(map){
-    state.money=map;
-    paintBody();
+    +'<th class="s" data-key="r5">RPS5</th>'
+    +'<th class="s" data-key="r10">RPS10</th>'
+    +'<th class="s" data-key="r20">RPS20</th>'
+    +'<th class="s" data-key="d5">ΔRPS5</th>'
+    +'<th class="s" data-key="d10">ΔRPS10</th>'
+    +'<th class="s" data-key="d20">ΔRPS20</th>'
+    +'<th class="s" data-key="mf0">今日主力净额</th>'
+    +'<th class="s" data-key="mf5">5日净额</th>'
+    +'<th class="s" data-key="mf10">10日净额</th>'
+    +'</tr></thead><tbody id="tb"></tbody></table></div>';
+  state.shown=sortBy(state.allRows,'d5',-1).slice(0,30); // 资金排序的底池=ΔRPS5 前30
+  applySort();
+}
+function applySort(){
+  if(!state.allRows)return;
+  var mySeq=++applySeq;
+  var key=state.sortKey;
+  var base=isMoneyKey(key)?state.shown:state.allRows;
+  var top=sortBy(base,key,state.sortDir).slice(0,30);
+  if(!isMoneyKey(key))state.shown=top;
+  paintTable(top);
+  var need=[];
+  top.forEach(function(x){if(!(state.money&&state.money[x.code]))need.push(x.code)});
+  if(!need.length)return;
+  fetchMoney(need,function(map){
+    if(mySeq!==applySeq||!map)return;
+    state.money=state.money||{};
+    for(var k in map)state.money[k]=map[k];
+    paintTable(top);
   });
 }
-function paintBody(){
+function paintTable(rows){
   var tb=document.getElementById('tb');
   if(!tb)return;
-  var list=state.list,map=state.money;
-  var idx=state.order===5?0:state.order===10?1:2;
-  var h='',fd=null;
-  list.forEach(function(item,i){
+  var map=state.money,fd=null,h='';
+  rows.forEach(function(item,i){
     var code=item.code,nm=state.names[code],m=map&&map[code];
     if(m&&m.f124)fd=m.f124;
-    var dsel=item.d[idx];
-    var up=dsel>0;
+    var up=item.d[0]>0;
     function dcell(v){return '<td style="color:'+colorOf(v)+'"><b>'+(v>=0?'+':'')+v.toFixed(1)+'</b></td>'}
     var px='',chg='';
     if(m){
@@ -339,6 +381,11 @@ function paintBody(){
       +'</tr>';
   });
   tb.innerHTML=h;
+  Array.prototype.forEach.call(wrapEl.querySelectorAll('thead th[data-key]'),function(th){
+    var k=th.dataset.key,act=k===state.sortKey;
+    th.textContent=SORT_LABELS[k]+(act?(state.sortDir===-1?' ▼':' ▲'):'');
+    th.className='s'+(act?' act':'');
+  });
   if(fd){
     var dts=new Date(fd*1000);
     maEl.textContent='资金日期 '+dateKey(dts)+' '+pad2(dts.getHours())+':'+pad2(dts.getMinutes());
@@ -347,13 +394,14 @@ function paintBody(){
   }
 }
 
-// ── 周期切换 ──
-Array.prototype.forEach.call(document.querySelectorAll('.toggle button'),function(b){
-  b.addEventListener('click',function(){
-    state.order=parseInt(this.dataset.p,10);
-    Array.prototype.forEach.call(document.querySelectorAll('.toggle button'),function(x){x.className=x===b?'on':''});
-    if(state.rps&&state.prev)renderRank();
-  });
+// ── 表头点击排序（事件委托，表格重建不失效） ──
+wrapEl.addEventListener('click',function(e){
+  var th=e.target.closest?e.target.closest('th[data-key]'):null;
+  if(!th)return;
+  var k=th.dataset.key;
+  if(state.sortKey===k)state.sortDir=-state.sortDir;
+  else{state.sortKey=k;state.sortDir=-1}
+  applySort();
 });
 
 // ── 手动刷新 + 倒计时 ──
