@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-RPS趋势策略 V2 — 中长期龙头 (RPS250/RPS120 双硬门槛 + RPS20 只做动能否决)
+RPS趋势策略 V2 — 中长期龙头 (RPS250/RPS120/RPS20 三硬门槛)
 
 核心逻辑:
   1. RPS计算: 全市场收益率百分位排名 × 100。
@@ -9,7 +9,7 @@ RPS趋势策略 V2 — 中长期龙头 (RPS250/RPS120 双硬门槛 + RPS20 只�
   2. 入选条件 (全部满足):
      - RPS_250 >= 80  (中长期龙头主判据)
      - RPS_120 >= 85  (前15%)
-     - RPS_20  >= 50  (只否"动能破位"，不再是硬门槛：短期分位与20日涨幅本身同序)
+     - RPS_20  >= 70  (20日涨幅排名前30%，短期动能确认)
   3. 市值过滤: 总市值 >= 50亿
   4. 流动性过滤: 20日日均成交额 >= 1亿
   5. 放量过滤: 当日成交量 >= 近5日均量 × 1.2
@@ -40,7 +40,7 @@ PARAMS = dict(
     min_daily_amount = 1.0,     # 20日日均成交额（亿元）
     rps_long_min     = 80,      # 250日RPS最小值（硬门槛）
     rps_month_min    = 85,      # 120日RPS最小值（硬门槛）
-    rps_day_veto     = 50,      # 20日RPS破位线（低于此才剔，不是入选条件）
+    rps_day_min      = 70,      # 20日RPS最小值（硬门槛，20日排名前30%）
     w_rps250         = 1.0,     # 评分权重
     w_rps120         = 1.0,
     w_rps20          = 0.3,
@@ -164,8 +164,8 @@ def apply_gates(t, m, rps, args):
             return False, "日均成交额不足"
     if m["vol_ratio"] < PARAMS["volume_ratio_min"]:
         return False, "放量不足"
-    if r20 is not None and r20 < PARAMS["rps_day_veto"]:
-        return False, "RPS20动能破位"
+    if r20 is None or r20 < PARAMS["rps_day_min"]:
+        return False, f"RPS20不足{PARAMS['rps_day_min']}"
 
     m["rps_20"]   = round(r20, 1) if r20 is not None else None
     m["rps_120"]  = round(r120, 1)
@@ -215,7 +215,7 @@ def save_json(buy_list, output_dir):
         "signal_type":    "buy",
         "screen_date":    today,
         "params":         {k: PARAMS[k] for k in [
-            "rps_long_min", "rps_month_min", "rps_day_veto",
+            "rps_long_min", "rps_month_min", "rps_day_min",
             "w_rps250", "w_rps120", "w_rps20", "volume_ratio_min",
             "atr_period", "atr_multiplier", "min_market_cap", "min_daily_amount"]},
         "score_note":     "score = RPS250 + RPS120 + 0.3×RPS20 (自 2026-11-26 起，与更早 JSON 不同量纲)",
@@ -244,18 +244,18 @@ def main():
     ap.add_argument("--no-flow", action="store_true", help="跳过主力资金取数")
     ap.add_argument("--rps-long", type=int, default=None, help="RPS250阈值（默认80）")
     ap.add_argument("--rps-month", type=int, default=None, help="RPS120阈值（默认85）")
-    ap.add_argument("--rps-day-veto", type=int, default=None, help="RPS20破位线（默认50）")
+    ap.add_argument("--rps-day-min", type=int, default=None, help="RPS20最小值（默认70）")
     args = ap.parse_args()
 
     if args.rps_long is not None:   PARAMS["rps_long_min"] = args.rps_long
     if args.rps_month is not None:  PARAMS["rps_month_min"] = args.rps_month
-    if args.rps_day_veto is not None: PARAMS["rps_day_veto"] = args.rps_day_veto
+    if args.rps_day_min is not None: PARAMS["rps_day_min"] = args.rps_day_min
     N = args.top  # None = 不截断
 
     print(f"╔{'═'*58}╗")
     print(f"║  📊 RPS中长期龙头 V2 (全市场排名)                   ║")
     print(f"║     RPS250≥{PARAMS['rps_long_min']}  RPS120≥{PARAMS['rps_month_min']}  "
-          f"RPS20<{PARAMS['rps_day_veto']}破位剔除                    ║")
+          f"RPS20≥{PARAMS['rps_day_min']}                          ║")
     print(f"║     放量≥{PARAMS['volume_ratio_min']:.1f}x  市值≥{PARAMS['min_market_cap']:.0f}亿"
           f"  日均额≥{PARAMS['min_daily_amount']:.0f}亿   {('Top%d' % N) if N else '全部'}        ║")
     print(f"╚{'═'*58}╝\n")
