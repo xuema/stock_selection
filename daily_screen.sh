@@ -14,6 +14,7 @@ STB_SCRIPT="$REPO_DIR/strategy/screen_super_top_bottom_v2.py"
 RSI_STB_SCRIPT="$REPO_DIR/strategy/screen_rsi_stb_resonance.py"
 ACTIVE_MIDCAP_SCRIPT="$REPO_DIR/strategy/screen_active_midcap.py"
 HOT_SECTORS_SCRIPT="$REPO_DIR/strategy/screen_hot_sectors.py"
+IGNITION_SCRIPT="$REPO_DIR/strategy/screen_ignition_v13.py"
 SECTOR_RPS_SCRIPT="$REPO_DIR/sector_rps/sector_rps_concept.py"
 SECTOR_RPS_TDX_SCRIPT="$REPO_DIR/sector_rps/sector_rps_tdx.py"
 RPS_POOL_DIR="$REPO_DIR/rps_pool"
@@ -211,6 +212,20 @@ STEP "Step 11/11 — RSP热门板块筛选..."
 SECTORS_COUNT=$(count_from_json "$OUTPUT_DIR/screen_hot_sectors_latest.json")
 OK "RSP热门板块: $SECTORS_COUNT 个板块"
 
+# ─── Step 11b: 点火策略 v1.3 ───
+STEP "Step 11b — 点火策略 v1.3 (RPS点火 + RPS60过滤 + 持仓状态机)..."
+IGN_BUY_COUNT=0
+IGN_SELL_COUNT=0
+IGN_POS_COUNT=0
+if "$VENV_PYTHON" "$IGNITION_SCRIPT" --data-dir "$DATA_DIR" --output-dir "$OUTPUT_DIR" 2>&1; then
+  IGN_BUY_COUNT=$(count_from_json "$OUTPUT_DIR/screen_ignition_latest.json")
+  IGN_SELL_COUNT=$(jq '.sells | length' "$OUTPUT_DIR/screen_ignition_latest.json" 2>/dev/null || echo 0)
+  IGN_POS_COUNT=$(jq '.positions | length' "$OUTPUT_DIR/screen_ignition_latest.json" 2>/dev/null || echo 0)
+  OK "点火策略: 买入候选 $IGN_BUY_COUNT 只 / 卖出警报 $IGN_SELL_COUNT 只 / 持仓跟踪 $IGN_POS_COUNT 只"
+else
+  WARN "点火策略运行失败, 看板保留上一版, 继续后续步骤..."
+fi
+
 # ─── Step 12: 概念板块RPS ───
 STEP "Step 12/12 — 概念板块RPS分析..."
 cd "$REPO_DIR"
@@ -273,6 +288,7 @@ MIDCAP_DATES=$(date_list_from_pattern "screen_active_midcap")
 SECTORS_DATES=$(date_list_from_pattern "screen_hot_sectors")
 RPSPOOL_DUAL_DATES=$(date_list_from_pattern "screen_rps_pool_dual")
 RPSPOOL_SELL_DATES=$(date_list_from_pattern "screen_rps_pool_sell")
+IGN_DATES=$(date_list_from_pattern "screen_ignition")
 
 jq -n \
   --argjson rsi "$RSI_DATES" \
@@ -287,6 +303,7 @@ jq -n \
   --argjson sectors "$SECTORS_DATES" \
   --argjson rpspool_dual "$RPSPOOL_DUAL_DATES" \
   --argjson rpspool_sell "$RPSPOOL_SELL_DATES" \
+  --argjson ignition "$IGN_DATES" \
   '{
     rsi: $rsi,
     signals: $signals,
@@ -299,7 +316,8 @@ jq -n \
     midcap: $midcap,
     sectors: $sectors,
     rpspool: $rpspool_dual,
-    rpspoolSell: $rpspool_sell
+    rpspoolSell: $rpspool_sell,
+    ignition: $ignition
   }' > "$OUTPUT_DIR/dates.json"
 
 OK "dates.json 已生成"
@@ -333,7 +351,7 @@ git add output/strategy/ docs/
 
 FINAL_TAG=""
 if [ "${FINAL:-0}" = "1" ]; then FINAL_TAG=" [收盘定版]"; fi
-COMMIT_MSG="A股每日选股更新 $today (RSP:$RSP_COUNT V2:$RPSV2_COUNT Pro:$RPS_PRO_COUNT RSI:$RSI_COUNT SIG:$SIG_COUNT MA:$MA_COUNT STB:${STB_BUY_COUNT}x${STB_SELL_COUNT} Res:$RES_COUNT Mid:$MIDCAP_COUNT Sec:$SECTORS_COUNT RPS:${SECTOR_RPS_COUNT}个板块 Pool:${RPSPOOL_DUAL:-0}只/卖出${RPSPOOL_SELL:-0}只)${FINAL_TAG}"
+COMMIT_MSG="A股每日选股更新 $today (RSP:$RSP_COUNT V2:$RPSV2_COUNT Pro:$RPS_PRO_COUNT RSI:$RSI_COUNT SIG:$SIG_COUNT MA:$MA_COUNT STB:${STB_BUY_COUNT}x${STB_SELL_COUNT} Res:$RES_COUNT Mid:$MIDCAP_COUNT Sec:$SECTORS_COUNT Ign:${IGN_BUY_COUNT:-0}买${IGN_SELL_COUNT:-0}卖 RPS:${SECTOR_RPS_COUNT}个板块 Pool:${RPSPOOL_DUAL:-0}只/卖出${RPSPOOL_SELL:-0}只)${FINAL_TAG}"
 git commit -m "$COMMIT_MSG"
 OK "Git 提交完成"
 
@@ -359,6 +377,7 @@ printf "  超级顶底卖出:    %s 只\n" "$STB_SELL_COUNT"
 printf "  RSI+共振:        %s 只\n" "$RES_COUNT"
 printf "  活跃中盘股:      %s 只\n" "$MIDCAP_COUNT"
 printf "  RSP热门板块:     %s 个板块\n" "$SECTORS_COUNT"
+printf "  点火策略v1.3:    买入%s只 / 卖出警报%s只 / 持仓%s只\n" "${IGN_BUY_COUNT:-0}" "${IGN_SELL_COUNT:-0}" "${IGN_POS_COUNT:-0}"
 if [ -n "${SECTOR_RPS_COUNT:-}" ] && [ "$SECTOR_RPS_COUNT" -gt 0 ] 2>/dev/null; then
   printf "  概念板块RPS:     %s 个板块\n" "$SECTOR_RPS_COUNT"
 fi

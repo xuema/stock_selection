@@ -46,7 +46,7 @@ RT_URL = f"https://{HOST_RT}/api/qt/ulist.np/get"
 RT_FIELDS = "f12,f14,f3,f62,f184,f164,f174,f124"
 DC_URL = "https://datacenter-web.eastmoney.com/api/data/v1/get"
 DC_REPORT = "RPT_DMSK_TS_STOCKNEW"
-DC_COLUMNS = ("SECURITY_CODE,CLOSE_PRICE,CHANGE_RATE,PRIME_INFLOW,"
+DC_COLUMNS = ("SECURITY_CODE,SECURITY_NAME_ABBR,CLOSE_PRICE,CHANGE_RATE,PRIME_INFLOW,"
               "PRIME_COST_20DAYS,PRIME_COST_60DAYS,ORG_PARTICIPATE,TURNOVERRATE")
 DOH_RESOLVERS = ("https://223.5.5.5/resolve", "https://dns.google/resolve")
 # 2026-11-26 实测出现过的节点，作为 DoH 全挂时的兜底候选
@@ -305,6 +305,7 @@ def fetch_snapshot(pages=12, page_size=500, timeout=10):
             prime = _num(it.get("PRIME_INFLOW"))
             out[code] = {
                 "code": code,
+                "name": it.get("SECURITY_NAME_ABBR"),
                 "snap_mf_yi": None if prime is None else round(prime / 1e8, 3),
                 "close": close,
                 "chg_pct": _num(it.get("CHANGE_RATE")),
