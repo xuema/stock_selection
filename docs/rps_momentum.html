@@ -64,17 +64,18 @@ tbody tr.isnew td:first-child{box-shadow:inset 2px 0 0 var(--orange)}
 </div>
 <div class="toggle">
   <span class="kbd">表头可点击排序</span>
-  <span>RPS / ΔRPS 列在全市场内排（取前 30）；涨幅与资金列在当前榜单 30 只内排</span>
+  <span>RPS（含今日）/ ΔRPS 列在全市场内排（取前 30）；涨幅与资金列在当前榜单 30 只内排</span>
   <span id="newinfo"></span>
   <span id="money-asof"></span>
 </div>
 <div id="wrap">
   <div class="hint">正在抓取全市场实时截面…<br>
-  口径：RPS 为该股 5/10/20 日涨跌幅在全市场（约 5900 只）中的排名百分位（100=最强）；ΔRPS=与上一次快照相比的排名变化，正值=转强。<br>
+  口径：RPS 为该股今日（RPS1）/5/10/20 日涨跌幅在全市场（约 5000 只）中的排名百分位（100=最强）；ΔRPS=与上一次快照相比的排名变化，正值=转强。<br>
   快照自动保存在浏览器本地，每 30 分钟自动刷新一次，也可点「立即刷新」；手动刷新只更新行情与资金，不重置 Δ 基准。</div>
 </div>
 <p class="foot">数据源：东方财富 clist（全市场行情分页抓取）+ ulist（批量实时涨幅与主力资金），纯前端直连、无后端。<br>
 股票池：已剔除 ST/*ST（按名称含 ST）与科创板 688/689，RPS 截面按剩余约 5000 只计算。<br>
+今日RPS（RPS1）= 今日涨跌幅的全市场排名百分位（100=今日最强），随行情实时截面更新、只反映当日、不参与 ΔRPS 快照对比。<br>
 默认转强榜 = ΔRPS5 降序前 30；表头点击排序（再点切换升/降序），RPS 与 ΔRPS 列对全市场排序取前 30，涨幅与资金列仅对当前 30 只排序。行高亮 = ΔRPS5 为正（当日短线转强）。<br>
 ΔRPS 基准由自动刷新（含页面加载，每 30 分钟）轮换保存；手动「立即刷新」只更新行情与资金、不重置基准，两个入口的 Δ 因此同一口径（相对上一次 30 分钟基准，基准时间见顶部）。<br>
 「新」标记 = 相对上一次自动运行（每 30 分钟）新进入 ΔRPS5 前 30 的股票（橙标+左侧竖线）；只在默认 ΔRPS5 降序、以及涨幅/资金排序（底池同为该前 30）时显示。<br>
@@ -84,7 +85,7 @@ var UT='b2884a393a59ad64002292a3e90d46a5';
 var CLIST_URL='https://push2.eastmoney.com/api/qt/clist/get';
 var ULIST_URL='https://push2.eastmoney.com/api/qt/ulist.np/get';
 var STOCK_FS='m:0+t:6,m:0+t:80,m:1+t:2,m:1+t:23,m:0+t:81+s:2048';
-var RPS_FIELDS='f12,f13,f14,f109,f160,f110';
+var RPS_FIELDS='f12,f13,f14,f109,f160,f110,f3';
 var MF_FIELDS='f12,f14,f2,f3,f62,f184,f164,f165,f174,f175,f124';
 var PERIODS=[[5,'f109'],[10,'f160'],[20,'f110']];
 var REFRESH_MS=30*60*1000;
@@ -172,26 +173,29 @@ function keepStock(r){
 function computeRps(rows){
   var raw=rows.length;
   rows=rows.filter(keepStock);
-  var cols={},names={};
+  var cols={},names={},c3=[];
   PERIODS.forEach(function(x){cols[x[1]]=[]});
   rows.forEach(function(r){
     PERIODS.forEach(function(x){var v=r[x[1]];if(typeof v==='number')cols[x[1]].push(v)});
+    if(typeof r.f3==='number')c3.push(r.f3);
     names[r.f12]={n:r.f14||r.f12,m:r.f13==null?0:r.f13};
   });
   PERIODS.forEach(function(x){cols[x[1]].sort(function(a,b){return a-b})});
-  var out={};
+  c3.sort(function(a,b){return a-b});
+  function pct(v,arr){
+    if(typeof v!=='number'||!arr.length)return null;
+    var lo=0,hi=arr.length;
+    while(lo<hi){var mid=(lo+hi)>>1;if(arr[mid]<v)lo=mid+1;else hi=mid}
+    return Math.round((lo+1)/arr.length*1000)/10;
+  }
+  var out={},out1={};
   rows.forEach(function(r){
     var vals=[];
-    PERIODS.forEach(function(x){
-      var v=r[x[1]],arr=cols[x[1]];
-      if(typeof v!=='number'||!arr.length){vals.push(null);return}
-      var lo=0,hi=arr.length;
-      while(lo<hi){var mid=(lo+hi)>>1;if(arr[mid]<v)lo=mid+1;else hi=mid}
-      vals.push(Math.round((lo+1)/arr.length*1000)/10);
-    });
+    PERIODS.forEach(function(x){vals.push(pct(r[x[1]],cols[x[1]]))});
     out[r.f12]=vals;
+    out1[r.f12]=pct(r.f3,c3); // 今日RPS：今日涨跌幅的全市场排名百分位，不进快照
   });
-  return {rps:out,names:names,excluded:raw-rows.length};
+  return {rps:out,rps1:out1,names:names,excluded:raw-rows.length};
 }
 
 // ── 快照存取（localStorage，按日存放，保留3天） ──
@@ -236,7 +240,7 @@ function saveLastRun(codes){
 }
 
 // ── 状态 ──
-var state={rps:null,names:null,prev:null,prevMeta:null,sortKey:'d5',sortDir:-1,allRows:null,shown:null,nextAt:0,busy:false,money:null,newSet:null,runMeta:null};
+var state={rps:null,rps1:null,names:null,prev:null,prevMeta:null,sortKey:'d5',sortDir:-1,allRows:null,shown:null,nextAt:0,busy:false,money:null,newSet:null,runMeta:null};
 var wrapEl=document.getElementById('wrap');
 var stEl=document.getElementById('st');
 var baseEl=document.getElementById('base');
@@ -267,7 +271,7 @@ function refresh(isManual){
     var comp=computeRps(uni.rows);
     var tKey=dateKey(new Date());
     var prevInfo=loadPrevSnap();
-    state.rps=comp.rps;state.names=comp.names;
+    state.rps=comp.rps;state.rps1=comp.rps1;state.names=comp.names;
     state.prev=prevInfo?prevInfo.snap:null;state.prevMeta=prevInfo;
     state.money=null;state.shown=null;
     // 基准快照只由自动/加载刷新轮换；手动刷新只更新行情与资金，保证两个入口的 Δ 口径一致
@@ -279,6 +283,7 @@ function refresh(isManual){
 
 // ── 排行（表头点击排序）+ 资金 ──
 var SORTS={
+  r1:{get:function(x){return x.r1}},
   r5:{get:function(x){return x.now[0]}},
   r10:{get:function(x){return x.now[1]}},
   r20:{get:function(x){return x.now[2]}},
@@ -290,15 +295,15 @@ var SORTS={
   mf5:{get:function(x){var m=state.money&&state.money[x.code];return m&&typeof m.f164==='number'?m.f164:null}},
   mf10:{get:function(x){var m=state.money&&state.money[x.code];return m&&typeof m.f174==='number'?m.f174:null}}
 };
-var SORT_LABELS={r5:'RPS5',r10:'RPS10',r20:'RPS20',d5:'ΔRPS5',d10:'ΔRPS10',d20:'ΔRPS20',chg:'今日涨幅',mf0:'今日主力净额',mf5:'5日净额',mf10:'10日净额'};
+var SORT_LABELS={r1:'今日RPS',r5:'RPS5',r10:'RPS10',r20:'RPS20',d5:'ΔRPS5',d10:'ΔRPS10',d20:'ΔRPS20',chg:'今日涨幅',mf0:'今日主力净额',mf5:'5日净额',mf10:'10日净额'};
 function isShownKey(k){return k==='chg'||k.charAt(0)==='m'} // 涨幅/资金只有榜单 30 只的实时值，只能榜内排
 function buildAll(){
-  var rps=state.rps,prev=state.prev,rows=[];
+  var rps=state.rps,prev=state.prev,r1s=state.rps1||{},rows=[];
   if(!prev||!prev.rps)return rows;
   for(var code in rps){
     var now=rps[code],old=prev.rps[code];
     if(!old)continue;
-    rows.push({code:code,now:now,d:[now[0]-old[0],now[1]-old[1],now[2]-old[2]]});
+    rows.push({code:code,now:now,d:[now[0]-old[0],now[1]-old[1],now[2]-old[2]],r1:r1s[code]});
   }
   return rows;
 }
@@ -353,6 +358,7 @@ function renderRank(isManual){
   wrapEl.innerHTML='<div class="tblwrap"><table><thead><tr>'
     +'<th class="l">#</th><th class="l">股票</th>'
     +'<th class="s" data-key="chg">今日涨幅</th>'
+    +'<th class="s" data-key="r1">今日RPS</th>'
     +'<th class="s" data-key="r5">RPS5</th>'
     +'<th class="s" data-key="r10">RPS10</th>'
     +'<th class="s" data-key="r20">RPS20</th>'
@@ -416,6 +422,7 @@ function paintTable(rows){
       +'<td class="l nm">'+(isNew?'<span class="newb">新</span>':'')+'<b>'+esc(nm?nm.n:code)+'</b>'
       +'<div class="sub">'+esc(code)+(px?('　'+px):'')+'</div></td>'
       +'<td style="color:'+colorOf(c3)+'"><b>'+(c3==null?'—':(c3>=0?'+':'')+c3.toFixed(2)+'%')+'</b></td>'
+      +'<td>'+(item.r1==null?'—':item.r1.toFixed(1))+'</td>'
       +'<td>'+item.now[0].toFixed(1)+'</td>'
       +'<td>'+item.now[1].toFixed(1)+'</td>'
       +'<td>'+item.now[2].toFixed(1)+'</td>'
