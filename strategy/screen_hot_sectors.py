@@ -15,11 +15,12 @@ RSP热门板块筛选 — 基于行业映射的相对强度分析
     python3 screen_hot_sectors.py --lookback 20    # 近N天RSP
 """
 
-import os, sys, json, glob, argparse
+import os, sys, json, argparse
 import pandas as pd, numpy as np
 from tqdm import tqdm
 from datetime import date
 from collections import defaultdict
+from universe import list_stock_csvs
 
 # ─── 可调参数 ───
 PARAMS = dict(
@@ -379,7 +380,7 @@ def main():
     print(f"║     Top{PARAMS['top_n']}板块, 最少{args.min_stocks}只/板块              ║")
     print(f"╚{'═'*58}╝\n")
 
-    csvs = sorted(glob.glob(os.path.join(args.data_dir, "*.csv")))
+    csvs = list_stock_csvs(args.data_dir)
     print(f"📁 共 {len(csvs)} 只股票，开始扫描…\n")
 
     # 加载指数

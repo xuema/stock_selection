@@ -9,12 +9,13 @@
 输出: JSON → screen_signals_<YYYY-MM-DD>.json + screen_signals_latest.json
 """
 
-import os, sys, json, glob, argparse
+import os, sys, json, argparse
 import pandas as pd, numpy as np
 from tqdm import tqdm
 from datetime import date
 import fund_filter
 from fund_filter import _check_fund
+from universe import list_stock_csvs
 
 # ─── 股票名称映射 ───
 _NAMES_CACHE = {}
@@ -108,7 +109,7 @@ def main():
     ap.add_argument("--no-json", action="store_true")
     args = ap.parse_args(); load_f = not args.no_fundamental_filter
 
-    csvs = sorted(glob.glob(os.path.join(args.data_dir, "*.csv")))
+    csvs = list_stock_csvs(args.data_dir)
     print(f"共找到 {len(csvs)} 只股票，开始扫描{'(含基本面过滤)' if load_f else ''}…\n")
     global _total_scanned; _total_scanned = len(csvs)
     if load_f: fund_filter._load_fundamentals()

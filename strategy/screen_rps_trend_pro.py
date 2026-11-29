@@ -25,9 +25,10 @@ RPS多周期趋势跟踪 Pro — 选股脚本
     python3 screen_rps_trend_pro.py --no-market-filter     # 跳过大盘择时
 """
 
-import os, sys, json, glob, argparse, numpy as np, pandas as pd
+import os, sys, json, argparse, numpy as np, pandas as pd
 from tqdm import tqdm
 from datetime import date
+from universe import list_stock_csvs
 
 # ═══ 可调参数 ═══
 PARAMS = dict(
@@ -239,7 +240,7 @@ def main():
     print(f"║     大盘择时: MA{PARAMS['market_ma_period']}  |  {top_label}         ║")
     print(f"╚{'═'*58}╝\n")
 
-    csvs = sorted(glob.glob(os.path.join(args.data_dir, "*.csv")))
+    csvs = list_stock_csvs(args.data_dir)
     print(f"📁 共 {len(csvs)} 只股票，开始扫描…\n")
 
     # 大盘择时

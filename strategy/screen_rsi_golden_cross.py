@@ -10,7 +10,7 @@ RSI(12,56) 金叉 v2 — 量比过滤 + 评分排序 + ST剔除
   - 市值 >= 50亿 且 净利同比增长(Q1)>0 (fund_filter)
   - 量比(当日/过去10日均量) > 1 且 < 5
   - 日成交额 >= 3亿
-  - 今日主力资金净流入 > 0 (fund_flow, 东财 push2his 日额口径)
+  - 主力净额 >= 1亿 且 净占比 >= 5% (fund_flow, 东财 push2his 日额口径, 资金日)
 
 评分:
   穿越角度(0~100) + 量比加成(0~30)
@@ -24,13 +24,14 @@ RSI(12,56) 金叉 v2 — 量比过滤 + 评分排序 + ST剔除
   - JSON → screen_rsi_golden_cross_latest.json
 """
 
-import os, sys, json, glob, argparse
+import os, sys, json, argparse
 import pandas as pd, numpy as np
 from tqdm import tqdm
 from datetime import date
 from fund_filter import _check_fund, _load_fundamentals
 import fund_filter
 import fund_flow
+from universe import list_stock_csvs
 
 # ─── 可调参数 ───
 PARAMS = dict(
@@ -43,6 +44,8 @@ PARAMS = dict(
     min_mcap_yi=50,
     min_jl_growth=0,
     min_turnover=300_000_000,  # 3亿
+    min_mf_yi=1.0,             # 主力净额下界(亿), 资金日口径
+    min_mf_pct=5.0,            # 主力净占比下界(%), 分母=当日总成交额
     top_n=0,  # 0=全部
 )
 
@@ -188,7 +191,7 @@ def main():
 
     if args.top: PARAMS["top_n"] = args.top
 
-    csvs = sorted(glob.glob(os.path.join(args.data_dir, "*.csv")))
+    csvs = list_stock_csvs(args.data_dir)
     print(f"共找到 {len(csvs)} 只股票，开始扫描{'(含基本面过滤)' if load_fund else ''}…\n")
 
     global _total_scanned
@@ -220,7 +223,8 @@ def main():
                     missing.append(t)
                     kept.append((t, d))      # 单只取不到不拦, 与 fund_filter 口径一致
                     continue
-                if fd["mf_today_yi"] is None or fd["mf_today_yi"] <= 0:
+                if (fd["mf_today_yi"] is None or fd["mf_today_yi"] < PARAMS["min_mf_yi"]
+                        or fd["mf_today_pct"] is None or fd["mf_today_pct"] < PARAMS["min_mf_pct"]):
                     dropped += 1
                     continue
                 for k in ("mf_today_yi", "mf_today_pct", "mf_5d_yi", "mf_10d_yi", "chg_pct", "flow_date"):
@@ -244,7 +248,7 @@ def main():
 
     # ── 输出 ──
     print(f"\n{'='*88}")
-    print(f"🟢 RSI金叉 {len(results_display)} / {len(results)} 只 — 按评分降序 (量比{PARAMS['vol_ratio_min']}~{PARAMS['vol_ratio_max']}, 主力净流入>0)")
+    print(f"🟢 RSI金叉 {len(results_display)} / {len(results)} 只 — 按评分降序 (量比{PARAMS['vol_ratio_min']}~{PARAMS['vol_ratio_max']}, 主力净额≥{PARAMS['min_mf_yi']}亿且占比≥{PARAMS['min_mf_pct']}%)")
     print(f"{'='*88}\n")
     header = f"  {'排名':>3}  {'代码':<10}  {'名称':<8}  收盘价   日期         评分   RSI12   RSI_MA56  角度   量比  成交额(亿)  主力净额(亿)  净占比"
     print(header)

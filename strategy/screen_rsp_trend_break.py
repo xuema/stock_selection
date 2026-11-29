@@ -23,9 +23,10 @@ RSP趋势突破策略 — RSP > RSP_MA60 且 RSP_MA20 > RSP_MA60
     python3 screen_rsp_trend_break.py --no-amount-filter # 跳过成交额过滤
 """
 
-import os, sys, json, glob, argparse, numpy as np, pandas as pd
+import os, sys, json, argparse, numpy as np, pandas as pd
 from tqdm import tqdm
 from datetime import date
+from universe import list_stock_csvs
 
 # ═══ 可调参数 ═══
 PARAMS = dict(
@@ -280,7 +281,7 @@ def main():
     print(f"║     基准: {args.index}  |  放量: {args.volume_ratio}x  |  {top_label}         ║")
     print(f"╚{'═'*58}╝\n")
 
-    csvs = sorted(glob.glob(os.path.join(args.data_dir, "*.csv")))
+    csvs = list_stock_csvs(args.data_dir)
     print(f"📁 共 {len(csvs)} 只股票，基准指数: {args.index}，开始扫描…\n")
 
     # 加载指数

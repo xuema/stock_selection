@@ -17,10 +17,11 @@
   - JSON → screen_active_midcap_latest.json
 """
 
-import os, sys, json, glob, argparse
+import os, sys, json, argparse
 import pandas as pd, numpy as np
 from tqdm import tqdm
 from datetime import date
+from universe import list_stock_csvs
 
 # ─── 可调参数 ───
 PARAMS = dict(
@@ -204,7 +205,7 @@ def main():
     ap.add_argument("--output-dir", default="/Users/skyler/workspace/stock_selection/output/strategy")
     args = ap.parse_args()
 
-    csvs = sorted(glob.glob(os.path.join(args.data_dir, "*.csv")))
+    csvs = list_stock_csvs(args.data_dir)
     print(f"共找到 {len(csvs)} 只股票，开始扫描…\n")
     global _total_scanned
     _total_scanned = len(csvs)

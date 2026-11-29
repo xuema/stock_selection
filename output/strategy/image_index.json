@@ -14,13 +14,13 @@
   {
     "title": "RPS中长期龙头 1129",
     "image": "screen_rps_trend_v2_1129.png",
-    "count": 112,
+    "count": 99,
     "base": "screen_rps_trend_v2"
   },
   {
     "title": "RSI金叉 1129",
     "image": "screen_rsi_golden_cross_1129.png",
-    "count": 200,
+    "count": 124,
     "base": "screen_rsi_golden_cross"
   },
   {

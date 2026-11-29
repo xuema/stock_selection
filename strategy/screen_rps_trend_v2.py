@@ -29,9 +29,10 @@ RPS趋势策略 V2 — 中长期龙头 (RPS250/RPS120/RPS20 三硬门槛)
     python3 screen_rps_trend_v2.py --no-flow           # 跳过资金面取数
 """
 
-import os, sys, json, glob, argparse, numpy as np, pandas as pd
+import os, sys, json, argparse, numpy as np, pandas as pd
 from tqdm import tqdm
 from datetime import date
+from universe import list_stock_csvs
 
 # ═══ 可调参数 ═══
 PARAMS = dict(
@@ -260,7 +261,7 @@ def main():
           f"  日均额≥{PARAMS['min_daily_amount']:.0f}亿   {('Top%d' % N) if N else '全部'}        ║")
     print(f"╚{'═'*58}╝\n")
 
-    csvs = sorted(glob.glob(os.path.join(args.data_dir, "*.csv")))
+    csvs = list_stock_csvs(args.data_dir)
     print(f"📁 共 {len(csvs)} 只股票，开始扫描…\n")
 
     _load_names(); _load_fund()
