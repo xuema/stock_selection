@@ -50,6 +50,11 @@
   .stock-table{width:100%;min-width:max-content;border-collapse:collapse;background:var(--card);border:1px solid var(--border);border-radius:10px;overflow:hidden}
   .stock-table th,.stock-table td{padding:10px 14px;text-align:left;font-size:.9rem}
   .stock-table th{background:#1c222c;color:var(--muted);font-weight:600;border-bottom:1px solid var(--border);white-space:nowrap}
+  .stock-table th.sortable{cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+  .stock-table th.sortable:hover{color:var(--text)}
+  .sort-ind{display:inline-block;margin-left:4px;font-size:10px;opacity:.35}
+  .stock-table th.sortable.active{color:var(--accent)}
+  .stock-table th.sortable.active .sort-ind{opacity:1}
   .stock-table tr:hover td{background:rgba(88,166,255,.04)}
   .stock-table td{border-bottom:1px solid var(--border);white-space:nowrap}
   [id$="-table-area"]{overflow-x:auto}
@@ -585,14 +590,30 @@ const poolF=[{key:'date',label:'日期'},{key:'strat',label:'策略'},{key:'clos
 const poolSellF=[{key:'date',label:'日期'},{key:'close',label:'收盘',format:v=>typeof v==='number'?v.toFixed(2):v},{key:'dead_days',label:'死叉距今',format:v=>typeof v==='number'?v+'日':v},{key:'pick_age',label:'上次入选',format:v=>typeof v==='number'?v+'日前':v},{key:'wk_rsi1',label:'周RSI1',format:v=>typeof v==='number'?v.toFixed(1):v},{key:'wk_rsi2',label:'周RSI2',format:v=>typeof v==='number'?v.toFixed(1):v},{key:'rps_sum',label:'RPS合计',format:v=>typeof v==='number'?v.toFixed(1):v},{key:'was',label:'近120日入选'}];
 const midcapF=[{key:'date',label:'日期'},{key:'close',label:'收盘价',format:v=>typeof v==='number'?v.toFixed(2):v},{key:'pct',label:'涨幅%',format:v=>typeof v==='number'?(v>=0?'+':'')+v.toFixed(2)+'%':v},{key:'turnover_pct',label:'换手率%',format:v=>typeof v==='number'?v.toFixed(2)+'%':v},{key:'v_ratio',label:'量比',format:v=>typeof v==='number'?v.toFixed(2):v},{key:'board',label:'板块',format:v=>v==='mb'?'主板':'双创'},{key:'mcap_yi',label:'市值(亿)',format:v=>(v!=null&&typeof v==='number')?Math.round(v)+'亿':'-'}];
 
+const _sortState={};
+function _sortRows(arr,key,dir){
+  return arr.slice().sort((x,y)=>{
+    const a=x[key],b=y[key];
+    const ea=(a==null||a===''),eb=(b==null||b==='');
+    if(ea!==eb)return ea?1:-1;          // 空值恒排最后
+    if(ea)return 0;
+    if(typeof a==='number'&&typeof b==='number')return (a-b)*dir;
+    return String(a).localeCompare(String(b),'zh-Hans-CN')*dir;
+  });
+}
 function renderTable(cid,data,fields,q){
   const el=document.getElementById(cid);
   q=(q||'').toLowerCase().trim();
   const filterFn=s=>{if(!q)return true;return (s.ticker||'').includes(q)||((s.name||_names[s.ticker]||'').toLowerCase().includes(q))};
-  const arr=data.filter(filterFn);
+  let arr=data.filter(filterFn);
+  const st=_sortState[cid];
+  if(st&&arr.length)arr=_sortRows(arr,st.key,st.dir);
   if(!arr.length){el.innerHTML=q?`<div class="empty">🔍 无匹配 "${q}"</div>`:'<div class="empty">📭 暂无数据</div>';return}
   let h='<table class="stock-table"><thead><tr><th>#</th><th>代码</th><th>名称</th>';
-  fields.forEach(f=>h+=`<th>${f.label}</th>`);
+  fields.forEach(f=>{
+    const on=st&&st.key===f.key;
+    h+=`<th class="sortable${on?' active':''}" data-key="${f.key}">${f.label}<span class="sort-ind">${on?(st.dir<0?'▼':'▲'):'⇅'}</span></th>`;
+  });
   h+='</tr></thead><tbody>';
   arr.forEach((s,i)=>{
     h+=`<tr><td>${i+1}</td><td class="ticker">${s.ticker}</td><td class="name">${s.name||_names[s.ticker]||''}</td>`;
@@ -601,6 +622,14 @@ function renderTable(cid,data,fields,q){
   });
   h+='</tbody></table>';
   el.innerHTML=h;
+  el.querySelectorAll('th.sortable').forEach(th=>{
+    th.onclick=()=>{
+      const k=th.dataset.key,cur=_sortState[cid];
+      if(cur&&cur.key===k){_sortState[cid]={key:k,dir:-cur.dir}}
+      else{const sample=arr[0]?arr[0][k]:null;_sortState[cid]={key:k,dir:typeof sample==='number'?-1:1}}
+      renderTable(cid,data,fields,q);
+    };
+  });
 }
 
 // main tabs
