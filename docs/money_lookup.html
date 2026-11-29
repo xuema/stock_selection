@@ -58,7 +58,8 @@ h1{font-size:1.4rem}
 <div class="header">
   <h1>主力资金查询</h1>
   <span class="badge">今日 / 5日 / 10日 主力净流入</span>
-  <a class="back-link" href="sector_rps.html">← 板块RPS</a>
+  <a class="back-link" href="rps_momentum.html">RPS转强监测 →</a>
+  <a class="back-link" href="sector_rps.html" style="margin-left:12px">← 板块RPS</a>
 </div>
 <div class="search-wrap">
   <input id="q" autocomplete="off" spellcheck="false"
@@ -223,6 +224,7 @@ var BOARD_FS='m:90+t:3+f:!50'; // 东财只认 + 分隔；空格(%20)会被忽�
 var RPS_FIELDS='f12,f3,f127,f109,f160,f110,f24';
 var RPS_PERIODS=[[5,'f109'],[10,'f160'],[20,'f110'],[60,'f24']];
 var RPS_TTL=60000,rpsCache={};
+var MAX_CONC=4; // 节流：最多4并发（后台标签 setTimeout 会被浏览器钳到1s，不能拿定时器做页间隔）
 var renderSeq=0;
 function rpsColor(v){
   if(v==null)return'var(--muted)';
@@ -255,7 +257,7 @@ function fetchRpsUniverse(kind,cb){
       }
     }
     function launch(){
-      while(inflight<6&&next<=nPages&&!done){
+      while(!done&&inflight<MAX_CONC&&next<=nPages){
         (function(pn){
           inflight++;
           jsonp(CLIST_URL,clistParams(pn,fs),function(ok2,js2){
