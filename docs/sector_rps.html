@@ -49,7 +49,7 @@ h1{font-size:1.4rem;margin-bottom:2px}
 .heatmap tr:hover td:first-child{background:#1e2530}
 .h0{background:#1a2e25}.h30{background:#2a4a35}.h50{background:#3a6a3a}.h70{background:#5a9a3a}.h90{background:#8bc34a;color:#000}
 .detail-wrap{overflow-x:auto;margin-top:12px}
-.detail-table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--border);border-radius:10px;overflow:hidden;font-size:.82rem;min-width:1260px}
+.detail-table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--border);border-radius:10px;overflow:hidden;font-size:.82rem;min-width:1520px}
 .detail-table th,.detail-table td{padding:7px 10px;text-align:left;white-space:nowrap}
 .detail-table th{background:#1c222c;color:var(--muted);font-weight:600;border-bottom:1px solid var(--border);cursor:pointer;user-select:none}
 .detail-table th:hover{color:var(--lime)}
@@ -135,7 +135,7 @@ h1{font-size:1.4rem;margin-bottom:2px}
       未转强但5日主力资金分位≥85
       <span style="display:inline-block;width:10px;height:10px;background:rgba(139,195,74,.16);border-right:5px solid var(--lime);border-left:none;vertical-align:-1px;margin-left:8px"></span>
       资金厚实：5日资金分位≥90 且 5日净额≥5亿</span></h3>
-  <div class="caliber" style="margin-top:-6px"><b>「5日净额」</b>= 近 5 个交易日主力净流入<b>金额</b>（亿元，东财 f164）；<b>「5日净占比」</b>= 同一笔净额 ÷ 该板块 5 日成交额（东财 f165）。金额看<b>有没有真钱进来</b>，占比看<b>相对板块自身体量的强度</b>。<b>「5日资金分位」排的是占比、不是金额</b>，所以大盘板块金额最大而分位可能平庸，小盘板块金额很小却能分位登顶。<span style="color:var(--lime)">资金厚实</span>高亮用来挡掉后一种假象：<b>5日资金分位 ≥ 90 且 5日净额 ≥ 5 亿</b>，两个条件同时成立才亮，说明流入既有相对强度、又有承接量，不是小盘子噪声。</div>
+  <div class="caliber" style="margin-top:-6px"><b>三个资金窗口</b>都取东财同一接口：<b>今日</b>（净额 f62 / 占比 f184）、<b>5日</b>（f164 / f165）、<b>10日</b>（f174 / f175）。「净额」单位亿元；「净占比」= 该窗口主力净额 ÷ 该窗口板块成交额，已按体量归一，可跨板块横向比。切到历史日期时「今日」= <b>该交易日</b>，与下拉框日期同一天。<b>「5日资金分位」排的是 5 日净占比、不是金额</b>（与净占比 Spearman=1.00、与净额只有 0.60），所以大盘板块金额最大而分位可能平庸，小盘板块金额很小却能分位登顶。三列一起看：<b>净额看有没有真钱、净占比看相对体量强度、跨窗口对比（今日 vs 5日 vs 10日）看是不是最近才进</b>——今日为正而 10 日为负 = 新进但中期仍在流出。<span style="color:var(--lime)">资金厚实</span>高亮用来挡掉小盘噪声：<b>5日资金分位 ≥ 90 且 5日净额 ≥ 5 亿</b>，两个条件同时成立才亮。</div>
   <div class="detail-wrap"><table class="detail-table" id="detail-table"><tbody><tr><td class="empty">加载中</td></tr></tbody></table></div>
 </div>
 
@@ -283,7 +283,7 @@ function renderTable(d){
     return curSortDir==='asc'?(av-bv):(bv-av);
   });
 
-  var cols=[['MF5_rank','5日资金分位'],['mf_5','5日净额(亿)'],['mf_5_pct','5日净占比'],['RPS5','RPS5'],['RPS10','RPS10'],['RPS_5v10','Δ5-10'],['RPS20','RPS20'],['RPS30','RPS30'],['RPS60','RPS60'],['RPS120','RPS120'],['RPS_avg','均值'],['RPS_5v20','5v20']];
+  var cols=[['mf_today','今日净额(亿)'],['mf_today_pct','今日净占比'],['mf_5','5日净额(亿)'],['mf_5_pct','5日净占比'],['MF5_rank','5日资金分位'],['mf_10','10日净额(亿)'],['mf_10_pct','10日净占比'],['RPS5','RPS5'],['RPS10','RPS10'],['RPS_5v10','Δ5-10'],['RPS20','RPS20'],['RPS30','RPS30'],['RPS60','RPS60'],['RPS120','RPS120'],['RPS_avg','均值'],['RPS_5v20','5v20']];
 
   var h='<thead><tr><th style="width:40px">#</th><th>板块</th>';
   cols.forEach(function(c){
@@ -307,7 +307,7 @@ function renderTable(d){
     h+='<tr'+(rc.length?' class="'+rc.join(' ')+'"':'')+'><td>'+(i+1)+'</td>';
     h+='<td style="font-weight:600">'+s.name+chip+'<br><span style="font-size:.7rem;color:var(--muted)">'+s.code+'</span></td>';
 
-    ['MF5_rank','mf_5','mf_5_pct','RPS5','RPS10','RPS_5v10','RPS20','RPS30','RPS60','RPS120','RPS_avg','RPS_5v20'].forEach(function(k){
+    ['mf_today','mf_today_pct','mf_5','mf_5_pct','MF5_rank','mf_10','mf_10_pct','RPS5','RPS10','RPS_5v10','RPS20','RPS30','RPS60','RPS120','RPS_avg','RPS_5v20'].forEach(function(k){
       var v=s[k];
       var mny=(k==='MF5_rank'||k==='mf_5'||k==='mf_5_pct')&&thick;
       var td=mny?' class="mf-thick"':'';
@@ -315,10 +315,11 @@ function renderTable(d){
       else if(k==='RPS_5v20'||k==='RPS_5v10'){
         var c=v>=0?'var(--green)':'var(--red)';
         h+='<td style="color:'+c+';font-weight:700">'+(v>=0?'+':'')+v.toFixed(1)+'</td>';
-      }else if(k==='mf_5'){
-        var c=v>=0?(thick?'var(--lime)':'var(--green)'):'var(--red)';
-        h+='<td'+td+' style="color:'+c+';font-weight:'+(thick?'800':'700')+'">'+(v>=0?'+':'')+v.toFixed(1)+'亿</td>';
-      }else if(k==='mf_5_pct'){
+      }else if(k==='mf_today'||k==='mf_5'||k==='mf_10'){
+        var hl=(k==='mf_5')&&thick;
+        var c=v>=0?(hl?'var(--lime)':'var(--green)'):'var(--red)';
+        h+='<td'+td+' style="color:'+c+';font-weight:'+(hl?'800':'700')+'">'+(v>=0?'+':'')+v.toFixed(1)+'亿</td>';
+      }else if(k==='mf_today_pct'||k==='mf_5_pct'||k==='mf_10_pct'){
         var c=v>0?'var(--green)':'var(--red)';
         h+='<td'+td+' style="color:'+c+';font-weight:700">'+(v>=0?'+':'')+v.toFixed(2)+'%</td>';
       }else if(k==='MF5_rank'){
