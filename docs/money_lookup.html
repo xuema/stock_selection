@@ -68,7 +68,7 @@ h1{font-size:1.4rem}
 <div id="out"><div class="hint">输入代码、名称或拼音首字母后选择结果；也可直接输入 6 位代码或 BK 板块代码回车。<br>
 数据实时取自东财行情接口：<b>盘中为截至此刻的累计值</b>，开盘前或休市日为最近一个交易日的收盘值（以页面「资金日期」为准）。</div></div>
 <p class="foot">口径：净额=主力（超大单+大单）净流入金额，单位亿元，正=流入；净占比=主力净额÷当日成交额。5日/10日窗口为东财官方口径（含当日实时值）。<br>
-RPS：N 日涨幅在全市场（个股约 5500 只 / 板块 438 个）截面中的排名百分位，100=最强；每日由流水线生成，日期以「RPS 强度」旁标注为准。<br>
+RPS：页面实时分页抓取东财全市场行情（个股约 5900 只 / 概念板块约 550 个），用 5/10/20/60 日涨跌幅现场计算排名百分位（100=最强）；盘中即含当日实时行情，同一截面 60 秒内复用，旁边标注抓取时间。<br>
 均线：按东财日K不复权收盘价在前端实时计算，括号内为末根收盘价相对均线的偏离。<br>
 数据源：东方财富 push2 / push2his / suggest 接口，页面不经过任何服务器中转。</p>
 <script>
@@ -211,13 +211,19 @@ function render(d,it){
     +(kind==='B'?'　·　板块资金为东财板块口径（成分股合计）':'')
     +'</div></div>';
   setOut(h);
-  fillRps(document.getElementById('rps-chips'),document.getElementById('rps-note'),code,mySeq);
+  fillRps(document.getElementById('rps-chips'),document.getElementById('rps-note'),kind,code,mySeq);
   fillMa(document.getElementById('ma-chips'),document.getElementById('ma-note'),it.market+'.'+code,mySeq);
 }
 
-// ── RPS：按需加载全市场截面文件 ──
+// ── RPS：实时抓全市场截面（clist 分页）现算排名 ──
 var KLINE_URL='https://push2his.eastmoney.com/api/qt/stock/kline/get';
-var renderSeq=0,rpsState='idle',rpsCbs=[];
+var CLIST_URL='https://push2.eastmoney.com/api/qt/clist/get';
+var STOCK_FS='m:0+t:6,m:0+t:80,m:1+t:2,m:1+t:23,m:0+t:81+s:2048';
+var BOARD_FS='m:90+t:3+f:!50'; // 东财只认 + 分隔；空格(%20)会被忽略回退成全市场
+var RPS_FIELDS='f12,f3,f127,f109,f160,f110,f24';
+var RPS_PERIODS=[[5,'f109'],[10,'f160'],[20,'f110'],[60,'f24']];
+var RPS_TTL=60000,rpsCache={};
+var renderSeq=0;
 function rpsColor(v){
   if(v==null)return'var(--muted)';
   if(v>=90)return'var(--red)';
@@ -225,40 +231,82 @@ function rpsColor(v){
   if(v>=50)return'var(--lime)';
   return'var(--muted)';
 }
-function loadRps(cb){
-  if(window.LOOKUP_RPS){cb(window.LOOKUP_RPS);return}
-  rpsCbs.push(cb);
-  if(rpsState==='ok'||rpsState==='loading')return;
-  rpsState='loading';
-  var s=document.createElement('script');
-  s.src='money_lookup_rps.js';
-  function fin(d){
-    rpsState=d?'ok':'idle';
-    var cbs=rpsCbs;rpsCbs=[];
-    cbs.forEach(function(f){try{f(d)}catch(e){}});
-  }
-  s.onload=function(){fin(window.LOOKUP_RPS||null)};
-  s.onerror=function(){fin(null)};
-  document.head.appendChild(s);
+function clistParams(pn,fs){
+  return{pn:String(pn),pz:'100',po:'0',np:'1',fltt:'2',invt:'2',fid:'f12',fs:fs,fields:RPS_FIELDS};
 }
-function fillRps(el,note,code,mySeq){
-  loadRps(function(data){
-    if(mySeq!==renderSeq||!el.isConnected)return;
-    if(!data){note.textContent='RPS数据文件加载失败';return}
-    var arr=(data.stocks&&data.stocks[code])||(data.boards&&data.boards[code])||null;
-    var h='';
-    (data.periods||[5,10,20,60,120]).forEach(function(per,i){
-      var v=arr?arr[i]:null;
-      if(v==null){
-        h+='<span class="chip na"><span class="k">RPS'+per+'</span><span class="v">—</span></span>';
-        return;
+function fetchRpsUniverse(kind,cb){
+  var c=rpsCache[kind];
+  if(c&&Date.now()-c.ts<RPS_TTL){cb(c);return}
+  var fs=kind==='B'?BOARD_FS:STOCK_FS;
+  jsonp(CLIST_URL,clistParams(1,fs),function(ok,js){
+    var dd=ok&&js&&js.data;
+    if(!dd||!dd.diff||!dd.diff.length){cb(null);return}
+    var total=dd.total||dd.diff.length,nPages=Math.ceil(total/100);
+    var pages={1:dd.diff},next=2,inflight=0,done=false;
+    function maybeDone(){
+      if(done)return;
+      if(next>nPages&&inflight===0){
+        done=true;
+        var rows=[],miss=0;
+        for(var p=1;p<=nPages;p++){if(pages[p])rows=rows.concat(pages[p]);else miss++}
+        if(miss>2||!rows.length){cb(null);return}
+        var data={ts:Date.now(),rows:rows,miss:miss};
+        rpsCache[kind]=data;cb(data);
       }
-      h+='<span class="chip"><span class="k">RPS'+per+'</span><span class="v" style="color:'+rpsColor(v)+'">'+v.toFixed(1)+'</span></span>';
+    }
+    function launch(){
+      while(inflight<6&&next<=nPages&&!done){
+        (function(pn){
+          inflight++;
+          jsonp(CLIST_URL,clistParams(pn,fs),function(ok2,js2){
+            inflight--;
+            pages[pn]=(ok2&&js2&&js2.data&&js2.data.diff)||null;
+            launch();maybeDone();
+          },15000);
+        })(next++);
+      }
+      maybeDone();
+    }
+    launch();
+  },15000);
+}
+function calcRps(data,code){
+  var mine=null,cols={f109:[],f160:[],f110:[],f24:[]};
+  data.rows.forEach(function(r){
+    if(String(r.f12)===code)mine=r;
+    for(var k in cols){var v=r[k];if(typeof v==='number')cols[k].push(v)}
+  });
+  if(!mine)return null;
+  var out=[];
+  RPS_PERIODS.forEach(function(x){
+    var v=mine[x[1]],arr=cols[x[1]];
+    if(typeof v!=='number'||!arr.length){out.push(null);return}
+    arr.sort(function(a,b){return a-b});
+    var lo=0,hi=arr.length;
+    while(lo<hi){var mid=(lo+hi)>>1;if(arr[mid]<v)lo=mid+1;else hi=mid}
+    out.push(Math.round((lo+1)/arr.length*1000)/10);
+  });
+  return out;
+}
+function fillRps(el,note,kind,code,mySeq){
+  el.innerHTML='<span class="sec-note">正在抓取全市场实时截面…</span>';
+  note.textContent='分页拉取约 2-4 秒';
+  fetchRpsUniverse(kind,function(data){
+    if(mySeq!==renderSeq||!el.isConnected)return;
+    if(!data){el.innerHTML='<span class="sec-note">实时截面获取失败，稍后重试</span>';note.textContent='';return}
+    var vals=calcRps(data,code),h='';
+    RPS_PERIODS.forEach(function(x,i){
+      var v=vals?vals[i]:null;
+      if(v==null){h+='<span class="chip na"><span class="k">RPS'+x[0]+'</span><span class="v">—</span></span>';return}
+      h+='<span class="chip"><span class="k">RPS'+x[0]+'</span><span class="v" style="color:'+rpsColor(v)+'">'+v.toFixed(1)+'</span></span>';
     });
     el.innerHTML=h;
-    note.textContent=arr
-      ?'全市场截面 N 日涨幅排名（100=最强）· 截至 '+data.asof
-      :'该标的无足够历史K线，未进 RPS 截面（'+(data.asof||'')+'）';
+    var d=new Date(data.ts);
+    function p(n){return n<10?'0'+n:''+n}
+    note.textContent=(kind==='B'?'概念板块':'个股')+'实时截面 '+data.rows.length+' 个 · 抓取 '
+      +p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds())
+      +(data.miss?(' · ⚠缺'+data.miss+'页'):'')
+      +(vals?'':' · 该标的未进截面');
   });
 }
 function fillMa(el,note,secid,mySeq){

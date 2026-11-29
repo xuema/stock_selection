@@ -18,7 +18,6 @@ SECTOR_RPS_SCRIPT="$REPO_DIR/sector_rps/sector_rps_concept.py"
 SECTOR_RPS_TDX_SCRIPT="$REPO_DIR/sector_rps/sector_rps_tdx.py"
 RPS_POOL_DIR="$REPO_DIR/rps_pool"
 GEN_HTML_SCRIPT="$REPO_DIR/sector_rps/gen_html.py"
-GEN_LOOKUP_SCRIPT="$REPO_DIR/sector_rps/gen_lookup_data.py"
 OUTPUT_DIR="$REPO_DIR/output/strategy"
 DATA_DIR="$REPO_DIR/data_cache_daily"
 TDX_BLOCK_SCRIPT="$REPO_DIR/tools/tdx_add_blocks.py"
@@ -244,14 +243,6 @@ if "$VENV_PYTHON" "$SECTOR_RPS_TDX_SCRIPT" 2>&1; then
   OK "通达信对照表: $TDX_RPS_COUNT 个板块"
 else
   WARN "通达信对照表失败/不可用，跳过(东财主流程不受影响)"
-fi
-
-# ─── Step 12c: 主力资金查询页 RPS 截面数据 ───
-STEP "Step 12c — 主力资金查询页 RPS 截面数据..."
-if "$VENV_PYTHON" "$GEN_LOOKUP_SCRIPT" 2>&1; then
-  OK "money_lookup_rps.js 已更新 (docs/)"
-else
-  WARN "money_lookup_rps.js 生成失败，页面继续用上一版 RPS"
 fi
 
 # ─── Generate Strategy Images (PNG) ───
