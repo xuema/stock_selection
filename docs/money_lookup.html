@@ -69,7 +69,7 @@ h1{font-size:1.4rem}
 <div id="out"><div class="hint">输入代码、名称或拼音首字母后选择结果；也可直接输入 6 位代码或 BK 板块代码回车。<br>
 数据实时取自东财行情接口：<b>盘中为截至此刻的累计值</b>，开盘前或休市日为最近一个交易日的收盘值（以页面「资金日期」为准）。</div></div>
 <p class="foot">口径：净额=主力（超大单+大单）净流入金额，单位亿元，正=流入；净占比=主力净额÷当日成交额。5日/10日窗口为东财官方口径（含当日实时值）。<br>
-RPS：页面实时分页抓取东财全市场行情（个股约 5900 只 / 概念板块约 550 个），用 5/10/20/60 日涨跌幅现场计算排名百分位（100=最强）；盘中即含当日实时行情，同一截面 60 秒内复用，旁边标注抓取时间。<br>
+RPS：页面实时分页抓取东财行情，用 5/10/20/60 日涨跌幅现场计算排名百分位（100=最强）。个股池已剔除 ST/*ST、科创板 688/689 与北交所（43/81/83/87/88/92 开头，约 4600 只），概念板块约 550 个；盘中即含当日实时行情，同一截面 60 秒内复用，旁边标注抓取时间。<br>
 均线：按东财日K不复权收盘价在前端实时计算，括号内为末根收盘价相对均线的偏离。<br>
 数据源：东方财富 push2 / push2his / suggest 接口，页面不经过任何服务器中转。</p>
 <script>
@@ -221,7 +221,7 @@ var KLINE_URL='https://push2his.eastmoney.com/api/qt/stock/kline/get';
 var CLIST_URL='https://push2.eastmoney.com/api/qt/clist/get';
 var STOCK_FS='m:0+t:6,m:0+t:80,m:1+t:2,m:1+t:23,m:0+t:81+s:2048';
 var BOARD_FS='m:90+t:3+f:!50'; // 东财只认 + 分隔；空格(%20)会被忽略回退成全市场
-var RPS_FIELDS='f12,f3,f127,f109,f160,f110,f24';
+var RPS_FIELDS='f12,f14,f3,f127,f109,f160,f110,f24';
 var RPS_PERIODS=[[5,'f109'],[10,'f160'],[20,'f110'],[60,'f24']];
 var RPS_TTL=60000,rpsCache={};
 var MAX_CONC=4; // 节流：最多4并发（后台标签 setTimeout 会被浏览器钳到1s，不能拿定时器做页间隔）
@@ -235,6 +235,12 @@ function rpsColor(v){
 }
 function clistParams(pn,fs){
   return{pn:String(pn),pz:'100',po:'0',np:'1',fltt:'2',invt:'2',fid:'f12',fs:fs,fields:RPS_FIELDS};
+}
+function keepStock(r){
+  var code=String(r.f12||'');
+  if(code.indexOf('688')===0||code.indexOf('689')===0)return false; // 科创板
+  if(/^(43|81|83|87|88|92)/.test(code))return false; // 北交所
+  return String(r.f14||'').indexOf('ST')<0; // ST/*ST
 }
 function fetchRpsUniverse(kind,cb){
   var c=rpsCache[kind];
@@ -251,6 +257,7 @@ function fetchRpsUniverse(kind,cb){
         done=true;
         var rows=[],miss=0;
         for(var p=1;p<=nPages;p++){if(pages[p])rows=rows.concat(pages[p]);else miss++}
+        if(kind!=='B')rows=rows.filter(keepStock); // 个股 RPS 池与转强监测页同口径：剔除 ST/科创/北交所
         if(miss>2||!rows.length){cb(null);return}
         var data={ts:Date.now(),rows:rows,miss:miss};
         rpsCache[kind]=data;cb(data);
@@ -305,7 +312,7 @@ function fillRps(el,note,kind,code,mySeq){
     el.innerHTML=h;
     var d=new Date(data.ts);
     function p(n){return n<10?'0'+n:''+n}
-    note.textContent=(kind==='B'?'概念板块':'个股')+'实时截面 '+data.rows.length+' 个 · 抓取 '
+    note.textContent=(kind==='B'?'概念板块':'个股')+'实时截面 '+data.rows.length+' 个'+(kind==='B'?'':'（已剔除 ST/科创/北交所）')+' · 抓取 '
       +p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds())
       +(data.miss?(' · ⚠缺'+data.miss+'页'):'')
       +(vals?'':' · 该标的未进截面');
