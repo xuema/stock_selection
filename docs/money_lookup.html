@@ -39,6 +39,15 @@ h1{font-size:1.4rem}
 .flow .pct{font-size:.82rem;margin-top:3px;color:var(--muted)}
 .flow .pct b{font-weight:600}
 .meta{font-size:.78rem;color:var(--muted);margin-top:14px;line-height:1.7}
+.sec{margin-top:16px}
+.sec-lab{font-size:.8rem;color:var(--muted);margin-bottom:7px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.sec-note{font-size:.72rem;opacity:.75}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:7px 11px;display:flex;align-items:baseline;gap:6px}
+.chip .k{color:var(--muted);font-size:.72rem}
+.chip .v{font-weight:700;font-size:.95rem}
+.chip .d{font-size:.7rem}
+.chip.na{opacity:.5}
 .err{background:rgba(248,81,73,.08);border:1px solid rgba(248,81,73,.4);border-radius:10px;padding:16px;color:var(--red);font-size:.9rem}
 .hint{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px;color:var(--muted);font-size:.86rem;line-height:1.8}
 .loading{color:var(--muted);font-size:.9rem;padding:16px 0}
@@ -58,8 +67,10 @@ h1{font-size:1.4rem}
 </div>
 <div id="out"><div class="hint">输入代码、名称或拼音首字母后选择结果；也可直接输入 6 位代码或 BK 板块代码回车。<br>
 数据实时取自东财行情接口：<b>盘中为截至此刻的累计值</b>，开盘前或休市日为最近一个交易日的收盘值（以页面「资金日期」为准）。</div></div>
-<p class="foot">口径：净额=主力（超大单+大单）净流入金额，单位亿元，正=流入；净占比=主力净额÷当日成交额。5日/10日窗口为东财官方口径（含当日实时值）。
-数据源：东方财富 push2 / suggest 接口，页面不经过任何服务器中转。</p>
+<p class="foot">口径：净额=主力（超大单+大单）净流入金额，单位亿元，正=流入；净占比=主力净额÷当日成交额。5日/10日窗口为东财官方口径（含当日实时值）。<br>
+RPS：N 日涨幅在全市场（个股约 5500 只 / 板块 438 个）截面中的排名百分位，100=最强；每日由流水线生成，日期以「RPS 强度」旁标注为准。<br>
+均线：按东财日K不复权收盘价在前端实时计算，括号内为末根收盘价相对均线的偏离。<br>
+数据源：东方财富 push2 / push2his / suggest 接口，页面不经过任何服务器中转。</p>
 <script>
 var UT='b2884a393a59ad64002292a3e90d46a5';
 var SUG_URL='https://searchapi.eastmoney.com/api/suggest/get';
@@ -187,14 +198,97 @@ function render(d,it){
   var now=new Date();
   function p(n){return n<10?'0'+n:''+n}
   var fetched=now.getFullYear()+'-'+p(now.getMonth()+1)+'-'+p(now.getDate())+' '+p(now.getHours())+':'+p(now.getMinutes());
+  var mySeq=++renderSeq;
   var h='<div class="card"><div class="title"><span class="name">'+esc(name)+'</span>'
     +'<span class="code">'+esc(code)+'</span><span class="tag '+(kind==='B'?'b':'s')+'">'+(kind==='B'?'板块':'个股')+'</span></div>'
     +'<div class="quote">现价 <b>'+px+'</b>　涨跌幅 <b style="color:'+colorOf(chg)+'">'+(chg==null?'—':(chg>=0?'+':'')+chg.toFixed(2)+'%')+'</b></div>'
     +'<div class="flows">'+imgs+'</div>'
+    +'<div class="sec"><div class="sec-lab">RPS 强度<span class="sec-note" id="rps-note">加载中…</span></div>'
+    +'<div class="chips" id="rps-chips"></div></div>'
+    +'<div class="sec"><div class="sec-lab">均线<span class="sec-note" id="ma-note">加载中…</span></div>'
+    +'<div class="chips" id="ma-chips"></div></div>'
     +'<div class="meta">资金日期 '+(fdate?esc(fdate):'未知')+'　·　抓取 '+fetched
     +(kind==='B'?'　·　板块资金为东财板块口径（成分股合计）':'')
     +'</div></div>';
   setOut(h);
+  fillRps(document.getElementById('rps-chips'),document.getElementById('rps-note'),code,mySeq);
+  fillMa(document.getElementById('ma-chips'),document.getElementById('ma-note'),it.market+'.'+code,mySeq);
+}
+
+// ── RPS：按需加载全市场截面文件 ──
+var KLINE_URL='https://push2his.eastmoney.com/api/qt/stock/kline/get';
+var renderSeq=0,rpsState='idle',rpsCbs=[];
+function rpsColor(v){
+  if(v==null)return'var(--muted)';
+  if(v>=90)return'var(--red)';
+  if(v>=70)return'var(--orange)';
+  if(v>=50)return'var(--lime)';
+  return'var(--muted)';
+}
+function loadRps(cb){
+  if(window.LOOKUP_RPS){cb(window.LOOKUP_RPS);return}
+  rpsCbs.push(cb);
+  if(rpsState==='ok'||rpsState==='loading')return;
+  rpsState='loading';
+  var s=document.createElement('script');
+  s.src='money_lookup_rps.js';
+  function fin(d){
+    rpsState=d?'ok':'idle';
+    var cbs=rpsCbs;rpsCbs=[];
+    cbs.forEach(function(f){try{f(d)}catch(e){}});
+  }
+  s.onload=function(){fin(window.LOOKUP_RPS||null)};
+  s.onerror=function(){fin(null)};
+  document.head.appendChild(s);
+}
+function fillRps(el,note,code,mySeq){
+  loadRps(function(data){
+    if(mySeq!==renderSeq||!el.isConnected)return;
+    if(!data){note.textContent='RPS数据文件加载失败';return}
+    var arr=(data.stocks&&data.stocks[code])||(data.boards&&data.boards[code])||null;
+    var h='';
+    (data.periods||[5,10,20,60,120]).forEach(function(per,i){
+      var v=arr?arr[i]:null;
+      if(v==null){
+        h+='<span class="chip na"><span class="k">RPS'+per+'</span><span class="v">—</span></span>';
+        return;
+      }
+      h+='<span class="chip"><span class="k">RPS'+per+'</span><span class="v" style="color:'+rpsColor(v)+'">'+v.toFixed(1)+'</span></span>';
+    });
+    el.innerHTML=h;
+    note.textContent=arr
+      ?'全市场截面 N 日涨幅排名（100=最强）· 截至 '+data.asof
+      :'该标的无足够历史K线，未进 RPS 截面（'+(data.asof||'')+'）';
+  });
+}
+function fillMa(el,note,secid,mySeq){
+  jsonp(KLINE_URL,{secid:secid,klt:'101',fqt:'0',lmt:'140',end:'20500101',fields1:'f1',fields2:'f51,f53'},function(ok,js){
+    if(mySeq!==renderSeq||!el.isConnected)return;
+    var ks=ok&&js&&js.data&&js.data.klines;
+    if(!ks||!ks.length){note.textContent='K线接口暂不可用';return}
+    var dates=ks.map(function(l){return l.split(',')[0]});
+    var closes=ks.map(function(l){return parseFloat(l.split(',')[1])}).filter(function(x){return !isNaN(x)});
+    var last=closes[closes.length-1];
+    function ma(n){
+      if(closes.length<n)return null;
+      var s=0;for(var i=closes.length-n;i<closes.length;i++)s+=closes[i];
+      return s/n;
+    }
+    var h='';
+    [[5,ma(5)],[10,ma(10)],[20,ma(20)]].forEach(function(x){
+      var n=x[0],v=x[1];
+      if(v==null){
+        h+='<span class="chip na"><span class="k">MA'+n+'</span><span class="v">—</span></span>';
+        return;
+      }
+      var diff=(last/v-1)*100;
+      h+='<span class="chip"><span class="k">MA'+n+'</span><span class="v">'+v.toFixed(2)+'</span>'
+        +'<span class="d" style="color:'+(diff>=0?'var(--green)':'var(--red)')+'">'
+        +(diff>=0?'+':'')+diff.toFixed(1)+'%</span></span>';
+    });
+    el.innerHTML=h;
+    note.textContent='不复权 · 末根收盘 '+last.toFixed(2)+' 相对均线偏离 · K线截至 '+dates[dates.length-1];
+  });
 }
 
 // ── 事件 ──
