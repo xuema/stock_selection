@@ -220,7 +220,7 @@ inp.addEventListener('keydown',function(e){
     var v=inp.value.trim();
     if(!v)return;
     searchSuggest(v,function(rows){
-      if(rows.length){pick(0);return}
+      if(rows.length){inp.value=rows[0].name+' '+rows[0].code;lookup(rows[0]);return}
       showErr('没找到「'+v+'」对应的股票或板块，换个名称/代码试试。');
     });
   }
@@ -239,7 +239,7 @@ document.addEventListener('click',function(e){
   var direct=directItem(q);
   if(direct){lookup(direct);return}
   searchSuggest(q,function(rows){
-    if(rows.length){pick(0);return}
+    if(rows.length){inp.value=rows[0].name+' '+rows[0].code;lookup(rows[0]);return}
     showErr('没找到「'+q+'」对应的股票或板块。');
   });
 })();
