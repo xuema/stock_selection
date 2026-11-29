@@ -62,18 +62,19 @@ tbody tr:hover{background:rgba(139,195,74,.06)}
 </div>
 <div class="toggle">
   <span class="kbd">表头可点击排序</span>
-  <span>RPS / ΔRPS 列在全市场内排（取前 30）；资金三列在当前榜单 30 只内排</span>
+  <span>RPS / ΔRPS 列在全市场内排（取前 30）；涨幅与资金列在当前榜单 30 只内排</span>
   <span id="money-asof"></span>
 </div>
 <div id="wrap">
   <div class="hint">正在抓取全市场实时截面…<br>
   口径：RPS 为该股 5/10/20 日涨跌幅在全市场（约 5900 只）中的排名百分位（100=最强）；ΔRPS=与上一次快照相比的排名变化，正值=转强。<br>
-  快照自动保存在浏览器本地，每 30 分钟自动刷新一次，也可点「立即刷新」。</div>
+  快照自动保存在浏览器本地，每 30 分钟自动刷新一次，也可点「立即刷新」；手动刷新只更新行情与资金，不重置 Δ 基准。</div>
 </div>
-<p class="foot">数据源：东方财富 clist（全市场行情分页抓取）+ ulist（批量主力资金），纯前端直连、无后端。<br>
-股票池：已剔除 ST/*ST（按名称含 ST）与科创板 688/689，RPS 截面按剩余约 5200 只计算。<br>
-默认转强榜 = ΔRPS5 降序前 30；表头点击排序（再点切换升/降序），RPS 与 ΔRPS 列对全市场排序取前 30，资金列仅对当前 30 只排序。行高亮 = ΔRPS5 为正（当日短线转强）。<br>
-资金口径：净额=主力（超大单+大单）净流入，亿元；5日/10日窗口为东财官方口径（含当日实时值）。非交易时段涨幅截面不变，ΔRPS 会全部为 0。</p>
+<p class="foot">数据源：东方财富 clist（全市场行情分页抓取）+ ulist（批量实时涨幅与主力资金），纯前端直连、无后端。<br>
+股票池：已剔除 ST/*ST（按名称含 ST）与科创板 688/689，RPS 截面按剩余约 5000 只计算。<br>
+默认转强榜 = ΔRPS5 降序前 30；表头点击排序（再点切换升/降序），RPS 与 ΔRPS 列对全市场排序取前 30，涨幅与资金列仅对当前 30 只排序。行高亮 = ΔRPS5 为正（当日短线转强）。<br>
+ΔRPS 基准由自动刷新（含页面加载，每 30 分钟）轮换保存；手动「立即刷新」只更新行情与资金、不重置基准，两个入口的 Δ 因此同一口径（相对上一次 30 分钟基准，基准时间见顶部）。<br>
+资金口径：净额=主力（超大单+大单）净流入，亿元；5日/10日窗口为东财官方口径（含当日实时值）。收盘后行情截面不变，此时手动刷新前后 Δ 完全一致。</p>
 <script>
 var UT='b2884a393a59ad64002292a3e90d46a5';
 var CLIST_URL='https://push2.eastmoney.com/api/qt/clist/get';
@@ -229,7 +230,7 @@ function setStatus(txt){stEl.textContent=txt}
 function showHint(html){wrapEl.innerHTML='<div class="hint">'+html+'</div>'}
 function showErr(msg){wrapEl.innerHTML='<div class="err">'+esc(msg)+'</div>'}
 
-function refresh(){
+function refresh(isManual){
   if(state.busy)return;
   state.busy=true;btnEl.disabled=true;
   var t0=Date.now();
@@ -250,10 +251,10 @@ function refresh(){
     state.rps=comp.rps;state.names=comp.names;
     state.prev=prevInfo?prevInfo.snap:null;state.prevMeta=prevInfo;
     state.money=null;state.shown=null;
-    saveSnap(tKey,{ts:Date.now(),rps:comp.rps});
-    state.nextAt=Date.now()+REFRESH_MS;
-    setStatus('截面 N='+Object.keys(comp.rps).length+'（已剔除 ST/科创 '+comp.excluded+' 只）'+(uni.miss?('（缺'+uni.miss+'页）'):'')+' · 抓取 '+hms(Date.now())+' · 用时 '+((Date.now()-t0)/1000).toFixed(1)+'s');
-    renderRank();
+    // 基准快照只由自动/加载刷新轮换；手动刷新只更新行情与资金，保证两个入口的 Δ 口径一致
+    if(!isManual){saveSnap(tKey,{ts:Date.now(),rps:comp.rps});state.nextAt=Date.now()+REFRESH_MS}
+    setStatus((isManual?'手动刷新 · 基准不变 · ':'')+'截面 N='+Object.keys(comp.rps).length+'（已剔除 ST/科创 '+comp.excluded+' 只）'+(uni.miss?('（缺'+uni.miss+'页）'):'')+' · 抓取 '+hms(Date.now())+' · 用时 '+((Date.now()-t0)/1000).toFixed(1)+'s');
+    renderRank(isManual);
   });
 }
 
@@ -265,12 +266,13 @@ var SORTS={
   d5:{get:function(x){return x.d[0]}},
   d10:{get:function(x){return x.d[1]}},
   d20:{get:function(x){return x.d[2]}},
+  chg:{get:function(x){var m=state.money&&state.money[x.code];return m&&typeof m.f3==='number'?m.f3:null}},
   mf0:{get:function(x){var m=state.money&&state.money[x.code];return m&&typeof m.f62==='number'?m.f62:null}},
   mf5:{get:function(x){var m=state.money&&state.money[x.code];return m&&typeof m.f164==='number'?m.f164:null}},
   mf10:{get:function(x){var m=state.money&&state.money[x.code];return m&&typeof m.f174==='number'?m.f174:null}}
 };
-var SORT_LABELS={r5:'RPS5',r10:'RPS10',r20:'RPS20',d5:'ΔRPS5',d10:'ΔRPS10',d20:'ΔRPS20',mf0:'今日主力净额',mf5:'5日净额',mf10:'10日净额'};
-function isMoneyKey(k){return k.charAt(0)==='m'}
+var SORT_LABELS={r5:'RPS5',r10:'RPS10',r20:'RPS20',d5:'ΔRPS5',d10:'ΔRPS10',d20:'ΔRPS20',chg:'今日涨幅',mf0:'今日主力净额',mf5:'5日净额',mf10:'10日净额'};
+function isShownKey(k){return k==='chg'||k.charAt(0)==='m'} // 涨幅/资金只有榜单 30 只的实时值，只能榜内排
 function buildAll(){
   var rps=state.rps,prev=state.prev,rows=[];
   if(!prev||!prev.rps)return rows;
@@ -302,10 +304,14 @@ function fetchMoney(codes,cb){
   });
 }
 var applySeq=0;
-function renderRank(){
+function renderRank(isManual){
   if(!state.prev){
-    showHint('已记录第一份快照 <b>'+hms(Date.now())+'</b>（RPS 5/10/20 全市场截面，已剔除 ST/科创）。<br>'
-      +'ΔRPS 需要与上一份快照对比：等 30 分钟后自动刷新，或点上方「立即刷新」再看排行。');
+    if(isManual){
+      showHint('还没有可对比的基准快照。<br>基准只由自动刷新（含页面加载）建立：≤30 分钟内会自动重试，之后手动刷新只更新行情、不会重置基准。');
+    }else{
+      showHint('已记录第一份快照 <b>'+hms(Date.now())+'</b>（RPS 5/10/20 全市场截面，已剔除 ST/科创）。<br>'
+        +'ΔRPS 需要与上一份快照对比：等下一次自动刷新（≤30 分钟）出排行。手动「立即刷新」只更新行情与资金，不建立基准。');
+    }
     baseEl.textContent='基准：暂无上一份快照';
     return;
   }
@@ -318,6 +324,7 @@ function renderRank(){
   }
   wrapEl.innerHTML='<div class="tblwrap"><table><thead><tr>'
     +'<th class="l">#</th><th class="l">股票</th>'
+    +'<th class="s" data-key="chg">今日涨幅</th>'
     +'<th class="s" data-key="r5">RPS5</th>'
     +'<th class="s" data-key="r10">RPS10</th>'
     +'<th class="s" data-key="r20">RPS20</th>'
@@ -335,9 +342,9 @@ function applySort(){
   if(!state.allRows)return;
   var mySeq=++applySeq;
   var key=state.sortKey;
-  var base=isMoneyKey(key)?state.shown:state.allRows;
+  var base=isShownKey(key)?state.shown:state.allRows;
   var top=sortBy(base,key,state.sortDir).slice(0,30);
-  if(!isMoneyKey(key))state.shown=top;
+  if(!isShownKey(key))state.shown=top;
   paintTable(top);
   var need=[];
   top.forEach(function(x){if(!(state.money&&state.money[x.code]))need.push(x.code)});
@@ -358,18 +365,18 @@ function paintTable(rows){
     if(m&&m.f124)fd=m.f124;
     var up=item.d[0]>0;
     function dcell(v){return '<td style="color:'+colorOf(v)+'"><b>'+(v>=0?'+':'')+v.toFixed(1)+'</b></td>'}
-    var px='',chg='';
+    var px='',c3=null;
     if(m){
       px=m.f2!=null&&!isNaN(m.f2)?(m.f2/100).toFixed(2):'—';
-      var c3=m.f3!=null&&!isNaN(m.f3)?m.f3/100:null;
-      chg=c3==null?'':'<span style="color:'+colorOf(c3)+'">'+(c3>=0?'+':'')+c3.toFixed(2)+'%</span>';
+      c3=m.f3!=null&&!isNaN(m.f3)?m.f3/100:null;
     }
     var a1=m?fmtAmt(m.f62):null,p1=m?fmtPct(m.f184):null;
     var a5=m?fmtAmt(m.f164):null,a10=m?fmtAmt(m.f174):null;
     h+='<tr class="'+(up?'up':'')+'">'
       +'<td class="l rk">'+(i+1)+'</td>'
       +'<td class="l nm"><b>'+esc(nm?nm.n:code)+'</b>'
-      +'<div class="sub">'+esc(code)+(px?('　'+px+' '+chg):'')+'</div></td>'
+      +'<div class="sub">'+esc(code)+(px?('　'+px):'')+'</div></td>'
+      +'<td style="color:'+colorOf(c3)+'"><b>'+(c3==null?'—':(c3>=0?'+':'')+c3.toFixed(2)+'%')+'</b></td>'
       +'<td>'+item.now[0].toFixed(1)+'</td>'
       +'<td>'+item.now[1].toFixed(1)+'</td>'
       +'<td>'+item.now[2].toFixed(1)+'</td>'
@@ -405,7 +412,7 @@ wrapEl.addEventListener('click',function(e){
 });
 
 // ── 手动刷新 + 倒计时 ──
-btnEl.addEventListener('click',function(){refresh()});
+btnEl.addEventListener('click',function(){refresh(true)});
 setInterval(function(){
   if(state.busy){cdEl.textContent='';return}
   if(!state.nextAt){cdEl.textContent='';return}
