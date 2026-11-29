@@ -20,7 +20,7 @@ import socket
 import sys
 import time
 import threading
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 from board_filter import split_boards
 
@@ -223,7 +223,10 @@ def load_boards_snapshot():
 # 单次 clist/get 请求即同时返回今日(f62/f184)、5日(f164/f165)、10日(f174/f175)，
 # stat 参数只切换服务端排序口径、不影响字段填充，因此不需要按窗口重复请求。
 # 净额字段单位是元，净占比字段已是 %。
-FUND_FIELDS = "f12,f14,f62,f184,f164,f165,f174,f175"
+# 净额字段单位是元，净占比字段已是 %。f124 是行情快照时间戳(epoch 秒)，
+# 用来标注资金数据实际属于哪个交易日：盘中是当天，开盘前/周末是上一交易日收盘值。
+FUND_FIELDS = "f12,f14,f62,f184,f164,f165,f174,f175,f124"
+CST = timezone(timedelta(hours=8))
 
 
 def _fund_val(raw, scale=1.0):
@@ -237,6 +240,7 @@ def _fund_val(raw, scale=1.0):
 
 def fetch_fund_flow(max_pages=12, retries=6):
     rows = {}
+    stamp_days = {}
     for page in range(1, max_pages + 1):
         params = {
             "pn": page, "pz": 100, "po": "1", "np": "1", "fltt": "2", "invt": "2",
@@ -263,14 +267,23 @@ def fetch_fund_flow(max_pages=12, retries=6):
                 "mf_10": _fund_val(it.get("f174"), 1e-8),
                 "mf_10_pct": _fund_val(it.get("f175")),
             }
+            try:
+                ts = float(it.get("f124"))
+                if ts > 1e9:
+                    day = datetime.fromtimestamp(ts, CST).strftime("%Y-%m-%d")
+                    stamp_days[day] = stamp_days.get(day, 0) + 1
+            except (TypeError, ValueError):
+                pass
         if len(rows) >= (data.get("total") or 0):
             break
 
     if not rows:
-        return None
+        return None, None
     df = pd.DataFrame.from_dict(rows, orient="index").reset_index(names="code")
-    print(f"    资金流获取 {len(df)} 个板块主力净流入")
-    return df
+    # 取多数板块的时间戳日期，个别停牌/异常板块的旧值不左右整体口径
+    fund_date = max(stamp_days, key=stamp_days.get) if stamp_days else None
+    print(f"    资金流获取 {len(df)} 个板块主力净流入，数据日期 {fund_date or '未知'}")
+    return df, fund_date
 
 
 # ─── 资金第二来源：datacenter-web ───
@@ -1024,9 +1037,11 @@ def main():
     data_date = asof.strftime("%Y-%m-%d")
     # 快照待会被覆盖，先把上一份的资金列留在内存里做同日结转
     prev_money = load_prev_money(OUTPUT_DIR / "sector_rps.json", data_date)
-    fund_df = fetch_fund_flow()
+    fund_df, fund_date = fetch_fund_flow()
     if fund_df is None:
         print("  ⚠️  资金流(push2)本轮未取到，改用 datacenter 兜底(RPS 仍照常出快照)")
+    elif fund_date and fund_date != data_date:
+        print(f"  ⚠️  资金数据日期 {fund_date} ≠ RPS 数据日期 {data_date}（接口返回的是旧一天的值）")
     rps_df = add_fund_flow(rps_df, fund_df)
 
     # push2 挂了就补当日那一层；5 日/10 日只能等 push2 或靠本地累计满 5 天
@@ -1035,7 +1050,9 @@ def main():
         # 兜底源只给"最新交易日"，日期一错就会把昨日资金记成今日，还会污染本地累计的 5 日窗口
         print(f"    ⚠️  datacenter 资金日期 {dc_date} ≠ RPS 数据日期 {data_date}，本轮不用它兜底")
         dc_df = None
-    rps_df, _ = fill_from_frame(rps_df, dc_df, ["mf_today", "mf_today_pct"], "datacenter 当日")
+    rps_df, dc_filled = fill_from_frame(rps_df, dc_df, ["mf_today", "mf_today_pct"], "datacenter 当日")
+    if fund_date is None and dc_filled:
+        fund_date = dc_date
     money_log = append_money_daily(rps_df, data_date)
     rps_df, _ = fill_from_frame(rps_df, mf5_from_log(money_log, data_date),
                                 ["mf_5", "mf_5_pct"], "本地累计 5 日")
@@ -1065,7 +1082,8 @@ def main():
         "date": snapshot_date,
         "session": session,
         "generated_at": datetime.now().strftime("%Y-%m-%d %H:%M"),
-        "fund_asof": fund_asof if fund_df is not None else None,
+        "fund_asof": fund_asof if (fund_df is not None or dc_filled) else None,
+        "fund_date": fund_date,
         "kline_cover": f"{len(kline_data)}/{len(boards)}",
         "universe": {"total": len(raw_boards), "theme": len(boards), "excluded": len(excluded)},
         "sectors": []

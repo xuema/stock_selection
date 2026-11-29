@@ -15,7 +15,7 @@ UI_FIELDS = ["code", "name", "close", "RPS5", "RPS10", "RPS20", "RPS30", "RPS60"
              "RPS_avg", "RPS_5v10", "RPS_5v20", "ret_5", "ret_120", "ex_d1", "ex_pre4",
              "mf_today", "mf_today_pct", "mf_5", "mf_5_pct", "mf_10", "mf_10_pct",
              "MF5_rank", "money_sig"]
-META_FIELDS = ["date", "session", "generated_at", "fund_asof", "kline_cover"]
+META_FIELDS = ["date", "session", "generated_at", "fund_asof", "fund_date", "kline_cover"]
 
 
 def slim(payload):

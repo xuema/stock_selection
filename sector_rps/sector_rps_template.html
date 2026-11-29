@@ -391,13 +391,17 @@ document.addEventListener('click',function(e){
 
 // ─── 历史回看：每日快照存成 rps_history/<date>.js，切日期即换数据源重渲染 ───
 var liveSectors=allData;
-var liveMeta={date:DATA.date,session:DATA.session,generated_at:DATA.generated_at,fund_asof:DATA.fund_asof,kline_cover:DATA.kline_cover};
+var liveMeta={date:DATA.date,session:DATA.session,generated_at:DATA.generated_at,fund_asof:DATA.fund_asof,fund_date:DATA.fund_date,kline_cover:DATA.kline_cover};
 var META=liveMeta,curDay=null,histDates=[],histCache={};
 
 function renderMeta(){
   var genDate=(META.generated_at||'').slice(0,10),rpsDate=(META.date||'').slice(0,10);
   var parts=[(curDay?'⟲ 历史回看 · ':'')+'RPS数据日期 '+(rpsDate||'未知')+' ('+(META.session==='final'?'定版':'盘中')+')'];
-  if(META.fund_asof) parts.push('资金抓取 '+META.fund_asof);
+  if(META.fund_asof){
+    var fdate=META.fund_date||'未知';
+    if(META.fund_date&&rpsDate&&META.fund_date!==rpsDate)fdate+=' ⚠与RPS不同日';
+    parts.push('资金日期 '+fdate);parts.push('资金抓取 '+META.fund_asof);
+  }
   if(META.kline_cover) parts.push('K线覆盖 '+META.kline_cover);
   if(META.generated_at) parts.push('页面生成 '+META.generated_at);
   document.getElementById('headerDate').textContent=parts.join('  ·  ');
