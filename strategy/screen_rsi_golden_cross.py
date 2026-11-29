@@ -74,6 +74,13 @@ def calc_rsi(series, period=12):
     rs = gain.ewm(span=period, adjust=False).mean() / loss.ewm(span=period, adjust=False).mean().replace(0, np.nan)
     return 100 - 100 / (1 + rs)
 
+def _ret_pct(df, w):
+    """w日累计涨幅(%)，历史不足返回 None"""
+    if len(df) <= w: return None
+    base = float(df["Close"].iloc[-(w + 1)])
+    if base <= 0: return None
+    return round((float(df["Close"].iloc[-1]) / base - 1) * 100, 1)
+
 def _fi(t, key):
     """从 fund_filter 缓存取值"""
     d = fund_filter._FUND_CACHE.get(t, {})
@@ -146,6 +153,9 @@ def check_stock(filepath, min_mcap_yi=50, min_jl_growth=0):
         "v_ratio": round(float(vratio), 2),
         "turnover_yi": round(turnover / 100_000_000, 2),
         "score": score,
+        "ret_5_pct": _ret_pct(df, 5),
+        "ret_20_pct": _ret_pct(df, 20),
+        "ret_60_pct": _ret_pct(df, 60),
         "mcap_yi": _fi(ticker, "mcap_yi"),
         "jl_growth_pct": _fi(ticker, "jl_growth_pct"),
         "name": _name(ticker),
@@ -213,9 +223,8 @@ def main():
                 if fd["mf_today_yi"] is None or fd["mf_today_yi"] <= 0:
                     dropped += 1
                     continue
-                d["mf_today_yi"] = fd["mf_today_yi"]
-                d["mf_today_pct"] = fd["mf_today_pct"]
-                d["flow_date"] = fd["flow_date"]
+                for k in ("mf_today_yi", "mf_today_pct", "mf_5d_yi", "mf_10d_yi", "chg_pct", "flow_date"):
+                    d[k] = fd.get(k)
                 partial = partial or fd["flow_partial"]
                 kept.append((t, d))
             stale = [t for t, d in kept if d.get("flow_date") and d["flow_date"] != d["date"]]
