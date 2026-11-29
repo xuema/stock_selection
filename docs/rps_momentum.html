@@ -37,6 +37,8 @@ tbody tr:hover{background:rgba(139,195,74,.06)}
 .rk{color:var(--muted);font-size:.78rem}
 .nm b{font-weight:600}
 .nm .sub{color:var(--muted);font-size:.75rem;margin-top:2px}
+.newb{font-size:.66rem;padding:0 5px;border-radius:8px;background:rgba(210,153,34,.16);color:var(--orange);border:1px solid rgba(210,153,34,.45);margin-right:5px}
+tbody tr.isnew td:first-child{box-shadow:inset 2px 0 0 var(--orange)}
 .hint{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px;color:var(--muted);font-size:.86rem;line-height:1.8}
 .err{background:rgba(248,81,73,.08);border:1px solid rgba(248,81,73,.4);border-radius:10px;padding:14px;color:var(--red);font-size:.88rem}
 .foot{font-size:.75rem;color:var(--muted);line-height:1.8;margin-top:16px}
@@ -63,6 +65,7 @@ tbody tr:hover{background:rgba(139,195,74,.06)}
 <div class="toggle">
   <span class="kbd">表头可点击排序</span>
   <span>RPS / ΔRPS 列在全市场内排（取前 30）；涨幅与资金列在当前榜单 30 只内排</span>
+  <span id="newinfo"></span>
   <span id="money-asof"></span>
 </div>
 <div id="wrap">
@@ -74,6 +77,7 @@ tbody tr:hover{background:rgba(139,195,74,.06)}
 股票池：已剔除 ST/*ST（按名称含 ST）与科创板 688/689，RPS 截面按剩余约 5000 只计算。<br>
 默认转强榜 = ΔRPS5 降序前 30；表头点击排序（再点切换升/降序），RPS 与 ΔRPS 列对全市场排序取前 30，涨幅与资金列仅对当前 30 只排序。行高亮 = ΔRPS5 为正（当日短线转强）。<br>
 ΔRPS 基准由自动刷新（含页面加载，每 30 分钟）轮换保存；手动「立即刷新」只更新行情与资金、不重置基准，两个入口的 Δ 因此同一口径（相对上一次 30 分钟基准，基准时间见顶部）。<br>
+「新」标记 = 相对上一次自动运行（每 30 分钟）新进入 ΔRPS5 前 30 的股票（橙标+左侧竖线）；只在默认 ΔRPS5 降序、以及涨幅/资金排序（底池同为该前 30）时显示。<br>
 资金口径：净额=主力（超大单+大单）净流入，亿元；5日/10日窗口为东财官方口径（含当日实时值）。收盘后行情截面不变，此时手动刷新前后 Δ 完全一致。</p>
 <script>
 var UT='b2884a393a59ad64002292a3e90d46a5';
@@ -217,14 +221,29 @@ function saveSnap(tKey,snap){
   }
 }
 
+// ── 运行记录：上次运行的前 30（用于「新」标记，只在自动/加载刷新时轮换） ──
+var LS_RUN='rpsmol.lastrun';
+function loadLastRun(){
+  try{
+    var o=JSON.parse(localStorage.getItem(LS_RUN)||'null');
+    if(!o||!o.codes||!o.codes.length)return null;
+    var set={};o.codes.forEach(function(c){set[c]=1});
+    return {ts:o.ts,set:set};
+  }catch(e){return null}
+}
+function saveLastRun(codes){
+  try{localStorage.setItem(LS_RUN,JSON.stringify({ts:Date.now(),codes:codes}))}catch(e){}
+}
+
 // ── 状态 ──
-var state={rps:null,names:null,prev:null,prevMeta:null,sortKey:'d5',sortDir:-1,allRows:null,shown:null,nextAt:0,busy:false,money:null};
+var state={rps:null,names:null,prev:null,prevMeta:null,sortKey:'d5',sortDir:-1,allRows:null,shown:null,nextAt:0,busy:false,money:null,newSet:null,runMeta:null};
 var wrapEl=document.getElementById('wrap');
 var stEl=document.getElementById('st');
 var baseEl=document.getElementById('base');
 var cdEl=document.getElementById('countdown');
 var btnEl=document.getElementById('btn-refresh');
 var maEl=document.getElementById('money-asof');
+var newInfoEl=document.getElementById('newinfo');
 
 function setStatus(txt){stEl.textContent=txt}
 function showHint(html){wrapEl.innerHTML='<div class="hint">'+html+'</div>'}
@@ -306,6 +325,7 @@ function fetchMoney(codes,cb){
 var applySeq=0;
 function renderRank(isManual){
   if(!state.prev){
+    if(newInfoEl)newInfoEl.textContent='';
     if(isManual){
       showHint('还没有可对比的基准快照。<br>基准只由自动刷新（含页面加载）建立：≤30 分钟内会自动重试，之后手动刷新只更新行情、不会重置基准。');
     }else{
@@ -322,6 +342,14 @@ function renderRank(isManual){
     showHint('上一份快照中没有可对比的股票（截面代码不重叠或全部缺数据），等下一轮快照。');
     return;
   }
+  if(!isManual){
+    var topCodes=sortBy(state.allRows,'d5',-1).slice(0,30).map(function(x){return x.code});
+    var prevRun=loadLastRun(),ns={};
+    if(prevRun)topCodes.forEach(function(c){if(!prevRun.set[c])ns[c]=1});
+    state.newSet=ns;state.runMeta=prevRun?{ts:prevRun.ts}:null;
+    saveLastRun(topCodes);
+    renderNewInfo();
+  }
   wrapEl.innerHTML='<div class="tblwrap"><table><thead><tr>'
     +'<th class="l">#</th><th class="l">股票</th>'
     +'<th class="s" data-key="chg">今日涨幅</th>'
@@ -337,6 +365,15 @@ function renderRank(isManual){
     +'</tr></thead><tbody id="tb"></tbody></table></div>';
   state.shown=sortBy(state.allRows,'d5',-1).slice(0,30); // 资金排序的底池=ΔRPS5 前30
   applySort();
+}
+function renderNewInfo(){
+  if(!newInfoEl)return;
+  if(!state.newSet){newInfoEl.textContent='';return}
+  if(!state.runMeta){newInfoEl.textContent='新进标记：首次运行，暂无上次运行对比';return}
+  var d=new Date(state.runMeta.ts);
+  var same=d.toDateString()===new Date().toDateString();
+  newInfoEl.textContent='新进榜 '+Object.keys(state.newSet).length+' 只（对比 '
+    +(same?'':(pad2(d.getMonth()+1)+'-'+pad2(d.getDate())+' '))+hm(state.runMeta.ts)+' 的运行）';
 }
 function applySort(){
   if(!state.allRows)return;
@@ -360,10 +397,12 @@ function paintTable(rows){
   var tb=document.getElementById('tb');
   if(!tb)return;
   var map=state.money,fd=null,h='';
+  var showNew=!!state.newSet&&(isShownKey(state.sortKey)||(state.sortKey==='d5'&&state.sortDir===-1));
   rows.forEach(function(item,i){
     var code=item.code,nm=state.names[code],m=map&&map[code];
     if(m&&m.f124)fd=m.f124;
     var up=item.d[0]>0;
+    var isNew=showNew&&state.newSet[code]===1;
     function dcell(v){return '<td style="color:'+colorOf(v)+'"><b>'+(v>=0?'+':'')+v.toFixed(1)+'</b></td>'}
     var px='',c3=null;
     if(m){
@@ -372,9 +411,9 @@ function paintTable(rows){
     }
     var a1=m?fmtAmt(m.f62):null,p1=m?fmtPct(m.f184):null;
     var a5=m?fmtAmt(m.f164):null,a10=m?fmtAmt(m.f174):null;
-    h+='<tr class="'+(up?'up':'')+'">'
+    h+='<tr class="'+(up?'up':'')+(isNew?' isnew':'')+'">'
       +'<td class="l rk">'+(i+1)+'</td>'
-      +'<td class="l nm"><b>'+esc(nm?nm.n:code)+'</b>'
+      +'<td class="l nm">'+(isNew?'<span class="newb">新</span>':'')+'<b>'+esc(nm?nm.n:code)+'</b>'
       +'<div class="sub">'+esc(code)+(px?('　'+px):'')+'</div></td>'
       +'<td style="color:'+colorOf(c3)+'"><b>'+(c3==null?'—':(c3>=0?'+':'')+c3.toFixed(2)+'%')+'</b></td>'
       +'<td>'+item.now[0].toFixed(1)+'</td>'
