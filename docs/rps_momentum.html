@@ -549,6 +549,7 @@ function renderRank(isManual){
   wrapEl.innerHTML='<div class="tblwrap"><table><thead><tr>'
     +'<th class="l">#</th><th class="l">股票</th>'
     +'<th class="s" data-key="chg">今日涨幅</th>'
+    +'<th class="l">概念板块</th>'
     +'<th class="s" data-key="r1">今日RPS</th>'
     +'<th class="s" data-key="r5">RPS5</th>'
     +'<th class="s" data-key="r10">RPS10</th>'
@@ -559,7 +560,6 @@ function renderRank(isManual){
     +'<th class="s" data-key="mf0">今日主力净额</th>'
     +'<th class="s" data-key="mf5">5日净额</th>'
     +'<th class="s" data-key="mf10">10日净额</th>'
-    +'<th class="l">概念板块</th>'
     +'</tr></thead><tbody id="tb"></tbody></table></div>';
   state.shown=sortBy(state.allRows,'d5',-1).slice(0,30); // 资金排序的底池=ΔRPS5 前30
   applySort();
@@ -642,6 +642,7 @@ function paintTable(rows){
       +'<td class="l nm">'+(isNew?'<span class="newb">新</span>':'')+(accel?'<span class="accb">加速</span>':'')+'<b>'+esc(nm?nm.n:code)+'</b>'
       +'<div class="sub">'+esc(code)+(px?('　'+px):'')+'</div></td>'
       +'<td style="color:'+colorOf(c3)+'"><b>'+(c3==null?'—':(c3>=0?'+':'')+c3.toFixed(2)+'%')+'</b></td>'
+      +'<td class="cpt" data-code="'+code+'">…</td>'
       +'<td>'+(item.r1==null?'—':item.r1.toFixed(1))+'</td>'
       +'<td>'+item.now[0].toFixed(1)+'</td>'
       +'<td>'+item.now[1].toFixed(1)+'</td>'
@@ -651,7 +652,6 @@ function paintTable(rows){
       +(p1?'<div class="sub">'+p1+'</div>':'')+'</td>'
       +'<td style="color:'+colorOf(m?m.f164:null)+'">'+(a5==null?'—':a5)+'</td>'
       +'<td style="color:'+colorOf(m?m.f174:null)+'">'+(a10==null?'—':a10)+'</td>'
-      +'<td class="cpt" data-code="'+code+'">…</td>'
       +'</tr>';
   });
   if(!rows.length)h='<tr><td class="l" colspan="13" style="padding:18px 12px;color:var(--muted)">当前条件下没有股票：ΔRPS5 前 30 榜单池内今日主力净额均 ≤ 0。</td></tr>';
