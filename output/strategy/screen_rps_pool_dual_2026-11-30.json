@@ -1,10 +1,29 @@
 {
   "total_scanned": 598,
   "screen_date": "2026-11-30",
-  "rps_passed": 0,
+  "rps_passed": 1,
   "pool_rule": "最新季报 基金持股/流通股 > 3.0% + 北向席位持股市值 > 3000 万 + 上市满 365 天",
   "strategy": "rps_pool_dual",
   "strategy_name": "RPS池·双策略入选(S1=周线RSI确认 / S2=接近一年新高)",
-  "total_matched": 0,
-  "stocks": []
+  "total_matched": 1,
+  "stocks": [
+    {
+      "ticker": "603129",
+      "name": "春风动力",
+      "date": "2026-11-30",
+      "close": 326.3,
+      "rps_120": 99.1,
+      "rps_250": 94.0,
+      "rps_sum": 193.1,
+      "newhigh_pct": 0.99,
+      "wk_rsi1": 64.2,
+      "wk_rsi2": 62.6,
+      "gold_days": 0,
+      "turnover_pct": 1.67,
+      "fund_pct": 13.86,
+      "north_yi": 26.32,
+      "strat": "S1+S2",
+      "buy_price": 326.3
+    }
+  ]
 }

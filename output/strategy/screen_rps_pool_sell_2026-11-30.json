@@ -1,7 +1,7 @@
 {
   "total_scanned": 598,
   "screen_date": "2026-11-30",
-  "rps_passed": 0,
+  "rps_passed": 1,
   "pool_rule": "最新季报 基金持股/流通股 > 3.0% + 北向席位持股市值 > 3000 万 + 上市满 365 天",
   "strategy": "rps_pool_sell",
   "strategy_name": "RPS池·卖出提示(周线RSI死叉)",
@@ -76,7 +76,7 @@
       "pick_age": 34,
       "wk_rsi1": 44.5,
       "wk_rsi2": 46.1,
-      "rps_sum": 151.0,
+      "rps_sum": 150.8,
       "was": "S1+S2"
     },
     {
@@ -292,7 +292,7 @@
       "pick_age": 96,
       "wk_rsi1": 49.0,
       "wk_rsi2": 41.5,
-      "rps_sum": 124.5,
+      "rps_sum": 122.4,
       "was": "S1+S2"
     },
     {
@@ -328,7 +328,7 @@
       "pick_age": 119,
       "wk_rsi1": 40.0,
       "wk_rsi2": 36.0,
-      "rps_sum": 89.9,
+      "rps_sum": 91.2,
       "was": "S1"
     },
     {
@@ -364,7 +364,7 @@
       "pick_age": 102,
       "wk_rsi1": 38.3,
       "wk_rsi2": 32.2,
-      "rps_sum": 99.2,
+      "rps_sum": 99.5,
       "was": "S1+S2"
     },
     {
@@ -400,7 +400,7 @@
       "pick_age": 41,
       "wk_rsi1": 42.8,
       "wk_rsi2": 37.9,
-      "rps_sum": 126.5,
+      "rps_sum": 124.9,
       "was": "S1"
     },
     {
