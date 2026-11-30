@@ -26,18 +26,22 @@ h1{font-size:1.4rem}
 #btn-mfpos.on{background:rgba(210,153,34,.15);border-color:rgba(210,153,34,.65);color:var(--orange)}
 #mfcount{color:var(--orange);font-size:.76rem}
 .toggle .kbd{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:1px 7px;font-size:.75rem;color:var(--lime)}
-.tblwrap{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:auto}
+.tblwrap{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:auto;max-height:74vh}
 table{width:100%;border-collapse:collapse;font-size:.84rem;white-space:nowrap}
-thead th{position:sticky;top:0;background:var(--card);color:var(--muted);font-weight:500;text-align:right;padding:11px 10px;border-bottom:1px solid var(--border);font-size:.78rem}
+thead th{position:sticky;top:0;z-index:3;background:var(--card);color:var(--muted);font-weight:500;text-align:right;padding:11px 10px;border-bottom:1px solid var(--border);font-size:.78rem}
 thead th.l{text-align:left}
 thead th.s{text-align:right;cursor:pointer;user-select:none}
 thead th.s:hover{color:var(--text)}
 thead th.act{color:var(--lime)}
-tbody td{padding:9px 10px;text-align:right;border-bottom:1px solid rgba(48,54,61,.5)}
+thead th:first-child{left:0;width:38px;min-width:38px;padding-left:0;padding-right:0;text-align:center;z-index:4}
+thead th:nth-child(2){left:38px;z-index:4;box-shadow:inset -1px 0 0 var(--border)}
+tbody td{padding:9px 10px;text-align:right;border-bottom:1px solid rgba(48,54,61,.5);background:var(--card)}
 tbody td.l{text-align:left}
 tbody tr:last-child td{border-bottom:none}
-tbody tr.up{background:rgba(63,185,80,.08)}
-tbody tr:hover{background:rgba(139,195,74,.06)}
+tbody tr.up td{background:#192826}
+tbody tr:hover td{background:#1d2524}
+tbody td.rk{position:sticky;left:0;z-index:2;width:38px;min-width:38px;padding-left:0;padding-right:0;text-align:center}
+tbody td.nm{position:sticky;left:38px;z-index:2;box-shadow:inset -1px 0 0 var(--border)}
 .rk{color:var(--muted);font-size:.78rem}
 .nm b{font-weight:600}
 .nm .sub{color:var(--muted);font-size:.75rem;margin-top:2px}
@@ -478,7 +482,7 @@ function paintTable(rows){
       +'<td style="color:'+colorOf(m?m.f174:null)+'">'+(a10==null?'—':a10)+'</td>'
       +'</tr>';
   });
-  if(!rows.length)h='<tr><td class="l nm" colspan="12" style="padding:18px 12px;color:var(--muted)">当前条件下没有股票：ΔRPS5 前 30 榜单池内今日主力净额均 ≤ 0。</td></tr>';
+  if(!rows.length)h='<tr><td class="l" colspan="12" style="padding:18px 12px;color:var(--muted)">当前条件下没有股票：ΔRPS5 前 30 榜单池内今日主力净额均 ≤ 0。</td></tr>';
   tb.innerHTML=h;
   Array.prototype.forEach.call(wrapEl.querySelectorAll('thead th[data-key]'),function(th){
     var k=th.dataset.key,act=k===state.sortKey;
