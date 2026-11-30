@@ -52,6 +52,15 @@ h1{font-size:1.4rem}
 .hint{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px;color:var(--muted);font-size:.86rem;line-height:1.8}
 .loading{color:var(--muted);font-size:.9rem;padding:16px 0}
 .foot{font-size:.75rem;color:var(--muted);line-height:1.7;margin-top:18px}
+.hist{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:-8px 0 16px}
+.hist-lab{font-size:.72rem;color:var(--muted);flex-shrink:0}
+.hist-items{display:flex;gap:6px;flex-wrap:wrap}
+.hist-item{background:var(--card);border:1px solid var(--border);border-radius:999px;padding:4px 10px;font-size:.78rem;cursor:pointer;display:inline-flex;gap:6px;align-items:baseline}
+.hist-item:hover{border-color:var(--lime);color:var(--lime)}
+.hist-item .cd{font-size:.68rem;color:var(--muted)}
+.hist-item.b .cd{color:var(--orange)}
+.hist-clear{background:none;border:none;color:var(--muted);font-size:.72rem;cursor:pointer;text-decoration:underline}
+.hist-clear:hover{color:var(--red)}
 </style>
 </head>
 <body>
@@ -65,6 +74,11 @@ h1{font-size:1.4rem}
   <input id="q" autocomplete="off" spellcheck="false"
          placeholder="股票代码 / 名称 / 拼音首字母 / 板块名，如 600519、茅台、gzmt、CPO概念">
   <div id="sug" class="sug"></div>
+</div>
+<div class="hist" id="hist" style="display:none">
+  <span class="hist-lab">最近查询</span>
+  <span class="hist-items" id="hist-items"></span>
+  <button class="hist-clear" id="hist-clear" type="button">清空</button>
 </div>
 <div id="out"><div class="hint">输入代码、名称或拼音首字母后选择结果；也可直接输入 6 位代码或 BK 板块代码回车。<br>
 数据实时取自东财行情接口：<b>盘中为截至此刻的累计值</b>，开盘前或休市日为最近一个交易日的收盘值（以页面「资金日期」为准）。</div></div>
@@ -212,6 +226,7 @@ function render(d,it){
     +(kind==='B'?'　·　板块资金为东财板块口径（成分股合计）':'')
     +'</div></div>';
   setOut(h);
+  pushHist({code:code,name:name,market:it.market,kind:kind});
   fillRps(document.getElementById('rps-chips'),document.getElementById('rps-note'),kind,code,mySeq);
   fillMa(document.getElementById('ma-chips'),document.getElementById('ma-note'),it.market+'.'+code,mySeq);
 }
@@ -351,6 +366,37 @@ function fillMa(el,note,secid,mySeq){
   });
 }
 
+// ── 最近查询（localStorage，点击可直接重查）──
+var HIST_KEY='mql_hist_v1',HIST_MAX=10;
+function loadHist(){
+  try{var a=JSON.parse(localStorage.getItem(HIST_KEY)||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}
+}
+function saveHist(a){try{localStorage.setItem(HIST_KEY,JSON.stringify(a.slice(0,HIST_MAX)))}catch(e){}}
+function pushHist(it){
+  if(!it||!it.code)return;
+  var a=loadHist().filter(function(x){return !(x&&x.code===it.code&&x.kind===it.kind)});
+  a.unshift({code:it.code,name:it.name||'',market:it.market,kind:it.kind||'S'});
+  saveHist(a);renderHist();
+}
+function renderHist(){
+  var box=document.getElementById('hist'),el=document.getElementById('hist-items'),a=loadHist();
+  if(!a.length){box.style.display='none';el.innerHTML='';return}
+  box.style.display='';
+  el.innerHTML=a.map(function(x,i){
+    return '<span class="hist-item '+(x.kind==='B'?'b':'')+'" data-i="'+i+'">'
+      +esc(x.name||x.code)+'<span class="cd">'+esc(x.code)+'</span></span>';
+  }).join('');
+  Array.prototype.forEach.call(el.children,function(node){
+    node.addEventListener('click',function(){
+      var x=a[parseInt(this.dataset.i,10)];if(!x)return;
+      inp.value=(x.name?x.name+' ':'')+x.code;
+      closeSug();
+      lookup({code:x.code,name:x.name||'',market:x.market,kind:x.kind||'S'});
+    });
+  });
+}
+document.getElementById('hist-clear').addEventListener('click',function(){saveHist([]);renderHist()});
+
 // ── 事件 ──
 inp.addEventListener('input',function(){
   var v=this.value.trim();
@@ -383,6 +429,8 @@ inp.addEventListener('keydown',function(e){
 document.addEventListener('click',function(e){
   if(!e.target.closest('.search-wrap'))closeSug();
 });
+
+renderHist();
 
 // ── 深链 ?q=600519 或 #q=600519 ──
 (function(){
