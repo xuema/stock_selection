@@ -552,7 +552,7 @@ function fetchMoney(codes,cb){
 }
 // ── DDX/DDY/DDZ（东财近似：主力净额/流通市值 金额口径，非 Level-2 逐单） ──
 var ddeHist={},ddePend={},ddeFail={},ddeQ=[],ddeActive=0;
-var DDE_MAX=3;
+var DDE_MAX=1; // 串行（回调里加随机间隔），避免东财 push2his 并发触发风控
 function ddeTodayStr(){
   var d=state.curDt?new Date(state.curDt*1000):new Date();
   return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate());
@@ -613,7 +613,7 @@ function pumpDde(){
         if(hit&&!isNaN(hit.yMain)){hit.day=today;ddeHist[code]=hit}
         else ddeFail[code]=today;
         paintDdeCells();
-        pumpDde();
+        setTimeout(pumpDde,jitterMs());
         if(state.sortKey==='ddz'&&!ddeQ.length&&!ddeActive)applySort(); // DDZ 历史到位后按真实值重排
       },12000);
     })(ddeQ.shift());
@@ -622,7 +622,7 @@ function pumpDde(){
 // ── 概念板块：东财概念板清单（白名单）+ 个股所属板块（slist） ──
 var cpMap=null,cpLoading=false,cpFail=false,cpWait=[];
 var boardCache={},boardPend={},boardFail={},boardQ=[],boardActive=0;
-var BOARD_MAX=3;
+var BOARD_MAX=1; // 串行（回调里加随机间隔），避免东财 slist 并发触发风控
 function cpCacheGet(){
   try{
     var o=JSON.parse(localStorage.getItem(LS_CPX)||'null');
@@ -740,7 +740,7 @@ function pumpBoards(){
         }
         paintBoardCell(code);
         maybeApplyRes();
-        pumpBoards();
+        setTimeout(pumpBoards,jitterMs());
       },12000);
     })(boardQ.shift());
   }

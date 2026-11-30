@@ -291,7 +291,6 @@ var BOARD_RPS_FIELDS='f12,f14,f3,f127,f109,f160,f110,f24'; // clist 分页（板
 var RPS_PERIODS=[[0,'f3'],[5,'f109'],[10,'f160'],[20,'f110'],[60,'f24']];
 function rpsLabel(n){return n===0?'今日RPS':'RPS'+n}
 var RPS_TTL=60000;
-var MAX_CONC=4; // 板块分页并发（后台标签 setTimeout 会被浏览器钳到1s，不能拿定时器做页间隔）
 var renderSeq=0;
 var UNIV_FILE='rps_universe.json';
 var LS_UNIV='rpsmol.univ'; // 与 RPS 转强监测页共享股票池
@@ -405,7 +404,7 @@ function fetchStockRps(cb){
   });
 }
 
-// 板块截面：clist 分页（约 550 个概念板，6 页、4 并发）
+// 板块截面：clist 分页（约 550 个概念板，6 页，串行 + 随机间隔约 20 秒）
 var boardRpsCache=null;
 function fetchBoardRps(cb){
   if(boardRpsCache&&Date.now()-boardRpsCache.ts<RPS_TTL){cb(boardRpsCache);return}
@@ -416,32 +415,27 @@ function fetchBoardRps(cb){
     var dd=ok&&js&&js.data;
     if(!dd||!dd.diff||!dd.diff.length){cb(null);return}
     var total=dd.total||dd.diff.length,nPages=Math.ceil(total/100);
-    var pages={1:dd.diff},next=2,inflight=0,done=false;
-    function maybeDone(){
+    var pages={1:dd.diff},next=2,done=false;
+    function fin(){
       if(done)return;
-      if(next>nPages&&inflight===0){
-        done=true;
-        var rows=[],miss=0;
-        for(var p=1;p<=nPages;p++){if(pages[p])rows=rows.concat(pages[p]);else miss++}
-        if(miss>2||!rows.length){cb(null);return}
-        var data={ts:Date.now(),rows:rows,miss:miss};
-        boardRpsCache=data;cb(data);
-      }
+      done=true;
+      var rows=[],miss=0;
+      for(var p=1;p<=nPages;p++){if(pages[p])rows=rows.concat(pages[p]);else miss++}
+      if(miss>2||!rows.length){cb(null);return}
+      var data={ts:Date.now(),rows:rows,miss:miss};
+      boardRpsCache=data;cb(data);
     }
-    function launch(){
-      while(!done&&inflight<MAX_CONC&&next<=nPages){
-        (function(pn){
-          inflight++;
-          jsonp(CLIST_URL,params(pn),function(ok2,js2){
-            inflight--;
-            pages[pn]=(ok2&&js2&&js2.data&&js2.data.diff)||null;
-            launch();maybeDone();
-          },15000);
-        })(next++);
-      }
-      maybeDone();
-    }
-    launch();
+    // 分页串行 + 抖动，不做并发突发
+    (function step(){
+      if(done)return;
+      if(next>nPages){fin();return}
+      var pn=next++;
+      jsonp(CLIST_URL,params(pn),function(ok2,js2){
+        if(done)return;
+        pages[pn]=(ok2&&js2&&js2.data&&js2.data.diff)||null;
+        if(next>nPages)fin();else setTimeout(step,jitterMs());
+      },15000);
+    })();
   },15000);
 }
 function calcRps(data,code){
@@ -494,7 +488,7 @@ function fillRps(el,note,kind,code,mySeq){
 function fillBoardRps(el,note,code,mySeq){
   note.setAttribute('data-rps','B');
   el.innerHTML='<span class="sec-note">正在抓取板块实时截面…</span>';
-  note.textContent='分页拉取约 2-4 秒';
+  note.textContent='串行抓取约 20 秒';
   fetchBoardRps(function(data){
     if(mySeq!==renderSeq||!el.isConnected)return;
     if(!data){el.innerHTML='<span class="sec-note">板块截面获取失败，稍后重试</span>';note.textContent='';return}

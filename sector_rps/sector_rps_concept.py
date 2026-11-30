@@ -13,13 +13,12 @@ from pathlib import Path
 import warnings
 import json
 import argparse
-import concurrent.futures
 import os
+import random
 import shutil
 import socket
 import sys
 import time
-import threading
 from datetime import datetime, timedelta, timezone
 
 from board_filter import split_boards
@@ -28,6 +27,11 @@ warnings.filterwarnings("ignore")
 
 # 主口径：保持原 6 周期不变，HTML 面板(sector_rps_template.html)硬编码依赖这些键
 RPS_PERIODS = [5, 10, 20, 30, 60, 120]
+
+# 串行抓取的请求间隔（秒），随机抖动，避免东财 push2 家族风控
+API_GAP_MIN = 2.5
+API_GAP_MAX = 4.1
+
 # 对齐通达信「板块指数RPS」的周期口径，只增列不改主口径
 RPS_PERIODS_TDX = [5, 10, 15, 20, 50]
 ALL_PERIODS = sorted(set(RPS_PERIODS) | set(RPS_PERIODS_TDX))
@@ -199,6 +203,7 @@ def fetch_concept_boards(max_pages=15):
                 all_boards.append({"code": item["f12"], "name": item["f14"]})
         if len(items) < 100:
             break
+        time.sleep(random.uniform(API_GAP_MIN, API_GAP_MAX))
     return all_boards
 
 
@@ -276,6 +281,8 @@ def fetch_fund_flow(max_pages=12, retries=6):
                 pass
         if len(rows) >= (data.get("total") or 0):
             break
+        if page < max_pages:
+            time.sleep(random.uniform(API_GAP_MIN, API_GAP_MAX))
 
     if not rows:
         return None, None
@@ -320,6 +327,7 @@ def fetch_fund_datacenter(retries=4):
         if page >= (res.get("pages") or 1):
             break
         page += 1
+        time.sleep(random.uniform(API_GAP_MIN, API_GAP_MAX))
     if not rows:
         return None, None
     df = pd.DataFrame.from_dict(rows, orient="index").reset_index(names="code")
@@ -526,43 +534,50 @@ def fetch_board_kline(board_code, asof=None, use_cache=True, retries=2):
 def probe_asof_date(boards):
     """确认数据源最新交易日，顺带当连通性预检：3 个板块全取不到就判定本轮不可用。"""
     dates = []
-    for board in boards[:PROBE_BOARDS]:
+    for i, board in enumerate(boards[:PROBE_BOARDS]):
         df = fetch_board_kline(board["code"], asof=None, use_cache=False)
         if df is not None and len(df):
             dates.append(df["date"].iloc[-1])
+        if i < PROBE_BOARDS - 1:
+            time.sleep(random.uniform(API_GAP_MIN, API_GAP_MAX))
     return max(dates) if dates else None
 
 
-# ─── 并发获取所有K线 ───
+# ─── 串行获取所有K线（请求间随机间隔，避免东财 push2his 风控） ───
+def _cache_satisfies(board_code, asof):
+    if asof is None:
+        return False
+    c = _read_kline_cache(board_code)
+    try:
+        return c is not None and len(c) >= 120 and c["date"].iloc[-1] >= asof
+    except Exception:
+        return False
+
+
 def fetch_all_klines(boards, asof=None):
-    print(f"  并发获取 {len(boards)} 个板块K线...")
+    print(f"  串行获取 {len(boards)} 个板块K线（间隔 {API_GAP_MIN}~{API_GAP_MAX}s）...")
     kline_data = {}
-    lock = threading.Lock()
     streak = 0
-    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as executor:
-        future_to_code = {executor.submit(fetch_board_kline, b["code"], asof=asof): b for b in boards}
-        done = 0
-        for future in concurrent.futures.as_completed(future_to_code, timeout=1800):
-            board = future_to_code[future]
-            done += 1
-            if done % 100 == 0:
-                print(f"    进度: {done}/{len(boards)}")
-            try:
-                df = future.result()
-            except Exception:
-                df = None
-            with lock:
-                if df is None:
-                    streak += 1
-                else:
-                    streak = 0
-                    kline_data[board["code"]] = df
-                halted = streak >= MAX_STREAK_FAIL
-            if halted:
-                print(f"    ❌ 连续 {streak} 个板块取不到K线，判定行情源不可用，中断本轮")
-                for fut in future_to_code:
-                    fut.cancel()
-                break
+    n = len(boards)
+    for i, b in enumerate(boards):
+        if streak >= MAX_STREAK_FAIL:
+            print(f"    ❌ 连续 {streak} 个板块取不到K线，判定行情源不可用，中断本轮")
+            break
+        cache_hit = _cache_satisfies(b["code"], asof)
+        try:
+            df = fetch_board_kline(b["code"], asof=asof)
+        except Exception:
+            df = None
+        if df is None:
+            streak += 1
+        else:
+            streak = 0
+            kline_data[b["code"]] = df
+        done = i + 1
+        if done % 100 == 0:
+            print(f"    进度: {done}/{n}")
+        if done < n and not cache_hit:
+            time.sleep(random.uniform(API_GAP_MIN, API_GAP_MAX))
     print(f"  成功: {len(kline_data)}/{len(boards)}")
     return kline_data
 
