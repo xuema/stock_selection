@@ -85,6 +85,9 @@
   .download-link:hover{background:rgba(88,166,255,.25);border-color:var(--accent)}
   .download-link svg{width:16px;height:16px;fill:currentColor}
   .download-row{margin:12px 0 20px}
+  .copy-stocks-btn{background:var(--card);border:1px solid var(--border);color:var(--muted);border-radius:6px;padding:3px 10px;font-size:.78rem;cursor:pointer;margin-left:10px;vertical-align:middle;font-weight:400}
+  .copy-stocks-btn:hover{border-color:rgba(88,166,255,.6);color:var(--accent)}
+  .copy-stocks-btn.ok{border-color:rgba(63,185,80,.6);color:var(--green)}
   .screenshot-wrap{margin:16px 0 20px;text-align:center}
   .screenshot-wrap img{max-width:100%;border-radius:10px;border:1px solid var(--border);cursor:pointer;transition:transform .2s}
   .screenshot-wrap img:hover{transform:scale(1.01)}
@@ -513,11 +516,11 @@
     <label style="margin-left:12px">20日净占比:</label><select id="ignition-mf20-select"><option value="">全部</option><option value="lt0">&lt;0</option><option value="0-5">0~+5%</option><option value="5-10">+5~+10%</option><option value="10-20">+10~+20%</option><option value="ge20">≥+20%</option></select>
     <span style="margin-left:auto"><input class="search-input" id="ignition-search" type="search" placeholder="搜索代码或名称…"></span>
   </div>
-  <h3 style="margin:18px 0 10px;color:var(--red)">🔴 卖出警报（结构信号→次日开盘卖 / 🟠 主力净流出≥10%→仅提示，非机械卖点）</h3>
+  <h3 style="margin:18px 0 10px;color:var(--red)">🔴 卖出警报（结构信号→次日开盘卖 / 🟠 主力净流出≥10%→仅提示，非机械卖点）<button class="copy-stocks-btn" data-area="ignition-sell-area" title="复制当前表格全部股票（代码+名称，每行一只，遵循当前筛选/排序）；按住 Shift 点击只复制代码">📋 复制股票</button></h3>
   <div id="ignition-sell-area"><div class="loading">加载中</div></div>
-  <h3 style="margin:18px 0 10px;color:var(--green)">📦 持仓跟踪（按模型口径记录，非实盘账本）</h3>
+  <h3 style="margin:18px 0 10px;color:var(--green)">📦 持仓跟踪（按模型口径记录，非实盘账本）<button class="copy-stocks-btn" data-area="ignition-pos-area" title="复制当前表格全部股票（代码+名称，每行一只，遵循当前筛选/排序）；按住 Shift 点击只复制代码">📋 复制股票</button></h3>
   <div id="ignition-pos-area"><div class="loading">加载中</div></div>
-  <h3 style="margin:18px 0 10px;color:var(--accent)">🟢 今日点火买入候选（信号次日开盘买，一字顺延）</h3>
+  <h3 style="margin:18px 0 10px;color:var(--accent)">🟢 今日点火买入候选（信号次日开盘买，一字顺延）<button class="copy-stocks-btn" data-area="ignition-buy-area" title="复制当前表格全部股票（代码+名称，每行一只，遵循当前筛选/排序）；按住 Shift 点击只复制代码">📋 复制股票</button></h3>
   <div id="ignition-buy-area"><div class="loading">加载中</div></div>
 </div>
 
@@ -693,6 +696,41 @@ function renderTable(cid,data,fields,q){
     };
   });
 }
+
+// ── 复制表格股票（代码+名称每行一只，遵循当前筛选/排序；Shift 点击只复制代码） ──
+function copyStocksFrom(areaId,codesOnly){
+  const area=document.getElementById(areaId);
+  const trs=area?Array.from(area.querySelectorAll('tbody tr')):[];
+  const lines=trs.map(tr=>{
+    let t=((tr.querySelector('td.ticker')||{}).textContent||'').trim();
+    const n=((tr.querySelector('td.name')||{}).textContent||'').trim();
+    return t?(codesOnly?t:t+'\t'+n):'';
+  }).filter(Boolean);
+  if(!lines.length)return Promise.resolve(0);
+  const txt=lines.join('\n');
+  const fallback=()=>new Promise(res=>{
+    const ta=document.createElement('textarea');
+    ta.value=txt;ta.style.position='fixed';ta.style.top='-1000px';
+    document.body.appendChild(ta);ta.select();
+    let ok=false;try{ok=document.execCommand('copy')}catch(e){}
+    document.body.removeChild(ta);
+    res(ok?lines.length:0);
+  });
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    return navigator.clipboard.writeText(txt).then(()=>lines.length,fallback);
+  }
+  return fallback();
+}
+document.querySelectorAll('.copy-stocks-btn[data-area]').forEach(btn=>{
+  const label=btn.textContent;
+  btn.addEventListener('click',e=>{
+    copyStocksFrom(btn.dataset.area,e.shiftKey).then(n=>{
+      btn.textContent=n?('✅ 已复制 '+n+' 只'):'⚠️ 没有可复制的股票';
+      btn.classList.toggle('ok',!!n);
+      setTimeout(()=>{btn.textContent=label;btn.classList.remove('ok')},1600);
+    });
+  });
+});
 
 // main tabs
 document.querySelectorAll('.tab-btn').forEach(btn=>{
