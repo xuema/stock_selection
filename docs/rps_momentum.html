@@ -781,25 +781,32 @@ function computeBoardSnap(){
 function fetchBoardSnap(){
   if(state.boardSnapLoading)return;
   state.boardSnapLoading=true;
-  var pages={},next=2,nPages=0,done=false;
+  var pages={},next=2,nPages=0,done=false,miss=0;
   function params(pn){return{pn:String(pn),pz:'100',po:'1',np:'1',fltt:'2',invt:'2',fid:'f3',fs:BOARD_FS,fields:BOARD_FIELDS}}
   function fin(ok){
     if(done)return;done=true;state.boardSnapLoading=false;
-    if(!ok){state.boardSnapFail=true;refreshBoardCells();maybeApplyRes();return}
     var rows=[];
-    for(var p=1;p<=nPages;p++){if(pages[p])rows=rows.concat(pages[p])}
-    if(rows.length<200){state.boardSnapFail=true;refreshBoardCells();maybeApplyRes();return}
+    if(ok)for(var p=1;p<=nPages;p++){if(pages[p])rows=rows.concat(pages[p])}
+    if(!ok||rows.length<200){
+      state.boardSnapFail=true;
+      state.boardSnapAt=Date.now(); // 失败也进入 10 分钟冷却，避免点排序/刷新时反复重抓 6 页
+      refreshBoardCells();
+      applySort(); // 必须重渲染：否则空表占位「正在抓取板块实时数据…」会一直留着
+      return;
+    }
     state.boardRows=rows;state.boardSnapAt=Date.now();
     computeBoardSnap();
   }
-  // 概念板分页同样串行 + 抖动（约 6 页），不做并发突发
+  // 概念板分页同样串行 + 抖动（约 6 页），不做并发突发；失败 2 页直接放弃，不等超时跑完
   function step(){
     if(done)return;
     if(next>nPages){fin(true);return}
     var pn=next++;
     jsonp(CLIST_URL,params(pn),function(ok,js){
+      if(done)return;
       var dd=ok&&js&&js.data&&js.data.diff;
-      if(dd)pages[pn]=dd;
+      if(dd)pages[pn]=dd;else miss++;
+      if(miss>=2){fin(false);return}
       if(next>nPages)fin(true);
       else setTimeout(step,jitterMs());
     },15000);
