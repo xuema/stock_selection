@@ -40,6 +40,8 @@ tbody td.l{text-align:left}
 tbody tr:last-child td{border-bottom:none}
 tbody tr.up td{background:#192826}
 tbody tr:hover td{background:#1d2524}
+tbody tr.accel td{background:#241d33}
+tbody tr.accel:hover td{background:#2a2240}
 tbody td.rk{position:sticky;left:0;z-index:2;width:38px;min-width:38px;padding-left:0;padding-right:0;text-align:center}
 tbody td.nm{position:sticky;left:38px;z-index:2;box-shadow:inset -1px 0 0 var(--border)}
 .rk{color:var(--muted);font-size:.78rem}
@@ -47,6 +49,9 @@ tbody td.nm{position:sticky;left:38px;z-index:2;box-shadow:inset -1px 0 0 var(--
 .nm .sub{color:var(--muted);font-size:.75rem;margin-top:2px}
 .newb{font-size:.66rem;padding:0 5px;border-radius:8px;background:rgba(210,153,34,.16);color:var(--orange);border:1px solid rgba(210,153,34,.45);margin-right:5px}
 tbody tr.isnew td:first-child{box-shadow:inset 2px 0 0 var(--orange)}
+tbody tr.accel td:first-child{box-shadow:inset 2px 0 0 #bc8cff}
+.accb{font-size:.66rem;padding:0 5px;border-radius:8px;background:rgba(188,140,255,.16);color:#bc8cff;border:1px solid rgba(188,140,255,.45);margin-right:5px}
+.acc-tip{color:#bc8cff;font-size:.76rem}
 .hint{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px;color:var(--muted);font-size:.86rem;line-height:1.8}
 .err{background:rgba(248,81,73,.08);border:1px solid rgba(248,81,73,.4);border-radius:10px;padding:14px;color:var(--red);font-size:.88rem}
 .foot{font-size:.75rem;color:var(--muted);line-height:1.8;margin-top:16px}
@@ -74,6 +79,7 @@ tbody tr.isnew td:first-child{box-shadow:inset 2px 0 0 var(--orange)}
   <span class="kbd">表头可点击排序</span>
   <button id="btn-mfpos" type="button" title="在 ΔRPS5 前 30 的榜单池里，只保留今日主力净额为正的股票，默认按今日主力净额降序">仅今日主力净流入&gt;0</button>
   <span id="mfcount"></span>
+  <span class="acc-tip" title="紫色行+「加速」徽标：RPS5&gt;90 且 今日RPS&gt;RPS5，即今日强度高于5日强度">紫色行 = 加速：RPS5&gt;90 且 今日RPS&gt;RPS5</span>
   <span>RPS（含今日）/ ΔRPS 列在全市场内排（取前 30）；涨幅与资金列在当前榜单 30 只内排</span>
   <span id="newinfo"></span>
   <span id="money-asof"></span>
@@ -88,6 +94,7 @@ tbody tr.isnew td:first-child{box-shadow:inset 2px 0 0 var(--orange)}
 今日RPS（RPS1）= 今日涨跌幅的全市场排名百分位（100=今日最强），随行情实时截面更新、只反映当日、不参与 ΔRPS 快照对比。<br>
 默认转强榜 = ΔRPS5 降序前 30；表头点击排序（再点切换升/降序），RPS 与 ΔRPS 列对全市场排序取前 30，涨幅与资金列仅对当前 30 只排序。行高亮 = ΔRPS5 为正（当日短线转强）。<br>
 「仅今日主力净流入&gt;0」= 在上述 ΔRPS5 前 30 的榜单池内再筛今日主力净额（f62）为正的股票，默认按今日主力净额降序，可再点表头改排序；筛选范围为前 30 榜单池（非全市场），资金仅覆盖榜单内的 30 只。<br>
+「加速」高亮（紫色行 + 紫标 + 左侧紫条）= RPS5&gt;90 且 今日RPS&gt;RPS5，即 5 日处于极强区且当日强度还高于 5 日整体强度；标记跟随股票，与筛选/排序无关。<br>
 ΔRPS 基准 = 上一个「行情时刻」的全市场截面（行情时间取东财 f124）：自动刷新只在行情真正前进时轮换基准；行情不变（收盘/休市/同一时刻）时反复刷新（含手动）看到的 Δ 完全一致，不会塌成 0。基准的行情时间显示在顶部。<br>
 「新」标记 = 相对上一次自动运行（每 30 分钟）新进入 ΔRPS5 前 30 的股票（橙标+左侧竖线）；只在默认 ΔRPS5 降序、以及涨幅/资金排序（底池同为该前 30）时显示。<br>
 资金口径：净额=主力（超大单+大单）净流入，亿元；5日/10日窗口为东财官方口径（含当日实时值）。收盘后行情截面不变，此时手动刷新前后 Δ 完全一致。</p>
@@ -458,6 +465,7 @@ function paintTable(rows){
     if(m&&m.f124)fd=m.f124;
     var up=item.d[0]>0;
     var isNew=showNew&&state.newSet[code]===1;
+    var accel=typeof item.r1==='number'&&item.now[0]>90&&item.r1>item.now[0];
     function dcell(v){return '<td style="color:'+colorOf(v)+'"><b>'+(v>=0?'+':'')+v.toFixed(1)+'</b></td>'}
     var px='',c3=null;
     if(m){
@@ -466,9 +474,9 @@ function paintTable(rows){
     }
     var a1=m?fmtAmt(m.f62):null,p1=m?fmtPct(m.f184):null;
     var a5=m?fmtAmt(m.f164):null,a10=m?fmtAmt(m.f174):null;
-    h+='<tr class="'+(up?'up':'')+(isNew?' isnew':'')+'">'
+    h+='<tr class="'+(up?'up':'')+(isNew?' isnew':'')+(accel?' accel':'')+'">'
       +'<td class="l rk">'+(i+1)+'</td>'
-      +'<td class="l nm">'+(isNew?'<span class="newb">新</span>':'')+'<b>'+esc(nm?nm.n:code)+'</b>'
+      +'<td class="l nm">'+(isNew?'<span class="newb">新</span>':'')+(accel?'<span class="accb">加速</span>':'')+'<b>'+esc(nm?nm.n:code)+'</b>'
       +'<div class="sub">'+esc(code)+(px?('　'+px):'')+'</div></td>'
       +'<td style="color:'+colorOf(c3)+'"><b>'+(c3==null?'—':(c3>=0?'+':'')+c3.toFixed(2)+'%')+'</b></td>'
       +'<td>'+(item.r1==null?'—':item.r1.toFixed(1))+'</td>'
