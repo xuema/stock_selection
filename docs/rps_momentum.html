@@ -79,7 +79,7 @@ tbody tr.accel td:first-child{box-shadow:inset 2px 0 0 #bc8cff}
   <span class="kbd">表头可点击排序</span>
   <button id="btn-mfpos" class="on" type="button" title="默认开启：在 ΔRPS5 前 30 的榜单池里，只保留今日主力净额为正的股票，按今日主力净额降序；再点一次可关闭查看完整 ΔRPS5 前 30">仅今日主力净流入&gt;0（默认）</button>
   <span id="mfcount"></span>
-  <span class="acc-tip" title="紫色行+「加速」徽标：RPS5&gt;90 且 今日RPS&gt;RPS5，即今日强度高于5日强度">紫色行 = 加速：RPS5&gt;90 且 今日RPS&gt;RPS5</span>
+  <span class="acc-tip" title="紫色行+「加速」徽标：RPS5&gt;90 且 今日RPS&gt;RPS5，即今日强度高于5日强度">紫色行 = 加速：RPS5&gt;90 且 今日RPS&gt;RPS5<span id="acccount"></span></span>
   <span>RPS（含今日）/ ΔRPS 列在全市场内排（取前 30）；涨幅与资金列在当前榜单 30 只内排</span>
   <span id="newinfo"></span>
   <span id="money-asof"></span>
@@ -280,6 +280,7 @@ var cdEl=document.getElementById('countdown');
 var btnEl=document.getElementById('btn-refresh');
 var mfBtn=document.getElementById('btn-mfpos');
 var mfcEl=document.getElementById('mfcount');
+var accCntEl=document.getElementById('acccount');
 var maEl=document.getElementById('money-asof');
 var newInfoEl=document.getElementById('newinfo');
 
@@ -465,7 +466,7 @@ function applySort(){
 function paintTable(rows){
   var tb=document.getElementById('tb');
   if(!tb)return;
-  var map=state.money,fd=null,h='';
+  var map=state.money,fd=null,h='',accN=0;
   var showNew=!!state.newSet&&(isShownKey(state.sortKey)||(state.sortKey==='d5'&&state.sortDir===-1));
   rows.forEach(function(item,i){
     var code=item.code,nm=state.names[code],m=map&&map[code];
@@ -473,6 +474,7 @@ function paintTable(rows){
     var up=item.d[0]>0;
     var isNew=showNew&&state.newSet[code]===1;
     var accel=typeof item.r1==='number'&&item.now[0]>90&&item.r1>item.now[0];
+    if(accel)accN++;
     function dcell(v){return '<td style="color:'+colorOf(v)+'"><b>'+(v>=0?'+':'')+v.toFixed(1)+'</b></td>'}
     var px='',c3=null;
     if(m){
@@ -499,6 +501,7 @@ function paintTable(rows){
   });
   if(!rows.length)h='<tr><td class="l" colspan="12" style="padding:18px 12px;color:var(--muted)">当前条件下没有股票：ΔRPS5 前 30 榜单池内今日主力净额均 ≤ 0。</td></tr>';
   tb.innerHTML=h;
+  if(accCntEl)accCntEl.textContent=' · 当前 '+accN+' 只';
   Array.prototype.forEach.call(wrapEl.querySelectorAll('thead th[data-key]'),function(th){
     var k=th.dataset.key,act=k===state.sortKey;
     th.textContent=SORT_LABELS[k]+(act?(state.sortDir===-1?' ▼':' ▲'):'');
