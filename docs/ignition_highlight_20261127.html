@@ -26,7 +26,9 @@ h3{font-size:14px;margin:0 0 8px}
 #q{background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:6px 10px;min-width:160px;outline:none}
 .tblwrap{overflow:auto;max-height:74vh;border:1px solid var(--border);border-radius:10px;background:var(--card)}
 table{border-collapse:separate;border-spacing:0;width:100%;font-size:12.5px;white-space:nowrap}
-th{position:sticky;top:0;z-index:3;background:#182033;color:var(--dim);font-weight:600;padding:8px 8px;text-align:right;border-bottom:1px solid var(--border);cursor:pointer;user-select:none}
+th{background:#182033;color:var(--dim);font-weight:600;padding:8px 8px;text-align:right;border-bottom:1px solid var(--border);cursor:pointer;user-select:none}
+thead tr.grp th{position:sticky;top:0;z-index:7;height:26px;padding:0 8px;font-size:10.5px;letter-spacing:.14em;text-align:center;font-weight:600;border-bottom:none;cursor:default;white-space:nowrap}
+thead tr.cols th{position:sticky;top:26px;z-index:5}
 th:nth-child(-n+4){text-align:left}
 td{padding:7px 8px;text-align:right;border-bottom:1px solid rgba(31,41,55,.6)}
 td:nth-child(-n+4){text-align:left}
@@ -36,11 +38,24 @@ tr.t-A td{background:rgba(96,165,250,.09)}
 tr.t-B td{background:rgba(148,163,184,.05)}
 tr.t-W td{background:rgba(239,68,68,.10)}
 tr.t-X td{background:rgba(107,114,128,.16);color:#6b7280;text-decoration:line-through}
-th.stick,td.stick{position:sticky;left:0;z-index:4;background:inherit}
-td.stick{background:var(--card);z-index:2;box-shadow:inset -1px 0 0 var(--border)}
-tr.t-S td.stick{background:#1d1a10}tr.t-A td.stick{background:#111a2b}
+td.stick{position:sticky;left:0;z-index:2;background:var(--card);box-shadow:inset -1px 0 0 var(--border)}
+tr.t-S td.stick{background:#1d1a10}tr.t-A td.stick{background:#111a2b}tr.t-B td.stick{background:#141922}
 tr.t-W td.stick{background:#1e1114}tr.t-X td.stick{background:#15181f}
-th.stick{z-index:6;background:#182033}
+th.stick{position:sticky;left:0;z-index:6;background:#182033}
+.g-id{background:#1b2130;color:#8d9aac}
+.g-flow{background:#2a2110;color:#fbbf24}
+.g-mom{background:#2a1416;color:#f87171}
+.g-vol{background:#0e2426;color:#22d3ee}
+.g-rps{background:#171a33;color:#a5b4fc}
+.g-oth{background:#1b1d24;color:#8792a3}
+thead tr.grp th + th{border-left:2px solid var(--bg)}
+th[data-k="p1"],th[data-k="d1"],th[data-k="p5"],th[data-k="d5"],th[data-k="p10"],th[data-k="d10"],th[data-k="p20"],th[data-k="d20"]{background:#211a0f}
+th[data-k="r5"],th[data-k="r10"],th[data-k="r20"],th[data-k="r60"]{background:#201114}
+th[data-k="vr"],th[data-k="t60"]{background:#0d1c1f}
+th[data-k="R60"],th[data-k="R120"]{background:#14162a}
+th[data-k="mc"],th[data-k="close"]{background:#171920}
+thead tr.cols th:nth-child(5),thead tr.cols th:nth-child(13),thead tr.cols th:nth-child(17),thead tr.cols th:nth-child(19),thead tr.cols th:nth-child(21){border-left:1px solid #334155}
+tbody td:nth-child(5),tbody td:nth-child(13),tbody td:nth-child(17),tbody td:nth-child(19),tbody td:nth-child(21){border-left:1px solid rgba(51,65,85,.55)}
 .b{display:inline-block;border-radius:6px;padding:1px 7px;margin:1px 3px 1px 0;font-size:11px;border:1px solid}
 .b.gold{color:#facc15;border-color:rgba(250,204,21,.5);background:rgba(250,204,21,.1)}
 .b.cyan{color:#22d3ee;border-color:rgba(34,211,238,.5);background:rgba(34,211,238,.1)}
@@ -85,8 +100,17 @@ th.stick{z-index:6;background:#182033}
 </div>
 
 <div class="tblwrap"><table id="tb">
-<thead><tr>
-<th>#</th><th>代码</th><th>名称</th><th>徽标</th>
+<thead>
+<tr class="grp">
+  <th colspan="4" class="g-id">身份</th>
+  <th colspan="8" class="g-flow">主力资金</th>
+  <th colspan="4" class="g-mom">动量 · N日涨幅</th>
+  <th colspan="2" class="g-vol">量能</th>
+  <th colspan="2" class="g-rps">RPS</th>
+  <th colspan="2" class="g-oth">其他</th>
+</tr>
+<tr class="cols">
+<th>#</th><th>代码</th><th class="stick">名称</th><th>徽标</th>
 <th data-k="p1">今r%</th><th data-k="d1">今日净额亿</th>
 <th data-k="p5">5日r%</th><th data-k="d5">5日净额亿</th>
 <th data-k="p10">10日r%</th><th data-k="d10">10日净额亿</th>
@@ -153,7 +177,7 @@ function render(){
   let arr=DATA.filter(x=>(tier==='all'||x.tier===tier)&&(!q||x.t.includes(q)||x.n.includes(q)));
   if(sortK) arr=[...arr].sort((a,b)=>(a[sortK]-b[sortK])*sortDir);
   tb.innerHTML=arr.map((x,i)=>`<tr class="t-${x.tier}">
-    <td>${i+1}</td><td>${x.t}</td><td>${x.n}</td>
+    <td>${i+1}</td><td>${x.t}</td><td class="stick">${x.n}</td>
     <td>${x.badges.map(b=>`<span class="b ${b.k}">${b.l}</span>`).join('')||'<span class="dim">—</span>'}</td>
     <td>${fmt(x.p1,1,'%')}</td><td>${fmt(x.d1,2)}</td>
     <td>${fmt(x.p5,1,'%')}</td><td>${fmt(x.d5,2)}</td>
