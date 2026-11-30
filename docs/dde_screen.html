@@ -82,7 +82,7 @@ tbody td.nm{position:sticky;left:38px;z-index:2;box-shadow:inset -1px 0 0 var(--
 </div>
 <div class="funnel" id="funnel">正在抓取全市场行情…</div>
 <div id="wrap"><div class="hint">正在准备股票池并逐批抓取行情（约 13 批，批间隔 3 秒左右，首屏约 40 秒）…<br>
-口径：DDX = 今日主力净额 ÷ 流通市值 × 100；DDY = (今日主力净额 − 小单净额) ÷ 流通市值 × 100；DDZ = DDX − 上一交易日 DDX（东财金额口径近似，与通达信 DDE 数值不同）。已涨停股票按涨停价精确剔除。</div></div>
+口径：DDX = 今日主力净额 ÷ 流通市值 × 100；DDY = (今日主力净额 − 小单净额) ÷ 流通市值 × 100；DDZ = DDX − 上一交易日 DDX（东财金额口径近似，与通达信 DDE 数值不同）；今日净占比 = 主力净额 ÷ 当日成交额（东财 f184，与行情同批返回，不增加请求）。已涨停股票按涨停价精确剔除。</div></div>
 <p class="foot">数据源：东方财富 ulist 批量行情（每批 ≤300 只，串行、批间 2.5~4.1s 随机间隔，全市场约 13 批/轮）+ push2his fflow（逐股上一交易日主力净额，仅对通过 DDX/DDY 的候选拉取，同样串行；当日缓存，隔日不再重复请求）；clist 分页扫描只在点击「重建股票池」时执行（同样串行）。纯前端直连、无后端。<br>
 股票池：首次打开取内置列表或本地缓存（约 3800 只，停牌/新上市可能不在内），之后每轮刷新沿用；需要纳入新上市股票时点「重建股票池」（建议收盘后）。股票池已剔除 ST/*ST（名称含 ST）、科创板 688/689、北交所（43/81/83/87/88/92 开头，含 920xxx）。<br>
 涨停剔除：按涨停价判定，主板（60/00 开头）10%、创业板（3 开头）20%，现价 ≥ 涨停价即视为已涨停（新股无涨跌幅限制的也按此近似处理）。<br>
@@ -94,7 +94,7 @@ var CLIST_URL='https://push2.eastmoney.com/api/qt/clist/get';
 var ULIST_URL='https://push2.eastmoney.com/api/qt/ulist.np/get';
 var FFLOW_URL='https://push2his.eastmoney.com/api/qt/stock/fflow/daykline/get';
 var STOCK_FS='m:0+t:6,m:0+t:80,m:1+t:2,m:1+t:23,m:0+t:81+s:2048';
-var FIELDS='f12,f13,f14,f2,f3,f18,f21,f62,f84,f164,f174,f124';
+var FIELDS='f12,f13,f14,f2,f3,f18,f21,f62,f84,f184,f164,f174,f124';
 var MAX_CONC=1;    // clist 分页并发（仅重建股票池时用，串行）
 var UNIV_CONC=1;   // ulist 批量并发（串行，避免触发 push2 风控）
 var BATCH=300;     // ulist 每批股票数（实测 600 可、800 断连，取 300 留余量）
@@ -310,6 +310,7 @@ function ddzOf(row){
 var SORTS={
   chg:{get:function(x){return x.chg}},
   mf0:{get:function(x){return x.mf0}},
+  mf0pct:{get:function(x){return x.mf0pct}},
   mf5:{get:function(x){return x.mf5}},
   mf10:{get:function(x){return x.mf10}},
   ddx:{get:function(x){return x.ddx}},
@@ -317,7 +318,7 @@ var SORTS={
   ddz:{get:function(x){return ddzOf(x)}},
   cap:{get:function(x){return x.cap}}
 };
-var SORT_LABELS={chg:'今日涨幅',mf0:'今日主力净额',mf5:'5日净额',mf10:'10日净额',ddx:'DDX',ddy:'DDY',ddz:'DDZ',cap:'流通市值'};
+var SORT_LABELS={chg:'今日涨幅',mf0:'今日主力净额',mf0pct:'今日净占比',mf5:'5日净额',mf10:'10日净额',ddx:'DDX',ddy:'DDY',ddz:'DDZ',cap:'流通市值'};
 function sortBy(rows,key,dir){
   var get=SORTS[key].get;
   return rows.slice().sort(function(a,b){
@@ -449,7 +450,7 @@ function onQuotes(rawRows,reqN,t0){
     var row={
       code:code,name:r.f14||code,m:(r.f13==null?(code.charAt(0)==='6'?1:0):r.f13),
       price:r.f2,prev:r.f18,chg:(typeof r.f3==='number'?r.f3:null),
-      cap:r.f21,mf0:r.f62,mf5:(typeof r.f164==='number'?r.f164:null),mf10:(typeof r.f174==='number'?r.f174:null),
+      cap:r.f21,mf0:r.f62,mf0pct:(typeof r.f184==='number'?r.f184:null),mf5:(typeof r.f164==='number'?r.f164:null),mf10:(typeof r.f174==='number'?r.f174:null),
       ddx:r.f62/r.f21*100,ddy:(r.f62-r.f84)/r.f21*100,lim:limitUp(r)
     };
     list.push(row);byCode[code]=row;
@@ -501,6 +502,7 @@ function renderShell(){
   wrapEl.innerHTML='<div class="tblwrap"><table><thead><tr>'
     +'<th class="l">#</th><th class="l">股票</th>'
     +'<th class="s" data-key="mf0">今日主力净额</th>'
+    +'<th class="s" data-key="mf0pct" title="东财口径：主力净额÷当日成交额">今日净占比</th>'
     +'<th class="s" data-key="mf5">5日净额</th>'
     +'<th class="s" data-key="mf10">10日净额</th>'
     +'<th class="s" data-key="chg">今日涨幅</th>'
@@ -525,6 +527,7 @@ function rowHtml(x,d,i){
     +'<td class="rk">'+(i+1)+'</td>'
     +'<td class="nm"><b>'+esc(x.name)+'</b><div class="sub">'+esc(x.code)+'　'+Number(x.price).toFixed(2)+'</div></td>'
     +'<td style="color:'+colorOf(x.mf0)+'"><b>'+fmtAmt(x.mf0)+'</b></td>'
+    +'<td style="color:'+colorOf(x.mf0pct)+'"><b>'+(x.mf0pct==null?'—':fmt2(x.mf0pct)+'%')+'</b></td>'
     +'<td style="color:'+colorOf(x.mf5)+'">'+fmtAmt(x.mf5)+'</td>'
     +'<td style="color:'+colorOf(x.mf10)+'">'+fmtAmt(x.mf10)+'</td>'
     +'<td style="color:'+colorOf(x.chg)+'"><b>'+(x.chg==null?'—':fmt2(x.chg)+'%')+'</b></td>'
@@ -539,7 +542,7 @@ function scheduleLast(fl,survivors,pendN){
   if(!survivors.length||survivors.length>300||pendN>0)return;
   state.lf=htmlToText(fl);
   state.lr=sortBy(survivors,state.sortKey,state.sortDir).map(function(x){
-    return {code:x.code,name:x.name,price:x.price,mf0:x.mf0,mf5:x.mf5,mf10:x.mf10,chg:x.chg,ddx:x.ddx,ddy:x.ddy,cap:x.cap,d:ddzOf(x)};
+    return {code:x.code,name:x.name,price:x.price,mf0:x.mf0,mf0pct:x.mf0pct,mf5:x.mf5,mf10:x.mf10,chg:x.chg,ddx:x.ddx,ddy:x.ddy,cap:x.cap,d:ddzOf(x)};
   });
   if(lastTimer)return;
   lastTimer=setTimeout(writeLast,1500);
@@ -585,9 +588,9 @@ function apply(){
   if(!tb)return;
   var h='';
   if(blocked){
-    h='<tr><td class="l" colspan="10" style="padding:18px 12px;color:var(--muted)">通过 DDX/DDY 且未涨停的候选有 '+c.length+' 只，超过 '+HIST_CAP+' 只上限，未逐股拉取昨日资金，无法按 DDZ 筛选。请收紧 DDX 或 DDY 阈值。</td></tr>';
+    h='<tr><td class="l" colspan="11" style="padding:18px 12px;color:var(--muted)">通过 DDX/DDY 且未涨停的候选有 '+c.length+' 只，超过 '+HIST_CAP+' 只上限，未逐股拉取昨日资金，无法按 DDZ 筛选。请收紧 DDX 或 DDY 阈值。</td></tr>';
   }else if(c.length&&survivors.length===0&&pendN>0){
-    h='<tr><td class="l" colspan="10" style="padding:18px 12px;color:var(--muted)">正在拉取 '+c.length+' 只候选的昨日主力资金并计算 DDZ…</td></tr>';
+    h='<tr><td class="l" colspan="11" style="padding:18px 12px;color:var(--muted)">正在拉取 '+c.length+' 只候选的昨日主力资金并计算 DDZ…</td></tr>';
   }else if(survivors.length){
     var top=sortBy(survivors,state.sortKey,state.sortDir);
     top.forEach(function(x,i){h+=rowHtml(x,ddzOf(x),i)});
@@ -601,7 +604,7 @@ function apply(){
       em='过 DDX/DDY 且未涨停的 '+c.length+' 只中，DDZ 最高 '+(maxD==null?'—':maxD.toFixed(2))+'，未达到 DDZ > '+thrText(T.ddz)+'（可调低门槛或清空 DDZ）';
       if(failN)em+='；另有 '+failN+' 只昨日资金取数失败';
     }
-    h='<tr><td class="l" colspan="10" style="padding:18px 12px;color:var(--muted)">'+esc(em)+'。</td></tr>';
+    h='<tr><td class="l" colspan="11" style="padding:18px 12px;color:var(--muted)">'+esc(em)+'。</td></tr>';
   }
   tb.innerHTML=h;
   syncHead();
