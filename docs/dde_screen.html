@@ -20,6 +20,9 @@ h1{font-size:1.4rem}
 #btn-refresh{background:rgba(139,195,74,.12);border:1px solid rgba(139,195,74,.45);color:var(--lime);border-radius:8px;padding:6px 14px;font-size:.85rem;cursor:pointer}
 #btn-refresh:hover{background:rgba(139,195,74,.2)}
 #btn-refresh:disabled{opacity:.4;cursor:default}
+#btn-univ{background:transparent;border:1px solid var(--border);color:var(--muted);border-radius:8px;padding:5px 12px;font-size:.78rem;cursor:pointer}
+#btn-univ:hover{color:var(--text);border-color:var(--muted)}
+#btn-univ:disabled{opacity:.4;cursor:default}
 .toggle{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:.82rem;color:var(--muted);flex-wrap:wrap}
 .toggle .kbd{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:1px 7px;font-size:.75rem;color:var(--lime)}
 .th{display:inline-flex;align-items:center;gap:5px;color:var(--blue);white-space:nowrap}
@@ -68,6 +71,7 @@ tbody td.nm{position:sticky;left:38px;z-index:2;box-shadow:inset -1px 0 0 var(--
   <span class="sep">·</span>
   <span id="asof">行情 —</span>
   <button id="btn-refresh">立即刷新</button>
+  <button id="btn-univ" title="重新扫描全市场重建股票池（约 60 个分页请求，建议收盘后执行）">重建股票池</button>
   <span id="countdown"></span>
 </div>
 <div class="toggle">
@@ -78,25 +82,31 @@ tbody td.nm{position:sticky;left:38px;z-index:2;box-shadow:inset -1px 0 0 var(--
   <span>留空 = 不限</span>
 </div>
 <div class="funnel" id="funnel">正在抓取全市场行情…</div>
-<div id="wrap"><div class="hint">正在抓取全市场实时行情（约 60 页）…<br>
+<div id="wrap"><div class="hint">正在准备股票池并批量抓取行情（每轮约 10~16 个请求）…<br>
 口径：DDX = 今日主力净额 ÷ 流通市值 × 100；DDY = (今日主力净额 − 小单净额) ÷ 流通市值 × 100；DDZ = DDX − 上一交易日 DDX（东财金额口径近似，与通达信 DDE 数值不同）。已涨停股票按涨停价精确剔除。</div></div>
-<p class="foot">数据源：东方财富 clist（全市场行情+主力/小单净额分页抓取）+ push2his fflow（逐股上一交易日主力净额，仅对通过 DDX/DDY 的候选拉取），纯前端直连、无后端。<br>
-股票池：已剔除 ST/*ST（名称含 ST）、科创板 688/689、北交所（43/81/83/87/88/92 开头，含 920xxx）。<br>
+<p class="foot">数据源：东方财富 ulist 批量行情（每批 ≤300 只，全市场约 15 批/轮）+ push2his fflow（逐股上一交易日主力净额，仅对通过 DDX/DDY 的候选拉取）；clist 分页扫描只在点击「重建股票池」时执行。纯前端直连、无后端。<br>
+股票池：首次打开取内置列表或本地缓存（约 3800 只，停牌/新上市可能不在内），之后每轮自动刷新沿用；需要纳入新上市股票时点「重建股票池」（建议收盘后）。股票池已剔除 ST/*ST（名称含 ST）、科创板 688/689、北交所（43/81/83/87/88/92 开头，含 920xxx）。<br>
 涨停剔除：按涨停价判定，主板（60/00 开头）10%、创业板（3 开头）20%，现价 ≥ 涨停价即视为已涨停（新股无涨跌幅限制的也按此近似处理）。<br>
 DDZ 口径（东财近似）：DDX − 昨日主力净额 ÷ 昨日流通市值 × 100；昨日流通市值 ≈ 今日流通市值 × 昨收 ÷ 现价；昨日数据逐股取东财日线资金（当日缓存，失败显示「—」且不计入 DDZ 筛选）。<br>
-刷新：打开即抓，之后每 30 分钟自动刷新；「立即刷新」随时重抓。阈值改动立即重筛（DDZ 新候选会自动补拉昨日资金）。本页不含板块共振筛选。</p>
+刷新：打开即抓，之后每 30 分钟自动刷新；「立即刷新」随时重抓。失败按 30s→60s→120s→300s 指数退避重试，并显示上次成功结果。东财无公开配额，短时间大量请求会触发 IP 级临时限流（通常 10~60 分钟恢复），本页每轮请求已压到个位数批量、避免高频全量扫描。阈值改动立即重筛（DDZ 新候选会自动补拉昨日资金）。本页不含板块共振筛选。</p>
 <script>
 var UT='b2884a393a59ad64002292a3e90d46a5';
 var CLIST_URL='https://push2.eastmoney.com/api/qt/clist/get';
+var ULIST_URL='https://push2.eastmoney.com/api/qt/ulist.np/get';
 var FFLOW_URL='https://push2his.eastmoney.com/api/qt/stock/fflow/daykline/get';
 var STOCK_FS='m:0+t:6,m:0+t:80,m:1+t:2,m:1+t:23,m:0+t:81+s:2048';
 var FIELDS='f12,f13,f14,f2,f3,f18,f21,f62,f84,f164,f174,f124';
-var MAX_CONC=4;    // 行情分页并发
+var MAX_CONC=4;    // clist 分页并发（仅重建股票池时用）
+var UNIV_CONC=3;   // ulist 批量并发
+var BATCH=300;     // ulist 每批股票数（实测 600 可、800 断连，取 300 留余量）
 var HIST_CONC=3;   // 昨日资金逐股并发
 var HIST_CAP=300;  // 候选超过该数量时不自动拉昨日资金（避免请求过多）
 var REFRESH_MS=30*60*1000;
 var LS_HIST='dde.hist.';
 var LS_THR='dde_screen.thr';
+var LS_UNIV='dde.univ';
+var LS_LAST='dde.last';
+var UNIV_FILE='stock_universe.json';
 var seq=0;
 
 function jsonp(url,params,cb,timeoutMs){
@@ -142,10 +152,10 @@ function limitUp(r){
 
 // ── 状态 ──
 var state={
-  rows:null,rawN:0,curDt:null,byCode:{},
+  rows:null,rawN:0,reqN:0,curDt:null,byCode:{},
   hist:{},histFail:{},pend:{},histDay:null,
   sortKey:'ddz',sortDir:-1,
-  busy:false,nextAt:0
+  busy:false,nextAt:0,retryN:0,univN:0,univSrc:''
 };
 var wrapEl=document.getElementById('wrap');
 var stEl=document.getElementById('st');
@@ -313,49 +323,174 @@ function sortBy(rows,key,dir){
   });
 }
 
-// ── 抓取 ──
-function refresh(){
+// ── 股票池：本地缓存 → 内置 JSON → 全市场扫描重建 ──
+function secidOf(code){return (code.charAt(0)==='6'?'1.':'0.')+code}
+function loadUniv(){
+  try{
+    var o=JSON.parse(localStorage.getItem(LS_UNIV)||'null');
+    if(o&&o.codes&&o.codes.length)return o;
+  }catch(e){}
+  return null;
+}
+function saveUniv(codes){
+  try{localStorage.setItem(LS_UNIV,JSON.stringify({ts:Date.now(),day:dateKey(new Date()),codes:codes}))}catch(e){}
+}
+function ensureUniverse(rebuild,cb){
+  if(!rebuild){
+    var o=loadUniv();
+    if(o){cb({codes:o.codes,src:'本地缓存',day:o.day});return}
+    fetch(UNIV_FILE+'?t='+Date.now()).then(function(r){return r.ok?r.json():null}).then(function(j){
+      if(j&&j.codes&&j.codes.length){
+        saveUniv(j.codes);
+        cb({codes:j.codes,src:'内置列表',day:j.day||null});
+      }else rebuildUniv(cb);
+    }).catch(function(){rebuildUniv(cb)});
+    return;
+  }
+  rebuildUniv(cb);
+}
+function rebuildUniv(cb){
+  stEl.textContent='扫描全市场重建股票池…';
+  fetchUniverse(function(d,t){stEl.textContent='扫描全市场… '+d+'/'+t+' 页'},function(uni){
+    if(!uni){cb(null);return}
+    var codes=[];
+    uni.rows.forEach(function(r){
+      if(!isAsharePool(r))return;
+      if(typeof r.f21!=='number'||!(r.f21>0))return;
+      if(typeof r.f2!=='number'||!(r.f2>0))return;
+      codes.push(String(r.f12));
+    });
+    saveUniv(codes);
+    cb({codes:codes,src:'全市场扫描',day:null});
+  });
+}
+
+// ── 批量行情（ulist，每批 BATCH 只） ──
+function fetchQuotes(codes,onProgress,cb){
+  var chunks=[],i;
+  for(i=0;i<codes.length;i+=BATCH)chunks.push(codes.slice(i,i+BATCH));
+  if(!chunks.length){cb({rows:[]});return}
+  var rows=[],next=0,inflight=0,finished=false,failed=[],phase='load';
+  function send(ci,after){
+    var ids=chunks[ci].map(function(c){return secidOf(c)}).join(',');
+    jsonp(ULIST_URL,{fltt:'2',invt:'2',fields:FIELDS,secids:ids},function(ok,js){
+      var diff=ok&&js&&js.data&&js.data.diff;
+      if(diff&&diff.length)rows=rows.concat(diff);else failed.push(ci);
+      if(!finished&&rows.length===0&&failed.length>=6){finished=true;cb(null);return}
+      after();
+    },12000);
+  }
+  function launch(){
+    while(!finished&&inflight<UNIV_CONC&&next<chunks.length){
+      (function(ci){
+        inflight++;
+        send(ci,function(){
+          inflight--;
+          onProgress(next,chunks.length);
+          launch();maybeDone();
+        });
+      })(next++);
+    }
+    maybeDone();
+  }
+  function maybeDone(){
+    if(finished||phase!=='load')return;
+    if(next<chunks.length||inflight>0)return;
+    phase='retry';
+    doRetry(2);
+  }
+  function doRetry(rounds){
+    if(!failed.length){finished=true;cb({rows:rows});return}
+    if(rounds<=0){finished=true;cb(null);return}
+    var q=failed;failed=[];
+    (function step(){
+      if(!q.length){doRetry(rounds-1);return}
+      send(q.shift(),step);
+    })();
+  }
+  launch();
+}
+
+// ── 抓取主流程 ──
+function refresh(rebuild){
   if(state.busy)return;
   state.busy=true;btnEl.disabled=true;
   var t0=Date.now();
-  stEl.textContent='抓取中…';
-  fetchUniverse(function(doneN,totalN){
-    stEl.textContent='抓取全市场… '+doneN+'/'+totalN+' 页';
-  },function(uni){
-    state.busy=false;btnEl.disabled=false;
-    if(!uni){
-      stEl.textContent='抓取失败';
-      asofEl.textContent='行情 —';
-      wrapEl.innerHTML='<div class="err">全市场行情接口暂时失败（东财 clist），30 秒后自动重试。</div>';
-      state.nextAt=Date.now()+30000;
-      return;
-    }
-    var list=[],raw=uni.rows.length,dt=0,byCode={};
-    uni.rows.forEach(function(r){
-      if(typeof r.f124==='number'&&r.f124>dt)dt=r.f124;
-      if(!isAsharePool(r))return;
-      if(typeof r.f21!=='number'||!(r.f21>0))return;
-      if(typeof r.f62!=='number')return;
-      if(typeof r.f84!=='number')r.f84=0;
-      if(typeof r.f2!=='number'||!(r.f2>0))return;
-      if(typeof r.f18!=='number'||!(r.f18>0))return;
-      var row={
-        code:String(r.f12),name:r.f14||r.f12,m:r.f13==null?0:r.f13,
-        price:r.f2,prev:r.f18,chg:(typeof r.f3==='number'?r.f3:null),
-        cap:r.f21,mf0:r.f62,mf5:(typeof r.f164==='number'?r.f164:null),mf10:(typeof r.f174==='number'?r.f174:null),
-        ddx:r.f62/r.f21*100,ddy:(r.f62-r.f84)/r.f21*100,lim:limitUp(r)
-      };
-      list.push(row);byCode[row.code]=row;
+  stEl.textContent='准备股票池…';
+  ensureUniverse(rebuild,function(uni){
+    if(!uni){fail('股票池不可用：本地无缓存、内置列表加载失败且全市场扫描未成功');return}
+    state.univN=uni.codes.length;state.univSrc=uni.src;
+    var nB=Math.ceil(uni.codes.length/BATCH);
+    stEl.textContent='刷新行情 0/'+nB+' 批…';
+    fetchQuotes(uni.codes,function(d,t){if(state.busy)stEl.textContent='刷新行情 '+d+'/'+t+' 批…'},function(res){
+      if(!res){fail('行情批量接口（东财 ulist）暂时失败');return}
+      onQuotes(res.rows,uni.codes.length,t0);
     });
-    state.rows=list;state.rawN=raw;state.curDt=dt||null;state.byCode=byCode;
-    state.histDay=histDayStr();
-    loadHistCache(state.histDay);
-    state.nextAt=Date.now()+REFRESH_MS;
-    stEl.textContent='抓取 '+list.length+' 只（剔除 ST/科创/北交所及停牌缺数据 '+(raw-list.length)+'） · 用时 '+((Date.now()-t0)/1000).toFixed(1)+'s';
-    asofEl.textContent=dt?('行情 '+dateKey(new Date(dt*1000)).slice(5)+' '+pad2(new Date(dt*1000).getHours())+':'+pad2(new Date(dt*1000).getMinutes())):'行情 —';
-    renderShell();
-    apply();
   });
+}
+function onQuotes(rawRows,reqN,t0){
+  state.busy=false;btnEl.disabled=false;state.retryN=0;
+  var list=[],raw=rawRows.length,dt=0,byCode={};
+  rawRows.forEach(function(r){
+    if(typeof r.f124==='number'&&r.f124>dt)dt=r.f124;
+    if(!isAsharePool(r))return;
+    if(typeof r.f21!=='number'||!(r.f21>0))return;
+    if(typeof r.f62!=='number')return;
+    if(typeof r.f84!=='number')r.f84=0;
+    if(typeof r.f2!=='number'||!(r.f2>0))return;
+    if(typeof r.f18!=='number'||!(r.f18>0))return;
+    var code=String(r.f12);
+    var row={
+      code:code,name:r.f14||code,m:(r.f13==null?(code.charAt(0)==='6'?1:0):r.f13),
+      price:r.f2,prev:r.f18,chg:(typeof r.f3==='number'?r.f3:null),
+      cap:r.f21,mf0:r.f62,mf5:(typeof r.f164==='number'?r.f164:null),mf10:(typeof r.f174==='number'?r.f174:null),
+      ddx:r.f62/r.f21*100,ddy:(r.f62-r.f84)/r.f21*100,lim:limitUp(r)
+    };
+    list.push(row);byCode[code]=row;
+  });
+  state.rows=list;state.rawN=raw;state.reqN=reqN;state.curDt=dt||null;state.byCode=byCode;
+  state.histDay=histDayStr();
+  loadHistCache(state.histDay);
+  state.nextAt=Date.now()+REFRESH_MS;
+  stEl.textContent='抓取 '+list.length+'/'+reqN+' 只（股票池：'+state.univSrc+'） · 用时 '+((Date.now()-t0)/1000).toFixed(1)+'s';
+  asofEl.textContent=dt?('行情 '+dateKey(new Date(dt*1000)).slice(5)+' '+pad2(new Date(dt*1000).getHours())+':'+pad2(new Date(dt*1000).getMinutes())):'行情 —';
+  renderShell();
+  apply();
+}
+function fail(msg){
+  state.busy=false;btnEl.disabled=false;
+  state.retryN++;
+  var delay=Math.min(30000*Math.pow(2,state.retryN-1),300000);
+  state.nextAt=Date.now()+delay;
+  var note='<div class="err" style="margin-bottom:10px">'+esc(msg)+'；'+Math.round(delay/1000)+' 秒后自动重试（连续第 '+state.retryN+' 次）。东财对本机 IP 的临时限流通常 10~60 分钟恢复，期间显示的是上次成功结果（如有）。</div>';
+  var stale=renderStale();
+  asofEl.textContent='行情 —';
+  if(stale){
+    stEl.textContent='抓取失败 · 显示 '+stale+' 的结果';
+    wrapEl.insertAdjacentHTML('afterbegin',note);
+  }else{
+    stEl.textContent='抓取失败';
+    funnelEl.textContent='行情抓取失败，等待重试…';
+    wrapEl.innerHTML=note;
+  }
+}
+function loadLast(){
+  try{
+    var o=JSON.parse(localStorage.getItem(LS_LAST)||'null');
+    if(o&&o.day===dateKey(new Date())&&o.rows&&o.rows.length)return o;
+  }catch(e){}
+  return null;
+}
+function renderStale(){
+  var o=loadLast();
+  if(!o)return null;
+  funnelEl.innerHTML=esc(o.funnelText||'');
+  renderShell();
+  var tb=document.getElementById('tb'),h='';
+  o.rows.forEach(function(x,i){h+=rowHtml(x,x.d,i)});
+  tb.innerHTML=h;
+  syncHead();
+  return o.time||'上次';
 }
 
 // ── 渲染 ──
@@ -372,8 +507,46 @@ function renderShell(){
     +'<th class="s" data-key="cap">流通市值</th>'
     +'</tr></thead><tbody id="tb"></tbody></table></div>';
 }
+function syncHead(){
+  Array.prototype.forEach.call(wrapEl.querySelectorAll('thead th[data-key]'),function(th){
+    var k=th.dataset.key,act=k===state.sortKey;
+    th.textContent=SORT_LABELS[k]+(act?(state.sortDir===-1?' ▼':' ▲'):'');
+    th.className='s'+(act?' act':'');
+  });
+}
 function fmt3(v){return (v>=0?'+':'')+v.toFixed(3)}
 function fmt2(v){return (v>=0?'+':'')+v.toFixed(2)}
+function htmlToText(s){var d=document.createElement('div');d.innerHTML=s;return d.textContent}
+function rowHtml(x,d,i){
+  return '<tr>'
+    +'<td class="rk">'+(i+1)+'</td>'
+    +'<td class="nm"><b>'+esc(x.name)+'</b><div class="sub">'+esc(x.code)+'　'+Number(x.price).toFixed(2)+'</div></td>'
+    +'<td style="color:'+colorOf(x.mf0)+'"><b>'+fmtAmt(x.mf0)+'</b></td>'
+    +'<td style="color:'+colorOf(x.mf5)+'">'+fmtAmt(x.mf5)+'</td>'
+    +'<td style="color:'+colorOf(x.mf10)+'">'+fmtAmt(x.mf10)+'</td>'
+    +'<td style="color:'+colorOf(x.chg)+'"><b>'+(x.chg==null?'—':fmt2(x.chg)+'%')+'</b></td>'
+    +'<td style="color:'+colorOf(x.ddx)+'"><b>'+fmt3(x.ddx)+'</b></td>'
+    +'<td style="color:'+colorOf(x.ddy)+'">'+fmt3(x.ddy)+'</td>'
+    +'<td style="color:'+colorOf(d)+'"><b>'+(d==null?'—':fmt2(d))+'</b></td>'
+    +'<td style="color:var(--muted)">'+fmtCap(x.cap)+'</td>'
+    +'</tr>';
+}
+var lastTimer=null;
+function scheduleLast(fl,survivors,pendN){
+  if(!survivors.length||survivors.length>300||pendN>0)return;
+  state.lf=htmlToText(fl);
+  state.lr=sortBy(survivors,state.sortKey,state.sortDir).map(function(x){
+    return {code:x.code,name:x.name,price:x.price,mf0:x.mf0,mf5:x.mf5,mf10:x.mf10,chg:x.chg,ddx:x.ddx,ddy:x.ddy,cap:x.cap,d:ddzOf(x)};
+  });
+  if(lastTimer)return;
+  lastTimer=setTimeout(writeLast,1500);
+}
+function writeLast(){
+  lastTimer=null;
+  if(!state.lr)return;
+  var o={day:state.histDay||dateKey(new Date()),time:new Date().toTimeString().slice(0,5),funnelText:state.lf,rows:state.lr};
+  try{localStorage.setItem(LS_LAST,JSON.stringify(o))}catch(e){}
+}
 function apply(){
   if(!state.rows)return;
   var T=readThr();
@@ -395,7 +568,7 @@ function apply(){
     }else if(maxD==null||d>maxD)maxD=d;
     if(T.ddz==null||(d!=null&&d>T.ddz))survivors.push(x);
   });
-  var fl='有效标的 <b>'+rows.length+'</b>（剔除 ST/科创/北交所及停牌缺数据 '+(state.rawN-rows.length)+'）'
+  var fl='有效标的 <b>'+rows.length+'</b>（股票池 '+(state.reqN||state.rawN)+' 只，剔除 ST/科创/北交所及停牌缺数据 '+((state.reqN||state.rawN)-rows.length)+'）'
     +' · DDX&gt;'+thrText(T.ddx)+'：<b>'+a.length+'</b>'
     +' · +DDY&gt;'+thrText(T.ddy)+'：<b>'+b.length+'</b>'
     +' · 剔除涨停 <b>'+limRows.length+'</b> 只，剩 <b>'+c.length+'</b>'
@@ -403,6 +576,7 @@ function apply(){
     +(pendN?' <span class="warn">（DDZ 计算中 '+pendN+'）</span>':'')
     +(failN?' <span class="warn">· DDZ 取数失败 '+failN+'（不计入）</span>':'');
   funnelEl.innerHTML=fl;
+  scheduleLast(fl,survivors,pendN);
 
   var tb=document.getElementById('tb');
   if(!tb)return;
@@ -413,21 +587,7 @@ function apply(){
     h='<tr><td class="l" colspan="10" style="padding:18px 12px;color:var(--muted)">正在拉取 '+c.length+' 只候选的昨日主力资金并计算 DDZ…</td></tr>';
   }else if(survivors.length){
     var top=sortBy(survivors,state.sortKey,state.sortDir);
-    top.forEach(function(x,i){
-      var d=ddzOf(x);
-      h+='<tr>'
-        +'<td class="rk">'+(i+1)+'</td>'
-        +'<td class="nm"><b>'+esc(x.name)+'</b><div class="sub">'+esc(x.code)+'　'+x.price.toFixed(2)+'</div></td>'
-        +'<td style="color:'+colorOf(x.mf0)+'"><b>'+fmtAmt(x.mf0)+'</b></td>'
-        +'<td style="color:'+colorOf(x.mf5)+'">'+fmtAmt(x.mf5)+'</td>'
-        +'<td style="color:'+colorOf(x.mf10)+'">'+fmtAmt(x.mf10)+'</td>'
-        +'<td style="color:'+colorOf(x.chg)+'"><b>'+(x.chg==null?'—':fmt2(x.chg)+'%')+'</b></td>'
-        +'<td style="color:'+colorOf(x.ddx)+'"><b>'+fmt3(x.ddx)+'</b></td>'
-        +'<td style="color:'+colorOf(x.ddy)+'">'+fmt3(x.ddy)+'</td>'
-        +'<td style="color:'+colorOf(d)+'"><b>'+(d==null?'—':fmt2(d))+'</b></td>'
-        +'<td style="color:var(--muted)">'+fmtCap(x.cap)+'</td>'
-        +'</tr>';
-    });
+    top.forEach(function(x,i){h+=rowHtml(x,ddzOf(x),i)});
   }else{
     var em='当前条件下没有入选股票';
     if(!rows.length)em='全市场有效标为空，请稍后刷新';
@@ -441,11 +601,7 @@ function apply(){
     h='<tr><td class="l" colspan="10" style="padding:18px 12px;color:var(--muted)">'+esc(em)+'。</td></tr>';
   }
   tb.innerHTML=h;
-  Array.prototype.forEach.call(wrapEl.querySelectorAll('thead th[data-key]'),function(th){
-    var k=th.dataset.key,act=k===state.sortKey;
-    th.textContent=SORT_LABELS[k]+(act?(state.sortDir===-1?' ▼':' ▲'):'');
-    th.className='s'+(act?' act':'');
-  });
+  syncHead();
 }
 
 // ── 事件 ──
@@ -467,6 +623,11 @@ wrapEl.addEventListener('click',function(e){
   });
 });
 btnEl.addEventListener('click',function(){refresh()});
+document.getElementById('btn-univ').addEventListener('click',function(){
+  if(state.busy)return;
+  if(!confirm('重建股票池需要扫描全市场约 60 页（请求量较大，建议收盘后执行）。现在执行？'))return;
+  refresh(true);
+});
 setInterval(function(){
   if(state.busy){cdEl.textContent='';return}
   if(!state.nextAt){cdEl.textContent='';return}
