@@ -20,6 +20,9 @@ h1{font-size:1.4rem}
 #btn-refresh{background:rgba(139,195,74,.12);border:1px solid rgba(139,195,74,.45);color:var(--lime);border-radius:8px;padding:6px 14px;font-size:.85rem;cursor:pointer}
 #btn-refresh:hover{background:rgba(139,195,74,.2)}
 #btn-refresh:disabled{opacity:.4;cursor:default}
+#btn-auto{background:transparent;border:1px solid var(--border);color:var(--muted);border-radius:8px;padding:5px 12px;font-size:.78rem;cursor:pointer}
+#btn-auto:hover{color:var(--text);border-color:var(--muted)}
+#btn-auto.on{background:rgba(139,195,74,.12);border-color:rgba(139,195,74,.45);color:var(--lime)}
 .toggle{display:flex;align-items:center;gap:8px;margin-bottom:12px;font-size:.82rem;color:var(--muted);flex-wrap:wrap}
 #btn-mfpos{background:var(--card);border:1px solid var(--border);color:var(--muted);border-radius:8px;padding:4px 10px;font-size:.78rem;cursor:pointer;white-space:nowrap}
 #btn-mfpos:hover{border-color:rgba(210,153,34,.6);color:var(--orange)}
@@ -85,7 +88,7 @@ td.cpt:hover .cpm{opacity:1}
 <body>
 <div class="header">
   <h1>RPS 转强监测</h1>
-  <span class="badge">RPS 5/10/20 · 每 30 分钟自动抓取</span>
+  <span class="badge">RPS 5/10/20 · 自动刷新默认暂停</span>
   <span class="hdr-right">
     <a class="back-link" href="sector_rps.html">← 板块RPS</a>
     <a class="back-link" href="dde_screen.html">DDE选股</a>
@@ -97,6 +100,7 @@ td.cpt:hover .cpm{opacity:1}
   <span class="sep">·</span>
   <span id="base">基准：—</span>
   <button id="btn-refresh">立即刷新</button>
+  <button id="btn-auto" title="暂停/恢复每 30 分钟的全市场自动抓取（东财 push2 限流期建议暂停）">自动刷新：暂停</button>
   <span id="countdown"></span>
 </div>
 <div class="toggle">
@@ -119,7 +123,7 @@ td.cpt:hover .cpm{opacity:1}
 <div id="wrap">
   <div class="hint">正在抓取全市场实时截面…<br>
   口径：RPS 为该股今日（RPS1）/5/10/20 日涨跌幅在全市场（约 4600 只）中的排名百分位（100=最强）；ΔRPS=相对上一个「行情时刻」截面的排名变化，正值=转强。<br>
-  快照自动保存在浏览器本地，每 30 分钟自动刷新一次，也可点「立即刷新」；只有行情真正前进才轮换基准，收盘/休市时反复刷新（含手动）显示的 Δ 完全一致。</div>
+  快照自动保存在浏览器本地。自动刷新默认暂停（东财 push2 集群限流期保护，避免每 30 分钟全市场扫描加重封禁）；点状态栏「自动刷新：暂停」按钮可恢复 30 分钟自动抓取，手动点「立即刷新」随时抓取。只有行情真正前进才轮换基准，收盘/休市时反复刷新（含手动）显示的 Δ 完全一致。</div>
 </div>
 <p class="foot">数据源：东方财富 clist（全市场行情分页抓取）+ ulist（批量实时涨幅与主力资金），纯前端直连、无后端。<br>
 股票池：已剔除 ST/*ST（按名称含 ST）、科创板 688/689 与北交所（43/81/83/87/88/92 开头，含 920xxx），RPS 截面按剩余约 4600 只计算。<br>
@@ -317,7 +321,7 @@ function saveLastRun(codes){
 }
 
 // ── 状态 ──
-var state={rps:null,rps1:null,names:null,curDt:null,prev:null,prevMeta:null,sortKey:'mf0',sortDir:-1,allRows:null,shown:null,nextAt:0,busy:false,money:null,newSet:null,runMeta:null,mfFilter:true,resFilter:true,rpsMin:60,boardSnap:null,boardRows:null,boardSnapAt:0,boardSnapDt:null,boardSnapLoading:false,boardSnapFail:false,resNeed:null};
+var state={rps:null,rps1:null,names:null,curDt:null,prev:null,prevMeta:null,sortKey:'mf0',sortDir:-1,allRows:null,shown:null,nextAt:0,busy:false,money:null,newSet:null,runMeta:null,mfFilter:true,resFilter:true,rpsMin:60,boardSnap:null,boardRows:null,boardSnapAt:0,boardSnapDt:null,boardSnapLoading:false,boardSnapFail:false,resNeed:null,autoOn:false};
 var wrapEl=document.getElementById('wrap');
 var stEl=document.getElementById('st');
 var baseEl=document.getElementById('base');
@@ -363,7 +367,7 @@ function refresh(isManual){
     state.prev=base||null;state.prevMeta=base?{ts:base.ts,dt:base.dt}:null;
     state.money=null;state.shown=null;
     if(rotate)saveSnap(tKey,{cur:{ts:Date.now(),dt:comp.dt,rps:comp.rps},prev:cur?{ts:cur.ts,dt:cur.dt,rps:cur.rps}:null});
-    if(!isManual)state.nextAt=Date.now()+REFRESH_MS;
+    if(!isManual&&state.autoOn)state.nextAt=Date.now()+REFRESH_MS;
     setStatus((isManual?'手动刷新 · 基准不变 · ':'')+'截面 N='+Object.keys(comp.rps).length+'（已剔除 ST/科创/北交所 '+comp.excluded+' 只）'+(uni.miss?('（缺'+uni.miss+'页）'):'')+(comp.dt?(' · 行情 '+fmtDt({dt:comp.dt})):'')+' · 抓取 '+hms(Date.now())+' · 用时 '+((Date.now()-t0)/1000).toFixed(1)+'s');
     renderRank(isManual);
     ensureBoardSnap();
@@ -979,14 +983,24 @@ rpsminEl.addEventListener('change',function(){
 
 // ── 手动刷新 + 倒计时 ──
 btnEl.addEventListener('click',function(){refresh(true)});
-setInterval(function(){
+var btnAutoEl=document.getElementById('btn-auto');
+btnAutoEl.addEventListener('click',function(){
+  state.autoOn=!state.autoOn;
+  btnAutoEl.textContent=state.autoOn?'自动刷新：开启':'自动刷新：暂停';
+  if(state.autoOn)btnAutoEl.classList.add('on');else btnAutoEl.classList.remove('on');
+  state.nextAt=state.autoOn?Date.now()+REFRESH_MS:0;
+  tick();
+});
+function tick(){
+  if(!state.autoOn){cdEl.textContent='自动刷新已暂停';return}
   if(state.busy){cdEl.textContent='';return}
   if(!state.nextAt){cdEl.textContent='';return}
   var left=state.nextAt-Date.now();
   if(left<=0){cdEl.textContent='';refresh();return}
   var s=Math.floor(left/1000);
   cdEl.textContent='下次自动刷新 '+pad2(Math.floor(s/60))+':'+pad2(s%60);
-},1000);
+}
+setInterval(tick,1000);
 
 refresh();
 </script>
