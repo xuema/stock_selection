@@ -85,7 +85,7 @@ h1{font-size:1.4rem}
 数据实时取自东财行情接口：<b>盘中为截至此刻的累计值</b>，开盘前或休市日为最近一个交易日的收盘值（以页面「资金日期」为准）。</div></div>
 <p class="foot">口径：净额=主力（超大单+大单）净流入金额，单位亿元，正=流入；净占比=主力净额÷当日成交额。5日/10日窗口为东财官方口径（含当日实时值）。<br>
 DDX/DDY/DDZ 为<b>东财近似</b>（公开接口无 Level-2 逐单数据，无法复刻通达信 DDE 原值）：DDX=主力净额÷流通市值×100；DDY=(主力净额−小单净额)÷流通市值×100；DDZ=DDX−上一交易日 DDX（上一日流通市值按 昨收/现价 折算）。数值与通达信/大智慧不同，仅作方向与强度参考。<br>
-RPS：页面实时分页抓取东财行情，用 5/10/20/60 日涨跌幅现场计算排名百分位（100=最强）；今日RPS=当日涨跌幅在同一截面内的排名百分位，盘中随行情实时变化。个股池已剔除 ST/*ST、科创板 688/689 与北交所（43/81/83/87/88/92 开头，约 4600 只），概念板块约 550 个；盘中即含当日实时行情，同一截面 60 秒内复用，旁边标注抓取时间。<br>
+RPS：个股截面=内置股票池（约 4600 只，已剔除 ST/*ST、科创板 688/689 与北交所 43/81/83/87/88/92 开头）+ 东财 ulist 批量行情，每批 600 只、约 8 批、串行加随机间隔，与 RPS 转强监测页同口径；概念板块 RPS 仍分页抓取（约 550 个）。5/10/20/60 日涨跌幅现场计算排名百分位（100=最强）；今日RPS=当日涨跌幅在同一截面内的排名百分位，盘中随行情实时变化。同一截面 60 秒内复用、抓取失败 60 秒内不重试，旁边标注抓取时间。<br>
 均线：按东财日K不复权收盘价在前端实时计算，括号内为末根收盘价相对均线的偏离。<br>
 数据源：东方财富 push2 / push2his / suggest 接口，页面不经过任何服务器中转。</p>
 <script>
@@ -282,17 +282,22 @@ function fillDde(d,secid,mySeq){
   });
 }
 
-// ── RPS：实时抓全市场截面（clist 分页）现算排名 ──
+// ── RPS：个股走 ulist 批量（内置股票池，与 RPS 转强监测页同口径）；概念板块走 clist 分页 ──
 var KLINE_URL='https://push2his.eastmoney.com/api/qt/stock/kline/get';
 var CLIST_URL='https://push2.eastmoney.com/api/qt/clist/get';
-var STOCK_FS='m:0+t:6,m:0+t:80,m:1+t:2,m:1+t:23,m:0+t:81+s:2048';
 var BOARD_FS='m:90+t:3+f:!50'; // 东财只认 + 分隔；空格(%20)会被忽略回退成全市场
-var RPS_FIELDS='f12,f14,f3,f127,f109,f160,f110,f24';
+var RPS_FIELDS='f12,f14,f3,f109,f160,f110,f24';            // ulist 批量（个股）
+var BOARD_RPS_FIELDS='f12,f14,f3,f127,f109,f160,f110,f24'; // clist 分页（板块）
 var RPS_PERIODS=[[0,'f3'],[5,'f109'],[10,'f160'],[20,'f110'],[60,'f24']];
 function rpsLabel(n){return n===0?'今日RPS':'RPS'+n}
-var RPS_TTL=60000,rpsCache={};
-var MAX_CONC=4; // 节流：最多4并发（后台标签 setTimeout 会被浏览器钳到1s，不能拿定时器做页间隔）
+var RPS_TTL=60000;
+var MAX_CONC=4; // 板块分页并发（后台标签 setTimeout 会被浏览器钳到1s，不能拿定时器做页间隔）
 var renderSeq=0;
+var UNIV_FILE='rps_universe.json';
+var LS_UNIV='rpsmol.univ'; // 与 RPS 转强监测页共享股票池
+var BATCH=600;             // ulist 每批代码数（实测 600 可正常返回；800 空包、900 起 502）
+var GAP_BASE=3300,GAP_JIT=800;
+function jitterMs(){return GAP_BASE+Math.round((Math.random()*2-1)*GAP_JIT)}
 function rpsColor(v){
   if(v==null)return'var(--muted)';
   if(v>=90)return'var(--red)';
@@ -300,20 +305,114 @@ function rpsColor(v){
   if(v>=50)return'var(--lime)';
   return'var(--muted)';
 }
-function clistParams(pn,fs){
-  return{pn:String(pn),pz:'100',po:'0',np:'1',fltt:'2',invt:'2',fid:'f12',fs:fs,fields:RPS_FIELDS};
-}
 function keepStock(r){
   var code=String(r.f12||'');
   if(code.indexOf('688')===0||code.indexOf('689')===0)return false; // 科创板
   if(/^(43|81|83|87|88|92)/.test(code))return false; // 北交所
   return String(r.f14||'').indexOf('ST')<0; // ST/*ST
 }
-function fetchRpsUniverse(kind,cb){
-  var c=rpsCache[kind];
-  if(c&&Date.now()-c.ts<RPS_TTL){cb(c);return}
-  var fs=kind==='B'?BOARD_FS:STOCK_FS;
-  jsonp(CLIST_URL,clistParams(1,fs),function(ok,js){
+function secidOf(code){return (code.charAt(0)==='6'?'1.':'0.')+code}
+
+// 个股截面：内置股票池 + ulist 批量（约 8 批、串行 + 随机间隔），整个页面共享一份
+var stockRps=null,rpsLoading=false,rpsQueue=[],rpsProg=0,rpsProgTotal=0,rpsFailAt=0;
+function loadUniv(){
+  try{
+    var o=JSON.parse(localStorage.getItem(LS_UNIV)||'null');
+    if(o&&o.codes&&o.codes.length)return o;
+  }catch(e){}
+  return null;
+}
+function ensureUniv(cb){
+  var o=loadUniv();
+  if(o){cb(o.codes);return}
+  fetch(UNIV_FILE+'?t='+Date.now()).then(function(r){return r.ok?r.json():null}).then(function(j){
+    if(j&&j.codes&&j.codes.length){
+      try{localStorage.setItem(LS_UNIV,JSON.stringify({ts:Date.now(),day:j.day||'',codes:j.codes}))}catch(e){}
+      cb(j.codes);return;
+    }
+    cb(null);
+  }).catch(function(){cb(null)});
+}
+function rpsProgNote(){
+  var el=document.getElementById('rps-note');
+  if(el&&rpsLoading&&el.getAttribute('data-rps')==='S')el.textContent='正在抓取全市场截面…（'+rpsProg+'/'+rpsProgTotal+' 批）';
+}
+function fetchStockRps(cb){
+  if(stockRps&&Date.now()-stockRps.ts<RPS_TTL){cb(stockRps);return}
+  if(rpsLoading){rpsQueue.push(cb);return}
+  if(Date.now()-rpsFailAt<RPS_TTL){cb(null);return} // 失败冷却期内不重发
+  rpsLoading=true;rpsQueue.push(cb);
+  ensureUniv(function(codes){
+    if(!codes){fin(null);return}
+    var chunks=[],i;
+    for(i=0;i<codes.length;i+=BATCH)chunks.push(codes.slice(i,i+BATCH));
+    var rows=[],next=0,failed=[],phase='load',finished=false;
+    rpsProg=0;rpsProgTotal=chunks.length;
+    function fin(data){
+      if(finished)return;
+      finished=true;rpsLoading=false;rpsProg=0;rpsProgTotal=0;
+      if(!data)rpsFailAt=Date.now();else stockRps=data;
+      var q=rpsQueue;rpsQueue=[];
+      for(var k=0;k<q.length;k++){try{q[k](data)}catch(e){}}
+    }
+    function send(ci,cb2){
+      jsonp(ULIST_URL,{fltt:'2',invt:'2',fields:RPS_FIELDS,secids:chunks[ci].map(secidOf).join(',')},function(ok,js){
+        var diff=ok&&js&&js.data&&js.data.diff;
+        if(diff&&diff.length)rows=rows.concat(diff);else failed.push(ci);
+        cb2();
+      },15000);
+    }
+    function pack(){
+      rows=rows.filter(keepStock);
+      // ulist 若不返回 5/10/20 日涨幅字段，宁可报错也不出假 RPS
+      var okN=0,ok60=0;
+      rows.forEach(function(r){
+        if(typeof r.f109==='number'&&typeof r.f160==='number'&&typeof r.f110==='number')okN++;
+        if(typeof r.f24==='number')ok60++;
+      });
+      if(!rows.length||okN<rows.length*0.5){fin(null);return}
+      fin({ts:Date.now(),rows:rows,univN:codes.length,no60:ok60<rows.length*0.5});
+    }
+    function afterLoad(){
+      phase='retry';
+      if(!failed.length){pack();return}
+      if(failed.length===chunks.length){fin(null);return}
+      var q=failed;failed=[];
+      (function step2(){
+        if(finished)return;
+        if(!q.length){
+          if(failed.length){fin(null);return}
+          pack();return;
+        }
+        send(q.shift(),function(){
+          if(finished)return;
+          setTimeout(step2,jitterMs());
+        });
+      })();
+    }
+    function pump(){
+      if(finished)return;
+      if(next>=chunks.length){afterLoad();return}
+      var ci=next++;
+      send(ci,function(){
+        if(finished)return;
+        rpsProg++;rpsProgNote();
+        if(phase==='load'&&rows.length===0&&failed.length>=3){fin(null);return}
+        setTimeout(pump,jitterMs());
+      });
+    }
+    pump();
+  });
+}
+
+// 板块截面：clist 分页（约 550 个概念板，6 页、4 并发）
+var boardRpsCache=null;
+function fetchBoardRps(cb){
+  if(boardRpsCache&&Date.now()-boardRpsCache.ts<RPS_TTL){cb(boardRpsCache);return}
+  function params(pn){
+    return{pn:String(pn),pz:'100',po:'0',np:'1',fltt:'2',invt:'2',fid:'f12',fs:BOARD_FS,fields:BOARD_RPS_FIELDS};
+  }
+  jsonp(CLIST_URL,params(1),function(ok,js){
     var dd=ok&&js&&js.data;
     if(!dd||!dd.diff||!dd.diff.length){cb(null);return}
     var total=dd.total||dd.diff.length,nPages=Math.ceil(total/100);
@@ -324,17 +423,16 @@ function fetchRpsUniverse(kind,cb){
         done=true;
         var rows=[],miss=0;
         for(var p=1;p<=nPages;p++){if(pages[p])rows=rows.concat(pages[p]);else miss++}
-        if(kind!=='B')rows=rows.filter(keepStock); // 个股 RPS 池与转强监测页同口径：剔除 ST/科创/北交所
         if(miss>2||!rows.length){cb(null);return}
         var data={ts:Date.now(),rows:rows,miss:miss};
-        rpsCache[kind]=data;cb(data);
+        boardRpsCache=data;cb(data);
       }
     }
     function launch(){
       while(!done&&inflight<MAX_CONC&&next<=nPages){
         (function(pn){
           inflight++;
-          jsonp(CLIST_URL,clistParams(pn,fs),function(ok2,js2){
+          jsonp(CLIST_URL,params(pn),function(ok2,js2){
             inflight--;
             pages[pn]=(ok2&&js2&&js2.data&&js2.data.diff)||null;
             launch();maybeDone();
@@ -365,11 +463,20 @@ function calcRps(data,code){
   });
   return out;
 }
+function fmtHms(ts){
+  var d=new Date(ts);
+  function p(n){return n<10?'0'+n:''+n}
+  return p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds());
+}
 function fillRps(el,note,kind,code,mySeq){
-  el.innerHTML='<span class="sec-note">正在抓取全市场实时截面…</span>';
-  note.textContent='分页拉取约 2-4 秒';
-  fetchRpsUniverse(kind,function(data){
+  if(kind==='B'){fillBoardRps(el,note,code,mySeq);return}
+  note.setAttribute('data-rps','S');
+  el.innerHTML='<span class="sec-note">正在抓取全市场截面…</span>';
+  note.textContent=rpsLoading?('后台抓取中（'+rpsProg+'/'+rpsProgTotal+' 批）'):'批量拉取约 25 秒';
+  fetchStockRps(function(data){
     if(mySeq!==renderSeq||!el.isConnected)return;
+    var stale='';
+    if(!data&&stockRps){data=stockRps;stale=' · 本次刷新失败，显示 '+fmtHms(stockRps.ts)+' 的截面'}
     if(!data){el.innerHTML='<span class="sec-note">实时截面获取失败，稍后重试</span>';note.textContent='';return}
     var vals=calcRps(data,code),h='';
     RPS_PERIODS.forEach(function(x,i){
@@ -378,10 +485,27 @@ function fillRps(el,note,kind,code,mySeq){
       h+='<span class="chip"><span class="k">'+rpsLabel(x[0])+'</span><span class="v" style="color:'+rpsColor(v)+'">'+v.toFixed(1)+'</span></span>';
     });
     el.innerHTML=h;
-    var d=new Date(data.ts);
-    function p(n){return n<10?'0'+n:''+n}
-    note.textContent=(kind==='B'?'概念板块':'个股')+'实时截面 '+data.rows.length+' 个'+(kind==='B'?'':'（已剔除 ST/科创/北交所）')+' · 抓取 '
-      +p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds())
+    note.textContent='个股实时截面 '+data.rows.length+' 个（已剔除 ST/科创/北交所）· 抓取 '+fmtHms(data.ts)
+      +(data.no60?' · 60日涨幅字段暂缺':'')
+      +(vals?'':' · 该标的未进截面')
+      +' · 今日RPS=当日涨跌幅排名'+stale;
+  });
+}
+function fillBoardRps(el,note,code,mySeq){
+  note.setAttribute('data-rps','B');
+  el.innerHTML='<span class="sec-note">正在抓取板块实时截面…</span>';
+  note.textContent='分页拉取约 2-4 秒';
+  fetchBoardRps(function(data){
+    if(mySeq!==renderSeq||!el.isConnected)return;
+    if(!data){el.innerHTML='<span class="sec-note">板块截面获取失败，稍后重试</span>';note.textContent='';return}
+    var vals=calcRps(data,code),h='';
+    RPS_PERIODS.forEach(function(x,i){
+      var v=vals?vals[i]:null;
+      if(v==null){h+='<span class="chip na"><span class="k">'+rpsLabel(x[0])+'</span><span class="v">—</span></span>';return}
+      h+='<span class="chip"><span class="k">'+rpsLabel(x[0])+'</span><span class="v" style="color:'+rpsColor(v)+'">'+v.toFixed(1)+'</span></span>';
+    });
+    el.innerHTML=h;
+    note.textContent='概念板块实时截面 '+data.rows.length+' 个 · 抓取 '+fmtHms(data.ts)
       +(data.miss?(' · ⚠缺'+data.miss+'页'):'')
       +(vals?'':' · 该标的未进截面')
       +' · 今日RPS=当日涨跌幅排名';
@@ -482,6 +606,9 @@ document.addEventListener('click',function(e){
 });
 
 renderHist();
+
+// 页面打开即后台预抓个股截面（约 8 批、25~30 秒），点开股票时通常已就绪
+setTimeout(function(){fetchStockRps(function(){})},600);
 
 // ── 深链 ?q=600519 或 #q=600519 ──
 (function(){
