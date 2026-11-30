@@ -1,0 +1,100 @@
+{
+  "strategy": "rsi_stb_resonance",
+  "strategy_name": "RSI 金叉 + 超级顶底 双重共振",
+  "screen_date": "2026-11-30",
+  "total_scanned": 4363,
+  "total_matched": 7,
+  "stocks": [
+    {
+      "ticker": "002128",
+      "name": "电投能源",
+      "date": "2026-11-30",
+      "close": 26.11,
+      "volume": 15153519,
+      "rsi12": 48.46,
+      "rsi_ma56": 45.36,
+      "trend_line": 21.94,
+      "trend_prev": 9.07,
+      "mcap_yi": 753.0,
+      "jl_growth_pct": 43.57
+    },
+    {
+      "ticker": "002129",
+      "name": "TCL中环",
+      "date": "2026-11-30",
+      "close": 8.04,
+      "volume": 122728087,
+      "rsi12": 46.38,
+      "rsi_ma56": 43.96,
+      "trend_line": 15.66,
+      "trend_prev": 8.61,
+      "mcap_yi": 410.0,
+      "jl_growth_pct": 21.12
+    },
+    {
+      "ticker": "002439",
+      "name": "启明星辰",
+      "date": "2026-11-30",
+      "close": 12.98,
+      "volume": 25157041,
+      "rsi12": 54.36,
+      "rsi_ma56": 47.56,
+      "trend_line": 21.73,
+      "trend_prev": 10.17,
+      "mcap_yi": 167.0,
+      "jl_growth_pct": 117.8
+    },
+    {
+      "ticker": "600316",
+      "name": "洪都航空",
+      "date": "2026-11-30",
+      "close": 29.25,
+      "volume": 16524156,
+      "rsi12": 51.53,
+      "rsi_ma56": 51.17,
+      "trend_line": 19.05,
+      "trend_prev": 9.6,
+      "mcap_yi": 265.0,
+      "jl_growth_pct": 25.52
+    },
+    {
+      "ticker": "603068",
+      "name": "博通集成",
+      "date": "2026-11-30",
+      "close": 32.18,
+      "volume": 9702200,
+      "rsi12": 51.22,
+      "rsi_ma56": 43.68,
+      "trend_line": 18.43,
+      "trend_prev": 9.97,
+      "mcap_yi": 50.0,
+      "jl_growth_pct": 482.69
+    },
+    {
+      "ticker": "603659",
+      "name": "璞泰来",
+      "date": "2026-11-30",
+      "close": 18.01,
+      "volume": 21846036,
+      "rsi12": 38.72,
+      "rsi_ma56": 37.96,
+      "trend_line": 11.98,
+      "trend_prev": 7.26,
+      "mcap_yi": 692.0,
+      "jl_growth_pct": 33.87
+    },
+    {
+      "ticker": "603683",
+      "name": "晶华新材",
+      "date": "2026-11-30",
+      "close": 14.26,
+      "volume": 22158189,
+      "rsi12": 53.54,
+      "rsi_ma56": 44.2,
+      "trend_line": 18.83,
+      "trend_prev": 9.13,
+      "mcap_yi": 80.0,
+      "jl_growth_pct": 14.23
+    }
+  ]
+}
