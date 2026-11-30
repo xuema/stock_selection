@@ -85,7 +85,7 @@ h1{font-size:1.4rem}
 数据实时取自东财行情接口：<b>盘中为截至此刻的累计值</b>，开盘前或休市日为最近一个交易日的收盘值（以页面「资金日期」为准）。</div></div>
 <p class="foot">口径：净额=主力（超大单+大单）净流入金额，单位亿元，正=流入；净占比=主力净额÷当日成交额。5日/10日窗口为东财官方口径（含当日实时值）。<br>
 DDX/DDY/DDZ 为<b>东财近似</b>（公开接口无 Level-2 逐单数据，无法复刻通达信 DDE 原值）：DDX=主力净额÷流通市值×100；DDY=(主力净额−小单净额)÷流通市值×100；DDZ=DDX−上一交易日 DDX（上一日流通市值按 昨收/现价 折算）。数值与通达信/大智慧不同，仅作方向与强度参考。<br>
-RPS：个股截面=内置股票池（约 4600 只，已剔除 ST/*ST、科创板 688/689 与北交所 43/81/83/87/88/92 开头）+ 东财 ulist 批量行情，每批 600 只、约 8 批、串行加随机间隔，与 RPS 转强监测页同口径；概念板块 RPS 仍分页抓取（约 550 个）。5/10/20/60 日涨跌幅现场计算排名百分位（100=最强）；今日RPS=当日涨跌幅在同一截面内的排名百分位，盘中随行情实时变化。同一截面 60 秒内复用、抓取失败 60 秒内不重试，旁边标注抓取时间。<br>
+RPS：个股截面=内置股票池（约 4600 只，已剔除 ST/*ST、科创板 688/689 与北交所 43/81/83/87/88/92 开头）+ 东财 ulist 批量行情，每批 600 只、约 8 批、串行加随机间隔，与 RPS 转强监测页同口径；概念板块截面=板块清单（首次用 clist 分页串行建清单约 20 秒，存本地 24 小时）+ 单次 ulist 批量行情，失败自动退回 clist 分页串行。5/10/20/60 日涨跌幅现场计算排名百分位（100=最强）；今日RPS=当日涨跌幅在同一截面内的排名百分位，盘中随行情实时变化。同一截面 60 秒内复用、抓取失败 60 秒内不重试，旁边标注抓取时间。<br>
 均线：按东财日K不复权收盘价在前端实时计算，括号内为末根收盘价相对均线的偏离。<br>
 数据源：东方财富 push2 / push2his / suggest 接口，页面不经过任何服务器中转。</p>
 <script>
@@ -404,38 +404,81 @@ function fetchStockRps(cb){
   });
 }
 
-// 板块截面：clist 分页（约 550 个概念板，6 页，串行 + 随机间隔约 20 秒）
-var boardRpsCache=null;
+// 板块截面：优先 ulist 批量（板块清单 localStorage 缓存 24 小时，约 550 个板块一次请求）；
+// 清单缺失或 ulist 失败 → 退回 clist 分页串行 + 抖动（约 20 秒，成功后刷新清单）
+var boardRpsCache=null,boardRpsFailAt=0;
+var LS_BLIST='mql_blist',BLIST_TTL=24*3600*1000,BLIST_MAX=600;
+function boardListGet(){
+  try{
+    var o=JSON.parse(localStorage.getItem(LS_BLIST)||'null');
+    if(o&&o.ts&&Date.now()-o.ts<BLIST_TTL&&o.list&&o.list.length>200)return o.list;
+  }catch(e){}
+  return null;
+}
+function boardListSet(rows){
+  try{
+    var seen={},list=[];
+    for(var i=0;i<rows.length;i++){
+      var r=rows[i];
+      if(r&&r.f12&&r.f14&&!seen[r.f12]){seen[r.f12]=1;list.push({c:r.f12,n:r.f14})}
+    }
+    localStorage.setItem(LS_BLIST,JSON.stringify({ts:Date.now(),list:list}));
+  }catch(e){}
+}
 function fetchBoardRps(cb){
   if(boardRpsCache&&Date.now()-boardRpsCache.ts<RPS_TTL){cb(boardRpsCache);return}
-  function params(pn){
-    return{pn:String(pn),pz:'100',po:'0',np:'1',fltt:'2',invt:'2',fid:'f12',fs:BOARD_FS,fields:BOARD_RPS_FIELDS};
+  if(boardRpsFailAt&&Date.now()-boardRpsFailAt<RPS_TTL){cb(null);return} // 失败冷却期内不重发
+  function fail(){boardRpsFailAt=Date.now();cb(null)}
+  function ok(rows,miss){
+    if(!rows.length){fail();return}
+    var data={ts:Date.now(),rows:rows,miss:miss||0};
+    boardRpsCache=data;cb(data);
   }
-  jsonp(CLIST_URL,params(1),function(ok,js){
-    var dd=ok&&js&&js.data;
-    if(!dd||!dd.diff||!dd.diff.length){cb(null);return}
-    var total=dd.total||dd.diff.length,nPages=Math.ceil(total/100);
-    var pages={1:dd.diff},next=2,done=false;
-    function fin(){
-      if(done)return;
-      done=true;
-      var rows=[],miss=0;
-      for(var p=1;p<=nPages;p++){if(pages[p])rows=rows.concat(pages[p]);else miss++}
-      if(miss>2||!rows.length){cb(null);return}
-      var data={ts:Date.now(),rows:rows,miss:miss};
-      boardRpsCache=data;cb(data);
+  function viaClist(){
+    function params(pn){
+      return{pn:String(pn),pz:'100',po:'0',np:'1',fltt:'2',invt:'2',fid:'f12',fs:BOARD_FS,fields:BOARD_RPS_FIELDS};
     }
-    // 分页串行 + 抖动，不做并发突发
-    (function step(){
-      if(done)return;
-      if(next>nPages){fin();return}
-      var pn=next++;
-      jsonp(CLIST_URL,params(pn),function(ok2,js2){
-        if(done)return;
-        pages[pn]=(ok2&&js2&&js2.data&&js2.data.diff)||null;
-        if(next>nPages)fin();else setTimeout(step,jitterMs());
-      },15000);
-    })();
+    jsonp(CLIST_URL,params(1),function(ok0,js){
+      var dd=ok0&&js&&js.data;
+      if(!dd||!dd.diff||!dd.diff.length){fail();return}
+      var total=dd.total||dd.diff.length,nPages=Math.ceil(total/100);
+      var pages={1:dd.diff},next=2,finished=false;
+      function fin2(){
+        if(finished)return;
+        finished=true;
+        var rows=[],miss=0;
+        for(var p=1;p<=nPages;p++){if(pages[p])rows=rows.concat(pages[p]);else miss++}
+        if(miss>2||!rows.length){fail();return}
+        boardListSet(rows);
+        ok(rows,miss);
+      }
+      // 分页串行 + 抖动，不做并发突发
+      (function step(){
+        if(finished)return;
+        if(next>nPages){fin2();return}
+        var pn=next++;
+        jsonp(CLIST_URL,params(pn),function(ok2,js2){
+          if(finished)return;
+          pages[pn]=(ok2&&js2&&js2.data&&js2.data.diff)||null;
+          if(next>nPages)fin2();else setTimeout(step,jitterMs());
+        },15000);
+      })();
+    },15000);
+  }
+  var list=boardListGet();
+  if(!list||list.length>BLIST_MAX){viaClist();return}
+  jsonp(ULIST_URL,{fltt:'2',invt:'2',fields:BOARD_RPS_FIELDS,secids:list.map(function(x){return '90.'+x.c}).join(',')},function(ok0,js){
+    var dd=ok0&&js&&js.data&&js.data.diff;
+    if(!dd)dd=null;
+    else if(!Array.isArray(dd))dd=Object.keys(dd).map(function(k){return dd[k]});
+    // 周期字段缺失过半说明 ulist 板块口径不可用，退回 clist，不出假 RPS
+    var okN=0;
+    if(dd)for(var i=0;i<dd.length;i++){
+      var r=dd[i];
+      if(typeof r.f109==='number'&&typeof r.f160==='number'&&typeof r.f110==='number')okN++;
+    }
+    if(!dd||!dd.length||okN<dd.length*0.5){viaClist();return}
+    ok(dd,0);
   },15000);
 }
 function calcRps(data,code){
@@ -488,7 +531,7 @@ function fillRps(el,note,kind,code,mySeq){
 function fillBoardRps(el,note,code,mySeq){
   note.setAttribute('data-rps','B');
   el.innerHTML='<span class="sec-note">正在抓取板块实时截面…</span>';
-  note.textContent='串行抓取约 20 秒';
+  note.textContent='批量抓取通常 1~3 秒（首次建板块清单约 20 秒）';
   fetchBoardRps(function(data){
     if(mySeq!==renderSeq||!el.isConnected)return;
     if(!data){el.innerHTML='<span class="sec-note">板块截面获取失败，稍后重试</span>';note.textContent='';return}
