@@ -60,6 +60,9 @@
   .stock-table tr:hover td{background:rgba(88,166,255,.04)}
   .stock-table td{border-bottom:1px solid var(--border);white-space:nowrap}
   [id$="-table-area"]{overflow-x:auto}
+  #ignition-sell-area,#ignition-pos-area,#ignition-buy-area{overflow:auto;max-height:72vh}
+  #ignition-sell-area .stock-table,#ignition-pos-area .stock-table,#ignition-buy-area .stock-table{overflow:visible}
+  #ignition-sell-area .stock-table th,#ignition-pos-area .stock-table th,#ignition-buy-area .stock-table th{position:sticky;top:0;z-index:3;box-shadow:inset 0 -1px 0 var(--border)}
   .stock-table .ticker{font-weight:600;color:var(--accent)}
   .stock-table .name{color:var(--text);font-size:.85rem}
   .stock-table .num{font-variant-numeric:tabular-nums}
@@ -504,6 +507,8 @@
   <div class="history-row">
     <label>日期:</label><select id="ignition-date-select"><option value="latest">✨ 最新</option></select>
     <label style="margin-left:12px">点火:</label><select id="ignition-type-select"><option value="">全部</option><option value="E1">E1 放量</option><option value="E2">E2 缩量板</option></select>
+    <label style="margin-left:12px">10日净占比:</label><select id="ignition-mf10-select"><option value="">全部</option><option value="lt0">&lt;0</option><option value="0-5">0~+5%</option><option value="5-10">+5~+10%</option><option value="10-20">+10~+20%</option><option value="ge20">≥+20%</option></select>
+    <label style="margin-left:12px">20日净占比:</label><select id="ignition-mf20-select"><option value="">全部</option><option value="lt0">&lt;0</option><option value="0-5">0~+5%</option><option value="5-10">+5~+10%</option><option value="10-20">+10~+20%</option><option value="ge20">≥+20%</option></select>
     <span style="margin-left:auto"><input class="search-input" id="ignition-search" type="search" placeholder="搜索代码或名称…"></span>
   </div>
   <h3 style="margin:18px 0 10px;color:var(--red)">🔴 卖出警报（结构信号→次日开盘卖 / 🟠 主力净流出≥10%→仅提示，非机械卖点）</h3>
@@ -722,6 +727,8 @@ document.getElementById('pool-search').addEventListener('input',e=>renderTable('
 document.getElementById('poolsell-search').addEventListener('input',e=>renderTable('poolsell-table-area',_curPoolSell,poolSellF,e.target.value));
 document.getElementById('ignition-search').addEventListener('input',e=>renderIgnitionTables(e.target.value));
 document.getElementById('ignition-type-select').addEventListener('change',()=>renderIgnitionTables(document.getElementById('ignition-search').value));
+document.getElementById('ignition-mf10-select').addEventListener('change',()=>renderIgnitionTables(document.getElementById('ignition-search').value));
+document.getElementById('ignition-mf20-select').addEventListener('change',()=>renderIgnitionTables(document.getElementById('ignition-search').value));
 
 // date selects
 document.getElementById('rsp-date-select').addEventListener('change',e=>refreshRsp(e.target.value));
@@ -781,9 +788,21 @@ let _curPool=[],_curPoolSell=[];
 async function refreshPool(dk){const fn=dk==='latest'?POOLF+'latest.json':POOLF+dk+'.json';const d=await loadJSON(fn);_curPool=(d&&d.stocks)?d.stocks:(Array.isArray(d)?d:[]);summary('pool-summary',_curPool,'🏆 RPS池双策略入选','blue');renderTable('pool-table-area',_curPool,poolF,document.getElementById('pool-search').value);showScreenshot('pool-table-area','pool',dk);showDownload('pool','pool',dk);}
 async function refreshPoolSell(dk){const fn=dk==='latest'?POOLSELLF+'latest.json':POOLSELLF+dk+'.json';const d=await loadJSON(fn);_curPoolSell=(d&&d.stocks)?d.stocks:(Array.isArray(d)?d:[]);summary('poolsell-summary',_curPoolSell,'🚪 周线RSI死叉卖出提示','red');renderTable('poolsell-table-area',_curPoolSell,poolSellF,document.getElementById('poolsell-search').value);showScreenshot('poolsell-table-area','poolsell',dk);showDownload('poolsell','poolsell',dk);}
 
+function _mfRange(v,sel){
+  if(!sel)return true;
+  if(v==null||typeof v!=='number')return false;
+  if(sel==='lt0')return v<0;
+  if(sel==='0-5')return v>=0&&v<5;
+  if(sel==='5-10')return v>=5&&v<10;
+  if(sel==='10-20')return v>=10&&v<20;
+  if(sel==='ge20')return v>=20;
+  return true;
+}
 function renderIgnitionTables(q){
   const typ=document.getElementById('ignition-type-select').value;
-  const f=arr=>typ?arr.filter(x=>(x.type||'')===typ):arr;
+  const m10=document.getElementById('ignition-mf10-select').value;
+  const m20=document.getElementById('ignition-mf20-select').value;
+  const f=arr=>arr.filter(x=>(!typ||(x.type||'')===typ)&&_mfRange(x.mf_10d_pct,m10)&&_mfRange(x.mf_20d_pct,m20));
   renderTable('ignition-sell-area',f(_curIgnSell),ignSellF,q);
   renderTable('ignition-pos-area',f(_curIgnPos),ignPosF,q);
   renderTable('ignition-buy-area',f(_curIgnBuy),ignBuyF,q);
