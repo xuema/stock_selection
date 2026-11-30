@@ -82,13 +82,13 @@ tbody td.nm{position:sticky;left:38px;z-index:2;box-shadow:inset -1px 0 0 var(--
   <span>留空 = 不限</span>
 </div>
 <div class="funnel" id="funnel">正在抓取全市场行情…</div>
-<div id="wrap"><div class="hint">正在准备股票池并批量抓取行情（每轮约 10~16 个请求）…<br>
+<div id="wrap"><div class="hint">正在准备股票池并逐批抓取行情（约 13 批，批间隔 3 秒左右，首屏约 40 秒）…<br>
 口径：DDX = 今日主力净额 ÷ 流通市值 × 100；DDY = (今日主力净额 − 小单净额) ÷ 流通市值 × 100；DDZ = DDX − 上一交易日 DDX（东财金额口径近似，与通达信 DDE 数值不同）。已涨停股票按涨停价精确剔除。</div></div>
-<p class="foot">数据源：东方财富 ulist 批量行情（每批 ≤300 只，全市场约 15 批/轮）+ push2his fflow（逐股上一交易日主力净额，仅对通过 DDX/DDY 的候选拉取）；clist 分页扫描只在点击「重建股票池」时执行。纯前端直连、无后端。<br>
+<p class="foot">数据源：东方财富 ulist 批量行情（每批 ≤300 只，串行、批间 2.5~4.1s 随机间隔，全市场约 13 批/轮）+ push2his fflow（逐股上一交易日主力净额，仅对通过 DDX/DDY 的候选拉取，同样串行；当日缓存，隔日不再重复请求）；clist 分页扫描只在点击「重建股票池」时执行（同样串行）。纯前端直连、无后端。<br>
 股票池：首次打开取内置列表或本地缓存（约 3800 只，停牌/新上市可能不在内），之后每轮自动刷新沿用；需要纳入新上市股票时点「重建股票池」（建议收盘后）。股票池已剔除 ST/*ST（名称含 ST）、科创板 688/689、北交所（43/81/83/87/88/92 开头，含 920xxx）。<br>
 涨停剔除：按涨停价判定，主板（60/00 开头）10%、创业板（3 开头）20%，现价 ≥ 涨停价即视为已涨停（新股无涨跌幅限制的也按此近似处理）。<br>
 DDZ 口径（东财近似）：DDX − 昨日主力净额 ÷ 昨日流通市值 × 100；昨日流通市值 ≈ 今日流通市值 × 昨收 ÷ 现价；昨日数据逐股取东财日线资金（当日缓存，失败显示「—」且不计入 DDZ 筛选）。<br>
-刷新：打开即抓，之后每 30 分钟自动刷新；「立即刷新」随时重抓。失败按 30s→60s→120s→300s 指数退避重试，并显示上次成功结果。东财无公开配额，短时间大量请求会触发 IP 级临时限流（通常 10~60 分钟恢复），本页每轮请求已压到个位数批量、避免高频全量扫描。阈值改动立即重筛（DDZ 新候选会自动补拉昨日资金）。本页不含板块共振筛选。</p>
+刷新：打开即抓，之后每 30 分钟自动刷新；「立即刷新」随时重抓。抓取失败后不自动重试——push2 集群限流期间反复请求会重置冷却计时、越刷越久；失败时显示上次成功结果，等到下个 30 分钟自动尝试或手动刷新，同一时间窗内重新打开页面也不会立刻探测。东财 push2 集群无公开配额，短时间批量遍历（尤其 ulist 循环 + push2his 混用）会触发 IP 级限流：轻度约 15~30 分钟恢复，大量遍历可能 2~4 小时；确认恢复时用单只股票轻测一次即可，不要批量试。阈值改动立即重筛（DDZ 新候选会自动补拉昨日资金）。本页不含板块共振筛选。</p>
 <script>
 var UT='b2884a393a59ad64002292a3e90d46a5';
 var CLIST_URL='https://push2.eastmoney.com/api/qt/clist/get';
@@ -96,18 +96,21 @@ var ULIST_URL='https://push2.eastmoney.com/api/qt/ulist.np/get';
 var FFLOW_URL='https://push2his.eastmoney.com/api/qt/stock/fflow/daykline/get';
 var STOCK_FS='m:0+t:6,m:0+t:80,m:1+t:2,m:1+t:23,m:0+t:81+s:2048';
 var FIELDS='f12,f13,f14,f2,f3,f18,f21,f62,f84,f164,f174,f124';
-var MAX_CONC=4;    // clist 分页并发（仅重建股票池时用）
-var UNIV_CONC=3;   // ulist 批量并发
+var MAX_CONC=1;    // clist 分页并发（仅重建股票池时用，串行）
+var UNIV_CONC=1;   // ulist 批量并发（串行，避免触发 push2 风控）
 var BATCH=300;     // ulist 每批股票数（实测 600 可、800 断连，取 300 留余量）
-var HIST_CONC=3;   // 昨日资金逐股并发
+var HIST_CONC=1;   // 昨日资金逐股并发（串行）
 var HIST_CAP=300;  // 候选超过该数量时不自动拉昨日资金（避免请求过多）
+var GAP_BASE=3300,GAP_JIT=800; // 请求间隔约 2.5~4.1s 随机抖动
 var REFRESH_MS=30*60*1000;
 var LS_HIST='dde.hist.';
 var LS_THR='dde_screen.thr';
 var LS_UNIV='dde.univ';
 var LS_LAST='dde.last';
+var LS_FAIL='dde.failAt';
 var UNIV_FILE='stock_universe.json';
 var seq=0;
+function jitterMs(){return GAP_BASE+Math.round((Math.random()*2-1)*GAP_JIT)}
 
 function jsonp(url,params,cb,timeoutMs){
   var name='dde_cb_'+(++seq)+'_'+Date.now();
@@ -155,7 +158,7 @@ var state={
   rows:null,rawN:0,reqN:0,curDt:null,byCode:{},
   hist:{},histFail:{},pend:{},histDay:null,
   sortKey:'ddz',sortDir:-1,
-  busy:false,nextAt:0,retryN:0,univN:0,univSrc:''
+  busy:false,nextAt:0,univN:0,univSrc:''
 };
 var wrapEl=document.getElementById('wrap');
 var stEl=document.getElementById('st');
@@ -203,19 +206,19 @@ function fetchUniverse(onProgress,cb){
     launch();
   },15000);
   function launch(){
-    while(!done&&inflight<MAX_CONC&&next<=nPages){
-      (function(pn){
-        inflight++;
-        jsonp(CLIST_URL,clistParams(pn),function(ok2,js2){
-          inflight--;
-          var diff=ok2&&js2&&js2.data&&js2.data.diff;
-          if(diff)pages[pn]=diff;else miss++;
-          onProgress(Math.min(next-1,nPages),nPages);
-          launch();maybeDone();
-        },15000);
-      })(next++);
-    }
-    maybeDone();
+    if(done)return;
+    if(next>nPages){maybeDone();return}
+    (function(pn){
+      inflight++;
+      jsonp(CLIST_URL,clistParams(pn),function(ok2,js2){
+        inflight--;
+        var diff=ok2&&js2&&js2.data&&js2.data.diff;
+        if(diff)pages[pn]=diff;else miss++;
+        onProgress(pn,nPages);
+        if(next>nPages)maybeDone();
+        else setTimeout(launch,jitterMs());
+      },15000);
+    })(next++);
   }
   function maybeDone(){
     if(done)return;
@@ -254,7 +257,7 @@ function saveHistCache(){
     kill.forEach(function(k){localStorage.removeItem(k)});
   }catch(e2){}
 }
-var histQ=[],histActive=0;
+var histQ=[],histActive=0,histNextAt=0,histTimer=null;
 function ensureHist(codes){
   var day=state.histDay;
   codes.forEach(function(code){
@@ -266,27 +269,32 @@ function ensureHist(codes){
   pumpHist();
 }
 function pumpHist(){
-  while(histActive<HIST_CONC&&histQ.length){
-    (function(code){
-      histActive++;
-      var row=state.byCode[code];
-      jsonp(FFLOW_URL,{lmt:'10',klt:'101',fields1:'f1,f2,f3,f7',fields2:'f51,f52',secid:(row&&row.m!=null?row.m:0)+'.'+code},function(ok,js){
-        histActive--;delete state.pend[code];
-        var kl=ok&&js&&js.data&&js.data.klines,hit=null,today=state.histDay;
-        if(kl&&kl.length){
-          for(var i=0;i<kl.length;i++){
-            var parts=kl[i].split(',');
-            if(parts[0]<today)hit={d:parts[0],v:parseFloat(parts[1])};
-          }
-        }
-        if(hit&&!isNaN(hit.v))state.hist[code]=hit.v;
-        else state.histFail[code]=today;
-        if(!histQ.length&&histActive===0)saveHistCache();
-        pumpHist();
-        apply();
-      },12000);
-    })(histQ.shift());
+  if(histActive>=HIST_CONC||!histQ.length)return;
+  var wait=histNextAt-Date.now();
+  if(wait>0){
+    if(!histTimer)histTimer=setTimeout(function(){histTimer=null;pumpHist()},wait);
+    return;
   }
+  histNextAt=Date.now()+jitterMs();
+  (function(code){
+    histActive++;
+    var row=state.byCode[code];
+    jsonp(FFLOW_URL,{lmt:'10',klt:'101',fields1:'f1,f2,f3,f7',fields2:'f51,f52',secid:(row&&row.m!=null?row.m:0)+'.'+code},function(ok,js){
+      histActive--;delete state.pend[code];
+      var kl=ok&&js&&js.data&&js.data.klines,hit=null,today=state.histDay;
+      if(kl&&kl.length){
+        for(var i=0;i<kl.length;i++){
+          var parts=kl[i].split(',');
+          if(parts[0]<today)hit={d:parts[0],v:parseFloat(parts[1])};
+        }
+      }
+      if(hit&&!isNaN(hit.v))state.hist[code]=hit.v;
+      else state.histFail[code]=today;
+      if(!histQ.length&&histActive===0)saveHistCache();
+      apply();
+      pumpHist();
+    },12000);
+  })(histQ.shift());
 }
 function yCapOf(row){
   if(!(row.price>0)||!(row.prev>0))return null;
@@ -365,50 +373,49 @@ function rebuildUniv(cb){
   });
 }
 
-// ── 批量行情（ulist，每批 BATCH 只） ──
+// ── 批量行情（ulist，串行+随机间隔，避免触发 push2 风控） ──
 function fetchQuotes(codes,onProgress,cb){
   var chunks=[],i;
   for(i=0;i<codes.length;i+=BATCH)chunks.push(codes.slice(i,i+BATCH));
   if(!chunks.length){cb({rows:[]});return}
-  var rows=[],next=0,inflight=0,finished=false,failed=[],phase='load';
-  function send(ci,after){
+  var rows=[],next=0,finished=false,failed=[],phase='load';
+  function send(ci,cb2){
     var ids=chunks[ci].map(function(c){return secidOf(c)}).join(',');
     jsonp(ULIST_URL,{fltt:'2',invt:'2',fields:FIELDS,secids:ids},function(ok,js){
       var diff=ok&&js&&js.data&&js.data.diff;
       if(diff&&diff.length)rows=rows.concat(diff);else failed.push(ci);
-      if(!finished&&rows.length===0&&failed.length>=6){finished=true;cb(null);return}
-      after();
+      cb2();
     },12000);
   }
-  function launch(){
-    while(!finished&&inflight<UNIV_CONC&&next<chunks.length){
-      (function(ci){
-        inflight++;
-        send(ci,function(){
-          inflight--;
-          onProgress(next,chunks.length);
-          launch();maybeDone();
-        });
-      })(next++);
-    }
-    maybeDone();
+  function pump(){
+    if(finished)return;
+    if(next>=chunks.length){afterLoad();return}
+    var ci=next++;
+    send(ci,function(){
+      if(finished)return;
+      onProgress(next,chunks.length);
+      if(phase==='load'&&rows.length===0&&failed.length>=3){finished=true;cb(null);return}
+      setTimeout(pump,jitterMs());
+    });
   }
-  function maybeDone(){
-    if(finished||phase!=='load')return;
-    if(next<chunks.length||inflight>0)return;
+  function afterLoad(){
     phase='retry';
-    doRetry(2);
-  }
-  function doRetry(rounds){
     if(!failed.length){finished=true;cb({rows:rows});return}
-    if(rounds<=0){finished=true;cb(null);return}
+    if(failed.length===chunks.length){finished=true;cb(null);return}
     var q=failed;failed=[];
     (function step(){
-      if(!q.length){doRetry(rounds-1);return}
-      send(q.shift(),step);
+      if(finished)return;
+      if(!q.length){
+        if(failed.length){finished=true;cb(null);return}
+        finished=true;cb({rows:rows});return;
+      }
+      send(q.shift(),function(){
+        if(finished)return;
+        setTimeout(step,jitterMs());
+      });
     })();
   }
-  launch();
+  pump();
 }
 
 // ── 抓取主流程 ──
@@ -429,7 +436,8 @@ function refresh(rebuild){
   });
 }
 function onQuotes(rawRows,reqN,t0){
-  state.busy=false;btnEl.disabled=false;state.retryN=0;
+  state.busy=false;btnEl.disabled=false;
+  try{localStorage.removeItem(LS_FAIL)}catch(e){}
   var list=[],raw=rawRows.length,dt=0,byCode={};
   rawRows.forEach(function(r){
     if(typeof r.f124==='number'&&r.f124>dt)dt=r.f124;
@@ -459,10 +467,10 @@ function onQuotes(rawRows,reqN,t0){
 }
 function fail(msg){
   state.busy=false;btnEl.disabled=false;
-  state.retryN++;
-  var delay=Math.min(30000*Math.pow(2,state.retryN-1),300000);
-  state.nextAt=Date.now()+delay;
-  var note='<div class="err" style="margin-bottom:10px">'+esc(msg)+'；'+Math.round(delay/1000)+' 秒后自动重试（连续第 '+state.retryN+' 次）。东财对本机 IP 的临时限流通常 10~60 分钟恢复，期间显示的是上次成功结果（如有）。</div>';
+  try{localStorage.setItem(LS_FAIL,String(Date.now()))}catch(e){}
+  state.nextAt=Date.now()+REFRESH_MS;
+  var nextT=new Date(state.nextAt).toTimeString().slice(0,5);
+  var note='<div class="err" style="margin-bottom:10px">'+esc(msg)+'。已暂停自动重试：push2 集群限流期间反复请求会重置冷却计时，下次自动尝试 '+nextT+'（或点「立即刷新」手动重试一次）。</div>';
   var stale=renderStale();
   asofEl.textContent='行情 —';
   if(stale){
@@ -470,7 +478,7 @@ function fail(msg){
     wrapEl.insertAdjacentHTML('afterbegin',note);
   }else{
     stEl.textContent='抓取失败';
-    funnelEl.textContent='行情抓取失败，等待重试…';
+    funnelEl.textContent='行情抓取失败，冷却期内不再自动探测';
     wrapEl.innerHTML=note;
   }
 }
@@ -638,7 +646,18 @@ setInterval(function(){
 },1000);
 
 loadThr();
-refresh();
+var lastFail=0;
+try{lastFail=+(localStorage.getItem(LS_FAIL)||0)}catch(e){}
+if(lastFail&&Date.now()-lastFail<REFRESH_MS){
+  state.nextAt=lastFail+REFRESH_MS;
+  var lt=renderStale();
+  if(lt){
+    stEl.textContent='上次抓取失败 · 显示 '+lt+' 的结果 · 已暂停自动探测';
+  }else{
+    funnelEl.textContent='上次抓取失败，冷却期内不再自动探测';
+    wrapEl.innerHTML='<div class="hint">上次抓取失败（'+new Date(lastFail).toTimeString().slice(0,5)+'），为避免在限流冷却期反复请求（会让封禁变长），已暂停自动探测。<br>下次自动尝试 '+new Date(state.nextAt).toTimeString().slice(0,5)+'，或点「立即刷新」手动重试一次。</div>';
+  }
+}else refresh();
 </script>
 </body>
 </html>
