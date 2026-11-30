@@ -83,6 +83,7 @@ h1{font-size:1.4rem}
 <div id="out"><div class="hint">输入代码、名称或拼音首字母后选择结果；也可直接输入 6 位代码或 BK 板块代码回车。<br>
 数据实时取自东财行情接口：<b>盘中为截至此刻的累计值</b>，开盘前或休市日为最近一个交易日的收盘值（以页面「资金日期」为准）。</div></div>
 <p class="foot">口径：净额=主力（超大单+大单）净流入金额，单位亿元，正=流入；净占比=主力净额÷当日成交额。5日/10日窗口为东财官方口径（含当日实时值）。<br>
+DDX/DDY/DDZ 为<b>东财近似</b>（公开接口无 Level-2 逐单数据，无法复刻通达信 DDE 原值）：DDX=主力净额÷流通市值×100；DDY=(主力净额−小单净额)÷流通市值×100；DDZ=DDX−上一交易日 DDX（上一日流通市值按 昨收/现价 折算）。数值与通达信/大智慧不同，仅作方向与强度参考。<br>
 RPS：页面实时分页抓取东财行情，用 5/10/20/60 日涨跌幅现场计算排名百分位（100=最强）；今日RPS=当日涨跌幅在同一截面内的排名百分位，盘中随行情实时变化。个股池已剔除 ST/*ST、科创板 688/689 与北交所（43/81/83/87/88/92 开头，约 4600 只），概念板块约 550 个；盘中即含当日实时行情，同一截面 60 秒内复用，旁边标注抓取时间。<br>
 均线：按东财日K不复权收盘价在前端实时计算，括号内为末根收盘价相对均线的偏离。<br>
 数据源：东方财富 push2 / push2his / suggest 接口，页面不经过任何服务器中转。</p>
@@ -90,7 +91,8 @@ RPS：页面实时分页抓取东财行情，用 5/10/20/60 日涨跌幅现场�
 var UT='b2884a393a59ad64002292a3e90d46a5';
 var SUG_URL='https://searchapi.eastmoney.com/api/suggest/get';
 var ULIST_URL='https://push2.eastmoney.com/api/qt/ulist.np/get';
-var FIELDS='f12,f14,f13,f2,f3,f62,f184,f164,f165,f174,f175,f124';
+var FIELDS='f12,f14,f13,f2,f3,f18,f21,f62,f84,f184,f164,f165,f174,f175,f124';
+var FFLOW_URL='https://push2his.eastmoney.com/api/qt/stock/fflow/daykline/get';
 var seq=0;
 
 function jsonp(url,params,cb,timeoutMs){
@@ -218,6 +220,7 @@ function render(d,it){
     +'<span class="code">'+esc(code)+'</span><span class="tag '+(kind==='B'?'b':'s')+'">'+(kind==='B'?'板块':'个股')+'</span></div>'
     +'<div class="quote">现价 <b>'+px+'</b>　涨跌幅 <b style="color:'+colorOf(chg)+'">'+(chg==null?'—':(chg>=0?'+':'')+chg.toFixed(2)+'%')+'</b></div>'
     +'<div class="flows">'+imgs+'</div>'
+    +(kind==='S'?'<div class="sec"><div class="sec-lab">DDX / DDY / DDZ<span class="sec-note" id="dde-note">计算中…</span></div><div class="chips" id="dde-chips"></div></div>':'')
     +'<div class="sec"><div class="sec-lab">RPS 强度<span class="sec-note" id="rps-note">加载中…</span></div>'
     +'<div class="chips" id="rps-chips"></div></div>'
     +'<div class="sec"><div class="sec-lab">均线<span class="sec-note" id="ma-note">加载中…</span></div>'
@@ -227,8 +230,55 @@ function render(d,it){
     +'</div></div>';
   setOut(h);
   pushHist({code:code,name:name,market:it.market,kind:kind});
+  if(kind==='S')fillDde(d,it.market+'.'+code,mySeq);
   fillRps(document.getElementById('rps-chips'),document.getElementById('rps-note'),kind,code,mySeq);
   fillMa(document.getElementById('ma-chips'),document.getElementById('ma-note'),it.market+'.'+code,mySeq);
+}
+
+// ── DDX/DDY/DDZ（东财近似：金额口径，非 Level-2 逐单） ──
+function ddeChip(k,v,tip){
+  return '<span class="chip'+(v==null?' na':'')+'" title="'+esc(tip)+'"><span class="k">'+k+'</span>'
+    +'<span class="v" style="color:'+colorOf(v)+'">'+(v==null?'—':(v>=0?'+':'')+v.toFixed(3))+'</span></span>';
+}
+function fillDde(d,secid,mySeq){
+  var box=document.getElementById('dde-chips'),note=document.getElementById('dde-note');
+  if(!box)return;
+  var cap=d.f21,main=d.f62,small=typeof d.f84==='number'?d.f84:0;
+  if(!(cap>0)||typeof main!=='number'){
+    note.textContent='流通市值缺失，无法计算';
+    box.innerHTML=ddeChip('DDX',null,'')+ddeChip('DDY',null,'')+ddeChip('DDZ',null,'');
+    return;
+  }
+  var ddx=main/cap*100,ddy=(main-small)/cap*100;
+  var tipD='单位 %；DDX=主力净额÷流通市值×100；DDY=(主力净额−小单净额)÷流通市值×100（东财金额口径，非通达信逐单值）';
+  box.innerHTML=ddeChip('DDX',ddx,tipD)+ddeChip('DDY',ddy,tipD)+ddeChip('DDZ',null,'');
+  note.textContent='DDZ 计算中…（取上一交易日日线资金）';
+  jsonp(FFLOW_URL,{lmt:'10',klt:'101',fields1:'f1,f2,f3,f7',fields2:'f51,f52',secid:secid},function(ok,js){
+    if(mySeq!==renderSeq)return;
+    var ddz=null,yMain=null,yDate=null;
+    var kl=ok&&js&&js.data&&js.data.klines;
+    if(kl&&kl.length){
+      var today=new Date((d.f124||0)*1000);
+      function p2(n){return n<10?'0'+n:''+n}
+      var ts=p2(today.getFullYear())+'-'+p2(today.getMonth()+1)+'-'+p2(today.getDate());
+      for(var i=0;i<kl.length;i++){
+        var row=kl[i].split(',');
+        if(row[0]<ts){yMain=parseFloat(row[1]);yDate=row[0]}
+      }
+      if(yMain!=null&&!isNaN(yMain)){
+        var ratio=(d.f2>0&&d.f18>0)?d.f18/d.f2:1; // 昨日流通市值≈今日流通市值×昨收/现价
+        var yCap=cap*ratio;
+        if(yCap>0)ddz=ddx-yMain/yCap*100;
+      }
+    }
+    if(ddz==null){
+      note.textContent='DDZ 无数据（日线资金接口失败或无上一交易日）';
+      return;
+    }
+    box.innerHTML=ddeChip('DDX',ddx,tipD)+ddeChip('DDY',ddy,tipD)
+      +ddeChip('DDZ',ddz,'DDZ=DDX−上一交易日DDX（'+yDate+'，东财近似）');
+    note.textContent='东财近似 · DDZ=DDX−上一交易日DDX（'+yDate+'）· 与通达信DDE数值不同';
+  });
 }
 
 // ── RPS：实时抓全市场截面（clist 分页）现算排名 ──

@@ -103,7 +103,7 @@ td.cpt:hover .cpm{opacity:1}
   <button id="btn-res" class="on" type="button" title="默认开启：只保留至少一个所属概念（主题池）满足 板块RPS5>80 且 板块今日主力净额>0 的股票（热度与板块资金共振）；再点一次关闭">板块共振（默认）</button>
   <span id="rescount"></span>
   <span class="acc-tip" title="紫色行+「加速」徽标：RPS5&gt;90 且 今日RPS&gt;RPS5，即今日强度高于5日强度">紫色行 = 加速：RPS5&gt;90 且 今日RPS&gt;RPS5<span id="acccount"></span></span>
-  <span>RPS（含今日）/ ΔRPS 列在全市场内排（取前 30）；涨幅与资金列在当前榜单 30 只内排</span>
+  <span>RPS（含今日）/ ΔRPS 列在全市场内排（取前 30）；涨幅、资金与 DDX/DDY/DDZ 列在当前榜单 30 只内排</span>
   <span id="cpnote" class="cp-hint"></span>
   <span id="newinfo"></span>
   <span id="money-asof"></span>
@@ -127,7 +127,8 @@ td.cpt:hover .cpm{opacity:1}
 「板块共振」= 默认开启：在 ΔRPS5 前 30 榜单池内（与资金筛选同范围），只保留至少一个所属概念（主题池）满足 板块RPS5&gt;80 且 板块今日主力净额&gt;0 的股票（个股热度上升 × 板块资金流入），按当前排序展示；两个筛选同时开启时，按钮旁计数即叠加筛选后的最终只数；行内绿色「共振·N」徽标=N 个所属概念满足共振，共振概念标签为绿色；再点按钮可关闭。板块资金窗口为今日/5日/10日（东财无 20 日资金口径），板块 RPS 为 5/10/20 日实时截面。<br>
 ΔRPS 基准 = 上一个「行情时刻」的全市场截面（行情时间取东财 f124）：自动刷新只在行情真正前进时轮换基准；行情不变（收盘/休市/同一时刻）时反复刷新（含手动）看到的 Δ 完全一致，不会塌成 0。基准的行情时间显示在顶部。<br>
 「新」标记 = 相对上一次自动运行（每 30 分钟）新进入 ΔRPS5 前 30 的股票（橙标+左侧竖线）；只在默认 ΔRPS5 降序、以及涨幅/资金排序（底池同为该前 30）时显示。<br>
-资金口径：净额=主力（超大单+大单）净流入，亿元；5日/10日窗口为东财官方口径（含当日实时值）。收盘后行情截面不变，此时手动刷新前后 Δ 完全一致。</p>
+资金口径：净额=主力（超大单+大单）净流入，亿元；5日/10日窗口为东财官方口径（含当日实时值）。收盘后行情截面不变，此时手动刷新前后 Δ 完全一致。<br>
+DDX / DDY / DDZ（东财近似，表中列名同）：东财公开接口无 Level-2 逐单数据，无法复刻通达信 DDE 原值，这里按金额口径现算——DDX=主力净额÷流通市值×100；DDY=(主力净额−小单净额)÷流通市值×100；DDZ=DDX−上一交易日DDX（上一日流通市值按 昨收/现价 折算，日线资金逐股抓取，失败显示「—」）。数值与通达信/大智慧不同，仅作方向与强度参考；三列只对当前榜单 30 只计算与排序。</p>
 <script>
 var UT='b2884a393a59ad64002292a3e90d46a5';
 var CLIST_URL='https://push2.eastmoney.com/api/qt/clist/get';
@@ -137,7 +138,8 @@ var LS_CPX='rpsmol.cpmap3';
 var CP_TTL=12*3600*1000;
 var STOCK_FS='m:0+t:6,m:0+t:80,m:1+t:2,m:1+t:23,m:0+t:81+s:2048';
 var RPS_FIELDS='f12,f13,f14,f109,f160,f110,f3,f124';
-var MF_FIELDS='f12,f14,f2,f3,f62,f184,f164,f165,f174,f175,f124';
+var MF_FIELDS='f12,f14,f2,f3,f18,f21,f62,f84,f184,f164,f165,f174,f175,f124';
+var FFLOW_URL='https://push2his.eastmoney.com/api/qt/stock/fflow/daykline/get';
 var BOARD_FS='m:90+t:3+f:!50'; // 东财概念板块；fs 分隔必须用 +，空格会返回全市场
 var BOARD_FIELDS='f12,f14,f3,f109,f160,f110,f62,f164,f174,f124';
 var PERIODS=[[5,'f109'],[10,'f160'],[20,'f110']];
@@ -372,10 +374,13 @@ var SORTS={
   chg:{get:function(x){var m=state.money&&state.money[x.code];return m&&typeof m.f3==='number'?m.f3:null}},
   mf0:{get:function(x){var m=state.money&&state.money[x.code];return m&&typeof m.f62==='number'?m.f62:null}},
   mf5:{get:function(x){var m=state.money&&state.money[x.code];return m&&typeof m.f164==='number'?m.f164:null}},
-  mf10:{get:function(x){var m=state.money&&state.money[x.code];return m&&typeof m.f174==='number'?m.f174:null}}
+  mf10:{get:function(x){var m=state.money&&state.money[x.code];return m&&typeof m.f174==='number'?m.f174:null}},
+  ddx:{get:function(x){return ddxVal(x.code)}},
+  ddy:{get:function(x){return ddyVal(x.code)}},
+  ddz:{get:function(x){return ddzVal(x.code)}}
 };
-var SORT_LABELS={r1:'今日RPS',r5:'RPS5',r10:'RPS10',r20:'RPS20',d5:'ΔRPS5',d10:'ΔRPS10',d20:'ΔRPS20',chg:'今日涨幅',mf0:'今日主力净额',mf5:'5日净额',mf10:'10日净额'};
-function isShownKey(k){return k==='chg'||k.charAt(0)==='m'} // 涨幅/资金只有榜单 30 只的实时值，只能榜内排
+var SORT_LABELS={r1:'今日RPS',r5:'RPS5',r10:'RPS10',r20:'RPS20',d5:'ΔRPS5',d10:'ΔRPS10',d20:'ΔRPS20',chg:'今日涨幅',mf0:'今日主力净额',mf5:'5日净额',mf10:'10日净额',ddx:'DDX',ddy:'DDY',ddz:'DDZ'};
+function isShownKey(k){return k==='chg'||k.charAt(0)==='m'||k==='ddx'||k==='ddy'||k==='ddz'} // 涨幅/资金/DDE 只有榜单 30 只的实时值，只能榜内排
 function buildAll(){
   var rps=state.rps,prev=state.prev,r1s=state.rps1||{},rows=[];
   if(!prev||!prev.rps)return rows;
@@ -405,6 +410,75 @@ function fetchMoney(codes,cb){
     var map={};diff.forEach(function(r){map[r.f12]=r});
     cb(map);
   });
+}
+// ── DDX/DDY/DDZ（东财近似：主力净额/流通市值 金额口径，非 Level-2 逐单） ──
+var ddeHist={},ddePend={},ddeFail={},ddeQ=[],ddeActive=0;
+var DDE_MAX=3;
+function ddeTodayStr(){
+  var d=state.curDt?new Date(state.curDt*1000):new Date();
+  return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate());
+}
+function ddxVal(code){
+  var m=state.money&&state.money[code];
+  if(!m||typeof m.f62!=='number'||!(m.f21>0))return null;
+  return m.f62/m.f21*100;
+}
+function ddyVal(code){
+  var m=state.money&&state.money[code];
+  if(!m||typeof m.f62!=='number'||!(m.f21>0))return null;
+  return (m.f62-(typeof m.f84==='number'?m.f84:0))/m.f21*100;
+}
+function ddzVal(code){
+  var dx=ddxVal(code),h=ddeHist[code],m=state.money&&state.money[code];
+  if(dx==null||!h||typeof h.yMain!=='number'||!m)return null;
+  var ratio=(m.f2>0&&m.f18>0)?m.f18/m.f2:1; // 上一交易日流通市值≈今日流通市值×昨收/现价
+  var yCap=m.f21*ratio;
+  if(!(yCap>0))return null;
+  return dx-h.yMain/yCap*100;
+}
+function ddeValByKey(code,k){return k==='ddx'?ddxVal(code):k==='ddy'?ddyVal(code):ddzVal(code)}
+function paintDdeCells(){
+  Array.prototype.forEach.call(wrapEl.querySelectorAll('td.dde'),function(td){
+    var code=td.dataset.code,k=td.dataset.k,v=ddeValByKey(code,k);
+    var pend=k==='ddz'&&ddxVal(code)!=null&&!ddeHist[code]&&!ddeFail[code];
+    td.style.color=pend?'var(--muted)':colorOf(v);
+    td.innerHTML=pend?'…':(v==null?'—':'<b>'+(v>=0?'+':'')+v.toFixed(3)+'</b>');
+  });
+}
+function ensureDdeHist(codes){
+  var today=ddeTodayStr();
+  codes.forEach(function(c){
+    if(!state.names[c])return;
+    if(ddeHist[c]&&ddeHist[c].day===today)return;
+    if(ddePend[c])return;
+    if(ddeFail[c]===today)return;
+    delete ddeFail[c];
+    ddePend[c]=1;ddeQ.push(c);
+  });
+  pumpDde();
+}
+function pumpDde(){
+  while(ddeActive<DDE_MAX&&ddeQ.length){
+    (function(code){
+      ddeActive++;
+      var today=ddeTodayStr();
+      jsonp(FFLOW_URL,{lmt:'10',klt:'101',fields1:'f1,f2,f3,f7',fields2:'f51,f52',secid:state.names[code].m+'.'+code},function(ok,js){
+        ddeActive--;delete ddePend[code];
+        var kl=ok&&js&&js.data&&js.data.klines,hit=null;
+        if(kl&&kl.length){
+          for(var i=0;i<kl.length;i++){
+            var row=kl[i].split(',');
+            if(row[0]<today)hit={yMain:parseFloat(row[1]),yDate:row[0]};
+          }
+        }
+        if(hit&&!isNaN(hit.yMain)){hit.day=today;ddeHist[code]=hit}
+        else ddeFail[code]=today;
+        paintDdeCells();
+        pumpDde();
+        if(state.sortKey==='ddz'&&!ddeQ.length&&!ddeActive)applySort(); // DDZ 历史到位后按真实值重排
+      },12000);
+    })(ddeQ.shift());
+  }
 }
 // ── 概念板块：东财概念板清单（白名单）+ 个股所属板块（slist） ──
 var cpMap=null,cpLoading=false,cpFail=false,cpWait=[];
@@ -675,6 +749,9 @@ function renderRank(isManual){
     +'<th class="s" data-key="d10">ΔRPS10</th>'
     +'<th class="s" data-key="d20">ΔRPS20</th>'
     +'<th class="s" data-key="mf0">今日主力净额</th>'
+    +'<th class="s" data-key="ddx" title="东财近似：主力净额÷流通市值×100">DDX</th>'
+    +'<th class="s" data-key="ddy" title="东财近似：(主力净额−小单净额)÷流通市值×100">DDY</th>'
+    +'<th class="s" data-key="ddz" title="东财近似：DDX−上一交易日DDX（日线资金）">DDZ</th>'
     +'<th class="s" data-key="mf5">5日净额</th>'
     +'<th class="s" data-key="mf10">10日净额</th>'
     +'</tr></thead><tbody id="tb"></tbody></table></div>';
@@ -701,7 +778,7 @@ function applySort(){
     state.shown.forEach(function(x){if(!(state.money&&state.money[x.code]))missing.push(x.code)});
     if(missing.length){
       var tb0=document.getElementById('tb');
-      if(tb0&&!tb0.children.length)tb0.innerHTML='<tr><td class="l" colspan="13" style="padding:18px 12px;color:var(--muted)">正在拉取主力资金并筛选…</td></tr>';
+      if(tb0&&!tb0.children.length)tb0.innerHTML='<tr><td class="l" colspan="17" style="padding:18px 12px;color:var(--muted)">正在拉取主力资金并筛选…</td></tr>';
       fetchMoney(missing,function(map){
         if(mySeq!==applySeq)return;
         if(!map){
@@ -730,7 +807,7 @@ function applySort(){
         state.resNeed={};
         ensureBoardSnap();
         var tbR=document.getElementById('tb');
-        if(tbR&&!tbR.children.length)tbR.innerHTML='<tr><td class="l" colspan="13" style="padding:18px 12px;color:var(--muted)">正在抓取板块实时数据（RPS + 今日/5日/10日资金）…</td></tr>';
+        if(tbR&&!tbR.children.length)tbR.innerHTML='<tr><td class="l" colspan="17" style="padding:18px 12px;color:var(--muted)">正在抓取板块实时数据（RPS + 今日/5日/10日资金）…</td></tr>';
         return;
       }
     }
@@ -740,7 +817,7 @@ function applySort(){
         loadConceptMap();
         resCntEl.textContent='正在加载概念池…';
         var tbC=document.getElementById('tb');
-        if(tbC&&!tbC.children.length)tbC.innerHTML='<tr><td class="l" colspan="13" style="padding:18px 12px;color:var(--muted)">正在加载概念池并筛查共振…</td></tr>';
+        if(tbC&&!tbC.children.length)tbC.innerHTML='<tr><td class="l" colspan="17" style="padding:18px 12px;color:var(--muted)">正在加载概念池并筛查共振…</td></tr>';
         return;
       }
       var missB=[];
@@ -751,7 +828,7 @@ function applySort(){
         ensureBoards(missB);
         resCntEl.textContent='正在筛查共振…';
         var tbR2=document.getElementById('tb');
-        if(tbR2&&!tbR2.children.length)tbR2.innerHTML='<tr><td class="l" colspan="13" style="padding:18px 12px;color:var(--muted)">正在拉取概念板块并筛查共振…</td></tr>';
+        if(tbR2&&!tbR2.children.length)tbR2.innerHTML='<tr><td class="l" colspan="17" style="padding:18px 12px;color:var(--muted)">正在拉取概念板块并筛查共振…</td></tr>';
         return;
       }
       state.resNeed=null;
@@ -810,6 +887,9 @@ function paintTable(rows){
       +dcell(item.d[0])+dcell(item.d[1])+dcell(item.d[2])
       +'<td style="color:'+colorOf(m?m.f62:null)+'"><b>'+(a1==null?'—':a1)+'</b>'
       +(p1?'<div class="sub">'+p1+'</div>':'')+'</td>'
+      +'<td class="dde" data-code="'+code+'" data-k="ddx"></td>'
+      +'<td class="dde" data-code="'+code+'" data-k="ddy"></td>'
+      +'<td class="dde" data-code="'+code+'" data-k="ddz"></td>'
       +'<td style="color:'+colorOf(m?m.f164:null)+'">'+(a5==null?'—':a5)+'</td>'
       +'<td style="color:'+colorOf(m?m.f174:null)+'">'+(a10==null?'—':a10)+'</td>'
       +'</tr>';
@@ -819,13 +899,15 @@ function paintTable(rows){
     if(state.mfFilter&&state.resFilter&&state.boardSnap)em+='：今日主力净额>0 与板块共振双重筛选后为空，可点上方按钮关闭其中一项';
     else if(state.resFilter&&state.boardSnap)em+='：榜单池内没有所属概念满足"板块RPS5>80 且板块今日主力净额>0"的股票';
     else em+='：ΔRPS5 前 30 榜单池内今日主力净额均 ≤ 0';
-    h='<tr><td class="l" colspan="13" style="padding:18px 12px;color:var(--muted)">'+em+'。</td></tr>';
+    h='<tr><td class="l" colspan="17" style="padding:18px 12px;color:var(--muted)">'+em+'。</td></tr>';
   }
   tb.innerHTML=h;
+  paintDdeCells();
   if(accCntEl)accCntEl.textContent=' · 当前 '+accN+' 只';
   if(rows.length){
     refreshBoardCells();
     ensureBoards(rows.map(function(x){return x.code}));
+    ensureDdeHist(rows.map(function(x){return x.code}));
   }
   Array.prototype.forEach.call(wrapEl.querySelectorAll('thead th[data-key]'),function(th){
     var k=th.dataset.key,act=k===state.sortKey;
