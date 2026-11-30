@@ -20,7 +20,11 @@ h1{font-size:1.4rem}
 #btn-refresh{background:rgba(139,195,74,.12);border:1px solid rgba(139,195,74,.45);color:var(--lime);border-radius:8px;padding:6px 14px;font-size:.85rem;cursor:pointer}
 #btn-refresh:hover{background:rgba(139,195,74,.2)}
 #btn-refresh:disabled{opacity:.4;cursor:default}
-.toggle{display:flex;align-items:center;gap:8px;margin-bottom:12px;font-size:.82rem;color:var(--muted)}
+.toggle{display:flex;align-items:center;gap:8px;margin-bottom:12px;font-size:.82rem;color:var(--muted);flex-wrap:wrap}
+#btn-mfpos{background:var(--card);border:1px solid var(--border);color:var(--muted);border-radius:8px;padding:4px 10px;font-size:.78rem;cursor:pointer;white-space:nowrap}
+#btn-mfpos:hover{border-color:rgba(210,153,34,.6);color:var(--orange)}
+#btn-mfpos.on{background:rgba(210,153,34,.15);border-color:rgba(210,153,34,.65);color:var(--orange)}
+#mfcount{color:var(--orange);font-size:.76rem}
 .toggle .kbd{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:1px 7px;font-size:.75rem;color:var(--lime)}
 .tblwrap{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:auto}
 table{width:100%;border-collapse:collapse;font-size:.84rem;white-space:nowrap}
@@ -64,6 +68,8 @@ tbody tr.isnew td:first-child{box-shadow:inset 2px 0 0 var(--orange)}
 </div>
 <div class="toggle">
   <span class="kbd">表头可点击排序</span>
+  <button id="btn-mfpos" type="button" title="在 ΔRPS5 前 30 的榜单池里，只保留今日主力净额为正的股票，默认按今日主力净额降序">仅今日主力净流入&gt;0</button>
+  <span id="mfcount"></span>
   <span>RPS（含今日）/ ΔRPS 列在全市场内排（取前 30）；涨幅与资金列在当前榜单 30 只内排</span>
   <span id="newinfo"></span>
   <span id="money-asof"></span>
@@ -77,6 +83,7 @@ tbody tr.isnew td:first-child{box-shadow:inset 2px 0 0 var(--orange)}
 股票池：已剔除 ST/*ST（按名称含 ST）、科创板 688/689 与北交所（43/81/83/87/88/92 开头，含 920xxx），RPS 截面按剩余约 4600 只计算。<br>
 今日RPS（RPS1）= 今日涨跌幅的全市场排名百分位（100=今日最强），随行情实时截面更新、只反映当日、不参与 ΔRPS 快照对比。<br>
 默认转强榜 = ΔRPS5 降序前 30；表头点击排序（再点切换升/降序），RPS 与 ΔRPS 列对全市场排序取前 30，涨幅与资金列仅对当前 30 只排序。行高亮 = ΔRPS5 为正（当日短线转强）。<br>
+「仅今日主力净流入&gt;0」= 在上述 ΔRPS5 前 30 的榜单池内再筛今日主力净额（f62）为正的股票，默认按今日主力净额降序，可再点表头改排序；筛选范围为前 30 榜单池（非全市场），资金仅覆盖榜单内的 30 只。<br>
 ΔRPS 基准 = 上一个「行情时刻」的全市场截面（行情时间取东财 f124）：自动刷新只在行情真正前进时轮换基准；行情不变（收盘/休市/同一时刻）时反复刷新（含手动）看到的 Δ 完全一致，不会塌成 0。基准的行情时间显示在顶部。<br>
 「新」标记 = 相对上一次自动运行（每 30 分钟）新进入 ΔRPS5 前 30 的股票（橙标+左侧竖线）；只在默认 ΔRPS5 降序、以及涨幅/资金排序（底池同为该前 30）时显示。<br>
 资金口径：净额=主力（超大单+大单）净流入，亿元；5日/10日窗口为东财官方口径（含当日实时值）。收盘后行情截面不变，此时手动刷新前后 Δ 完全一致。</p>
@@ -254,12 +261,14 @@ function saveLastRun(codes){
 }
 
 // ── 状态 ──
-var state={rps:null,rps1:null,names:null,curDt:null,prev:null,prevMeta:null,sortKey:'d5',sortDir:-1,allRows:null,shown:null,nextAt:0,busy:false,money:null,newSet:null,runMeta:null};
+var state={rps:null,rps1:null,names:null,curDt:null,prev:null,prevMeta:null,sortKey:'d5',sortDir:-1,allRows:null,shown:null,nextAt:0,busy:false,money:null,newSet:null,runMeta:null,mfFilter:false};
 var wrapEl=document.getElementById('wrap');
 var stEl=document.getElementById('st');
 var baseEl=document.getElementById('base');
 var cdEl=document.getElementById('countdown');
 var btnEl=document.getElementById('btn-refresh');
+var mfBtn=document.getElementById('btn-mfpos');
+var mfcEl=document.getElementById('mfcount');
 var maEl=document.getElementById('money-asof');
 var newInfoEl=document.getElementById('newinfo');
 
@@ -402,9 +411,28 @@ function applySort(){
   if(!state.allRows)return;
   var mySeq=++applySeq;
   var key=state.sortKey;
-  var base=isShownKey(key)?state.shown:state.allRows;
+  var base=isShownKey(key)||state.mfFilter?state.shown:state.allRows;
+  if(state.mfFilter){
+    // 筛选范围 = ΔRPS5 前 30 的榜单池；先把整个池子的资金拉齐再过滤
+    var missing=[];
+    state.shown.forEach(function(x){if(!(state.money&&state.money[x.code]))missing.push(x.code)});
+    if(missing.length){
+      fetchMoney(missing,function(map){
+        if(mySeq!==applySeq||!map)return;
+        state.money=state.money||{};
+        for(var k in map)state.money[k]=map[k];
+        applySort();
+      });
+      return;
+    }
+    base=state.shown.filter(function(x){
+      var m=state.money[x.code];
+      return m&&typeof m.f62==='number'&&m.f62>0;
+    });
+  }
   var top=sortBy(base,key,state.sortDir).slice(0,30);
-  if(!isShownKey(key))state.shown=top;
+  if(!isShownKey(key)&&!state.mfFilter)state.shown=top;
+  mfcEl.textContent=state.mfFilter?('今日主力净额>0：'+top.length+' 只'):'';
   paintTable(top);
   var need=[];
   top.forEach(function(x){if(!(state.money&&state.money[x.code]))need.push(x.code)});
@@ -450,6 +478,7 @@ function paintTable(rows){
       +'<td style="color:'+colorOf(m?m.f174:null)+'">'+(a10==null?'—':a10)+'</td>'
       +'</tr>';
   });
+  if(!rows.length)h='<tr><td class="l nm" colspan="12" style="padding:18px 12px;color:var(--muted)">当前条件下没有股票：ΔRPS5 前 30 榜单池内今日主力净额均 ≤ 0。</td></tr>';
   tb.innerHTML=h;
   Array.prototype.forEach.call(wrapEl.querySelectorAll('thead th[data-key]'),function(th){
     var k=th.dataset.key,act=k===state.sortKey;
@@ -471,6 +500,15 @@ wrapEl.addEventListener('click',function(e){
   var k=th.dataset.key;
   if(state.sortKey===k)state.sortDir=-state.sortDir;
   else{state.sortKey=k;state.sortDir=-1}
+  applySort();
+});
+
+// ── 仅今日主力净流入>0 筛选 ──
+mfBtn.addEventListener('click',function(){
+  state.mfFilter=!state.mfFilter;
+  mfBtn.classList.toggle('on',state.mfFilter);
+  if(state.mfFilter){state.sortKey='mf0';state.sortDir=-1}
+  else{state.sortKey='d5';state.sortDir=-1;mfcEl.textContent=''}
   applySort();
 });
 
