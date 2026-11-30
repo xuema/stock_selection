@@ -56,11 +56,16 @@ td.cpt{text-align:left;white-space:normal;min-width:200px;max-width:300px;line-h
 .cpb{display:inline-block;font-size:.68rem;padding:0 6px;border-radius:8px;background:#1b2430;border:1px solid #2d3a4a;color:#9ecbff;margin:1px 4px 1px 0;white-space:nowrap}
 .cpm{font-size:.7rem;color:#9ecbff;opacity:.7;white-space:nowrap}
 td.cpt:hover .cpm{opacity:1}
-tr.cprow td{background:#12161c;white-space:normal;text-align:left;padding:8px 12px;border-bottom:1px solid rgba(48,54,61,.5)}
-tr.cprow .cpb{background:#16202b}
 .cpg{font-size:.66rem;margin-left:3px}
 .cpr{font-size:.62rem;color:var(--muted);margin-left:3px}
 .cp-hint{color:#9ecbff;font-size:.76rem}
+#cpsheet{position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;background:#12161c;border-top:1px solid #30363d;box-shadow:0 -10px 30px rgba(0,0,0,.55);padding:12px 18px 22px;max-height:46vh;overflow:auto}
+#cpsheet.on{display:block}
+#cpsheet .cph{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:.85rem;color:var(--muted);max-width:1100px;margin-left:auto;margin-right:auto}
+#cpsheet .cph b{color:var(--text)}
+#cpsheet .cpx{margin-left:auto;background:var(--card);border:1px solid var(--border);color:var(--muted);border-radius:6px;padding:3px 12px;font-size:.78rem;cursor:pointer}
+#cpsheet .cpx:hover{color:var(--text);border-color:var(--muted)}
+#cpbody{max-width:1100px;margin:0 auto;line-height:2;white-space:normal}
 .hint{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px;color:var(--muted);font-size:.86rem;line-height:1.8}
 .err{background:rgba(248,81,73,.08);border:1px solid rgba(248,81,73,.4);border-radius:10px;padding:14px;color:var(--red);font-size:.88rem}
 .foot{font-size:.75rem;color:var(--muted);line-height:1.8;margin-top:16px}
@@ -94,6 +99,10 @@ tr.cprow .cpb{background:#16202b}
   <span id="newinfo"></span>
   <span id="money-asof"></span>
 </div>
+<div id="cpsheet">
+  <div class="cph"><b id="cptitle"></b><span id="cpsub"></span><button class="cpx" id="cpclose" type="button">关闭</button></div>
+  <div id="cpbody"></div>
+</div>
 <div id="wrap">
   <div class="hint">正在抓取全市场实时截面…<br>
   口径：RPS 为该股今日（RPS1）/5/10/20 日涨跌幅在全市场（约 4600 只）中的排名百分位（100=最强）；ΔRPS=相对上一个「行情时刻」截面的排名变化，正值=转强。<br>
@@ -105,7 +114,7 @@ tr.cprow .cpb{background:#16202b}
 默认转强榜 = ΔRPS5 降序前 30；表头点击排序（再点切换升/降序），RPS 与 ΔRPS 列对全市场排序取前 30，涨幅与资金列仅对当前 30 只排序。行高亮 = ΔRPS5 为正（当日短线转强）。<br>
 「仅今日主力净流入&gt;0」= 默认开启：在上述 ΔRPS5 前 30 的榜单池内再筛今日主力净额（f62）为正的股票，按今日主力净额降序，可再点表头改排序；再点按钮可关闭，查看完整 ΔRPS5 前 30。筛选范围为前 30 榜单池（非全市场），资金仅覆盖榜单内的 30 只。<br>
 「加速」高亮（紫色行 + 紫标 + 左侧紫条）= RPS5&gt;90 且 今日RPS&gt;RPS5，即 5 日处于极强区且当日强度还高于 5 日整体强度；标记跟随股票，与筛选/排序无关。<br>
-「概念板块」= 个股所属板块（东财 slist）∩ 板块RPS 主题池（sector_rps.json，约 440 个，已剔除行业/地域/指数/沪深股通等），按概念 RPS5 降序，标签右侧数字即概念 RPS5；默认显示前 3 个、点单元格展开全部（按 RPS5 降序）；概念 RPS5 取最近一次板块RPS（每日 08:30）口径，概念池浏览器本地缓存 12 小时；加载失败会如实标注并回退显示全部所属板块（含行业/地域）。<br>
+「概念板块」= 个股所属板块（东财 slist）∩ 板块RPS 主题池（sector_rps.json，约 440 个，已剔除行业/地域/指数/沪深股通等），按概念 RPS5 降序，标签右侧数字即概念 RPS5；默认显示前 3 个、点单元格在页面底部弹出全部（按 RPS5 降序）；概念 RPS5 取最近一次板块RPS（每日 08:30）口径，概念池浏览器本地缓存 12 小时；加载失败会如实标注并回退显示全部所属板块（含行业/地域）。<br>
 ΔRPS 基准 = 上一个「行情时刻」的全市场截面（行情时间取东财 f124）：自动刷新只在行情真正前进时轮换基准；行情不变（收盘/休市/同一时刻）时反复刷新（含手动）看到的 Δ 完全一致，不会塌成 0。基准的行情时间显示在顶部。<br>
 「新」标记 = 相对上一次自动运行（每 30 分钟）新进入 ΔRPS5 前 30 的股票（橙标+左侧竖线）；只在默认 ΔRPS5 降序、以及涨幅/资金排序（底池同为该前 30）时显示。<br>
 资金口径：净额=主力（超大单+大单）净流入，亿元；5日/10日窗口为东财官方口径（含当日实时值）。收盘后行情截面不变，此时手动刷新前后 Δ 完全一致。</p>
@@ -497,16 +506,19 @@ function ensureBoards(codes){
   });
   if(has){loadConceptMap();pumpBoards()}
 }
-function toggleConceptRow(td){
-  var tr=td.parentNode,nx=tr.nextElementSibling;
-  if(nx&&nx.className==='cprow'){nx.parentNode.removeChild(nx);return}
-  var list=conceptList(td.dataset.code);
+function openConceptSheet(td){
+  var code=td.dataset.code;
+  var list=conceptList(code);
   if(!list||!list.length)return;
-  var h='<td colspan="13"><span class="mut" style="margin-right:8px">'+esc(td.dataset.code)+' 概念（按RPS5降序）：</span>'
-    +sortBoards(list).map(function(x){return conceptChip(x,false)}).join('')+'</td>';
-  var row=document.createElement('tr');row.className='cprow';row.innerHTML=h;
-  tr.parentNode.insertBefore(row,tr.nextSibling);
+  var nm=state.names&&state.names[code]?state.names[code].n:code;
+  document.getElementById('cptitle').textContent=nm+' '+code;
+  document.getElementById('cpsub').textContent='概念 '+list.length+' 个 · 按概念RPS5降序';
+  document.getElementById('cpbody').innerHTML=sortBoards(list).map(function(x){return conceptChip(x,false)}).join('');
+  document.getElementById('cpsheet').classList.add('on');
 }
+document.getElementById('cpclose').addEventListener('click',function(){
+  document.getElementById('cpsheet').classList.remove('on');
+});
 
 var applySeq=0;
 function renderRank(isManual){
@@ -665,7 +677,7 @@ function paintTable(rows){
 // ── 表头点击排序（事件委托，表格重建不失效） ──
 wrapEl.addEventListener('click',function(e){
   var tdc=e.target.closest?e.target.closest('td.cpt'):null;
-  if(tdc){toggleConceptRow(tdc);return}
+  if(tdc){openConceptSheet(tdc);return}
   var th=e.target.closest?e.target.closest('th[data-key]'):null;
   if(!th)return;
   var k=th.dataset.key;
