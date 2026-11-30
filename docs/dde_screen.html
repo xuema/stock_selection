@@ -59,7 +59,7 @@ tbody td.nm{position:sticky;left:38px;z-index:2;box-shadow:inset -1px 0 0 var(--
 <body>
 <div class="header">
   <h1>DDE 选股</h1>
-  <span class="badge">DDX · DDY · DDZ · 每 30 分钟自动刷新</span>
+  <span class="badge">DDX · DDY · DDZ · 打开即抓 · 手动刷新</span>
   <span class="hdr-right">
     <a class="back-link" href="sector_rps.html">← 板块RPS</a>
     <a class="back-link" href="rps_momentum.html">RPS转强监测</a>
@@ -72,7 +72,6 @@ tbody td.nm{position:sticky;left:38px;z-index:2;box-shadow:inset -1px 0 0 var(--
   <span id="asof">行情 —</span>
   <button id="btn-refresh">立即刷新</button>
   <button id="btn-univ" title="重新扫描全市场重建股票池（约 60 个分页请求，建议收盘后执行）">重建股票池</button>
-  <span id="countdown"></span>
 </div>
 <div class="toggle">
   <span class="kbd">阈值（可调）</span>
@@ -85,10 +84,10 @@ tbody td.nm{position:sticky;left:38px;z-index:2;box-shadow:inset -1px 0 0 var(--
 <div id="wrap"><div class="hint">正在准备股票池并逐批抓取行情（约 13 批，批间隔 3 秒左右，首屏约 40 秒）…<br>
 口径：DDX = 今日主力净额 ÷ 流通市值 × 100；DDY = (今日主力净额 − 小单净额) ÷ 流通市值 × 100；DDZ = DDX − 上一交易日 DDX（东财金额口径近似，与通达信 DDE 数值不同）。已涨停股票按涨停价精确剔除。</div></div>
 <p class="foot">数据源：东方财富 ulist 批量行情（每批 ≤300 只，串行、批间 2.5~4.1s 随机间隔，全市场约 13 批/轮）+ push2his fflow（逐股上一交易日主力净额，仅对通过 DDX/DDY 的候选拉取，同样串行；当日缓存，隔日不再重复请求）；clist 分页扫描只在点击「重建股票池」时执行（同样串行）。纯前端直连、无后端。<br>
-股票池：首次打开取内置列表或本地缓存（约 3800 只，停牌/新上市可能不在内），之后每轮自动刷新沿用；需要纳入新上市股票时点「重建股票池」（建议收盘后）。股票池已剔除 ST/*ST（名称含 ST）、科创板 688/689、北交所（43/81/83/87/88/92 开头，含 920xxx）。<br>
+股票池：首次打开取内置列表或本地缓存（约 3800 只，停牌/新上市可能不在内），之后每轮刷新沿用；需要纳入新上市股票时点「重建股票池」（建议收盘后）。股票池已剔除 ST/*ST（名称含 ST）、科创板 688/689、北交所（43/81/83/87/88/92 开头，含 920xxx）。<br>
 涨停剔除：按涨停价判定，主板（60/00 开头）10%、创业板（3 开头）20%，现价 ≥ 涨停价即视为已涨停（新股无涨跌幅限制的也按此近似处理）。<br>
 DDZ 口径（东财近似）：DDX − 昨日主力净额 ÷ 昨日流通市值 × 100；昨日流通市值 ≈ 今日流通市值 × 昨收 ÷ 现价；昨日数据逐股取东财日线资金（当日缓存，失败显示「—」且不计入 DDZ 筛选）。<br>
-刷新：打开即抓，之后每 30 分钟自动刷新；「立即刷新」随时重抓。抓取失败后不自动重试——push2 集群限流期间反复请求会重置冷却计时、越刷越久；失败时显示上次成功结果，等到下个 30 分钟自动尝试或手动刷新，同一时间窗内重新打开页面也不会立刻探测。东财 push2 集群无公开配额，短时间批量遍历（尤其 ulist 循环 + push2his 混用）会触发 IP 级限流：轻度约 15~30 分钟恢复，大量遍历可能 2~4 小时；确认恢复时用单只股票轻测一次即可，不要批量试。阈值改动立即重筛（DDZ 新候选会自动补拉昨日资金）。本页不含板块共振筛选。</p>
+刷新：打开即抓，不自动刷新；需要更新时点「立即刷新」。抓取失败后不自动重试——push2 集群限流期间反复请求会重置冷却计时、越刷越久；失败时显示上次成功结果，同一时间窗内重新打开页面也不会立刻探测，等冷却过后再手动刷新。东财 push2 集群无公开配额，短时间批量遍历（尤其 ulist 循环 + push2his 混用）会触发 IP 级限流：轻度约 15~30 分钟恢复，大量遍历可能 2~4 小时；确认恢复时用单只股票轻测一次即可，不要批量试。阈值改动立即重筛（DDZ 新候选会自动补拉昨日资金）。本页不含板块共振筛选。</p>
 <script>
 var UT='b2884a393a59ad64002292a3e90d46a5';
 var CLIST_URL='https://push2.eastmoney.com/api/qt/clist/get';
@@ -102,7 +101,7 @@ var BATCH=300;     // ulist 每批股票数（实测 600 可、800 断连，取 
 var HIST_CONC=1;   // 昨日资金逐股并发（串行）
 var HIST_CAP=300;  // 候选超过该数量时不自动拉昨日资金（避免请求过多）
 var GAP_BASE=3300,GAP_JIT=800; // 请求间隔约 2.5~4.1s 随机抖动
-var REFRESH_MS=30*60*1000;
+var FAIL_COOLDOWN_MS=30*60*1000; // 抓取失败后的冷却窗（期间重开页面也不自动探测）
 var LS_HIST='dde.hist.';
 var LS_THR='dde_screen.thr';
 var LS_UNIV='dde.univ';
@@ -158,12 +157,11 @@ var state={
   rows:null,rawN:0,reqN:0,curDt:null,byCode:{},
   hist:{},histFail:{},pend:{},histDay:null,
   sortKey:'ddz',sortDir:-1,
-  busy:false,nextAt:0,univN:0,univSrc:''
+  busy:false,univN:0,univSrc:''
 };
 var wrapEl=document.getElementById('wrap');
 var stEl=document.getElementById('st');
 var asofEl=document.getElementById('asof');
-var cdEl=document.getElementById('countdown');
 var btnEl=document.getElementById('btn-refresh');
 var funnelEl=document.getElementById('funnel');
 var thDdx=document.getElementById('th-ddx');
@@ -459,7 +457,6 @@ function onQuotes(rawRows,reqN,t0){
   state.rows=list;state.rawN=raw;state.reqN=reqN;state.curDt=dt||null;state.byCode=byCode;
   state.histDay=histDayStr();
   loadHistCache(state.histDay);
-  state.nextAt=Date.now()+REFRESH_MS;
   stEl.textContent='抓取 '+list.length+'/'+reqN+' 只（股票池：'+state.univSrc+'） · 用时 '+((Date.now()-t0)/1000).toFixed(1)+'s';
   asofEl.textContent=dt?('行情 '+dateKey(new Date(dt*1000)).slice(5)+' '+pad2(new Date(dt*1000).getHours())+':'+pad2(new Date(dt*1000).getMinutes())):'行情 —';
   renderShell();
@@ -468,9 +465,7 @@ function onQuotes(rawRows,reqN,t0){
 function fail(msg){
   state.busy=false;btnEl.disabled=false;
   try{localStorage.setItem(LS_FAIL,String(Date.now()))}catch(e){}
-  state.nextAt=Date.now()+REFRESH_MS;
-  var nextT=new Date(state.nextAt).toTimeString().slice(0,5);
-  var note='<div class="err" style="margin-bottom:10px">'+esc(msg)+'。已暂停自动重试：push2 集群限流期间反复请求会重置冷却计时，下次自动尝试 '+nextT+'（或点「立即刷新」手动重试一次）。</div>';
+  var note='<div class="err" style="margin-bottom:10px">'+esc(msg)+'。已暂停自动重试：push2 集群限流期间反复请求会重置冷却计时，需要重试时点「立即刷新」。</div>';
   var stale=renderStale();
   asofEl.textContent='行情 —';
   if(stale){
@@ -478,7 +473,7 @@ function fail(msg){
     wrapEl.insertAdjacentHTML('afterbegin',note);
   }else{
     stEl.textContent='抓取失败';
-    funnelEl.textContent='行情抓取失败，冷却期内不再自动探测';
+    funnelEl.textContent='行情抓取失败，等冷却过后点「立即刷新」重试';
     wrapEl.innerHTML=note;
   }
 }
@@ -636,26 +631,16 @@ document.getElementById('btn-univ').addEventListener('click',function(){
   if(!confirm('重建股票池需要扫描全市场约 60 页（请求量较大，建议收盘后执行）。现在执行？'))return;
   refresh(true);
 });
-setInterval(function(){
-  if(state.busy){cdEl.textContent='';return}
-  if(!state.nextAt){cdEl.textContent='';return}
-  var left=state.nextAt-Date.now();
-  if(left<=0){cdEl.textContent='';refresh();return}
-  var s=Math.floor(left/1000);
-  cdEl.textContent='下次自动刷新 '+pad2(Math.floor(s/60))+':'+pad2(s%60);
-},1000);
-
 loadThr();
 var lastFail=0;
 try{lastFail=+(localStorage.getItem(LS_FAIL)||0)}catch(e){}
-if(lastFail&&Date.now()-lastFail<REFRESH_MS){
-  state.nextAt=lastFail+REFRESH_MS;
+if(lastFail&&Date.now()-lastFail<FAIL_COOLDOWN_MS){
   var lt=renderStale();
   if(lt){
-    stEl.textContent='上次抓取失败 · 显示 '+lt+' 的结果 · 已暂停自动探测';
+    stEl.textContent='上次抓取失败 · 显示 '+lt+' 的结果 · 冷却期内不自动探测';
   }else{
-    funnelEl.textContent='上次抓取失败，冷却期内不再自动探测';
-    wrapEl.innerHTML='<div class="hint">上次抓取失败（'+new Date(lastFail).toTimeString().slice(0,5)+'），为避免在限流冷却期反复请求（会让封禁变长），已暂停自动探测。<br>下次自动尝试 '+new Date(state.nextAt).toTimeString().slice(0,5)+'，或点「立即刷新」手动重试一次。</div>';
+    funnelEl.textContent='上次抓取失败，冷却期内不自动探测，可点「立即刷新」手动重试';
+    wrapEl.innerHTML='<div class="hint">上次抓取失败（'+new Date(lastFail).toTimeString().slice(0,5)+'），为避免在限流冷却期反复请求（会让封禁变长），本次打开不自动探测。<br>需要重试时点「立即刷新」手动重试一次。</div>';
   }
 }else refresh();
 </script>
