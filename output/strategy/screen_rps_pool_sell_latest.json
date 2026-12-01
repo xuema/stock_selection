@@ -263,12 +263,12 @@
       "ticker": "300054",
       "name": "鼎龙股份",
       "date": "2026-12-01",
-      "close": 62.05,
+      "close": 64.93,
       "dead_days": 4,
       "pick_age": 102,
-      "wk_rsi1": 47.7,
-      "wk_rsi2": 45.3,
-      "rps_sum": NaN,
+      "wk_rsi1": 50.8,
+      "wk_rsi2": 45.9,
+      "rps_sum": 176.1,
       "was": "S1+S2"
     },
     {
@@ -467,12 +467,12 @@
       "ticker": "300666",
       "name": "江丰电子",
       "date": "2026-12-01",
-      "close": 174.05,
+      "close": 224.44,
       "dead_days": 4,
       "pick_age": 108,
-      "wk_rsi1": 42.8,
-      "wk_rsi2": 45.6,
-      "rps_sum": NaN,
+      "wk_rsi1": 53.1,
+      "wk_rsi2": 49.1,
+      "rps_sum": 191.6,
       "was": "S1+S2"
     },
     {
@@ -527,12 +527,12 @@
       "ticker": "600988",
       "name": "赤峰黄金",
       "date": "2026-12-01",
-      "close": 33.66,
+      "close": 37.86,
       "dead_days": 5,
       "pick_age": 66,
-      "wk_rsi1": 42.3,
-      "wk_rsi2": 43.4,
-      "rps_sum": NaN,
+      "wk_rsi1": 49.4,
+      "wk_rsi2": 46.2,
+      "rps_sum": 185.8,
       "was": "S1+S2"
     },
     {
@@ -676,7 +676,7 @@
       "pick_age": 103,
       "wk_rsi1": 40.6,
       "wk_rsi2": 36.4,
-      "rps_sum": 97.7,
+      "rps_sum": 97.8,
       "was": "S1+S2"
     }
   ]
