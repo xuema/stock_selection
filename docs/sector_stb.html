@@ -13,7 +13,13 @@ h1{font-size:1.4rem}
 .badge{background:var(--border);padding:4px 12px;border-radius:20px;font-size:.82rem;color:var(--muted)}
 .back-link{color:var(--lime);text-decoration:none;font-size:.9rem;opacity:.8}
 .back-link:hover{opacity:1}
-.hdr-right{margin-left:auto;display:flex;gap:14px;align-items:center}
+.hdr-right{margin-left:auto;display:flex;gap:10px;align-items:center}
+#btn-compute{background:var(--lime);border:none;color:#0d1117;font-weight:600;border-radius:8px;padding:7px 16px;font-size:.9rem;cursor:pointer}
+#btn-compute:hover{filter:brightness(1.08)}
+#btn-compute:disabled{opacity:.5;cursor:default}
+#btn-refetch{background:rgba(158,203,255,.1);border:1px solid rgba(158,203,255,.4);color:var(--blue);border-radius:8px;padding:6px 12px;font-size:.85rem;cursor:pointer}
+#btn-refetch:hover{background:rgba(158,203,255,.2)}
+#btn-abort{background:rgba(248,81,73,.1);border:1px solid rgba(248,81,73,.45);color:var(--red);border-radius:8px;padding:6px 12px;font-size:.85rem;cursor:pointer}
 #btn-refresh{background:rgba(139,195,74,.12);border:1px solid rgba(139,195,74,.45);color:var(--lime);border-radius:8px;padding:6px 14px;font-size:.85rem;cursor:pointer}
 #btn-refresh:hover{background:rgba(139,195,74,.2)}
 #btn-refresh:disabled{opacity:.4;cursor:default}
@@ -50,9 +56,12 @@ tbody td.rk{color:var(--muted);font-size:.78rem}
 .nm b{font-weight:600}
 .nm .sub{color:var(--muted);font-size:.75rem;margin-top:2px}
 .hint{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px;color:var(--muted);font-size:.86rem;line-height:1.8}
+.hint b{color:var(--text)}
 .err{background:rgba(248,81,73,.08);border:1px solid rgba(248,81,73,.4);border-radius:10px;padding:14px;color:var(--red);font-size:.88rem}
 .foot{font-size:.75rem;color:var(--muted);line-height:1.8;margin-top:16px}
 .loading{color:var(--muted);font-size:.9rem;padding:24px;text-align:center}
+.pbar{flex:1;min-width:140px;height:6px;background:#21262d;border-radius:3px;overflow:hidden}
+.pbar i{display:block;height:100%;width:0;background:var(--lime);transition:width .2s}
 </style>
 </head>
 <body>
@@ -61,7 +70,10 @@ tbody td.rk{color:var(--muted);font-size:.78rem}
   <h1>板块超级顶底</h1>
   <span class="badge">东财概念板块 · 日K</span>
   <div class="hdr-right">
-    <button id="btn-refresh">立即刷新</button>
+    <button id="btn-compute">立即计算</button>
+    <button id="btn-refetch" style="display:none">重新抓取</button>
+    <button id="btn-abort" style="display:none">停止</button>
+    <button id="btn-refresh">刷新结果</button>
   </div>
 </div>
 
@@ -85,27 +97,42 @@ tbody td.rk{color:var(--muted);font-size:.78rem}
 </div>
 
 <div class="foot">
-  <b>口径</b>（与看板「超级顶底」个股策略同源，个股版脚本 screen_super_top_bottom_v2.py）：<br>
-  ① RSV(27) = (收盘 − 27日最低) ÷ (27日最高 − 27日最低) × 100；趋势线 = 3×SMA(RSV,5,1) − 2×SMA(SMA(RSV,5,1),3,1)（通达信 SMA 口径，板块指数用东财概念板块 90.BKxxxx 日K的 High/Low/Close 计算）。<br>
+  <b>口径</b>（与看板「超级顶底」个股策略同源，个股版脚本 screen_super_top_bottom_v2.py；本页现场计算与 13:50 流水线 sector_stb.py 完全同公式）：<br>
+  ① RSV(27) = (收盘 − 27日最低) ÷ (27日最高 − 27日最低) × 100；趋势线 = 3×SMA(RSV,5,1) − 2×SMA(SMA(RSV,5,1),3,1)（通达信 SMA 口径，数据为东财概念板块 90.BKxxxx 日K的 High/Low/Close，前复权）。<br>
   ② 买入：趋势线由 ≤11 上穿 11，且量比 ≥1.2（板块量比 = 最新成交额 ÷ 前10日均额，代替个股成交量比）；评分 = 距11距离(0~100) + 量比加成(0~30)，按评分降序。<br>
   ③ 卖出：趋势线由 ≥89 下穿 89。<br>
-  ④ 数据取自板块 RPS 管线同一份本地K线缓存（每交易日 13:50 抓取），本页不额外请求东财；「覆盖」里「缺High/Low」表示该板块缓存还是旧格式，等下一轮抓取补齐。<br>
-  ⑤ 若缓存时刻早于 15:05，最后一根日K是盘中部分K线，信号可能随收盘翻转（标记「盘中快照」）；打开即读本地 JSON、手动刷新只重读文件，无自动刷新。
+  ④ 两种数据来源：打开页面先读 13:50 流水线生成的 sector_stb.json；点「立即计算」则由本页直连东方财富抓取全部概念板块日K现算（3 并发 + 0.6~1 秒随机间隔，约 2~3 分钟），不依赖流水线。板块名单与 RPS/资金列取自板块 RPS 页同一份 sector_rps.json。<br>
+  ⑤ 当天算过一次后再点「立即计算」直接显示当日缓存（秒出，状态栏标注计算时刻）；要盘中最新K线点「重新抓取」。13:50 流水线仍会在后台自动刷新一份，页面打开时展示两者中较新的一份。<br>
+  ⑥ 未收盘时的最后一根日K是盘中部分K线，信号可能随收盘翻转（标记「盘中快照」）。<br>
+  ⑦ 频繁重抓可能触发东财限流：连续失败 20 个会自动暂停并冷却 10 分钟；13:50 流水线同样在限速抓取，请不要与它同时重抓。
 </div>
 
 <script>
+var PARAMS={n_rsv:27,sma1_n:5,sma1_m:1,sma2_n:3,sma2_m:1,buy_th:11,sell_th:89,vol_window:10,vol_ratio_min:1.2};
+var NEED_BARS=27+10+5;
+var CONCURRENCY=3,GAP_MIN=600,GAP_MAX=1000,CONSEC_LIMIT=20,COOL_MINUTES=10;
+var CACHE_KEY='stb.cache',COOL_KEY='stb.cool';
+var KLINE_HOSTS=['https://push2his.eastmoney.com','https://82.push2his.eastmoney.com','https://72.push2his.eastmoney.com'];
+var KLINE_PATH='/api/qt/stock/kline/get';
+
 var SORTS={
   buy:{key:'score',dir:-1},
   sell:{key:'trend',dir:-1}
 };
-var state={data:null,loading:false,searches:{buy:'',sell:''}};
+var state={data:null,pipeline:null,source:'',fromCache:false,busy:false,abort:false,abortWhy:'',searches:{buy:'',sell:''},rps:null};
 var statusEl=document.getElementById('status');
 var funnelEl=document.getElementById('funnel');
 var buyWrap=document.getElementById('buy-wrap');
 var sellWrap=document.getElementById('sell-wrap');
+var btnCompute=document.getElementById('btn-compute');
+var btnRefetch=document.getElementById('btn-refetch');
+var btnAbort=document.getElementById('btn-abort');
 var btnEl=document.getElementById('btn-refresh');
 
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function p2(x){return (x<10?'0':'')+x}
+function todayStr(){var d=new Date();return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())}
+function nowStr(){var d=new Date();return todayStr()+' '+p2(d.getHours())+':'+p2(d.getMinutes())}
 function colorOf(v){return v==null?'var(--muted)':(v>0?'var(--green)':v<0?'var(--red)':'var(--muted)')}
 function fmt1(v){return (v>=0?'+':'')+v.toFixed(1)}
 function fmt2(v){return (v>=0?'+':'')+v.toFixed(2)}
@@ -122,6 +149,111 @@ function trendCell(x){
   return '<span style="color:var(--muted)">'+num(x.trend_prev,2)+'</span> → <b style="color:'+colorOf(x.trend-50)+'">'+num(x.trend,2)+'</b>';
 }
 
+// ── JSONP（沿用 money_lookup 的助手写法）──
+var seq=0;
+function jsonp(url,params,cb,timeoutMs){
+  var name='stb_cb_'+(++seq)+'_'+Date.now();
+  var s=document.createElement('script'),done=false;
+  var timer=setTimeout(function(){fin(false)},timeoutMs||8000);
+  function fin(ok,data){
+    if(done)return;done=true;clearTimeout(timer);
+    try{delete window[name]}catch(e){window[name]=null}
+    if(s.parentNode)s.parentNode.removeChild(s);
+    cb(ok,data);
+  }
+  window[name]=function(js){fin(true,js)};
+  s.onerror=function(){fin(false)};
+  var qs=Object.keys(params).map(function(k){return encodeURIComponent(k)+'='+encodeURIComponent(params[k])}).join('&');
+  s.src=url+'?'+qs+'&cb='+name;
+  document.head.appendChild(s);
+}
+
+function ymd(d){return ''+d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate())}
+function klineParams(code){
+  var end=new Date(),beg=new Date(end.getTime()-200*86400000);
+  return {secid:'90.'+code,fields1:'f1,f2,f3,f4,f5,f6',fields2:'f51,f52,f53,f54,f55,f56,f57',
+          klt:'101',fqt:'1',beg:ymd(beg),end:ymd(end),lmt:'300',_t:Date.now()};
+}
+function parseKlines(lines){
+  var out=[];
+  for(var i=0;i<lines.length;i++){
+    var p=String(lines[i]).split(',');
+    if(p.length<7)continue;
+    out.push({d:p[0],c:+p[2],h:+p[3],l:+p[4],a:+p[6]});
+  }
+  return out;
+}
+function fetchKline(code,cb){
+  var attempt=0;
+  function go(){
+    var host=KLINE_HOSTS[attempt%KLINE_HOSTS.length];
+    jsonp(host+KLINE_PATH,klineParams(code),function(ok,js){
+      if(ok&&js&&js.data&&js.data.klines&&js.data.klines.length){
+        return cb(null,parseKlines(js.data.klines));
+      }
+      attempt++;
+      if(attempt>=2)return cb(new Error('kline fail'));
+      setTimeout(go,700+Math.random()*600);
+    },8000);
+  }
+  go();
+}
+
+// ── 指标（与 sector_stb.py 逐步对齐）──
+function smaTd(xs,n,m){
+  var out=new Array(xs.length).fill(NaN),alpha=m/n,prev=NaN;
+  for(var i=0;i<xs.length;i++){
+    var x=xs[i];
+    if(!isFinite(x))continue;
+    prev=isNaN(prev)?x:alpha*x+(1-alpha)*prev;
+    out[i]=prev;
+  }
+  return out;
+}
+function computeTrend(b){
+  var n=b.length,K=PARAMS.n_rsv,rsv=new Array(n);
+  for(var i=K-1;i<n;i++){
+    var ll=Infinity,hh=-Infinity;
+    for(var j=i-K+1;j<=i;j++){
+      if(b[j].l<ll)ll=b[j].l;
+      if(b[j].h>hh)hh=b[j].h;
+    }
+    rsv[i]=(hh>ll)?(b[i].c-ll)/(hh-ll)*100:NaN;
+  }
+  var s1=smaTd(rsv,PARAMS.sma1_n,PARAMS.sma1_m);
+  var s2=smaTd(s1,PARAMS.sma2_n,PARAMS.sma2_m);
+  var t=new Array(n);
+  for(i=0;i<n;i++)t[i]=(isFinite(s1[i])&&isFinite(s2[i]))?3*s1[i]-2*s2[i]:NaN;
+  return t;
+}
+function scoreOf(t,vr){
+  var st=Math.max(0,100*(1-(t-PARAMS.buy_th)/25));
+  var sv=Math.min(30,(vr-PARAMS.vol_ratio_min)*30);
+  return Math.round((st+sv)*10)/10;
+}
+
+// ── 当日缓存 / 限流冷却 ──
+function readCache(){
+  try{
+    var o=JSON.parse(localStorage.getItem(CACHE_KEY)||'null');
+    if(!o||!o.data||!o.ts)return null;
+    if(o.ts.slice(0,10)!==todayStr())return null;
+    return o;
+  }catch(e){return null}
+}
+function writeCache(data){
+  try{localStorage.setItem(CACHE_KEY,JSON.stringify({ts:data.generated_at,data:data}))}
+  catch(e){try{localStorage.removeItem(CACHE_KEY)}catch(e2){}}
+}
+function coolLeft(){
+  var t=+(localStorage.getItem(COOL_KEY)||0);
+  if(!t)return 0;
+  var left=Math.ceil((t+COOL_MINUTES*60000-Date.now())/60000);
+  return left>0?left:0;
+}
+function statusMsg(html){statusEl.innerHTML='<span>'+html+'</span>'}
+
+// ── 表格 ──
 var COLS={
   buy:[
     {k:'code',l:'板块',cls:'l'},
@@ -218,53 +350,207 @@ function render(){
   buyWrap.innerHTML=tableHtml('buy');
   sellWrap.innerHTML=tableHtml('sell');
 }
+
 function renderStatus(){
   var d=state.data;
-  if(!d){statusEl.innerHTML='<span>暂无数据</span>';funnelEl.style.display='none';return}
+  if(!d){
+    statusMsg('点「立即计算」现场抓取板块日K并计算；或等 13:50 流水线自动生成');
+    funnelEl.style.display='none';
+    return;
+  }
+  var cov=d.coverage||{};
   var sessCls=d.intraday?'intra':'final';
   var sessTxt=d.intraday?'盘中快照 · 收盘可能翻转':(d.session==='final'?'收盘口径':'日线口径');
   var bt=d.bar_time?esc(d.bar_time.slice(5)):'—';
   var sessTag=d.bar_time?' <span class="tag '+sessCls+'">'+sessTxt+'</span>':'';
-  var cov=d.coverage||{};
+  var srcTxt;
+  if(state.source==='live'){
+    var t=(d.bar_time||'').slice(11,16);
+    srcTxt='来源 <b>页面实时计算</b>'+(state.fromCache?'（当日缓存 · 计算于 '+t+'）':'');
+  }else{
+    srcTxt='来源 <b>13:50 流水线</b> · 生成 '+esc((d.generated_at||'—').slice(5));
+  }
   var warn=[];
   if(cov.no_hl)warn.push('缺High/Low '+cov.no_hl+' 个（旧缓存待补）');
-  if(cov.no_cache)warn.push('无缓存 '+cov.no_cache+' 个');
+  if(cov.no_cache)warn.push((state.source==='live'?'抓取失败 ':'无缓存 ')+cov.no_cache+' 个');
   if(cov.short)warn.push('历史不足 '+cov.short+' 个');
   if(cov.buy_no_vol)warn.push('上穿11但量比不足 '+cov.buy_no_vol+' 个');
   statusEl.innerHTML=
     '<span>数据日期 <b>'+esc(d.date||'—')+'</b></span><span class="sep">·</span>'+
-    '<span>缓存时刻 <b>'+bt+'</b>'+sessTag+'</span><span class="sep">·</span>'+
-    '<span>覆盖 <b>'+(cov.computed||0)+'/'+(cov.total||0)+'</b> 个板块</span><span class="sep">·</span>'+
+    '<span>K线时刻 <b>'+bt+'</b>'+sessTag+'</span><span class="sep">·</span>'+
+    '<span>覆盖 <b>'+(cov.computed||0)+'/'+(cov.total||0)+'</b></span><span class="sep">·</span>'+
     '<span>买入 <b style="color:var(--green)">'+((d.buys||[]).length)+'</b> · 卖出 <b style="color:var(--red)">'+((d.sells||[]).length)+'</b></span><span class="sep">·</span>'+
-    '<span>生成 '+esc(d.generated_at||'—')+'</span>';
-  if(warn.length){
+    '<span>'+srcTxt+'</span>';
+  var lowCover=(state.source==='live'&&cov.total&&(cov.computed/cov.total)<0.6);
+  if(warn.length||lowCover){
     funnelEl.style.display='';
-    funnelEl.innerHTML='覆盖说明：'+warn.join(' · ')+
-      (cov.computed===0?'<br><span class="warn">当前缓存还没有 High/Low（旧格式），13:50 板块 RPS 重抓后自动补齐，无需操作。</span>':'');
+    var extra='';
+    if(lowCover)extra='<br><span class="warn">覆盖率低于 60%，可能受东财限流或网络异常影响，建议稍后「重新抓取」。</span>';
+    if(cov.computed===0&&cov.no_hl)extra+='<br><span class="warn">当前缓存还没有 High/Low（旧格式），13:50 板块 RPS 重抓后自动补齐，无需操作。</span>';
+    funnelEl.innerHTML='覆盖说明：'+warn.join(' · ')+extra;
   }else{
     funnelEl.style.display='none';
   }
 }
-function load(){
-  if(state.loading)return;
-  state.loading=true;btnEl.disabled=true;
+
+function setData(d,source,fromCache){
+  state.data=d;
+  state.source=source||'pipeline';
+  state.fromCache=!!fromCache;
+  renderStatus();render();updateButtons();
+}
+function updateButtons(){
+  btnCompute.disabled=state.busy;
+  btnCompute.textContent=state.busy?'计算中…':'立即计算';
+  btnRefetch.style.display=(!state.busy&&readCache())?'':'none';
+  btnAbort.style.display=state.busy?'':'none';
+  btnEl.disabled=state.busy;
+}
+function showProgress(done,total,failN,t0){
+  var pct=Math.round(done/total*100);
+  statusEl.innerHTML='<span>正在抓取板块K线 <b>'+done+'/'+total+'</b>'+
+    (failN?'（失败 '+failN+'）':'')+' · '+pct+'% · 已用时 '+Math.round((Date.now()-t0)/1000)+'s</span>'+
+    '<span class="pbar"><i style="width:'+pct+'%"></i></span>';
+}
+
+// ── 读取流水线结果 ──
+function boot(){
+  if(state.busy)return;
+  btnEl.disabled=true;
   fetch('sector_stb.json?ts='+Date.now(),{cache:'no-store'})
     .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})
-    .then(function(d){
-      state.data=d;state.loading=false;btnEl.disabled=false;
-      renderStatus();render();
+    .then(function(d){state.pipeline=d})
+    .catch(function(){state.pipeline=null})
+    .then(function(){btnEl.disabled=state.busy;applyBestView()});
+}
+function applyBestView(){
+  var cache=readCache(),p=state.pipeline;
+  if(cache&&(!p||cache.ts>=(p.generated_at||''))){setData(cache.data,'live',true);return}
+  if(p){setData(p,'pipeline');return}
+  state.data=null;state.source='';state.fromCache=false;
+  renderStatus();render();
+  buyWrap.innerHTML='<div class="hint">尚无数据。<br><b>点右上角「立即计算」</b>：页面直连东方财富，抓取全部概念板块日K现算（约 2~3 分钟）；<br>或等 13:50 流水线自动生成一份。<br><span style="color:var(--muted)">注：现场计算用 sector_rps.json 的板块名单与 RPS/资金列（与板块 RPS 页同源）。</span></div>';
+  sellWrap.innerHTML='';
+  updateButtons();
+}
+
+// ── 现场计算 ──
+function onCompute(force){
+  if(state.busy)return;
+  var left=coolLeft();
+  if(left>0){
+    statusMsg('<span style="color:var(--orange)">限流保护冷却中：请 '+left+' 分钟后再试</span>（13:50 流水线结果不受影响，可先「刷新结果」查看）。');
+    return;
+  }
+  var cache=readCache();
+  var curTs=(state.data&&state.data.generated_at)||'';
+  if(cache&&!force&&cache.ts>=curTs){setData(cache.data,'live',true);return}
+  startCompute();
+}
+function startCompute(){
+  state.busy=true;state.abort=false;state.abortWhy='';
+  updateButtons();
+  statusMsg('加载板块名单（sector_rps.json）…');
+  fetch('sector_rps.json?ts='+Date.now(),{cache:'no-store'})
+    .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})
+    .then(function(rps){
+      if(!rps||!rps.sectors||!rps.sectors.length)throw new Error('板块名单为空');
+      state.rps=rps;
+      runFetch(rps.sectors);
     })
     .catch(function(e){
-      state.loading=false;btnEl.disabled=false;state.data=null;
-      statusEl.innerHTML='<span style="color:var(--red)">读取 sector_stb.json 失败（'+esc(e.message)+'）</span>';
-      var msg='<div class="hint">暂无数据：sector_stb.json 尚未生成或加载失败。<br>'+
-        '每个交易日 13:50 流水线跑完板块 RPS 后自动生成；刚部署时首份数据要等下一次流水线。</div>';
-      buyWrap.innerHTML=msg;sellWrap.innerHTML='';
-      funnelEl.style.display='none';
+      state.busy=false;updateButtons();
+      statusMsg('<span style="color:var(--red)">板块名单加载失败：'+esc(e.message)+'</span>（现场计算依赖 sector_rps.json；可稍后重试或等 13:50 流水线）');
     });
 }
 
-// ── 事件：排序 ──
+function runFetch(sectors){
+  var codes=sectors.map(function(s){return s.code});
+  var barsMap={},done=0,failN=0,consec=0,idx=0,alive=Math.min(CONCURRENCY,codes.length),t0=Date.now();
+  function workerStop(){alive--;if(alive<=0)finish()}
+  function worker(){
+    if(state.abort){workerStop();return}
+    var i=idx++;
+    if(i>=codes.length){workerStop();return}
+    fetchKline(codes[i],function(err,bars){
+      done++;
+      if(err){failN++;consec++;}else{consec=0;barsMap[codes[i]]=bars}
+      showProgress(done,codes.length,failN,t0);
+      if(consec>=CONSEC_LIMIT){
+        state.abort=true;state.abortWhy='limit';
+        workerStop();
+        return;
+      }
+      setTimeout(worker,GAP_MIN+Math.random()*(GAP_MAX-GAP_MIN));
+    });
+  }
+  for(var w=0;w<alive;w++)setTimeout(worker,80+w*250);
+
+  function finish(){
+    var elapsed=Math.round((Date.now()-t0)/1000);
+    var aborted=state.abort,why=state.abortWhy;
+    state.busy=false;state.abort=false;state.abortWhy='';
+    updateButtons();
+    if(aborted){
+      renderStatus();
+      if(why==='limit'){
+        try{localStorage.setItem(COOL_KEY,String(Date.now()))}catch(e){}
+        statusEl.insertAdjacentHTML('beforeend','<span style="color:var(--red)">K线接口连续失败 '+failN+' 次，疑似触发东财限流，已自动暂停；请 '+COOL_MINUTES+' 分钟后再点「立即计算」。本次结果未采用，13:50 流水线不受影响。</span>');
+      }else{
+        statusEl.insertAdjacentHTML('beforeend','<span style="color:var(--muted)">已停止（抓到 '+done+'/'+sectors.length+'），本次结果未采用。</span>');
+      }
+      return;
+    }
+    buildLive(barsMap,failN,sectors,elapsed);
+  }
+}
+
+function buildLive(barsMap,failN,sectors,elapsed){
+  var rpsMap={};
+  ((state.rps&&state.rps.sectors)||[]).forEach(function(s){rpsMap[s.code]=s});
+  var buys=[],sells=[],computed=0,shortN=0,bnv=0,lastD='';
+  sectors.forEach(function(s){
+    var b=barsMap[s.code];
+    if(!b)return;
+    if(b.length<NEED_BARS){shortN++;return}
+    var tr=computeTrend(b),n=b.length,tn=tr[n-1],tp=tr[n-2];
+    if(!isFinite(tn)||!isFinite(tp)){shortN++;return}
+    computed++;
+    var last=b[n-1];
+    if(!lastD||last.d>lastD)lastD=last.d;
+    var sum=0,cnt=0;
+    // 与 sector_stb.py 的 iloc[-vol_window:-1] 完全一致：取 n-10 .. n-2（9 根）
+    for(var j=n-PARAMS.vol_window;j<n-1;j++){
+      var a=b[j].a;
+      if(isFinite(a)){sum+=a;cnt++}
+    }
+    var avg=cnt?sum/cnt:NaN;
+    var vr=(isFinite(last.a)&&avg>0)?last.a/avg:null;
+    var r=rpsMap[s.code]||{};
+    var row={code:s.code,name:s.name,date:last.d,close:last.c,trend:tn,trend_prev:tp,v_ratio:vr,
+             rps5:r.RPS5,rps10:r.RPS10,rps20:r.RPS20,rps60:r.RPS60,
+             mf5:r.mf_5,mf5_pct:r.mf_5_pct,ret20:r.ret_20,money_sig:r.money_sig};
+    if(tp>=PARAMS.sell_th&&tn<PARAMS.sell_th){sells.push(row)}
+    else if(tp<=PARAMS.buy_th&&tn>PARAMS.buy_th){
+      if(vr!=null&&vr>=PARAMS.vol_ratio_min){row.score=scoreOf(tn,vr);buys.push(row)}
+      else{bnv++}
+    }
+  });
+  buys.sort(function(a,b){return (b.score-a.score)||(b.trend-a.trend)});
+  sells.sort(function(a,b){return b.trend-a.trend});
+  var now=new Date(),hm=p2(now.getHours())+':'+p2(now.getMinutes());
+  var intraday=(lastD===todayStr()&&hm>='09:15'&&hm<'15:05');
+  var data={strategy:'sector_super_top_bottom',strategy_name:'板块超级顶底(页面实时)',
+    universe:'eastmoney_concept',date:lastD||null,session:intraday?'intraday':'final',
+    bar_time:nowStr(),intraday:intraday,generated_at:nowStr(),source:'live',
+    coverage:{total:sectors.length,computed:computed,no_cache:failN,no_hl:0,short:shortN,buy_no_vol:bnv},
+    buys:buys,sells:sells};
+  writeCache(data);
+  setData(data,'live',false);
+  statusEl.insertAdjacentHTML('beforeend','<span style="color:var(--muted)">（耗时 '+elapsed+'s，已缓存今日结果）</span>');
+}
+
+// ── 事件 ──
 ['buy','sell'].forEach(function(area){
   var wrap=area==='buy'?buyWrap:sellWrap;
   wrap.addEventListener('click',function(e){
@@ -276,12 +562,14 @@ function load(){
     render();
   });
 });
-// ── 事件：搜索 ──
 document.getElementById('buy-search').addEventListener('input',function(){state.searches.buy=this.value;render()});
 document.getElementById('sell-search').addEventListener('input',function(){state.searches.sell=this.value;render()});
-btnEl.addEventListener('click',function(){load()});
+btnCompute.addEventListener('click',function(){onCompute(false)});
+btnRefetch.addEventListener('click',function(){onCompute(true)});
+btnAbort.addEventListener('click',function(){if(state.busy){state.abort=true;state.abortWhy='user'}});
+btnEl.addEventListener('click',function(){boot()});
 
-load();
+boot();
 </script>
 </body>
 </html>
