@@ -3,10 +3,10 @@
   "strategy_name": "板块超级顶底(东财概念板块)",
   "universe": "eastmoney_concept",
   "date": null,
-  "session": "intraday",
-  "bar_time": "2026-12-01 14:55",
+  "session": "final",
+  "bar_time": "2026-12-01 15:30",
   "intraday": false,
-  "generated_at": "2026-12-01 14:56",
+  "generated_at": "2026-12-01 15:32",
   "params": {
     "n_rsv": 27,
     "sma1_n": 5,
