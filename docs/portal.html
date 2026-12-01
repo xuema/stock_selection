@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>选股工作台</title>
+<style>
+:root{--bg:#0d1117;--card:#161b22;--border:#30363d;--text:#e6edf3;--muted:#8b949e;--lime:#8bc34a}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans SC',sans-serif}
+#app{display:flex;height:100vh}
+#nav{width:168px;flex:0 0 168px;background:var(--card);border-right:1px solid var(--border);display:flex;flex-direction:column;padding:12px 8px;gap:2px;overflow-y:auto}
+.brand{font-weight:600;font-size:14.5px;padding:4px 10px 10px;color:var(--text);letter-spacing:.5px}
+.brand small{display:block;font-weight:400;color:var(--muted);font-size:11px;margin-top:3px;letter-spacing:0}
+.tab{display:block;padding:9px 10px;border-radius:6px;color:var(--muted);cursor:pointer;text-decoration:none;white-space:nowrap;font-size:13.5px;border-left:2px solid transparent}
+.tab:hover{background:#1c2128;color:var(--text)}
+.tab.active{background:#1c2128;color:var(--text);border-left-color:var(--lime)}
+.navfoot{margin-top:auto;padding-top:10px;border-top:1px solid var(--border)}
+.navfoot .tab{font-size:12.5px;color:var(--muted)}
+#main{flex:1;position:relative;min-width:0}
+#main iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--bg)}
+#main iframe[hidden]{display:none}
+@media (max-width:720px){
+  #app{flex-direction:column;height:100vh}
+  #nav{width:100%;flex:0 0 auto;flex-direction:row;align-items:center;overflow-x:auto;overflow-y:hidden;padding:6px;gap:2px;border-right:0;border-bottom:1px solid var(--border)}
+  .brand{display:none}
+  .tab{border-left:0;border-bottom:2px solid transparent;border-radius:0;padding:8px 10px}
+  .tab.active{border-left:0;border-bottom-color:var(--lime)}
+  .navfoot{margin:0;padding:0;border:0;margin-left:auto}
+  #main{flex:1;min-height:0}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <nav id="nav">
+    <div class="brand">选股工作台<small>除主看板外的页面都在这</small></div>
+    <a class="tab" data-key="sector_rps" href="#sector_rps">板块 RPS</a>
+    <a class="tab" data-key="sector_stb" href="#sector_stb">板块超级顶底</a>
+    <a class="tab" data-key="money" href="#money">主力资金查询</a>
+    <a class="tab" data-key="momentum" href="#momentum">RPS 转强监测</a>
+    <a class="tab" data-key="dde" href="#dde">DDE 选股</a>
+    <a class="tab" data-key="ignition" href="#ignition">点火雷达</a>
+    <div class="navfoot">
+      <a class="tab" href="index.html">← 主看板首页</a>
+    </div>
+  </nav>
+  <div id="main"></div>
+</div>
+<script>
+var PAGES = {
+  sector_rps: {file: 'sector_rps.html',   title: '板块 RPS'},
+  sector_stb: {file: 'sector_stb.html',   title: '板块超级顶底'},
+  money:      {file: 'money_lookup.html', title: '主力资金查询'},
+  momentum:   {file: 'rps_momentum.html', title: 'RPS 转强监测'},
+  dde:        {file: 'dde_screen.html',   title: 'DDE 选股'},
+  ignition:   {file: 'ignition_radar.html', title: '点火雷达'}
+};
+var ORDER = ['sector_rps', 'sector_stb', 'money', 'momentum', 'dde', 'ignition'];
+var STORE_KEY = 'portal.tab';
+var frames = {};
+var curKey = null;
+var mainEl = document.getElementById('main');
+var tabs = document.querySelectorAll('#nav .tab[data-key]');
+
+function openTab(key) {
+  if (!PAGES[key]) key = ORDER[0];
+  if (key === curKey) return;
+  if (!frames[key]) {
+    var f = document.createElement('iframe');
+    f.src = PAGES[key].file;
+    f.title = PAGES[key].title;
+    mainEl.appendChild(f);
+    frames[key] = f;
+  }
+  for (var i = 0; i < ORDER.length; i++) {
+    var k = ORDER[i];
+    if (frames[k]) frames[k].hidden = (k !== key);
+  }
+  for (i = 0; i < tabs.length; i++) {
+    tabs[i].classList.toggle('active', tabs[i].getAttribute('data-key') === key);
+  }
+  document.title = PAGES[key].title + ' · 选股工作台';
+  curKey = key;
+  try { localStorage.setItem(STORE_KEY, key); } catch (e) {}
+}
+
+function keyFromHash() {
+  var k = (location.hash || '').replace(/^#\/?/, '');
+  return PAGES[k] ? k : null;
+}
+
+window.addEventListener('hashchange', function () {
+  var k = keyFromHash();
+  if (k) openTab(k);
+});
+
+var initial = keyFromHash();
+if (!initial) {
+  try { initial = localStorage.getItem(STORE_KEY); } catch (e) {}
+}
+openTab(initial || ORDER[0]);
+</script>
+</body>
+</html>
