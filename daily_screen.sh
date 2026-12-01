@@ -17,6 +17,7 @@ HOT_SECTORS_SCRIPT="$REPO_DIR/strategy/screen_hot_sectors.py"
 IGNITION_SCRIPT="$REPO_DIR/strategy/screen_ignition_v13.py"
 SECTOR_RPS_SCRIPT="$REPO_DIR/sector_rps/sector_rps_concept.py"
 SECTOR_RPS_TDX_SCRIPT="$REPO_DIR/sector_rps/sector_rps_tdx.py"
+SECTOR_STB_SCRIPT="$REPO_DIR/sector_rps/sector_stb.py"
 RPS_POOL_DIR="$REPO_DIR/rps_pool"
 GEN_HTML_SCRIPT="$REPO_DIR/sector_rps/gen_html.py"
 OUTPUT_DIR="$REPO_DIR/output/strategy"
@@ -260,6 +261,19 @@ else
   WARN "通达信对照表失败/不可用，跳过(东财主流程不受影响)"
 fi
 
+# ─── Step 12c: 板块超级顶底(读板块K线缓存, 不新增东财请求) ───
+STEP "Step 12c — 板块超级顶底(东财概念板块)..."
+SECTOR_STB_BUY=0
+SECTOR_STB_SELL=0
+if "$VENV_PYTHON" "$SECTOR_STB_SCRIPT" 2>&1; then
+  SECTOR_STB_BUY=$(jq '.buys | length' "$REPO_DIR/sector_rps/data/sector_stb.json" 2>/dev/null || echo 0)
+  SECTOR_STB_SELL=$(jq '.sells | length' "$REPO_DIR/sector_rps/data/sector_stb.json" 2>/dev/null || echo 0)
+  cp -f "$REPO_DIR/sector_rps/data/sector_stb.json" "$DOCS_DIR/" 2>/dev/null || true
+  OK "板块超级顶底: 买入 $SECTOR_STB_BUY / 卖出 $SECTOR_STB_SELL 个板块"
+else
+  WARN "板块超级顶底运行失败，页面保留上一版"
+fi
+
 # ─── Generate Strategy Images (PNG) ───
 STEP "生成策略图片 (PNG)..."
 if "$VENV_PYTHON" "$GEN_IMAGES_SCRIPT" 2>&1; then
@@ -348,10 +362,11 @@ OK "docs/ 已同步"
 
 # ─── Git commit & push ───
 git add output/strategy/ docs/
+if [ -f "$REPO_DIR/sector_rps/data/sector_stb.json" ]; then git add "$REPO_DIR/sector_rps/data/sector_stb.json"; fi
 
 FINAL_TAG=""
 if [ "${FINAL:-0}" = "1" ]; then FINAL_TAG=" [收盘定版]"; fi
-COMMIT_MSG="A股每日选股更新 $today (RSP:$RSP_COUNT V2:$RPSV2_COUNT Pro:$RPS_PRO_COUNT RSI:$RSI_COUNT SIG:$SIG_COUNT MA:$MA_COUNT STB:${STB_BUY_COUNT}x${STB_SELL_COUNT} Res:$RES_COUNT Mid:$MIDCAP_COUNT Sec:$SECTORS_COUNT Ign:${IGN_BUY_COUNT:-0}买${IGN_SELL_COUNT:-0}卖 RPS:${SECTOR_RPS_COUNT}个板块 Pool:${RPSPOOL_DUAL:-0}只/卖出${RPSPOOL_SELL:-0}只)${FINAL_TAG}"
+COMMIT_MSG="A股每日选股更新 $today (RSP:$RSP_COUNT V2:$RPSV2_COUNT Pro:$RPS_PRO_COUNT RSI:$RSI_COUNT SIG:$SIG_COUNT MA:$MA_COUNT STB:${STB_BUY_COUNT}x${STB_SELL_COUNT} Res:$RES_COUNT Mid:$MIDCAP_COUNT Sec:$SECTORS_COUNT Ign:${IGN_BUY_COUNT:-0}买${IGN_SELL_COUNT:-0}卖 RPS:${SECTOR_RPS_COUNT}个板块 StbSec:${SECTOR_STB_BUY:-0}买${SECTOR_STB_SELL:-0}卖 Pool:${RPSPOOL_DUAL:-0}只/卖出${RPSPOOL_SELL:-0}只)${FINAL_TAG}"
 git commit -m "$COMMIT_MSG"
 OK "Git 提交完成"
 
@@ -384,6 +399,7 @@ fi
 if [ -n "${TDX_RPS_COUNT:-}" ] && [ "$TDX_RPS_COUNT" -gt 0 ] 2>/dev/null; then
   printf "  通达信对照表:    %s 个板块 (88xxxx, RPS 5/10/15/20/50)\n" "$TDX_RPS_COUNT"
 fi
+printf "  板块超级顶底:    买入%s个 / 卖出%s个板块\n" "${SECTOR_STB_BUY:-0}" "${SECTOR_STB_SELL:-0}"
 if [ -n "${RPSPOOL_DUAL:-}" ]; then
   printf "  RPS池双策略:     %s 只入选, %s 只卖出提示 (基金+北向池)\n" "$RPSPOOL_DUAL" "$RPSPOOL_SELL"
 fi

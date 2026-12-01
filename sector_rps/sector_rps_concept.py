@@ -503,9 +503,12 @@ def _fetch_kline_remote(board_code, retries=2):
             parts = line.split(",")
             if len(parts) >= 3:
                 # fields2: f51日期 f52开 f53收 f54高 f55低 f56量 f57额 → parts[6] 是成交额(元)
+                # High/Low 供板块超级顶底(RSV 27日 HHV/LLV)使用，RPS 本身不依赖
                 records.append({
                     "date": parts[0],
                     "close": float(parts[2]),
+                    "high": float(parts[3]) if len(parts) >= 5 else np.nan,
+                    "low": float(parts[4]) if len(parts) >= 5 else np.nan,
                     "amount": float(parts[6]) if len(parts) >= 7 else np.nan,
                 })
         df = pd.DataFrame(records)
