@@ -1,0 +1,80 @@
+{
+  "strategy": "screen_super_top_bottom_buy",
+  "strategy_name": "超级顶底 买入信号(Top20+评分)",
+  "signal_type": "buy",
+  "screen_date": "2026-12-01",
+  "total_scanned": 4363,
+  "total_matched": 5,
+  "stocks": [
+    {
+      "ticker": "600325",
+      "name": "华发股份",
+      "date": "2026-12-01",
+      "close": 1.77,
+      "trend_line": 12.09,
+      "trend_prev": 9.24,
+      "v_ratio": 1.56,
+      "atr": 0.09,
+      "score": 106.5,
+      "mcap_yi": null,
+      "atr_stop_price": 1.6,
+      "signal_note": "趋势线上穿11 → 买入"
+    },
+    {
+      "ticker": "000892",
+      "name": "欢瑞世纪",
+      "date": "2026-12-01",
+      "close": 3.23,
+      "trend_line": 12.93,
+      "trend_prev": 6.69,
+      "v_ratio": 1.52,
+      "atr": 0.33,
+      "score": 101.8,
+      "mcap_yi": null,
+      "atr_stop_price": 2.57,
+      "signal_note": "趋势线上穿11 → 买入"
+    },
+    {
+      "ticker": "003037",
+      "name": "三和管桩",
+      "date": "2026-12-01",
+      "close": 4.73,
+      "trend_line": 16.31,
+      "trend_prev": 10.81,
+      "v_ratio": 1.92,
+      "atr": 0.18,
+      "score": 100.3,
+      "mcap_yi": null,
+      "atr_stop_price": 4.37,
+      "signal_note": "趋势线上穿11 → 买入"
+    },
+    {
+      "ticker": "002542",
+      "name": "中化岩土",
+      "date": "2026-12-01",
+      "close": 1.24,
+      "trend_line": 21.4,
+      "trend_prev": 10.37,
+      "v_ratio": 1.62,
+      "atr": 0.06,
+      "score": 71.0,
+      "mcap_yi": null,
+      "atr_stop_price": 1.11,
+      "signal_note": "趋势线上穿11 → 买入"
+    },
+    {
+      "ticker": "601001",
+      "name": "晋控煤业",
+      "date": "2026-12-01",
+      "close": 14.87,
+      "trend_line": 19.87,
+      "trend_prev": 10.77,
+      "v_ratio": 1.32,
+      "atr": 0.47,
+      "score": 68.0,
+      "mcap_yi": null,
+      "atr_stop_price": 13.93,
+      "signal_note": "趋势线上穿11 → 买入"
+    }
+  ]
+}
