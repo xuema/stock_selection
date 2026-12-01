@@ -112,6 +112,89 @@ count_from_json() {
   fi
 }
 
+# ─── 板块分支: 起跑即后台并行, 算完先单独推送板块页(约 25 分钟后可见) ───
+# 东财请求速率不变(脚本内仍是串行 2.5~4.1s 抖动); 主线 Step 12 用 wait 汇合,
+# 汇合前主线不做任何 git 操作, 因此早推与最终推送不会撞 git index.lock。
+RUN_T0=$(date +%s)
+SECTOR_BG_PID=""
+SECTOR_BG_RC=0
+SECTOR_LOCK_DIR="/tmp/stock_selection_sector_branch.lock"
+SECTOR_BG_LOG="$REPO_DIR/sector_rps/logs/sector_branch_$(date +%F).log"
+mkdir -p "$(dirname "$SECTOR_BG_LOG")"
+
+# 残留锁(>2 小时, 通常是异常退出)自动清理
+if [ -d "$SECTOR_LOCK_DIR" ] && [ -n "$(find "$SECTOR_LOCK_DIR" -maxdepth 0 -mmin +120 2>/dev/null)" ]; then
+  rm -rf "$SECTOR_LOCK_DIR" 2>/dev/null || true
+fi
+
+if mkdir "$SECTOR_LOCK_DIR" 2>/dev/null; then
+  (
+    trap 'rmdir "$SECTOR_LOCK_DIR" 2>/dev/null || true' EXIT
+    echo "[板块分支] $(date '+%H:%M:%S') 后台启动: 板块RPS → 通达信对照 → 板块超级顶底 → HTML → 早推"
+    if ! "$VENV_PYTHON" "$SECTOR_RPS_SCRIPT"; then
+      echo "[板块分支] ❌ 板块RPS失败, 线上保留上一版, 分支结束"
+      exit 1
+    fi
+    S_DATE=$(jq -r '.date // "?"' "$REPO_DIR/sector_rps/data/sector_rps.json" 2>/dev/null || echo "?")
+    S_COUNT=$(jq '.sectors | length' "$REPO_DIR/sector_rps/data/sector_rps.json" 2>/dev/null || echo 0)
+    echo "[板块分支] ✅ 板块RPS: $S_COUNT 个板块 / 数据日期 $S_DATE"
+
+    if "$VENV_PYTHON" "$SECTOR_RPS_TDX_SCRIPT"; then
+      cp -f "$REPO_DIR/sector_rps/data/tdx_rps.json" "$REPO_DIR/docs/" 2>/dev/null || true
+    else
+      echo "[板块分支] ⚠️ 通达信对照失败/不可用, 跳过"
+    fi
+
+    SB=0; SS=0
+    if "$VENV_PYTHON" "$SECTOR_STB_SCRIPT"; then
+      SB=$(jq '.buys | length' "$REPO_DIR/sector_rps/data/sector_stb.json" 2>/dev/null || echo 0)
+      SS=$(jq '.sells | length' "$REPO_DIR/sector_rps/data/sector_stb.json" 2>/dev/null || echo 0)
+      cp -f "$REPO_DIR/sector_rps/data/sector_stb.json" "$REPO_DIR/docs/" 2>/dev/null || true
+      echo "[板块分支] ✅ 板块超级顶底: 买$SB/卖$SS"
+    else
+      echo "[板块分支] ⚠️ 板块超级顶底失败, 页面保留上一版"
+    fi
+
+    if "$VENV_PYTHON" "$GEN_HTML_SCRIPT"; then
+      cp -f "$REPO_DIR/sector_rps/data/sector_rps.json" "$REPO_DIR/docs/" 2>/dev/null || true
+      cp -f "$REPO_DIR/sector_rps/data/"*.png "$REPO_DIR/docs/" 2>/dev/null || true
+      echo "[板块分支] ✅ 板块HTML/JS/历史已生成"
+    else
+      echo "[板块分支] ⚠️ 板块HTML生成失败"
+    fi
+
+    # 早推只带板块相关文件; 主线 Step 12 wait 之前不做 git 操作
+    cd "$REPO_DIR"
+    ADD_PATHS=()
+    for p in sector_rps/data/sector_rps.json sector_rps/data/sector_stb.json \
+             sector_rps/data/concept_rps_full.csv sector_rps/data/history \
+             sector_rps/data/tdx_rps.json \
+             docs/sector_rps.html docs/sector_rps_data.js docs/sector_rps.json \
+             docs/sector_stb.json docs/rps_history docs/tdx_rps.json; do
+      if [ -e "$p" ]; then ADD_PATHS+=("$p"); fi
+    done
+    git add -- ${ADD_PATHS[@]+"${ADD_PATHS[@]}"} 2>/dev/null || true
+    if ! git diff --cached --quiet; then
+      if git commit -m "板块RPS早推 $S_DATE (RPS:${S_COUNT}个板块 StbSec:${SB}买${SS}卖) [13:50并行·早推]" >/dev/null; then
+        if git push origin "$BRANCH" >/dev/null 2>&1; then
+          echo "[板块分支] 🚀 板块页已单独推送 $(date '+%H:%M:%S') (Pages 稍后生效)"
+        else
+          echo "[板块分支] ⚠️ 早推 push 失败, 板块文件留待最终统一推送"
+        fi
+      else
+        echo "[板块分支] ⚠️ 早推 commit 失败, 板块文件留待最终统一推送"
+      fi
+    else
+      echo "[板块分支] 板块文件无变化, 无需早推"
+    fi
+    echo "[板块分支] $(date '+%H:%M:%S') 分支结束"
+  ) >> "$SECTOR_BG_LOG" 2>&1 &
+  SECTOR_BG_PID=$!
+  OK "板块RPS后台分支已启动(PID $SECTOR_BG_PID, 日志: $SECTOR_BG_LOG)"
+else
+  WARN "已有板块分支在跑(锁 $SECTOR_LOCK_DIR), 本轮跳过板块RPS"
+fi
+
 # ─── Step 1: Update stock data ───
 STEP "Step 1/11 — 更新股票数据 (yfinance)..."
 if "$VENV_PYTHON" "$UPDATE_SCRIPT"; then
@@ -227,51 +310,36 @@ else
   WARN "点火策略运行失败, 看板保留上一版, 继续后续步骤..."
 fi
 
-# ─── Step 12: 概念板块RPS ───
-STEP "Step 12/12 — 概念板块RPS分析..."
+# ─── Step 12: 汇合板块RPS后台分支(起跑时已并行, 板块页已先推) ───
+STEP "Step 12/12 — 汇合板块RPS后台分支(起跑时已并行, 结果已先推)..."
 cd "$REPO_DIR"
 DOCS_DIR="$REPO_DIR/docs"
 SECTOR_RPS_COUNT=0
-mkdir -p "$DOCS_DIR"
-if "$VENV_PYTHON" "$SECTOR_RPS_SCRIPT" 2>&1; then
-  # 同步RPS图片和数据到docs目录
-  cp -f "$REPO_DIR/sector_rps/data/concept_rps5_top15.png" "$DOCS_DIR/" 2>/dev/null || true
-  cp -f "$REPO_DIR/sector_rps/data/sector_rps_concept.png" "$DOCS_DIR/" 2>/dev/null || true
-  cp -f "$REPO_DIR/sector_rps/data/sector_rps.json" "$DOCS_DIR/" 2>/dev/null || true
-  # 生成HTML页面 + JS数据文件
-  if "$VENV_PYTHON" "$GEN_HTML_SCRIPT" 2>&1; then
-    SECTOR_RPS_COUNT=$(jq '.sectors | length' "$REPO_DIR/sector_rps/data/sector_rps.json" 2>/dev/null || echo "0")
-    SECTOR_RPS_FRESH=1
-    OK "概念板块RPS: $SECTOR_RPS_COUNT 个板块 / 数据日期 $(jq -r '.date' "$REPO_DIR/sector_rps/data/sector_rps.json" 2>/dev/null) (HTML+图片已同步)"
-  else
-    WARN "概念板块RPS HTML生成失败"
-  fi
-else
-  WARN "概念板块RPS分析失败，继续后续步骤..."
-fi
-
-# ─── Step 12b: 通达信板块指数RPS对照表 ───
-STEP "Step 12b — 通达信板块指数(88xxxx) RPS 对照表..."
 TDX_RPS_COUNT=0
-if "$VENV_PYTHON" "$SECTOR_RPS_TDX_SCRIPT" 2>&1; then
-  TDX_RPS_COUNT=$(jq '.sectors | length' "$REPO_DIR/sector_rps/data/tdx_rps.json" 2>/dev/null || echo "0")
-  cp -f "$REPO_DIR/sector_rps/data/tdx_rps.json" "$DOCS_DIR/" 2>/dev/null || true
-  OK "通达信对照表: $TDX_RPS_COUNT 个板块"
-else
-  WARN "通达信对照表失败/不可用，跳过(东财主流程不受影响)"
-fi
-
-# ─── Step 12c: 板块超级顶底(读板块K线缓存, 不新增东财请求) ───
-STEP "Step 12c — 板块超级顶底(东财概念板块)..."
 SECTOR_STB_BUY=0
 SECTOR_STB_SELL=0
-if "$VENV_PYTHON" "$SECTOR_STB_SCRIPT" 2>&1; then
-  SECTOR_STB_BUY=$(jq '.buys | length' "$REPO_DIR/sector_rps/data/sector_stb.json" 2>/dev/null || echo 0)
-  SECTOR_STB_SELL=$(jq '.sells | length' "$REPO_DIR/sector_rps/data/sector_stb.json" 2>/dev/null || echo 0)
-  cp -f "$REPO_DIR/sector_rps/data/sector_stb.json" "$DOCS_DIR/" 2>/dev/null || true
-  OK "板块超级顶底: 买入 $SECTOR_STB_BUY / 卖出 $SECTOR_STB_SELL 个板块"
+if [ -n "$SECTOR_BG_PID" ]; then
+  wait "$SECTOR_BG_PID" || SECTOR_BG_RC=$?
+  echo "--- 板块分支日志(末 6 行): $SECTOR_BG_LOG"
+  tail -6 "$SECTOR_BG_LOG" 2>/dev/null || true
+  if [ "$SECTOR_BG_RC" -eq 0 ] && [ -f "$REPO_DIR/sector_rps/data/sector_rps.json" ] \
+     && [ "$(stat -f %m "$REPO_DIR/sector_rps/data/sector_rps.json")" -ge "$RUN_T0" ]; then
+    SECTOR_RPS_COUNT=$(jq '.sectors | length' "$REPO_DIR/sector_rps/data/sector_rps.json" 2>/dev/null || echo 0)
+    if [ -f "$REPO_DIR/sector_rps/data/sector_stb.json" ] \
+       && [ "$(stat -f %m "$REPO_DIR/sector_rps/data/sector_stb.json")" -ge "$RUN_T0" ]; then
+      SECTOR_STB_BUY=$(jq '.buys | length' "$REPO_DIR/sector_rps/data/sector_stb.json" 2>/dev/null || echo 0)
+      SECTOR_STB_SELL=$(jq '.sells | length' "$REPO_DIR/sector_rps/data/sector_stb.json" 2>/dev/null || echo 0)
+    fi
+    if [ -f "$REPO_DIR/sector_rps/data/tdx_rps.json" ] \
+       && [ "$(stat -f %m "$REPO_DIR/sector_rps/data/tdx_rps.json")" -ge "$RUN_T0" ]; then
+      TDX_RPS_COUNT=$(jq '.sectors | length' "$REPO_DIR/sector_rps/data/tdx_rps.json" 2>/dev/null || echo 0)
+    fi
+    OK "板块RPS后台分支完成: $SECTOR_RPS_COUNT 个板块 / 板块超级顶底 买${SECTOR_STB_BUY}卖${SECTOR_STB_SELL} (板块页已先推)"
+  else
+    WARN "板块RPS后台分支未成功(rc=$SECTOR_BG_RC), 线上板块页保留上一版"
+  fi
 else
-  WARN "板块超级顶底运行失败，页面保留上一版"
+  WARN "本轮板块分支未启动(锁被占用), 跳过板块RPS"
 fi
 
 # ─── Generate Strategy Images (PNG) ───
@@ -350,14 +418,7 @@ cp "$OUTPUT_DIR"/screen_*_latest.json "$DOCS_DIR/" 2>/dev/null || true
 cp "$OUTPUT_DIR"/screen_*_????-??-??.json "$DOCS_DIR/" 2>/dev/null || true
 cp "$OUTPUT_DIR"/*.png "$DOCS_DIR/" 2>/dev/null || true
 
-# Sync sector RPS files (gen_html.py 已生成HTML+JS)
-# 只在本轮 Step 12 真的重算了快照时才覆盖 docs/，否则线上保留上一版可用数据
-if [ "${SECTOR_RPS_FRESH:-0}" -eq 1 ] && [ -f "$REPO_DIR/sector_rps/data/sector_rps.json" ]; then
-  cp "$REPO_DIR/sector_rps/data/sector_rps.json" "$DOCS_DIR/sector_rps.json"
-  cp "$REPO_DIR/sector_rps/data/"*.png "$DOCS_DIR/" 2>/dev/null || true
-else
-  WARN "本轮板块RPS未更新，docs/ 保留上一版快照"
-fi
+# 板块RPS/超级顶底/HTML/历史 已由后台板块分支同步 docs/ 并单独提交推送, 这里不重复处理
 OK "docs/ 已同步"
 
 # ─── Git commit & push ───
