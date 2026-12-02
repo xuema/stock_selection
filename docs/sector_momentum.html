@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="bg_timer.js"></script>
+<title>板块 RPS 转强监测</title>
+<style>
+:root{--bg:#0d1117;--card:#161b22;--border:#30363d;--text:#e6edf3;--muted:#8b949e;--green:#3fb950;--red:#f85149;--orange:#d29922;--lime:#8bc34a}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans SC',sans-serif;background:var(--bg);color:var(--text);padding:20px;max-width:1100px;margin:0 auto}
+.header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+h1{font-size:1.4rem}
+.badge{background:var(--border);padding:4px 12px;border-radius:20px;font-size:.82rem;color:var(--muted)}
+.back-link{color:var(--lime);text-decoration:none;font-size:.9rem;opacity:.8}
+.back-link:hover{opacity:1}
+.hdr-right{margin-left:auto;display:flex;gap:14px}
+.status{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 14px;margin-bottom:12px;font-size:.85rem;color:var(--muted)}
+.status b{color:var(--text);font-weight:600}
+.status .sep{opacity:.4}
+#btn-refresh{background:rgba(139,195,74,.12);border:1px solid rgba(139,195,74,.45);color:var(--lime);border-radius:8px;padding:6px 14px;font-size:.85rem;cursor:pointer}
+#btn-refresh:hover{background:rgba(139,195,74,.2)}
+#btn-refresh:disabled{opacity:.4;cursor:default}
+#btn-univ{background:transparent;border:1px solid var(--border);color:var(--muted);border-radius:8px;padding:5px 12px;font-size:.78rem;cursor:pointer}
+#btn-univ:hover{color:var(--text);border-color:var(--muted)}
+#btn-univ:disabled{opacity:.4;cursor:default}
+.toggle{display:flex;align-items:center;gap:8px;margin-bottom:12px;font-size:.82rem;color:var(--muted);flex-wrap:wrap}
+#btn-mfpos{background:var(--card);border:1px solid var(--border);color:var(--muted);border-radius:8px;padding:4px 10px;font-size:.78rem;cursor:pointer;white-space:nowrap}
+#btn-mfpos:hover{border-color:rgba(210,153,34,.6);color:var(--orange)}
+#btn-mfpos.on{background:rgba(210,153,34,.15);border-color:rgba(210,153,34,.65);color:var(--orange)}
+#mfcount{color:var(--orange);font-size:.76rem}
+.rpsmin-wrap{display:inline-flex;align-items:center;gap:4px;color:#9ecbff;white-space:nowrap}
+#rpsmin{background:var(--card);border:1px solid rgba(88,166,255,.55);color:#9ecbff;border-radius:8px;padding:3px 6px;font-size:.78rem;cursor:pointer}
+.toggle .kbd{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:1px 7px;font-size:.75rem;color:var(--lime)}
+.tblwrap{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:auto;max-height:74vh}
+table{width:100%;border-collapse:collapse;font-size:.84rem;white-space:nowrap}
+thead th{position:sticky;top:0;z-index:3;background:var(--card);color:var(--muted);font-weight:500;text-align:right;padding:11px 10px;border-bottom:1px solid var(--border);font-size:.78rem}
+thead th.l{text-align:left}
+thead th.s{text-align:right;cursor:pointer;user-select:none}
+thead th.s:hover{color:var(--text)}
+thead th.act{color:var(--lime)}
+thead th:first-child{left:0;width:38px;min-width:38px;padding-left:0;padding-right:0;text-align:center;z-index:4}
+thead th:nth-child(2){left:38px;z-index:4;box-shadow:inset -1px 0 0 var(--border)}
+tbody td{padding:9px 10px;text-align:right;border-bottom:1px solid rgba(48,54,61,.5);background:var(--card)}
+tbody td.l{text-align:left}
+tbody tr:last-child td{border-bottom:none}
+tbody tr.up td{background:#192826}
+tbody tr:hover td{background:#1d2524}
+tbody tr.accel td{background:#241d33}
+tbody tr.accel:hover td{background:#2a2240}
+tbody td.rk{position:sticky;left:0;z-index:2;width:38px;min-width:38px;padding-left:0;padding-right:0;text-align:center}
+tbody td.nm{position:sticky;left:38px;z-index:2;box-shadow:inset -1px 0 0 var(--border)}
+.rk{color:var(--muted);font-size:.78rem}
+.nm b{font-weight:600}
+.nm .sub{color:var(--muted);font-size:.75rem;margin-top:2px}
+tbody tr.accel td:first-child{box-shadow:inset 2px 0 0 #bc8cff}
+.accb{font-size:.66rem;padding:0 5px;border-radius:8px;background:rgba(188,140,255,.16);color:#bc8cff;border:1px solid rgba(188,140,255,.45);margin-right:5px}
+.acc-tip{color:#bc8cff;font-size:.76rem}
+.hint{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px;color:var(--muted);font-size:.86rem;line-height:1.8}
+.err{background:rgba(248,81,73,.08);border:1px solid rgba(248,81,73,.4);border-radius:10px;padding:14px;color:var(--red);font-size:.88rem}
+.foot{font-size:.75rem;color:var(--muted);line-height:1.8;margin-top:16px}
+.mut{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>板块 RPS 转强监测</h1>
+  <span class="badge">概念板块 · RPS 5/10/20 · 打开即抓、不自动刷新</span>
+  <span class="hdr-right">
+    <a class="back-link" href="sector_rps.html">← 板块RPS</a>
+    <a class="back-link" href="rps_momentum.html">个股转强</a>
+    <a class="back-link" href="money_lookup.html">资金查询</a>
+  </span>
+</div>
+<div class="status">
+  <span id="st">准备中…</span>
+  <span class="sep">·</span>
+  <span id="base">基准：—</span>
+  <button id="btn-refresh">立即刷新</button>
+  <button id="btn-univ" title="重新扫描东财概念板块清单（约 6 个分页请求，串行约 20~30 秒）；清单本地缓存 24 小时，过期自动重建">重建板块池</button>
+  <span id="money-asof"></span>
+</div>
+<div class="toggle">
+  <span class="kbd">表头可点击排序</span>
+  <span class="rpsmin-wrap" title="候选池只纳入 RPS5≥门槛 且 ΔRPS5>0（当日转强）的板块，默认 60；选「不限」恢复旧口径（ΔRPS5 前 100，可能含低 RPS）"><span>RPS5≥</span><select id="rpsmin"><option value="0">不限</option><option value="40">40</option><option value="50">50</option><option value="60" selected>60</option><option value="70">70</option><option value="80">80</option><option value="90">90</option></select></span>
+  <button id="btn-mfpos" class="on" type="button" title="默认开启：在候选池（RPS5≥门槛且 ΔRPS5>0，按 ΔRPS5 取前 100）里，只保留今日主力净额为正的板块，按今日主力净额降序；再点一次可关闭查看完整候选池">仅今日主力净流入&gt;0（默认）</button>
+  <span id="mfcount"></span>
+  <span class="acc-tip" title="紫色行+「加速」徽标：RPS5&gt;90 且 今日RPS&gt;RPS5，即今日强度高于5日强度">紫色行 = 加速：RPS5&gt;90 且 今日RPS&gt;RPS5</span>
+  <span>RPS（含今日）/ ΔRPS 列在全部板块内排（取前 50；资金筛选开启时在候选池内排）；涨幅与资金列在当前榜单内排</span>
+</div>
+<div id="wrap">
+  <div class="hint">正在抓取东财概念板块实时截面…<br>
+  口径：RPS 为该板块今日（RPS1）/5/10/20 日涨跌幅在全部概念板块（约 560 个）中的排名百分位（100=最强）；ΔRPS=相对上一个「行情时刻」截面的排名变化，正值=转强。行情与资金走同一次 ulist 批量请求（串行、失败不重试有冷却窗），快照保存在浏览器本地。只有行情真正前进才轮换基准，休市反复刷新显示的 Δ 完全一致。</div>
+</div>
+<p class="foot">
+<b>口径说明</b>：RPS = 概念板块按东财区间涨幅字段（f109 5日 / f160 10日 / f110 20日）在板块池内算截面百分位；今日RPS = 今日涨跌幅的截面百分位，随行情实时更新、只反映当日、不参与 Δ 快照对比。<br>
+<b>转强榜</b>：候选池 = RPS5≥门槛（默认 60）且 ΔRPS5&gt;0（当日转强）的板块，按 ΔRPS5 降序取前 100；默认叠加「今日主力净流入&gt;0」筛选后按今日主力净额降序展示前 50。行高亮 = ΔRPS5 为正；紫色行 = 加速（RPS5&gt;90 且 今日RPS&gt;RPS5）。表头点击排序（再点切换升/降序）：RPS/ΔRPS 列在两个筛选都关闭时对全部板块排序；涨幅与资金列只对当前榜单（最多 50 行）排序。<br>
+<b>资金口径</b>：今日/5日/10日主力净额为东财官方口径（含当日实时值，单位亿元，5日/10日窗口为 f164/f174），净占比 = 今日主力净额÷当日成交额（%）。板块资金只有今日/5日/10日窗口（东财无 20 日资金口径）。<br>
+<b>基准与刷新</b>：ΔRPS 基准 = 上一个「行情时刻」（东财 f124）的板块截面；自动刷新不启用（东财 push2 集群限流保护），打开页面即抓一次，之后手动「立即刷新」不轮换基准（Δ 对比同一份更早截面）；重新打开页面时行情已前进则轮换基准。抓取失败后 30 分钟内重开页面不自动探测，点「立即刷新」可手动重试一次。<br>
+<b>板块池</b>：东财概念板块清单（m:90+t:3，已剔指数/地域等，约 560 个），浏览器本地缓存 24 小时，过期打开页面自动重建（clist 6 页串行约 20~30 秒）；「重建板块池」可手动刷新清单。<br>
+数据源：东方财富 clist（板块清单）+ ulist 批量（行情与资金一次拿全），纯前端直连、无后端；与板块RPS 页（定时快照、含通达信对照）口径略有差异，本页为盘中实时截面。
+</p>
+<script>
+var CLIST_URL='https://push2.eastmoney.com/api/qt/clist/get';
+var ULIST_URL='https://push2.eastmoney.com/api/qt/ulist.np/get';
+var BOARD_FS='m:90+t:3+f:!50'; // 东财概念板块；fs 分隔必须用 +，空格会返回全市场
+var UNIV_FIELDS='f12,f14';
+var QUOTE_FIELDS='f12,f14,f3,f109,f160,f110,f62,f184,f164,f174,f124';
+var PERIODS=[[5,'f109'],[10,'f160'],[20,'f110']];
+var POOL_N=100; // 候选池：过门槛且 ΔRPS5>0，按 ΔRPS5 降序取前 100
+var TOP_N=50;   // 榜单最多展示 50 行
+var BATCH=600;  // ulist 每批代码数（板块约 560 个，单批即可）
+var GAP_BASE=3300,GAP_JIT=800;
+var LS_UNIV='secmom.univ';
+var LS_FAIL='secmom.failAt';
+var LS_PREFIX='secmom.snap.';
+var UNIV_TTL=24*3600*1000;
+var COOL_MS=30*60*1000;
+var seq=0;
+function jitterMs(){return GAP_BASE+Math.round((Math.random()*2-1)*GAP_JIT)}
+function jsonp(url,params,cb,timeoutMs){
+  var name='scm_cb_'+(++seq)+'_'+Date.now();
+  var s=document.createElement('script'),done=false;
+  var timer=setTimeout(function(){fin(false)},timeoutMs||15000);
+  function fin(ok,data){
+    if(done)return;done=true;clearTimeout(timer);
+    try{delete window[name]}catch(e){window[name]=null}
+    if(s.parentNode)s.parentNode.removeChild(s);
+    cb(ok,data);
+  }
+  window[name]=function(js){fin(true,js)};
+  s.onerror=function(){fin(false)};
+  var qs=Object.keys(params).map(function(k){return encodeURIComponent(k)+'='+encodeURIComponent(params[k])}).join('&');
+  s.src=url+'?'+qs+'&cb='+name;
+  document.head.appendChild(s);
+}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function fmtAmt(v){
+  if(v==null||isNaN(v))return null;
+  var yi=v/1e8;
+  return (yi>=0?'+':'')+yi.toFixed(2)+'亿';
+}
+function pctStr(v){return typeof v==='number'?((v>=0?'+':'')+v.toFixed(2)+'%'):null}
+function colorOf(v){return v==null?'var(--muted)':(v>0?'var(--green)':v<0?'var(--red)':'var(--muted)')}
+function pad2(n){return n<10?'0'+n:''+n}
+function hms(ts){var d=new Date(ts);return pad2(d.getHours())+':'+pad2(d.getMinutes())+':'+pad2(d.getSeconds())}
+function dateKey(d){return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())}
+
+// ── 板块池：本地缓存 24h，过期/手动时 clist 串行分页重建 ──
+function loadUniv(){
+  try{
+    var o=JSON.parse(localStorage.getItem(LS_UNIV)||'null');
+    if(o&&o.codes&&o.codes.length)return {codes:o.codes,fresh:!!(o.ts&&Date.now()-o.ts<UNIV_TTL),day:o.day};
+  }catch(e){}
+  return null;
+}
+function saveUniv(codes,src){
+  try{localStorage.setItem(LS_UNIV,JSON.stringify({ts:Date.now(),day:dateKey(new Date()),src:src,codes:codes}))}catch(e){}
+}
+function clistParams(pn){
+  return{pn:String(pn),pz:'100',po:'0',np:'1',fltt:'2',invt:'2',fid:'f12',fs:BOARD_FS,fields:UNIV_FIELDS};
+}
+function buildUniv(cb){
+  setStatus('扫描概念板块清单…');
+  var pages={},next=2,nPages=0,done=false,miss=0,total=0;
+  function fin(ok){
+    if(done)return;done=true;
+    if(!ok){cb(null);return}
+    var codes=[];
+    for(var p=1;p<=nPages;p++){
+      (pages[p]||[]).forEach(function(r){
+        var c=String(r.f12||'');
+        if(/^BK\d+$/.test(c))codes.push({c:c,n:r.f14||c});
+      });
+    }
+    if(codes.length<100){cb(null);return}
+    saveUniv(codes,'clist 扫描 '+dateKey(new Date()));
+    cb({codes:codes,src:'扫描 '+dateKey(new Date())});
+  }
+  jsonp(CLIST_URL,clistParams(1),function(ok,js){
+    var d=ok&&js&&js.data;
+    if(!d||!d.diff||!d.diff.length){fin(false);return}
+    pages[1]=d.diff;total=d.total||d.diff.length;
+    if(total<100||total>900){fin(false);return} // fs 未被识别时会返回全市场/空
+    nPages=Math.ceil(total/100);
+    if(nPages<=1){fin(true);return}
+    step();
+  },15000);
+  function step(){
+    if(done)return;
+    if(next>nPages){fin(true);return}
+    var pn=next++;
+    if(state.busy)setStatus('扫描概念板块清单… '+pn+'/'+nPages+' 页');
+    jsonp(CLIST_URL,clistParams(pn),function(ok2,js2){
+      if(done)return;
+      var diff=ok2&&js2&&js2.data&&js2.data.diff;
+      if(diff)pages[pn]=diff;else miss++;
+      if(miss>=2){fin(false);return}
+      if(next>nPages)fin(true);
+      else setTimeout(step,jitterMs());
+    },15000);
+  }
+}
+function ensureUniverse(rebuild,cb){
+  if(!rebuild){
+    var o=loadUniv();
+    if(o&&o.fresh){cb({codes:o.codes,src:'本地缓存 '+(o.day||'')});return}
+    buildUniv(function(uni){
+      if(uni){cb(uni);return}
+      if(o){cb({codes:o.codes,src:'过期缓存兜底 '+(o.day||'')});return}
+      cb(null);
+    });
+    return;
+  }
+  buildUniv(cb);
+}
+
+// ── 行情+资金：ulist 批量（行情与资金字段同一次请求拿全） ──
+function fetchQuotes(codes,onProgress,cb){
+  var chunks=[],i;
+  for(i=0;i<codes.length;i+=BATCH)chunks.push(codes.slice(i,i+BATCH));
+  if(!chunks.length){cb({rows:[]});return}
+  var rows=[],next=0,finished=false,failed=[];
+  function send(ci,cb2){
+    var ids=chunks[ci].map(function(x){return '90.'+x.c}).join(',');
+    jsonp(ULIST_URL,{fltt:'2',invt:'2',fields:QUOTE_FIELDS,secids:ids},function(ok,js){
+      var diff=ok&&js&&js.data&&js.data.diff;
+      if(diff&&diff.length)rows=rows.concat(diff);else failed.push(ci);
+      cb2();
+    },15000);
+  }
+  function pump(){
+    if(finished)return;
+    if(next>=chunks.length){afterLoad();return}
+    var ci=next++;
+    send(ci,function(){
+      if(finished)return;
+      onProgress(next,chunks.length);
+      setTimeout(pump,jitterMs());
+    });
+  }
+  function afterLoad(){
+    if(!failed.length){finished=true;cb({rows:rows});return}
+    if(failed.length===chunks.length){finished=true;cb(null);return}
+    var q=failed;failed=[];
+    (function retry(){
+      if(finished)return;
+      if(!q.length){
+        if(failed.length){finished=true;cb(null);return}
+        finished=true;cb({rows:rows});return;
+      }
+      send(q.shift(),function(){
+        if(finished)return;
+        setTimeout(retry,jitterMs());
+      });
+    })();
+  }
+  pump();
+}
+
+function pctVal(v,arr){
+  if(typeof v!=='number'||!arr.length)return null;
+  var lo=0,hi=arr.length;
+  while(lo<hi){var mid=(lo+hi)>>1;if(arr[mid]<v)lo=mid+1;else hi=mid}
+  return Math.round((lo+1)/arr.length*1000)/10;
+}
+function computeRps(rows){
+  var cols={},names={},c3=[],dt=0;
+  PERIODS.forEach(function(x){cols[x[1]]=[]});
+  rows.forEach(function(r){
+    PERIODS.forEach(function(x){var v=r[x[1]];if(typeof v==='number')cols[x[1]].push(v)});
+    if(typeof r.f3==='number')c3.push(r.f3);
+    if(typeof r.f124==='number'&&r.f124>dt)dt=r.f124;
+    names[r.f12]=r.f14||r.f12;
+  });
+  PERIODS.forEach(function(x){cols[x[1]].sort(function(a,b){return a-b})});
+  c3.sort(function(a,b){return a-b});
+  var out={},out1={};
+  rows.forEach(function(r){
+    var vals=[];
+    PERIODS.forEach(function(x){vals.push(pctVal(r[x[1]],cols[x[1]]))});
+    out[r.f12]=vals;
+    out1[r.f12]=pctVal(r.f3,c3); // 今日RPS：今日涨跌幅的板块内排名百分位，不进快照
+  });
+  return {rps:out,rps1:out1,names:names,dt:dt||null};
+}
+
+// ── 快照存取（localStorage，按日存放 {cur,prev} 双行情时刻；行情时间取 f124） ──
+function loadSnap(){
+  var d=new Date();
+  for(var i=0;i<=7;i++){
+    var dd=new Date();dd.setDate(dd.getDate()-i);
+    var k=LS_PREFIX+dateKey(dd);
+    try{
+      var o=JSON.parse(localStorage.getItem(k)||'null');
+      if(!o)continue;
+      if(!o.cur)o={cur:{ts:o.ts,dt:null,rps:o.rps},prev:null};
+      return {key:k,snap:o};
+    }catch(e){}
+  }
+  return null;
+}
+function saveSnap(k,pair){
+  try{localStorage.setItem(k,JSON.stringify(pair))}
+  catch(e){
+    for(var i=4;i<=8;i++){
+      var dd=new Date();dd.setDate(dd.getDate()-i);
+      try{localStorage.removeItem(LS_PREFIX+dateKey(dd))}catch(e2){}
+    }
+    try{localStorage.setItem(k,JSON.stringify(pair))}catch(e3){}
+  }
+}
+function fmtDt(m){
+  if(!m)return '—';
+  var useDt=typeof m.dt==='number'&&m.dt>0;
+  var t=new Date(useDt?m.dt*1000:m.ts);
+  var same=dateKey(t)===dateKey(new Date());
+  return (same?'':(pad2(t.getMonth()+1)+'-'+pad2(t.getDate())+' '))+pad2(t.getHours())+':'+pad2(t.getMinutes());
+}
+function baseLabel(m){
+  if(!m)return '—';
+  return fmtDt(m)+((typeof m.dt==='number'&&m.dt>0)?' 行情':' 快照');
+}
+
+// ── 状态 ──
+var state={rps:null,rps1:null,names:null,curDt:null,prev:null,prevMeta:null,sortKey:'mf0',sortDir:-1,allRows:null,shown:null,busy:false,money:null,mfFilter:true,rpsMin:60,univN:0,univSrc:''};
+var wrapEl=document.getElementById('wrap');
+var stEl=document.getElementById('st');
+var baseEl=document.getElementById('base');
+var btnEl=document.getElementById('btn-refresh');
+var univBtnEl=document.getElementById('btn-univ');
+var mfBtn=document.getElementById('btn-mfpos');
+var mfcEl=document.getElementById('mfcount');
+var rpsminEl=document.getElementById('rpsmin');
+
+function setStatus(txt){stEl.textContent=txt}
+function showHint(html){wrapEl.innerHTML='<div class="hint">'+html+'</div>'}
+function showErr(msg){wrapEl.innerHTML='<div class="err">'+esc(msg)+'</div>'}
+
+function refresh(isManual,rebuild){
+  if(state.busy)return;
+  state.busy=true;btnEl.disabled=true;univBtnEl.disabled=true;
+  var t0=Date.now();
+  setStatus('准备板块清单…');
+  ensureUniverse(rebuild,function(uni){
+    if(!uni){
+      fail('板块清单不可用：本地缓存过期且东财 clist 扫描未成功');
+      return;
+    }
+    state.univN=uni.codes.length;state.univSrc=uni.src;
+    setStatus('抓取板块行情 0 批…');
+    fetchQuotes(uni.codes,function(d,t){if(state.busy)setStatus('抓取板块行情 '+d+'/'+t+' 批…')},function(res){
+      if(!res){fail('行情批量接口（东财 ulist 板块）暂时失败');return}
+      onQuotes(res.rows,t0,isManual,uni.codes.length);
+    });
+  });
+}
+function onQuotes(rows,t0,isManual,reqN){
+  // ulist 若不返回 5/10/20 日涨幅字段，RPS 会全空：宁可报错也不出假榜
+  var okN=0;
+  rows.forEach(function(r){
+    if(typeof r.f109==='number'&&typeof r.f160==='number'&&typeof r.f110==='number')okN++;
+  });
+  if(rows.length&&okN<rows.length*0.5){
+    fail('东财 ulist 未返回板块 5/10/20 日涨幅字段（'+okN+'/'+rows.length+' 只有效），无法计算 RPS');
+    return;
+  }
+  state.busy=false;btnEl.disabled=false;univBtnEl.disabled=false;
+  try{localStorage.removeItem(LS_FAIL)}catch(e){}
+  var comp=computeRps(rows);
+  var tKey=LS_PREFIX+dateKey(new Date());
+  var stored=loadSnap();
+  var cur=stored?stored.snap.cur:null;
+  // 只有行情时间(f124)真正前进才轮换基准；手动刷新一律不轮换
+  var rotate=!isManual&&(!cur||cur.dt==null||comp.dt==null||comp.dt>cur.dt);
+  var base=rotate?cur:(stored?stored.snap.prev:null);
+  state.rps=comp.rps;state.rps1=comp.rps1;state.names=comp.names;
+  state.curDt=comp.dt;
+  state.prev=base||null;state.prevMeta=base?{ts:base.ts,dt:base.dt}:null;
+  state.shown=null;
+  state.money={};
+  rows.forEach(function(r){
+    state.money[r.f12]={chg:(typeof r.f3==='number'?r.f3:null),f62:(typeof r.f62==='number'?r.f62:null),f184:(typeof r.f184==='number'?r.f184:null),f164:(typeof r.f164==='number'?r.f164:null),f174:(typeof r.f174==='number'?r.f174:null)};
+  });
+  if(rotate)saveSnap(tKey,{cur:{ts:Date.now(),dt:comp.dt,rps:comp.rps},prev:cur?{ts:cur.ts,dt:cur.dt,rps:cur.rps}:null});
+  var fn=document.getElementById('failnote');if(fn)fn.parentNode.removeChild(fn);
+  setStatus((isManual?'手动刷新 · 基准不变 · ':'')+'截面 N='+Object.keys(comp.rps).length
+    +'（板块池 '+reqN+' 个 · '+state.univSrc+'）'
+    +(comp.dt?(' · 行情 '+fmtDt({dt:comp.dt})):'')
+    +' · 抓取 '+hms(Date.now())+' · 用时 '+((Date.now()-t0)/1000).toFixed(1)+'s');
+  renderRank(isManual);
+}
+function fail(msg){
+  state.busy=false;btnEl.disabled=false;univBtnEl.disabled=false;
+  try{localStorage.setItem(LS_FAIL,String(Date.now()))}catch(e){}
+  setStatus('抓取失败');
+  var old=document.getElementById('failnote');if(old)old.parentNode.removeChild(old);
+  var note='<div class="err" id="failnote" style="margin-bottom:10px">'+esc(msg)
+    +'。已暂停自动重试：push2 集群限流期间反复请求会重置冷却计时。30 分钟内重开页面不会自动探测，可点「立即刷新」手动重试一次。</div>';
+  if(state.allRows&&state.shown){
+    wrapEl.insertAdjacentHTML('afterbegin',note);
+  }else{
+    wrapEl.innerHTML=note;
+  }
+}
+
+// ── 排行（表头点击排序） ──
+var SORTS={
+  r1:{get:function(x){return x.r1}},
+  r5:{get:function(x){return x.now[0]}},
+  r10:{get:function(x){return x.now[1]}},
+  r20:{get:function(x){return x.now[2]}},
+  d5:{get:function(x){return x.d[0]}},
+  d10:{get:function(x){return x.d[1]}},
+  d20:{get:function(x){return x.d[2]}},
+  chg:{get:function(x){var m=state.money&&state.money[x.code];return m&&typeof m.chg==='number'?m.chg:null}},
+  mf0:{get:function(x){var m=state.money&&state.money[x.code];return m&&typeof m.f62==='number'?m.f62:null}},
+  mfp:{get:function(x){var m=state.money&&state.money[x.code];return m&&typeof m.f184==='number'?m.f184:null}},
+  mf5:{get:function(x){var m=state.money&&state.money[x.code];return m&&typeof m.f164==='number'?m.f164:null}},
+  mf10:{get:function(x){var m=state.money&&state.money[x.code];return m&&typeof m.f174==='number'?m.f174:null}}
+};
+function isShownKey(k){return k==='chg'||k.charAt(0)==='m'} // 涨幅/资金只有榜单内的实时值，只能榜内排
+function buildAll(){
+  var rps=state.rps,prev=state.prev,r1s=state.rps1||{},rows=[];
+  if(!prev||!prev.rps)return rows;
+  for(var code in rps){
+    var now=rps[code],old=prev.rps[code];
+    if(!old)continue;
+    rows.push({code:code,now:now,d:[now[0]-old[0],now[1]-old[1],now[2]-old[2]],r1:r1s[code]});
+  }
+  return rows;
+}
+function sortBy(rows,key,dir){
+  var get=SORTS[key].get;
+  return rows.slice().sort(function(a,b){
+    var va=get(a),vb=get(b);
+    if(va==null&&vb==null)return 0;
+    if(va==null)return 1;
+    if(vb==null)return -1;
+    return (va-vb)*dir;
+  });
+}
+function passStrength(x){return state.rpsMin<=0||(x.d[0]>0&&x.now[0]>=state.rpsMin)}
+function buildPool(){
+  var cand=(state.allRows||[]).filter(passStrength);
+  return sortBy(cand,'d5',-1).slice(0,POOL_N);
+}
+function passesMf(x){
+  var m=state.money&&state.money[x.code];
+  if(!m||typeof m.f62!=='number')return true; // 资金缺失放行
+  return m.f62>0;
+}
+function isAccel(x){
+  return typeof x.now[0]==='number'&&x.now[0]>90&&typeof x.r1==='number'&&x.r1>x.now[0];
+}
+function renderRank(isManual){
+  if(!state.prev){
+    showHint('ΔRPS 需要两个不同「行情时刻」的板块截面作对比。本次截面已记录'
+      +(state.curDt?('（行情时间 '+fmtDt({dt:state.curDt})+'）'):'')
+      +'，但暂时没有更早的行情截面。'
+      +'行情一更新（开盘后）重新打开页面即出榜。');
+    baseEl.textContent='基准：暂无更早的行情截面';
+    return;
+  }
+  baseEl.textContent='基准：'+baseLabel(state.prevMeta);
+  state.allRows=buildAll();
+  if(!state.allRows.length){
+    showHint('上一份快照中没有可对比的板块（截面代码不重叠或全部缺数据），等下一轮快照。');
+    return;
+  }
+  state.shown=buildPool();
+  wrapEl.innerHTML='<div class="tblwrap"><table><thead><tr>'
+    +'<th class="l">#</th><th class="l">板块</th>'
+    +'<th class="s" data-key="chg">今日涨幅</th>'
+    +'<th class="s" data-key="r1">今日RPS</th>'
+    +'<th class="s" data-key="r5">RPS5</th>'
+    +'<th class="s" data-key="r10">RPS10</th>'
+    +'<th class="s" data-key="r20">RPS20</th>'
+    +'<th class="s" data-key="d5">ΔRPS5</th>'
+    +'<th class="s" data-key="d10">ΔRPS10</th>'
+    +'<th class="s" data-key="d20">ΔRPS20</th>'
+    +'<th class="s" data-key="mf0">今日主力净额</th>'
+    +'<th class="s" data-key="mfp">今日净占比</th>'
+    +'<th class="s" data-key="mf5">5日净额</th>'
+    +'<th class="s" data-key="mf10">10日净额</th>'
+    +'</tr></thead><tbody id="tb"></tbody></table></div>';
+  applySort();
+}
+var applySeq=0;
+function applySort(){
+  if(!state.allRows)return;
+  var mySeq=++applySeq;
+  var key=state.sortKey,dir=state.sortDir;
+  var base=isShownKey(key)||state.mfFilter?state.shown:state.allRows;
+  if(state.rpsMin>0&&base===state.allRows)base=base.filter(passStrength); // 门槛对全板块排序同样生效
+  if(state.mfFilter){
+    var filtered=base.filter(passesMf);
+    mfcEl.textContent='资金筛选后 '+filtered.length+' 个'+(base.length!==filtered.length?('（候选池 '+base.length+'，剔 '+(base.length-filtered.length)+'）'):'');
+    base=filtered;
+  }else{
+    mfcEl.textContent='';
+  }
+  var sorted=sortBy(base,key,dir).slice(0,TOP_N);
+  Array.prototype.forEach.call(wrapEl.querySelectorAll('thead th.s'),function(th){
+    th.classList.toggle('act',th.dataset.key===key);
+  });
+  var tb=document.getElementById('tb');
+  if(!tb)return;
+  if(!sorted.length){
+    tb.innerHTML='<tr><td class="l mut" colspan="14" style="padding:18px 12px">当前筛选条件下没有符合条件的板块</td></tr>';
+    return;
+  }
+  var h='';
+  sorted.forEach(function(x,i){
+    var m=state.money[x.code]||{};
+    var accel=isAccel(x);
+    var nm=state.names[x.code]||x.code;
+    var cls=(x.d[0]>0?' up':'')+(accel?' accel':'');
+    h+='<tr class="'+cls.trim()+'">';
+    h+='<td class="rk">'+(i+1)+'</td>';
+    h+='<td class="l nm">'+(accel?'<span class="accb">加速</span>':'')+'<b>'+esc(nm)+'</b><div class="sub">'+esc(x.code)+'</div></td>';
+    h+='<td style="color:'+colorOf(m.chg)+'">'+(pctStr(m.chg)||'—')+'</td>';
+    h+='<td>'+fmtRps(x.r1)+'</td>';
+    h+='<td>'+fmtRps(x.now[0])+'</td>';
+    h+='<td>'+fmtRps(x.now[1])+'</td>';
+    h+='<td>'+fmtRps(x.now[2])+'</td>';
+    h+='<td style="color:'+colorOf(x.d[0])+'"><b>'+(x.d[0]>=0?'+':'')+x.d[0].toFixed(1)+'</b></td>';
+    h+='<td style="color:'+colorOf(x.d[1])+'">'+(x.d[1]>=0?'+':'')+x.d[1].toFixed(1)+'</td>';
+    h+='<td style="color:'+colorOf(x.d[2])+'">'+(x.d[2]>=0?'+':'')+x.d[2].toFixed(1)+'</td>';
+    h+='<td style="color:'+colorOf(m.f62)+'"><b>'+(fmtAmt(m.f62)||'—')+'</b></td>';
+    h+='<td style="color:'+colorOf(m.f184)+'">'+(pctStr(m.f184)||'—')+'</td>';
+    h+='<td style="color:'+colorOf(m.f164)+'">'+(fmtAmt(m.f164)||'—')+'</td>';
+    h+='<td style="color:'+colorOf(m.f174)+'">'+(fmtAmt(m.f174)||'—')+'</td>';
+    h+='</tr>';
+  });
+  tb.innerHTML=h;
+}
+function fmtRps(v){return typeof v==='number'?v.toFixed(1):'—'}
+
+// ── 交互 ──
+wrapEl.addEventListener('click',function(e){
+  var th=e.target.closest('thead th.s');
+  if(!th)return;
+  var k=th.dataset.key;
+  if(state.sortKey===k)state.sortDir=-state.sortDir;
+  else{state.sortKey=k;state.sortDir=-1}
+  applySort();
+});
+btnEl.addEventListener('click',function(){refresh(true)});
+univBtnEl.addEventListener('click',function(){refresh(true,true)});
+mfBtn.addEventListener('click',function(){
+  state.mfFilter=!state.mfFilter;
+  mfBtn.classList.toggle('on',state.mfFilter);
+  applySort();
+});
+rpsminEl.addEventListener('change',function(){
+  state.rpsMin=Number(rpsminEl.value)||0;
+  if(state.allRows){
+    state.shown=buildPool();
+    applySort();
+  }
+});
+
+// ── 启动：30 分钟失败冷却内不自动探测 ──
+(function(){
+  var lf=0;
+  try{lf=Number(localStorage.getItem(LS_FAIL)||0)}catch(e){}
+  if(lf&&Date.now()-lf<COOL_MS){
+    setStatus('冷却中（上次抓取失败）');
+    showErr('上次抓取失败，30 分钟内重开页面不自动探测。可点「立即刷新」手动重试一次。');
+    return;
+  }
+  refresh(false);
+})();
+</script>
+</body>
+</html>

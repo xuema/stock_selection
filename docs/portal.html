@@ -38,6 +38,7 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
     <div class="brand">选股工作台<small>除主看板外的页面都在这</small></div>
     <a class="tab" data-key="sector_rps" href="#sector_rps">板块 RPS</a>
     <a class="tab" data-key="sector_stb" href="#sector_stb">板块超级顶底</a>
+    <a class="tab" data-key="sector_mom" href="#sector_mom">板块转强</a>
     <a class="tab" data-key="money" href="#money">主力资金查询</a>
     <a class="tab" data-key="momentum" href="#momentum">RPS 转强监测</a>
     <a class="tab" data-key="dde" href="#dde">DDE 选股</a>
@@ -52,12 +53,13 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
 var PAGES = {
   sector_rps: {file: 'sector_rps.html',   title: '板块 RPS'},
   sector_stb: {file: 'sector_stb.html',   title: '板块超级顶底'},
+  sector_mom: {file: 'sector_momentum.html', title: '板块RPS转强监测'},
   money:      {file: 'money_lookup.html', title: '主力资金查询'},
   momentum:   {file: 'rps_momentum.html', title: 'RPS 转强监测'},
   dde:        {file: 'dde_screen.html',   title: 'DDE 选股'},
   ignition:   {file: 'ignition_radar.html', title: '点火雷达'}
 };
-var ORDER = ['sector_rps', 'sector_stb', 'money', 'momentum', 'dde', 'ignition'];
+var ORDER = ['sector_rps', 'sector_stb', 'sector_mom', 'money', 'momentum', 'dde', 'ignition'];
 var STORE_KEY = 'portal.tab';
 var frames = {};
 var curKey = null;
