@@ -80,7 +80,7 @@ function emFetch(code, lmt, fqt, host, cb) {
     + '&secid=' + (code.charAt(0) === '6' ? '1.' : '0.') + code
     + '&klt=101&fqt=' + fqt + '&lmt=' + lmt + '&end=20500101'
     + '&fields1=f1&fields2=f51,f52,f53,f54,f55,f56&_=' + Date.now();
-  loadScript(url, 6000, function (err) {
+  loadScript(url, 3000, function (err) {
     if (err) { global[name] = noop; cb(err); }
   });
 }
@@ -113,7 +113,7 @@ function thsFetch(code, lmt, cb) {
 }
 
 var impl = {
-  em: function (code, lmt, fqt, cb) {
+  emChain: function (code, lmt, fqt, cb) {
     var i = 0;
     (function tryHost() {
       if (i >= EM_HOSTS.length) return cb(new Error('em-all'));
@@ -125,6 +125,19 @@ var impl = {
   },
   tx: txFetch,
   ths: thsFetch
+};
+/* 熔断：东财连续 EM_TRIP 只全镜像失败 → 冷却 EM_COOL_MS 内直接跳过东财（避免每只烧 5×3s） */
+var EM_TRIP = 6, EM_COOL_MS = 10 * 60 * 1000;
+var emStreak = 0, emCoolUntil = 0;
+impl.em = function (code, lmt, fqt, cb) {
+  if (Date.now() < emCoolUntil) { cb(new Error('em-cool')); return; }
+  impl.emChain(code, lmt, fqt, function (err, bars) {
+    if (err) {
+      emStreak++;
+      if (emStreak >= EM_TRIP) { emStreak = 0; emCoolUntil = Date.now() + EM_COOL_MS; }
+    } else emStreak = 0;
+    cb(err, bars);
+  });
 };
 
 function fetch(code, opts, cb) {
@@ -152,6 +165,7 @@ global.KlineFB = {
   fetch: fetch,
   hosts: EM_HOSTS,
   _impl: impl,
-  _parse: { em: parseEM, tx: parseTX, ths: parseTHS }
+  _parse: { em: parseEM, tx: parseTX, ths: parseTHS },
+  _resetBreaker: function () { emStreak = 0; emCoolUntil = 0; }
 };
 })(window);
