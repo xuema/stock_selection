@@ -1361,9 +1361,9 @@
       "sector_en": "Industrials",
       "rsp": -0.0047,
       "pct": 0.0,
-      "close": 6.36,
+      "close": 6.79,
       "mcap_yi": 87.0,
-      "date": "2026-12-01"
+      "date": "2026-12-02"
     },
     {
       "ticker": "000564",
@@ -2725,9 +2725,9 @@
       "sector_en": "Technology",
       "rsp": 0.0697,
       "pct": 7.45,
-      "close": 24.24,
+      "close": 24.15,
       "mcap_yi": 85.0,
-      "date": "2026-12-01"
+      "date": "2026-12-02"
     },
     {
       "ticker": "000825",
@@ -4188,9 +4188,9 @@
       "sector_en": "Utilities",
       "rsp": 0.0143,
       "pct": 1.9,
-      "close": 8.03,
+      "close": 8.15,
       "mcap_yi": 33.0,
-      "date": "2026-12-01"
+      "date": "2026-12-02"
     },
     {
       "ticker": "001300",
@@ -4353,9 +4353,9 @@
       "sector_en": "Industrials",
       "rsp": 0.0555,
       "pct": 6.02,
-      "close": 18.13,
+      "close": 18.69,
       "mcap_yi": 28.0,
-      "date": "2026-12-01"
+      "date": "2026-12-02"
     },
     {
       "ticker": "001325",
@@ -5783,9 +5783,9 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.0181,
       "pct": 2.28,
-      "close": 26.46,
+      "close": 26.99,
       "mcap_yi": 388.0,
-      "date": "2026-12-01"
+      "date": "2026-12-02"
     },
     {
       "ticker": "002127",
@@ -6674,9 +6674,9 @@
       "sector_en": "Technology",
       "rsp": 0.0019,
       "pct": 0.67,
-      "close": 3.02,
+      "close": 3.08,
       "mcap_yi": 84.0,
-      "date": "2026-12-01"
+      "date": "2026-12-02"
     },
     {
       "ticker": "002219",
@@ -8214,9 +8214,9 @@
       "sector_en": "Technology",
       "rsp": -0.0351,
       "pct": -3.04,
-      "close": 6.38,
+      "close": 6.51,
       "mcap_yi": 118.0,
-      "date": "2026-12-01"
+      "date": "2026-12-02"
     },
     {
       "ticker": "002388",
@@ -8577,9 +8577,9 @@
       "sector_en": "Communication Services",
       "rsp": -0.0234,
       "pct": -1.86,
-      "close": 3.16,
+      "close": 3.25,
       "mcap_yi": 33.0,
-      "date": "2026-12-01"
+      "date": "2026-12-02"
     },
     {
       "ticker": "002426",

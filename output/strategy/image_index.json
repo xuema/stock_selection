@@ -42,9 +42,15 @@
     "base": "screen_active_midcap"
   },
   {
+    "title": "RPS池·双策略入选 1202",
+    "image": "screen_rps_pool_dual_1202.png",
+    "count": 1,
+    "base": "screen_rps_pool_dual"
+  },
+  {
     "title": "RPS池·周线死叉卖出 1202",
     "image": "screen_rps_pool_sell_1202.png",
-    "count": 43,
+    "count": 44,
     "base": "screen_rps_pool_sell"
   }
 ]

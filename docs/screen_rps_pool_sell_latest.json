@@ -1,12 +1,36 @@
 {
   "total_scanned": 598,
   "screen_date": "2026-12-02",
-  "rps_passed": 0,
+  "rps_passed": 1,
   "pool_rule": "最新季报 基金持股/流通股 > 3.0% + 北向席位持股市值 > 3000 万 + 上市满 365 天",
   "strategy": "rps_pool_sell",
   "strategy_name": "RPS池·卖出提示(周线RSI死叉)",
-  "total_matched": 43,
+  "total_matched": 44,
   "stocks": [
+    {
+      "ticker": "000672",
+      "name": "上峰材料",
+      "date": "2026-12-02",
+      "close": 12.33,
+      "dead_days": 0,
+      "pick_age": 98,
+      "wk_rsi1": 38.2,
+      "wk_rsi2": 38.3,
+      "rps_sum": 131.8,
+      "was": "S1+S2"
+    },
+    {
+      "ticker": "002821",
+      "name": "凯莱英",
+      "date": "2026-12-02",
+      "close": 143.3,
+      "dead_days": 1,
+      "pick_age": 39,
+      "wk_rsi1": 46.5,
+      "wk_rsi2": 47.3,
+      "rps_sum": 192.3,
+      "was": "S1+S2"
+    },
     {
       "ticker": "688120",
       "name": "华海清科",
@@ -95,24 +119,12 @@
       "ticker": "300943",
       "name": "春晖智控",
       "date": "2026-12-02",
-      "close": 27.54,
+      "close": 29.88,
       "dead_days": 5,
       "pick_age": 98,
-      "wk_rsi1": 49.0,
-      "wk_rsi2": 41.5,
-      "rps_sum": NaN,
-      "was": "S1+S2"
-    },
-    {
-      "ticker": "002138",
-      "name": "顺络电子",
-      "date": "2026-12-02",
-      "close": 35.23,
-      "dead_days": 5,
-      "pick_age": 104,
-      "wk_rsi1": 37.9,
-      "wk_rsi2": 37.6,
-      "rps_sum": NaN,
+      "wk_rsi1": 51.9,
+      "wk_rsi2": 42.1,
+      "rps_sum": 152.3,
       "was": "S1+S2"
     },
     {
@@ -152,18 +164,6 @@
       "was": "S1+S2"
     },
     {
-      "ticker": "688403",
-      "name": "汇成股份",
-      "date": "2026-12-02",
-      "close": 12.2,
-      "dead_days": 5,
-      "pick_age": 98,
-      "wk_rsi1": 32.8,
-      "wk_rsi2": 34.4,
-      "rps_sum": NaN,
-      "was": "S1+S2"
-    },
-    {
       "ticker": "600549",
       "name": "厦门钨业",
       "date": "2026-12-02",
@@ -179,23 +179,23 @@
       "ticker": "300843",
       "name": "胜蓝股份",
       "date": "2026-12-02",
-      "close": 75.49,
+      "close": 115.6,
       "dead_days": 5,
       "pick_age": 46,
-      "wk_rsi1": 39.6,
-      "wk_rsi2": 41.6,
-      "rps_sum": NaN,
+      "wk_rsi1": 54.3,
+      "wk_rsi2": 45.8,
+      "rps_sum": 197.0,
       "was": "S1+S2"
     },
     {
-      "ticker": "603893",
-      "name": "瑞芯微",
+      "ticker": "688403",
+      "name": "汇成股份",
       "date": "2026-12-02",
-      "close": 193.69,
+      "close": 12.2,
       "dead_days": 5,
-      "pick_age": 15,
-      "wk_rsi1": 49.9,
-      "wk_rsi2": 51.6,
+      "pick_age": 98,
+      "wk_rsi1": 32.8,
+      "wk_rsi2": 34.4,
       "rps_sum": NaN,
       "was": "S1+S2"
     },
@@ -222,6 +222,18 @@
       "wk_rsi2": 41.6,
       "rps_sum": NaN,
       "was": "S1"
+    },
+    {
+      "ticker": "002138",
+      "name": "顺络电子",
+      "date": "2026-12-02",
+      "close": 35.23,
+      "dead_days": 5,
+      "pick_age": 104,
+      "wk_rsi1": 37.9,
+      "wk_rsi2": 37.6,
+      "rps_sum": NaN,
+      "was": "S1+S2"
     },
     {
       "ticker": "300806",
@@ -272,14 +284,14 @@
       "was": "S1+S2"
     },
     {
-      "ticker": "688234",
-      "name": "天岳先进",
+      "ticker": "603893",
+      "name": "瑞芯微",
       "date": "2026-12-02",
-      "close": 66.08,
+      "close": 193.69,
       "dead_days": 5,
-      "pick_age": 105,
-      "wk_rsi1": 34.7,
-      "wk_rsi2": 36.6,
+      "pick_age": 15,
+      "wk_rsi1": 49.9,
+      "wk_rsi2": 51.6,
       "rps_sum": NaN,
       "was": "S1+S2"
     },
@@ -296,14 +308,14 @@
       "was": "S1"
     },
     {
-      "ticker": "301312",
-      "name": "智立方",
+      "ticker": "688257",
+      "name": "新锐股份",
       "date": "2026-12-02",
-      "close": 40.11,
+      "close": 25.4,
       "dead_days": 5,
       "pick_age": 102,
-      "wk_rsi1": 33.4,
-      "wk_rsi2": 34.5,
+      "wk_rsi1": 31.1,
+      "wk_rsi2": 32.4,
       "rps_sum": NaN,
       "was": "S1+S2"
     },
@@ -328,18 +340,6 @@
       "pick_age": 70,
       "wk_rsi1": 32.0,
       "wk_rsi2": 34.1,
-      "rps_sum": NaN,
-      "was": "S1+S2"
-    },
-    {
-      "ticker": "002821",
-      "name": "凯莱英",
-      "date": "2026-12-02",
-      "close": 137.0,
-      "dead_days": 5,
-      "pick_age": 39,
-      "wk_rsi1": 43.3,
-      "wk_rsi2": 45.5,
       "rps_sum": NaN,
       "was": "S1+S2"
     },
@@ -392,18 +392,6 @@
       "was": "S1+S2"
     },
     {
-      "ticker": "688257",
-      "name": "新锐股份",
-      "date": "2026-12-02",
-      "close": 25.4,
-      "dead_days": 5,
-      "pick_age": 102,
-      "wk_rsi1": 31.1,
-      "wk_rsi2": 32.4,
-      "rps_sum": NaN,
-      "was": "S1+S2"
-    },
-    {
       "ticker": "300661",
       "name": "圣邦股份",
       "date": "2026-12-02",
@@ -416,14 +404,26 @@
       "was": "S1"
     },
     {
-      "ticker": "300666",
-      "name": "江丰电子",
+      "ticker": "688234",
+      "name": "天岳先进",
       "date": "2026-12-02",
-      "close": 224.44,
+      "close": 66.08,
       "dead_days": 5,
-      "pick_age": 109,
-      "wk_rsi1": 53.1,
-      "wk_rsi2": 49.1,
+      "pick_age": 105,
+      "wk_rsi1": 34.7,
+      "wk_rsi2": 36.6,
+      "rps_sum": NaN,
+      "was": "S1+S2"
+    },
+    {
+      "ticker": "002371",
+      "name": "北方华创",
+      "date": "2026-12-02",
+      "close": 495.0,
+      "dead_days": 5,
+      "pick_age": 98,
+      "wk_rsi1": 38.8,
+      "wk_rsi2": 42.3,
       "rps_sum": NaN,
       "was": "S1+S2"
     },
@@ -500,14 +500,26 @@
       "was": "S1"
     },
     {
-      "ticker": "002371",
-      "name": "北方华创",
+      "ticker": "301312",
+      "name": "智立方",
       "date": "2026-12-02",
-      "close": 495.0,
+      "close": 40.11,
       "dead_days": 5,
-      "pick_age": 98,
-      "wk_rsi1": 38.8,
-      "wk_rsi2": 42.3,
+      "pick_age": 102,
+      "wk_rsi1": 33.4,
+      "wk_rsi2": 34.5,
+      "rps_sum": NaN,
+      "was": "S1+S2"
+    },
+    {
+      "ticker": "300666",
+      "name": "江丰电子",
+      "date": "2026-12-02",
+      "close": 224.44,
+      "dead_days": 5,
+      "pick_age": 109,
+      "wk_rsi1": 53.1,
+      "wk_rsi2": 49.1,
       "rps_sum": NaN,
       "was": "S1+S2"
     },
@@ -515,12 +527,12 @@
       "ticker": "301200",
       "name": "大族数控",
       "date": "2026-12-02",
-      "close": 154.21,
+      "close": 152.99,
       "dead_days": 5,
       "pick_age": 104,
-      "wk_rsi1": 38.3,
-      "wk_rsi2": 32.2,
-      "rps_sum": NaN,
+      "wk_rsi1": 37.9,
+      "wk_rsi2": 32.1,
+      "rps_sum": 99.7,
       "was": "S1+S2"
     }
   ]
