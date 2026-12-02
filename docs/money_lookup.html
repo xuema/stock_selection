@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script src="bg_timer.js"></script>
+<script src="kline_fb.js"></script>
 <title>主力资金查询</title>
 <style>
 :root{--bg:#0d1117;--card:#161b22;--border:#30363d;--text:#e6edf3;--muted:#8b949e;--green:#3fb950;--red:#f85149;--orange:#d29922;--lime:#8bc34a}
@@ -87,8 +88,8 @@ h1{font-size:1.4rem}
 <p class="foot">口径：净额=主力（超大单+大单）净流入金额，单位亿元，正=流入；净占比=主力净额÷当日成交额。5日/10日窗口为东财官方口径（含当日实时值）。<br>
 DDX/DDY/DDZ 为<b>东财近似</b>（公开接口无 Level-2 逐单数据，无法复刻通达信 DDE 原值）：DDX=主力净额÷流通市值×100；DDY=(主力净额−小单净额)÷流通市值×100；DDZ=DDX−上一交易日 DDX（上一日流通市值按 昨收/现价 折算）。数值与通达信/大智慧不同，仅作方向与强度参考。<br>
 RPS：个股截面=内置股票池（约 4600 只，已剔除 ST/*ST、科创板 688/689 与北交所 43/81/83/87/88/92 开头）+ 东财 ulist 批量行情，每批 600 只、约 8 批、串行加随机间隔，与 RPS 转强监测页同口径；概念板块截面=板块清单（首次用 clist 分页串行建清单约 20 秒，存本地 24 小时）+ 单次 ulist 批量行情，失败自动退回 clist 分页串行。5/10/20/60 日涨跌幅现场计算排名百分位（100=最强）；今日RPS=当日涨跌幅在同一截面内的排名百分位，盘中随行情实时变化。同一截面 60 秒内复用、抓取失败 60 秒内不重试，旁边标注抓取时间。<br>
-均线：按东财日K不复权收盘价在前端实时计算，括号内为末根收盘价相对均线的偏离。<br>
-数据源：东方财富 push2 / push2his / suggest 接口，页面不经过任何服务器中转。</p>
+均线：按日K不复权收盘价在前端实时计算，括号内为末根收盘价相对均线的偏离；K线源自动切换 东财(5镜像)→同花顺→腾讯，备用源盘中截至前一交易日。<br>
+数据源：东方财富 push2 / push2his / suggest 接口（K线上均线自动切换 腾讯/同花顺 备源），页面不经过任何服务器中转。</p>
 <script>
 var UT='b2884a393a59ad64002292a3e90d46a5';
 var SUG_URL='https://searchapi.eastmoney.com/api/suggest/get';
@@ -284,9 +285,6 @@ function fillDde(d,secid,mySeq){
 }
 
 // ── RPS：个股走 ulist 批量（内置股票池，与 RPS 转强监测页同口径）；概念板块走 clist 分页 ──
-var KLINE_HOSTS=['https://push2his.eastmoney.com','https://82.push2his.eastmoney.com','https://72.push2his.eastmoney.com'];
-var KLINE_PATH='/api/qt/stock/kline/get';
-var MA_TRIES=3; // push2his 家族 IP 级限流时单节点会立即 script-error，换节点+抖动重试
 var CLIST_URL='https://push2.eastmoney.com/api/qt/clist/get';
 var BOARD_FS='m:90+t:3+f:!50'; // 东财只认 + 分隔；空格(%20)会被忽略回退成全市场
 var RPS_FIELDS='f12,f14,f3,f109,f160,f110,f24';            // ulist 批量（个股）
@@ -552,24 +550,18 @@ function fillBoardRps(el,note,code,mySeq){
   });
 }
 function fillMa(el,note,secid,mySeq){
-  function attempt(k){
+  var code=String(secid).split('.')[1];
+  if(mySeq!==renderSeq||!el.isConnected)return;
+  KlineFB.fetch(code,{lmt:140,fqt:0,order:['em','ths','tx']},function(err,bars,src){
     if(mySeq!==renderSeq||!el.isConnected)return;
-    jsonp(KLINE_HOSTS[k%KLINE_HOSTS.length]+KLINE_PATH,{secid:secid,klt:'101',fqt:'0',lmt:'140',end:'20500101',fields1:'f1',fields2:'f51,f53'},function(ok,js){
-      if(mySeq!==renderSeq||!el.isConnected)return;
-      var ks=ok&&js&&js.data&&js.data.klines;
-      if((!ks||!ks.length)&&k<MA_TRIES-1){
-        note.textContent='K线接口暂不可用，换节点重试中（'+(k+1)+'/'+(MA_TRIES-1)+'）…';
-        setTimeout(function(){attempt(k+1)},jitterMs());
-        return;
-      }
-      if(!ks||!ks.length){
-        note.innerHTML='K线接口暂不可用（东财接口限流，通常几分钟后自愈）· <a href="#" data-ma-retry="1" style="color:#58a6ff">重试</a>';
-        var ra=note.querySelector('[data-ma-retry]');
-        if(ra)ra.onclick=function(e){e.preventDefault();note.textContent='正在重试…';fillMa(el,note,secid,renderSeq);};
-        return;
-      }
-    var dates=ks.map(function(l){return l.split(',')[0]});
-    var closes=ks.map(function(l){return parseFloat(l.split(',')[1])}).filter(function(x){return !isNaN(x)});
+    if(err||!bars||!bars.length){
+      note.innerHTML='K线接口暂不可用（东财→同花顺→腾讯 均已失败）· <a href="#" data-ma-retry="1" style="color:#58a6ff">重试</a>';
+      var ra=note.querySelector('[data-ma-retry]');
+      if(ra)ra.onclick=function(e){e.preventDefault();note.textContent='正在重试…';fillMa(el,note,secid,renderSeq);};
+      return;
+    }
+    var dates=bars.map(function(b){return b.d});
+    var closes=bars.map(function(b){return b.c}).filter(function(x){return !isNaN(x)});
     var last=closes[closes.length-1];
     function ma(n){
       if(closes.length<n)return null;
@@ -588,11 +580,10 @@ function fillMa(el,note,secid,mySeq){
         +'<span class="d" style="color:'+(diff>=0?'var(--green)':'var(--red)')+'">'
         +(diff>=0?'+':'')+diff.toFixed(1)+'%</span></span>';
     });
-      el.innerHTML=h;
-      note.textContent='不复权 · 末根收盘 '+last.toFixed(2)+' 相对均线偏离 · K线截至 '+dates[dates.length-1];
-    });
-  }
-  attempt(0);
+    el.innerHTML=h;
+    note.textContent='不复权 · 末根收盘 '+last.toFixed(2)+' 相对均线偏离 · K线截至 '+dates[dates.length-1]
+      +(src==='东财'?'':' · 备用源:'+src+(src==='同花顺'?'（盘中不含今日）':''));
+  });
 }
 
 // ── 最近查询（localStorage，点击可直接重查）──

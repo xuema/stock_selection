@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script src="bg_timer.js"></script>
+<script src="kline_fb.js"></script>
 <title>点火雷达 · 盘中预览</title>
 <style>
 :root{--bg:#0d1117;--card:#161b22;--border:#30363d;--text:#e6edf3;--muted:#8b949e;--green:#3fb950;--red:#f85149;--orange:#d29922;--accent:#58a6ff;--lime:#8bc34a}
@@ -81,12 +82,11 @@ tbody td.nm{text-align:left;min-width:130px}
 </div>
 <p class="foot">
 <b>口径说明</b>：RPS = 全池按东财区间涨幅字段（f109 5日 / f160 10日 / f24 60日）算截面百分位（与看板模型 data_cache_daily 口径同法不同源，数值有轻微差异，阈值附近约 ±1~2 分）；T60 = 今日成交量（f5）÷ 前 60 个交易日成交量中位数（前复权日K，须≥20日历史，否则不计）——<b>盘中为截至此刻的部分量，越接近收盘越准，14:45 后基本定型</b>；r = 东财今日主力净占比 f184（东财金额口径近似，与模型 fflow 外推口径略有出入）；资金闸 = 5日主力净额 f164 &gt; 0 亿（缺失放行并标注）；涨停判定与模型一致：涨幅 ≥ 涨跌幅限制×98%（3 开头 20%，其余 10%）。E1/E2 与 RPS60≥80 入场过滤同模型；持仓卖出预警不在本页（见看板点火 tab）。<br>
-<b>请求节奏</b>：全市场行情约 7 批 ulist 串行 + 2.5~4.1s 随机抖动；60 日中位量对每个候选只拉一次K线并当日缓存（第二次刷新起不再拉K线）；K线候选每次至多 100 只（涨停/涨幅/净占比优先）。打开即抓、不自动刷新；抓取失败后 60 秒冷却期内不重发，点「立即刷新」手动重试。纯前端直连、无后端。
+<b>请求节奏</b>：全市场行情约 7 批 ulist 串行 + 2.5~4.1s 随机抖动；60 日中位量对每个候选只拉一次K线并当日缓存（第二次刷新起不再拉K线）；K线源自动切换 东财(5镜像)→腾讯→同花顺（成交量口径一致）；K线候选每次至多 100 只（涨停/涨幅/净占比优先）。打开即抓、不自动刷新；抓取失败后 60 秒冷却期内不重发，点「立即刷新」手动重试。纯前端直连、无后端。
 </p>
 <script>
 var UT='b2884a393a59ad64002292a3e90d46a5';
 var ULIST_URL='https://push2.eastmoney.com/api/qt/ulist.np/get';
-var KLINE_URL='https://push2his.eastmoney.com/api/qt/stock/kline/get';
 var UNIV_FILE='stock_universe.json';
 var FIELDS='f12,f13,f14,f2,f3,f5,f18,f21,f109,f160,f110,f24,f164,f184,f124';
 var BATCH=600;          // ulist 每批（实测 600 可、800 断）
@@ -207,7 +207,7 @@ function loadMv(){
     var o=JSON.parse(localStorage.getItem(LS_MV)||'null');
     if(o&&o.day===today&&o.med)return o;
   }catch(e){}
-  return {day:today,med:{},fail:{}};
+  return {day:today,med:{}};
 }
 var mv=loadMv();
 function saveMv(){try{localStorage.setItem(LS_MV,JSON.stringify(mv))}catch(e){}}
@@ -443,28 +443,18 @@ function pumpKlines(list,mktDay){
       tick();
       return;
     }
-    if(mv.fail[it.code]){
-      state.stats.failK++;state.stats.klineDone++;
-      tick();
-      return;
-    }
-    jsonp(KLINE_URL,{secid:(it.m||(it.code.charAt(0)==='6'?'1':'0'))+'.'+it.code,klt:'101',fqt:'1',lmt:'63',end:'20500101',fields1:'f1',fields2:'f51,f56'},function(ok,js){
-      var ks=ok&&js&&js.data&&js.data.klines;
-      if(!ks||!ks.length){
-        streak++;mv.fail[it.code]=true;saveMv();
+    KlineFB.fetch(it.code,{lmt:63,fqt:1,order:['em','tx','ths']},function(err,bars){
+      if(err||!bars||!bars.length){
+        streak++;
         state.stats.failK++;
       }else{
         streak=0;
-        var bars=[],todayVol=null;
-        ks.forEach(function(line){
-          var p=line.split(',');
-          if(p.length>=2)bars.push({date:p[0],vol:parseFloat(p[1])});
-        });
-        if(bars.length&&bars[bars.length-1].date===mktDay){
-          todayVol=bars[bars.length-1].vol;
+        var todayVol=null;
+        if(bars[bars.length-1].d===mktDay){
+          todayVol=bars[bars.length-1].v;
           bars.pop();
         }
-        var base=bars.slice(-60).map(function(b){return b.vol}).filter(function(v){return v>0});
+        var base=bars.slice(-60).map(function(b){return b.v}).filter(function(v){return v>0});
         var med=base.length>=20?median(base):null;
         mv.med[it.code]=med;saveMv();
         if(it.f5==null&&todayVol!=null)it.f5=todayVol;
@@ -475,7 +465,7 @@ function pumpKlines(list,mktDay){
       classify(it,it.t60);
       if(streak>=5){stopped=true;wrapUp(true);return}
       tick();
-    },15000);
+    });
   }
   function finishT60(it,med){
     if(med==null||!(med>0)||it.f5==null)return null;
@@ -490,7 +480,7 @@ function pumpKlines(list,mktDay){
   }
   function wrapUp(aborted){
     if(aborted){
-      setFunnel(summaryHtml(state.stats)+' <span class="warn">· K线接口异常，T60 未算完（暂停候选K线抓取）</span>');
+      setFunnel(summaryHtml(state.stats)+' <span class="warn">· K线各源均失败，T60 未算完（暂停候选K线抓取）</span>');
       finishStatsAborted();
     }else finishStats();
   }
