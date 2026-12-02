@@ -1,0 +1,38 @@
+{
+  "strategy": "screen_super_top_bottom_buy",
+  "strategy_name": "超级顶底 买入信号(Top20+评分)",
+  "signal_type": "buy",
+  "screen_date": "2026-12-02",
+  "total_scanned": 4363,
+  "total_matched": 2,
+  "stocks": [
+    {
+      "ticker": "600278",
+      "name": "东方创业",
+      "date": "2026-12-02",
+      "close": 5.97,
+      "trend_line": 12.51,
+      "trend_prev": 8.34,
+      "v_ratio": 1.76,
+      "atr": 0.34,
+      "score": 110.8,
+      "mcap_yi": null,
+      "atr_stop_price": 5.28,
+      "signal_note": "趋势线上穿11 → 买入"
+    },
+    {
+      "ticker": "000848",
+      "name": "承德露露",
+      "date": "2026-12-02",
+      "close": 7.65,
+      "trend_line": 20.59,
+      "trend_prev": 10.52,
+      "v_ratio": 1.66,
+      "atr": 0.25,
+      "score": 75.5,
+      "mcap_yi": null,
+      "atr_stop_price": 7.15,
+      "signal_note": "趋势线上穿11 → 买入"
+    }
+  ]
+}
