@@ -128,7 +128,7 @@ td.cpt:hover .cpm{opacity:1}
 <div id="wrap">
   <div class="hint">正在按股票池批量抓取实时截面…<br>
   口径：RPS 为该股今日（RPS1）/5/10/20 日涨跌幅在全市场（约 4500 只）中的排名百分位（100=最强）；ΔRPS=相对上一个「行情时刻」截面的排名变化，正值=转强。<br>
-  行情走 ulist 批量（每批 600 只、约 8 批、串行间隔 3.3±0.8s），不再整页扫描 clist。快照自动保存在浏览器本地。自动刷新默认暂停（东财 push2 集群限流期保护）；点状态栏「自动刷新：暂停」按钮可恢复 30 分钟自动抓取，手动点「立即刷新」随时抓取。只有行情真正前进才轮换基准，收盘/休市时反复刷新（含手动）显示的 Δ 完全一致。抓取失败不自动重试，30 分钟内重开页面也不探测。</div>
+  行情走 ulist 批量（每批 600 只、约 8 批、串行间隔 3.3±0.8s），不再整页扫描 clist。快照自动保存在浏览器本地。自动刷新默认暂停（东财接口限流期保护）；点状态栏「自动刷新：暂停」按钮可恢复 30 分钟自动抓取，手动点「立即刷新」随时抓取。所有东财请求自动轮换多个镜像（push2/82/1/21/23，历史接口 push2his 同理），单请求按镜像依次重试。只有行情真正前进才轮换基准，收盘/休市时反复刷新（含手动）显示的 Δ 完全一致。抓取失败不自动重试，5 分钟内重开页面也不探测。</div>
 </div>
 <p class="foot">数据源：东方财富 ulist 批量行情（全市场按股票池分批，串行 + 随机间隔）+ ulist 批量实时资金，纯前端直连、无后端。<br>
 股票池：内置全 A 代码表 rps_universe.json（约 4600 只，已剔除科创板 688/689 与北交所 43/81/83/87/88/92 开头含 920xxx），缓存于浏览器本地；ST/*ST 按东财返回名称剔除，RPS 截面按剩余股票现算。「重建股票池」会用 clist 串行扫描全市场（约 60 页，3~4 分钟）刷新本地缓存，建议收盘后执行。<br>
@@ -145,15 +145,18 @@ td.cpt:hover .cpm{opacity:1}
 DDX / DDY / DDZ（东财近似，表中列名同）：东财公开接口无 Level-2 逐单数据，无法复刻通达信 DDE 原值，这里按金额口径现算——DDX=主力净额÷流通市值×100；DDY=(主力净额−小单净额)÷流通市值×100；DDZ=DDX−上一交易日DDX（上一日流通市值按 昨收/现价 折算，日线资金逐股抓取，失败显示「—」）。数值与通达信/大智慧不同，仅作方向与强度参考；三列只对当前榜单（最多 50 只）计算与排序。</p>
 <script>
 var UT='b2884a393a59ad64002292a3e90d46a5';
-var CLIST_URL='https://push2.eastmoney.com/api/qt/clist/get';
-var ULIST_URL='https://push2.eastmoney.com/api/qt/ulist.np/get';
-var SLIST_URL='https://push2.eastmoney.com/api/qt/slist/get';
+var EM_HOSTS=['https://push2.eastmoney.com','https://82.push2.eastmoney.com','https://1.push2.eastmoney.com','https://21.push2.eastmoney.com','https://23.push2.eastmoney.com'];
+var EM_HIS_HOSTS=['https://push2his.eastmoney.com','https://82.push2his.eastmoney.com','https://72.push2his.eastmoney.com','https://7.push2his.eastmoney.com','https://23.push2his.eastmoney.com'];
+var CLIST_PATH='/api/qt/clist/get';
+var ULIST_PATH='/api/qt/ulist.np/get';
+var SLIST_PATH='/api/qt/slist/get';
+var HOST_GAP=400; // 镜像间切换间隔（毫秒）
 var LS_CPX='rpsmol.cpmap3';
 var CP_TTL=12*3600*1000;
 var STOCK_FS='m:0+t:6,m:0+t:80,m:1+t:2,m:1+t:23,m:0+t:81+s:2048';
 var RPS_FIELDS='f12,f13,f14,f109,f160,f110,f3,f124';
 var MF_FIELDS='f12,f14,f2,f3,f18,f21,f62,f84,f184,f164,f165,f174,f175,f124';
-var FFLOW_URL='https://push2his.eastmoney.com/api/qt/stock/fflow/daykline/get';
+var FFLOW_PATH='/api/qt/stock/fflow/daykline/get';
 var BOARD_FS='m:90+t:3+f:!50'; // 东财概念板块；fs 分隔必须用 +，空格会返回全市场
 var BOARD_FIELDS='f12,f14,f3,f109,f160,f110,f62,f164,f174,f124';
 var PERIODS=[[5,'f109'],[10,'f160'],[20,'f110']];
@@ -185,6 +188,21 @@ function jsonp(url,params,cb,timeoutMs){
   s.src=url+'?'+qs+'&cb='+name;
   document.head.appendChild(s);
 }
+// 东财 push2 家族偶发配额式丢包：同一请求按镜像依次换主机重试，全部失败才算失败
+function jsonpMultiHost(hosts,path,params,cb,timeoutMs){
+  var i=0;
+  function attempt(){
+    if(i>=hosts.length){cb(false);return}
+    var host=hosts[i++];
+    jsonp(host+path,params,function(ok,js){
+      if(ok){cb(true,js);return}
+      setTimeout(attempt,HOST_GAP);
+    },timeoutMs||8000);
+  }
+  attempt();
+}
+function jsonpMulti(path,params,cb,timeoutMs){jsonpMultiHost(EM_HOSTS,path,params,cb,timeoutMs)}
+function jsonpMultiHis(path,params,cb,timeoutMs){jsonpMultiHost(EM_HIS_HOSTS,path,params,cb,timeoutMs)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function fmtAmt(v){
   if(v==null||isNaN(v))return null;
@@ -252,7 +270,7 @@ function clistParams(pn){
 }
 function fetchUniverse(onProgress,cb){
   var pages={},next=2,done=false,nPages=0,total=0,miss=0;
-  jsonp(CLIST_URL,clistParams(1),function(ok,js){
+  jsonpMulti(CLIST_PATH,clistParams(1),function(ok,js){
     var dd=ok&&js&&js.data;
     if(!dd||!dd.diff||!dd.diff.length){cb(null);return}
     pages[1]=dd.diff;total=dd.total||dd.diff.length;nPages=Math.ceil(total/100);
@@ -263,7 +281,7 @@ function fetchUniverse(onProgress,cb){
     if(done)return;
     if(next>nPages){fin();return}
     var pn=next++;
-    jsonp(CLIST_URL,clistParams(pn),function(ok2,js2){
+    jsonpMulti(CLIST_PATH,clistParams(pn),function(ok2,js2){
       var diff=ok2&&js2&&js2.data&&js2.data.diff;
       if(diff)pages[pn]=diff;else miss++;
       onProgress(pn,nPages);
@@ -287,7 +305,7 @@ function fetchQuotes(codes,onProgress,cb){
   var rows=[],next=0,finished=false,failed=[],phase='load';
   function send(ci,cb2){
     var ids=chunks[ci].map(secidOf).join(',');
-    jsonp(ULIST_URL,{fltt:'2',invt:'2',fields:RPS_FIELDS,secids:ids},function(ok,js){
+    jsonpMulti(ULIST_PATH,{fltt:'2',invt:'2',fields:RPS_FIELDS,secids:ids},function(ok,js){
       var diff=ok&&js&&js.data&&js.data.diff;
       if(diff&&diff.length)rows=rows.concat(diff);else failed.push(ci);
       cb2();
@@ -492,7 +510,7 @@ function fail(msg){
   setStatus('抓取失败');
   var old=document.getElementById('failnote');if(old)old.parentNode.removeChild(old);
   var note='<div class="err" id="failnote" style="margin-bottom:10px">'+esc(msg)
-    +'。已暂停自动重试：push2 集群限流期间反复请求会重置冷却计时。'
+    +'。已自动轮换多个东财镜像重试仍失败（网络波动或东财临时拒绝）。'
     +(state.autoOn?'下个自动周期再试':'自动刷新已暂停')
     +'，或点「立即刷新」手动重试一次。</div>';
   if(state.rps&&state.shown){
@@ -544,7 +562,7 @@ function sortBy(rows,key,dir){
 function fetchMoney(codes,cb){
   if(!codes.length){cb({});return}
   var secids=codes.map(function(c){return state.names[c].m+'.'+c}).join(',');
-  jsonp(ULIST_URL,{secids:secids,ut:UT,fields:MF_FIELDS},function(ok,js){
+  jsonpMulti(ULIST_PATH,{secids:secids,ut:UT,fields:MF_FIELDS},function(ok,js){
     var diff=ok&&js&&js.data&&js.data.diff;
     if(!diff){cb(null);return}
     var map={};diff.forEach(function(r){map[r.f12]=r});
@@ -602,7 +620,7 @@ function pumpDde(){
     (function(code){
       ddeActive++;
       var today=ddeTodayStr();
-      jsonp(FFLOW_URL,{lmt:'10',klt:'101',fields1:'f1,f2,f3,f7',fields2:'f51,f52',secid:state.names[code].m+'.'+code},function(ok,js){
+      jsonpMultiHis(FFLOW_PATH,{lmt:'10',klt:'101',fields1:'f1,f2,f3,f7',fields2:'f51,f52',secid:state.names[code].m+'.'+code},function(ok,js){
         ddeActive--;delete ddePend[code];
         var kl=ok&&js&&js.data&&js.data.klines,hit=null;
         if(kl&&kl.length){
@@ -731,7 +749,7 @@ function pumpBoards(){
     (function(code){
       boardActive++;
       var m=state.names&&state.names[code]?state.names[code].m:0;
-      jsonp(SLIST_URL,{spt:'3',fltt:'2',invt:'2',fields:'f12,f14,f3',ut:UT,secid:m+'.'+code,pn:'1',pz:'60',po:'1',np:'1'},function(ok,js){
+      jsonpMulti(SLIST_PATH,{spt:'3',fltt:'2',invt:'2',fields:'f12,f14,f3',ut:UT,secid:m+'.'+code,pn:'1',pz:'60',po:'1',np:'1'},function(ok,js){
         boardActive--;delete boardPend[code];
         var diff=ok&&js&&js.data?js.data.diff:null;
         if(diff&&diff.length!==undefined){
@@ -803,7 +821,7 @@ function fetchBoardSnap(){
     if(done)return;
     if(next>nPages){fin(true);return}
     var pn=next++;
-    jsonp(CLIST_URL,params(pn),function(ok,js){
+    jsonpMulti(CLIST_PATH,params(pn),function(ok,js){
       if(done)return;
       var dd=ok&&js&&js.data&&js.data.diff;
       if(dd)pages[pn]=dd;else miss++;
@@ -812,7 +830,7 @@ function fetchBoardSnap(){
       else setTimeout(step,jitterMs());
     },15000);
   }
-  jsonp(CLIST_URL,params(1),function(ok,js){
+  jsonpMulti(CLIST_PATH,params(1),function(ok,js){
     var d=ok&&js&&js.data;
     if(!d||!d.diff||!d.diff.length){fin(false);return}
     pages[1]=d.diff;nPages=Math.ceil((d.total||d.diff.length)/100);
@@ -1139,12 +1157,12 @@ function tick(){
 }
 setInterval(tick,1000);
 
-// 失败冷却窗口：上次抓取失败后 30 分钟内重开页面不自动探测（限流期反复请求会重置冷却）
+// 失败冷却窗口：上次抓取失败后 5 分钟内重开页面不自动探测（波动期反复请求会延长封锁）
 var lastFail=0;
 try{lastFail=+(localStorage.getItem(LS_FAIL)||0)}catch(e){}
-if(lastFail&&Date.now()-lastFail<REFRESH_MS){
+if(lastFail&&Date.now()-lastFail<5*60*1000){
   setStatus('上次抓取失败 · 冷却期内不自动探测');
-  showHint('上次抓取失败（'+hm(lastFail)+'），为避免在限流冷却期反复请求（会让封禁变长），本次打开页面不自动抓取。<br>'
+  showHint('上次抓取失败（'+hm(lastFail)+'），为避免在网络波动期反复请求（会让封锁变长），本次打开页面不自动抓取。<br>'
     +'点「立即刷新」可手动重试一次；自动刷新默认暂停，需要时点状态栏按钮恢复。');
 }else refresh();
 </script>

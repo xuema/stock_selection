@@ -82,11 +82,13 @@ tbody td.nm{text-align:left;min-width:130px}
 </div>
 <p class="foot">
 <b>口径说明</b>：RPS = 全池按东财区间涨幅字段（f109 5日 / f160 10日 / f24 60日）算截面百分位（与看板模型 data_cache_daily 口径同法不同源，数值有轻微差异，阈值附近约 ±1~2 分）；T60 = 今日成交量（f5）÷ 前 60 个交易日成交量中位数（前复权日K，须≥20日历史，否则不计）——<b>盘中为截至此刻的部分量，越接近收盘越准，14:45 后基本定型</b>；r = 东财今日主力净占比 f184（东财金额口径近似，与模型 fflow 外推口径略有出入）；资金闸 = 5日主力净额 f164 &gt; 0 亿（缺失放行并标注）；涨停判定与模型一致：涨幅 ≥ 涨跌幅限制×98%（3 开头 20%，其余 10%）。E1/E2 与 RPS60≥80 入场过滤同模型；持仓卖出预警不在本页（见看板点火 tab）。<br>
-<b>请求节奏</b>：全市场行情约 7 批 ulist 串行 + 2.5~4.1s 随机抖动；60 日中位量对每个候选只拉一次K线并当日缓存（第二次刷新起不再拉K线）；K线源自动切换 东财(5镜像)→腾讯→同花顺（成交量口径一致）；K线候选每次至多 100 只（涨停/涨幅/净占比优先）。打开即抓、不自动刷新；抓取失败后 60 秒冷却期内不重发，点「立即刷新」手动重试。纯前端直连、无后端。
+<b>请求节奏</b>：全市场行情约 7 批 ulist 串行 + 2.5~4.1s 随机抖动，每批单请求自动轮换 5 个东财镜像重试（push2/82/1/21/23）；60 日中位量对每个候选只拉一次K线并当日缓存（第二次刷新起不再拉K线）；K线源自动切换 东财(5镜像)→腾讯→同花顺（成交量口径一致）；K线候选每次至多 100 只（涨停/涨幅/净占比优先）。打开即抓、不自动刷新；抓取失败后 60 秒冷却期内不重发，点「立即刷新」手动重试。纯前端直连、无后端。
 </p>
 <script>
 var UT='b2884a393a59ad64002292a3e90d46a5';
-var ULIST_URL='https://push2.eastmoney.com/api/qt/ulist.np/get';
+var EM_HOSTS=['https://push2.eastmoney.com','https://82.push2.eastmoney.com','https://1.push2.eastmoney.com','https://21.push2.eastmoney.com','https://23.push2.eastmoney.com'];
+var ULIST_PATH='/api/qt/ulist.np/get';
+var HOST_GAP=400;       // 镜像间切换间隔（毫秒）
 var UNIV_FILE='stock_universe.json';
 var FIELDS='f12,f13,f14,f2,f3,f5,f18,f21,f109,f160,f110,f24,f164,f184,f124';
 var BATCH=600;          // ulist 每批（实测 600 可、800 断）
@@ -114,6 +116,20 @@ function jsonp(url,params,cb,timeoutMs){
   s.src=url+'?'+qs+'&cb='+name;
   document.head.appendChild(s);
 }
+// 多镜像轮换：单请求按镜像依次重试（东财丢包波时多换几次往往能命中可用窗口）
+function jsonpMultiHost(hosts,path,params,cb,timeoutMs){
+  var i=0;
+  function attempt(){
+    if(i>=hosts.length){cb(false);return}
+    var host=hosts[i++];
+    jsonp(host+path,params,function(ok,js){
+      if(ok){cb(true,js);return}
+      setTimeout(attempt,HOST_GAP);
+    },timeoutMs||8000);
+  }
+  attempt();
+}
+function jsonpMulti(path,params,cb,timeoutMs){jsonpMultiHost(EM_HOSTS,path,params,cb,timeoutMs)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function pad2(n){return n<10?'0'+n:''+n}
 function dateKey(d){return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())}
@@ -164,7 +180,7 @@ function fetchQuotes(codes,onProgress,cb){
   var rows=[],next=0,finished=false,failed=[];
   function send(ci,cb2){
     var ids=chunks[ci].map(function(c){var m=c.charAt(0)==='6'?'1':'0';return m+'.'+c}).join(',');
-    jsonp(ULIST_URL,{fltt:'2',invt:'2',fields:FIELDS,secids:ids},function(ok,js){
+    jsonpMulti(ULIST_PATH,{fltt:'2',invt:'2',fields:FIELDS,secids:ids},function(ok,js){
       var diff=ok&&js&&js.data&&js.data.diff;
       if(diff&&diff.length)rows=rows.concat(diff);else failed.push(ci);
       cb2();
@@ -332,7 +348,7 @@ function persistLast(){
 function fail(msg){
   state.busy=false;btnEl.disabled=false;
   try{localStorage.setItem(LS_FAIL,String(Date.now()))}catch(e){}
-  var note='<div class="err">'+esc(msg)+'。已暂停自动重试（push2 限流期间反复请求会重置冷却计时），需要重试时点「立即刷新」。</div>';
+  var note='<div class="err">'+esc(msg)+'。已自动轮换多个东财镜像重试仍失败（网络波动或东财临时拒绝）。60 秒内重开页面不会自动探测，需要重试时点「立即刷新」。</div>';
   setFunnel('');
   e1Wrap.innerHTML=note+'<div class="hint">抓取失败。</div>';
   e2Wrap.innerHTML='<div class="hint">抓取失败。</div>';

@@ -88,12 +88,15 @@ tbody td.nm{position:sticky;left:38px;z-index:2;box-shadow:inset -1px 0 0 var(--
 股票池：首次打开取内置列表或本地缓存（约 3800 只，停牌/新上市可能不在内），之后每轮刷新沿用；需要纳入新上市股票时点「重建股票池」（建议收盘后）。股票池已剔除 ST/*ST（名称含 ST）、科创板 688/689、北交所（43/81/83/87/88/92 开头，含 920xxx）。<br>
 涨停剔除：按涨停价判定，主板（60/00 开头）10%、创业板（3 开头）20%，现价 ≥ 涨停价即视为已涨停（新股无涨跌幅限制的也按此近似处理）。<br>
 DDZ 口径（东财近似）：DDX − 昨日主力净额 ÷ 昨日流通市值 × 100；昨日流通市值 ≈ 今日流通市值 × 昨收 ÷ 现价；昨日数据逐股取东财日线资金（当日缓存，失败显示「—」且不计入 DDZ 筛选）。<br>
-刷新：打开即抓，不自动刷新；需要更新时点「立即刷新」。抓取失败后不自动重试——push2 集群限流期间反复请求会重置冷却计时、越刷越久；失败时显示上次成功结果，同一时间窗内重新打开页面也不会立刻探测，等冷却过后再手动刷新。东财 push2 集群无公开配额，短时间批量遍历（尤其 ulist 循环 + push2his 混用）会触发 IP 级限流：轻度约 15~30 分钟恢复，大量遍历可能 2~4 小时；确认恢复时用单只股票轻测一次即可，不要批量试。阈值改动立即重筛（DDZ 新候选会自动补拉昨日资金）。本页不含板块共振筛选。</p>
+刷新：打开即抓，不自动刷新；需要更新时点「立即刷新」。所有东财请求自动轮换多个镜像（push2/82/1/21/23，历史接口 push2his 同理），单请求按镜像依次重试。抓取失败不自动重试，5 分钟内重开页面也不探测；失败时显示上次成功结果，需要重试时点「立即刷新」手动重试一次。东财 push2 集群无公开配额，短时间批量遍历（尤其 ulist 循环 + push2his 混用）可能触发间歇丢包/封锁：轻度数分钟恢复，大量遍历可能更久；确认恢复时用单只股票轻测一次即可，不要批量试。阈值改动立即重筛（DDZ 新候选会自动补拉昨日资金）。本页不含板块共振筛选。</p>
 <script>
 var UT='b2884a393a59ad64002292a3e90d46a5';
-var CLIST_URL='https://push2.eastmoney.com/api/qt/clist/get';
-var ULIST_URL='https://push2.eastmoney.com/api/qt/ulist.np/get';
-var FFLOW_URL='https://push2his.eastmoney.com/api/qt/stock/fflow/daykline/get';
+var EM_HOSTS=['https://push2.eastmoney.com','https://82.push2.eastmoney.com','https://1.push2.eastmoney.com','https://21.push2.eastmoney.com','https://23.push2.eastmoney.com'];
+var EM_HIS_HOSTS=['https://push2his.eastmoney.com','https://82.push2his.eastmoney.com','https://72.push2his.eastmoney.com','https://7.push2his.eastmoney.com','https://23.push2his.eastmoney.com'];
+var CLIST_PATH='/api/qt/clist/get';
+var ULIST_PATH='/api/qt/ulist.np/get';
+var HOST_GAP=400;  // 镜像间切换间隔（毫秒）
+var FFLOW_PATH='/api/qt/stock/fflow/daykline/get';
 var STOCK_FS='m:0+t:6,m:0+t:80,m:1+t:2,m:1+t:23,m:0+t:81+s:2048';
 var FIELDS='f12,f13,f14,f2,f3,f18,f21,f62,f84,f184,f164,f174,f124';
 var MAX_CONC=1;    // clist 分页并发（仅重建股票池时用，串行）
@@ -102,7 +105,7 @@ var BATCH=300;     // ulist 每批股票数（实测 600 可、800 断连，取 
 var HIST_CONC=1;   // 昨日资金逐股并发（串行）
 var HIST_CAP=300;  // 候选超过该数量时不自动拉昨日资金（避免请求过多）
 var GAP_BASE=3300,GAP_JIT=800; // 请求间隔约 2.5~4.1s 随机抖动
-var FAIL_COOLDOWN_MS=30*60*1000; // 抓取失败后的冷却窗（期间重开页面也不自动探测）
+var FAIL_COOLDOWN_MS=5*60*1000; // 抓取失败后的冷却窗（期间重开页面也不自动探测）
 var LS_HIST='dde.hist.';
 var LS_THR='dde_screen.thr';
 var LS_UNIV='dde.univ';
@@ -128,6 +131,21 @@ function jsonp(url,params,cb,timeoutMs){
   s.src=url+'?'+qs+'&cb='+name;
   document.head.appendChild(s);
 }
+// 多镜像轮换：单请求按镜像依次重试（东财丢包波时多换几次往往能命中可用窗口）
+function jsonpMultiHost(hosts,path,params,cb,timeoutMs){
+  var i=0;
+  function attempt(){
+    if(i>=hosts.length){cb(false);return}
+    var host=hosts[i++];
+    jsonp(host+path,params,function(ok,js){
+      if(ok){cb(true,js);return}
+      setTimeout(attempt,HOST_GAP);
+    },timeoutMs||8000);
+  }
+  attempt();
+}
+function jsonpMulti(path,params,cb,timeoutMs){jsonpMultiHost(EM_HOSTS,path,params,cb,timeoutMs)}
+function jsonpMultiHis(path,params,cb,timeoutMs){jsonpMultiHost(EM_HIS_HOSTS,path,params,cb,timeoutMs)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function pad2(n){return n<10?'0'+n:''+n}
 function dateKey(d){return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())}
@@ -197,7 +215,7 @@ function clistParams(pn){
 }
 function fetchUniverse(onProgress,cb){
   var pages={},next=2,inflight=0,done=false,nPages=0,total=0,miss=0;
-  jsonp(CLIST_URL,clistParams(1),function(ok,js){
+  jsonpMulti(CLIST_PATH,clistParams(1),function(ok,js){
     var dd=ok&&js&&js.data;
     if(!dd||!dd.diff||!dd.diff.length){cb(null);return}
     pages[1]=dd.diff;total=dd.total||dd.diff.length;nPages=Math.ceil(total/100);
@@ -209,7 +227,7 @@ function fetchUniverse(onProgress,cb){
     if(next>nPages){maybeDone();return}
     (function(pn){
       inflight++;
-      jsonp(CLIST_URL,clistParams(pn),function(ok2,js2){
+      jsonpMulti(CLIST_PATH,clistParams(pn),function(ok2,js2){
         inflight--;
         var diff=ok2&&js2&&js2.data&&js2.data.diff;
         if(diff)pages[pn]=diff;else miss++;
@@ -278,7 +296,7 @@ function pumpHist(){
   (function(code){
     histActive++;
     var row=state.byCode[code];
-    jsonp(FFLOW_URL,{lmt:'10',klt:'101',fields1:'f1,f2,f3,f7',fields2:'f51,f52',secid:(row&&row.m!=null?row.m:0)+'.'+code},function(ok,js){
+    jsonpMultiHis(FFLOW_PATH,{lmt:'10',klt:'101',fields1:'f1,f2,f3,f7',fields2:'f51,f52',secid:(row&&row.m!=null?row.m:0)+'.'+code},function(ok,js){
       histActive--;delete state.pend[code];
       var kl=ok&&js&&js.data&&js.data.klines,hit=null,today=state.histDay;
       if(kl&&kl.length){
@@ -381,7 +399,7 @@ function fetchQuotes(codes,onProgress,cb){
   var rows=[],next=0,finished=false,failed=[],phase='load';
   function send(ci,cb2){
     var ids=chunks[ci].map(function(c){return secidOf(c)}).join(',');
-    jsonp(ULIST_URL,{fltt:'2',invt:'2',fields:FIELDS,secids:ids},function(ok,js){
+    jsonpMulti(ULIST_PATH,{fltt:'2',invt:'2',fields:FIELDS,secids:ids},function(ok,js){
       var diff=ok&&js&&js.data&&js.data.diff;
       if(diff&&diff.length)rows=rows.concat(diff);else failed.push(ci);
       cb2();
@@ -467,7 +485,7 @@ function onQuotes(rawRows,reqN,t0){
 function fail(msg){
   state.busy=false;btnEl.disabled=false;
   try{localStorage.setItem(LS_FAIL,String(Date.now()))}catch(e){}
-  var note='<div class="err" style="margin-bottom:10px">'+esc(msg)+'。已暂停自动重试：push2 集群限流期间反复请求会重置冷却计时，需要重试时点「立即刷新」。</div>';
+  var note='<div class="err" style="margin-bottom:10px">'+esc(msg)+'。已自动轮换多个东财镜像重试仍失败（网络波动或东财临时拒绝）。5 分钟内重开页面不会自动探测，需要重试时点「立即刷新」。</div>';
   var stale=renderStale();
   asofEl.textContent='行情 —';
   if(stale){
@@ -641,10 +659,10 @@ try{lastFail=+(localStorage.getItem(LS_FAIL)||0)}catch(e){}
 if(lastFail&&Date.now()-lastFail<FAIL_COOLDOWN_MS){
   var lt=renderStale();
   if(lt){
-    stEl.textContent='上次抓取失败 · 显示 '+lt+' 的结果 · 冷却期内不自动探测';
+    stEl.textContent='上次抓取失败 · 显示 '+lt+' 的结果 · 5 分钟内不自动探测';
   }else{
-    funnelEl.textContent='上次抓取失败，冷却期内不自动探测，可点「立即刷新」手动重试';
-    wrapEl.innerHTML='<div class="hint">上次抓取失败（'+new Date(lastFail).toTimeString().slice(0,5)+'），为避免在限流冷却期反复请求（会让封禁变长），本次打开不自动探测。<br>需要重试时点「立即刷新」手动重试一次。</div>';
+    funnelEl.textContent='上次抓取失败，5 分钟内不自动探测，可点「立即刷新」手动重试';
+    wrapEl.innerHTML='<div class="hint">上次抓取失败（'+new Date(lastFail).toTimeString().slice(0,5)+'），为避免在抓取失败期反复请求（会让封锁变长），5 分钟内重开页面不自动探测。<br>需要重试时点「立即刷新」手动重试一次。</div>';
   }
 }else refresh();
 </script>
