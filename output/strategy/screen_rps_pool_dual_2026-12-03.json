@@ -1,10 +1,29 @@
 {
   "total_scanned": 598,
   "screen_date": "2026-12-03",
-  "rps_passed": 0,
+  "rps_passed": 1,
   "pool_rule": "最新季报 基金持股/流通股 > 3.0% + 北向席位持股市值 > 3000 万 + 上市满 365 天",
   "strategy": "rps_pool_dual",
   "strategy_name": "RPS池·双策略入选(S1=周线RSI确认 / S2=接近一年新高)",
-  "total_matched": 0,
-  "stocks": []
+  "total_matched": 1,
+  "stocks": [
+    {
+      "ticker": "603236",
+      "name": "移远通信",
+      "date": "2026-12-03",
+      "close": 86.78,
+      "rps_120": 98.2,
+      "rps_250": 94.8,
+      "rps_sum": 193.0,
+      "newhigh_pct": 0.8824,
+      "wk_rsi1": 61.9,
+      "wk_rsi2": 60.0,
+      "gold_days": 8,
+      "turnover_pct": 6.3,
+      "fund_pct": 7.66,
+      "north_yi": 10.28,
+      "strat": "S1",
+      "buy_price": 86.78
+    }
+  ]
 }

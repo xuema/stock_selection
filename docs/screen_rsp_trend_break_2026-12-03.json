@@ -11,7 +11,7 @@
     "volume_ratio_min": 1.2,
     "max_hold_count": 5
   },
-  "total_matched": 79,
+  "total_matched": 81,
   "stocks": [
     {
       "ticker": "600410",
@@ -25,7 +25,7 @@
       "atr_14": 1.94,
       "atr_stop_2x": 22.31,
       "mcap_yi": 296.0,
-      "avg_amount_yi": 43.48
+      "avg_amount_yi": 44.48
     },
     {
       "ticker": "002197",
@@ -39,7 +39,7 @@
       "atr_14": 0.6,
       "atr_stop_2x": 9.12,
       "mcap_yi": 50.0,
-      "avg_amount_yi": 4.5
+      "avg_amount_yi": 4.7
     },
     {
       "ticker": "688629",
@@ -53,7 +53,7 @@
       "atr_14": 14.68,
       "atr_stop_2x": 122.64,
       "mcap_yi": 494.0,
-      "avg_amount_yi": 29.51
+      "avg_amount_yi": 30.38
     },
     {
       "ticker": "301316",
@@ -67,7 +67,7 @@
       "atr_14": 4.0,
       "atr_stop_2x": 44.42,
       "mcap_yi": 173.0,
-      "avg_amount_yi": 9.92
+      "avg_amount_yi": 10.21
     },
     {
       "ticker": "300369",
@@ -81,7 +81,7 @@
       "atr_14": 1.1,
       "atr_stop_2x": 12.05,
       "mcap_yi": 74.0,
-      "avg_amount_yi": 9.68
+      "avg_amount_yi": 10.06
     },
     {
       "ticker": "603960",
@@ -95,7 +95,7 @@
       "atr_14": 1.6,
       "atr_stop_2x": 19.45,
       "mcap_yi": 59.0,
-      "avg_amount_yi": 4.09
+      "avg_amount_yi": 4.1
     },
     {
       "ticker": "688636",
@@ -109,7 +109,7 @@
       "atr_14": 2.08,
       "atr_stop_2x": 22.83,
       "mcap_yi": 74.0,
-      "avg_amount_yi": 2.97
+      "avg_amount_yi": 3.04
     },
     {
       "ticker": "000026",
@@ -123,7 +123,7 @@
       "atr_14": 2.29,
       "atr_stop_2x": 22.85,
       "mcap_yi": 61.0,
-      "avg_amount_yi": 6.95
+      "avg_amount_yi": 7.06
     },
     {
       "ticker": "300695",
@@ -137,7 +137,7 @@
       "atr_14": 5.97,
       "atr_stop_2x": 57.52,
       "mcap_yi": 75.0,
-      "avg_amount_yi": 2.37
+      "avg_amount_yi": 2.4
     },
     {
       "ticker": "002261",
@@ -151,7 +151,7 @@
       "atr_14": 1.96,
       "atr_stop_2x": 26.77,
       "mcap_yi": 448.0,
-      "avg_amount_yi": 21.95
+      "avg_amount_yi": 22.97
     },
     {
       "ticker": "300287",
@@ -165,7 +165,7 @@
       "atr_14": 0.33,
       "atr_stop_2x": 4.08,
       "mcap_yi": 66.0,
-      "avg_amount_yi": 3.73
+      "avg_amount_yi": 3.83
     },
     {
       "ticker": "300339",
@@ -179,7 +179,7 @@
       "atr_14": 2.6,
       "atr_stop_2x": 38.75,
       "mcap_yi": 329.0,
-      "avg_amount_yi": 15.47
+      "avg_amount_yi": 15.93
     },
     {
       "ticker": "300047",
@@ -193,7 +193,7 @@
       "atr_14": 0.81,
       "atr_stop_2x": 9.88,
       "mcap_yi": 83.0,
-      "avg_amount_yi": 4.46
+      "avg_amount_yi": 4.57
     },
     {
       "ticker": "688386",
@@ -207,7 +207,7 @@
       "atr_14": 5.78,
       "atr_stop_2x": 50.1,
       "mcap_yi": 78.0,
-      "avg_amount_yi": 4.04
+      "avg_amount_yi": 4.1
     },
     {
       "ticker": "002026",
@@ -221,7 +221,7 @@
       "atr_14": 0.67,
       "atr_stop_2x": 12.86,
       "mcap_yi": 58.0,
-      "avg_amount_yi": 2.36
+      "avg_amount_yi": 2.46
     },
     {
       "ticker": "300925",
@@ -235,7 +235,7 @@
       "atr_14": 1.13,
       "atr_stop_2x": 15.02,
       "mcap_yi": 85.0,
-      "avg_amount_yi": 2.78
+      "avg_amount_yi": 2.85
     },
     {
       "ticker": "603236",
@@ -249,7 +249,7 @@
       "atr_14": 5.35,
       "atr_stop_2x": 80.61,
       "mcap_yi": 221.0,
-      "avg_amount_yi": 17.78
+      "avg_amount_yi": 18.04
     },
     {
       "ticker": "300541",
@@ -263,7 +263,7 @@
       "atr_14": 0.72,
       "atr_stop_2x": 9.89,
       "mcap_yi": 68.0,
-      "avg_amount_yi": 1.9
+      "avg_amount_yi": 1.96
     },
     {
       "ticker": "603708",
@@ -277,7 +277,7 @@
       "atr_14": 0.58,
       "atr_stop_2x": 10.07,
       "mcap_yi": 70.0,
-      "avg_amount_yi": 1.85
+      "avg_amount_yi": 1.91
     },
     {
       "ticker": "301285",
@@ -291,7 +291,7 @@
       "atr_14": 7.61,
       "atr_stop_2x": 84.98,
       "mcap_yi": 163.0,
-      "avg_amount_yi": 3.03
+      "avg_amount_yi": 3.08
     },
     {
       "ticker": "603009",
@@ -305,7 +305,7 @@
       "atr_14": 3.69,
       "atr_stop_2x": 48.84,
       "mcap_yi": 154.0,
-      "avg_amount_yi": 5.33
+      "avg_amount_yi": 5.43
     },
     {
       "ticker": "600510",
@@ -319,7 +319,7 @@
       "atr_14": 0.5,
       "atr_stop_2x": 6.95,
       "mcap_yi": 78.0,
-      "avg_amount_yi": 1.37
+      "avg_amount_yi": 1.4
     },
     {
       "ticker": "300607",
@@ -333,7 +333,7 @@
       "atr_14": 2.75,
       "atr_stop_2x": 30.26,
       "mcap_yi": 131.0,
-      "avg_amount_yi": 11.39
+      "avg_amount_yi": 11.61
     },
     {
       "ticker": "600094",
@@ -347,7 +347,7 @@
       "atr_14": 0.27,
       "atr_stop_2x": 4.46,
       "mcap_yi": 96.0,
-      "avg_amount_yi": 1.38
+      "avg_amount_yi": 1.4
     },
     {
       "ticker": "300017",
@@ -361,7 +361,7 @@
       "atr_14": 1.0,
       "atr_stop_2x": 15.58,
       "mcap_yi": 428.0,
-      "avg_amount_yi": 15.94
+      "avg_amount_yi": 16.24
     },
     {
       "ticker": "688169",
@@ -375,7 +375,7 @@
       "atr_14": 7.74,
       "atr_stop_2x": 128.39,
       "mcap_yi": 343.0,
-      "avg_amount_yi": 9.23
+      "avg_amount_yi": 9.37
     },
     {
       "ticker": "301236",
@@ -389,7 +389,7 @@
       "atr_14": 2.74,
       "atr_stop_2x": 35.16,
       "mcap_yi": 409.0,
-      "avg_amount_yi": 11.64
+      "avg_amount_yi": 11.84
     },
     {
       "ticker": "002081",
@@ -403,7 +403,7 @@
       "atr_14": 0.39,
       "atr_stop_2x": 4.45,
       "mcap_yi": 96.0,
-      "avg_amount_yi": 12.24
+      "avg_amount_yi": 12.51
     },
     {
       "ticker": "688798",
@@ -417,7 +417,7 @@
       "atr_14": 3.12,
       "atr_stop_2x": 57.51,
       "mcap_yi": 165.0,
-      "avg_amount_yi": 2.06
+      "avg_amount_yi": 2.1
     },
     {
       "ticker": "603687",
@@ -431,7 +431,7 @@
       "atr_14": 1.36,
       "atr_stop_2x": 13.01,
       "mcap_yi": 55.0,
-      "avg_amount_yi": 6.68
+      "avg_amount_yi": 6.71
     },
     {
       "ticker": "000525",
@@ -445,7 +445,7 @@
       "atr_14": 0.33,
       "atr_stop_2x": 4.53,
       "mcap_yi": 81.0,
-      "avg_amount_yi": 5.58
+      "avg_amount_yi": 5.59
     },
     {
       "ticker": "002651",
@@ -459,7 +459,7 @@
       "atr_14": 0.63,
       "atr_stop_2x": 7.8,
       "mcap_yi": 98.0,
-      "avg_amount_yi": 2.79
+      "avg_amount_yi": 2.86
     },
     {
       "ticker": "002889",
@@ -473,7 +473,7 @@
       "atr_14": 1.18,
       "atr_stop_2x": 12.58,
       "mcap_yi": 53.0,
-      "avg_amount_yi": 4.61
+      "avg_amount_yi": 4.66
     },
     {
       "ticker": "688696",
@@ -487,7 +487,7 @@
       "atr_14": 8.02,
       "atr_stop_2x": 86.41,
       "mcap_yi": 63.0,
-      "avg_amount_yi": 2.56
+      "avg_amount_yi": 2.6
     },
     {
       "ticker": "600825",
@@ -501,7 +501,7 @@
       "atr_14": 0.98,
       "atr_stop_2x": 10.25,
       "mcap_yi": 56.0,
-      "avg_amount_yi": 13.74
+      "avg_amount_yi": 13.93
     },
     {
       "ticker": "300310",
@@ -515,7 +515,7 @@
       "atr_14": 0.32,
       "atr_stop_2x": 4.16,
       "mcap_yi": 59.0,
-      "avg_amount_yi": 2.12
+      "avg_amount_yi": 2.17
     },
     {
       "ticker": "603119",
@@ -529,7 +529,7 @@
       "atr_14": 4.46,
       "atr_stop_2x": 49.8,
       "mcap_yi": 303.0,
-      "avg_amount_yi": 8.5
+      "avg_amount_yi": 8.62
     },
     {
       "ticker": "605378",
@@ -543,7 +543,7 @@
       "atr_14": 1.41,
       "atr_stop_2x": 13.29,
       "mcap_yi": 55.0,
-      "avg_amount_yi": 1.98
+      "avg_amount_yi": 2.02
     },
     {
       "ticker": "002265",
@@ -557,7 +557,7 @@
       "atr_14": 1.35,
       "atr_stop_2x": 19.03,
       "mcap_yi": 221.0,
-      "avg_amount_yi": 4.53
+      "avg_amount_yi": 4.56
     },
     {
       "ticker": "300224",
@@ -571,7 +571,7 @@
       "atr_14": 0.89,
       "atr_stop_2x": 11.05,
       "mcap_yi": 140.0,
-      "avg_amount_yi": 3.71
+      "avg_amount_yi": 3.76
     },
     {
       "ticker": "002439",
@@ -585,7 +585,7 @@
       "atr_14": 0.61,
       "atr_stop_2x": 13.48,
       "mcap_yi": 167.0,
-      "avg_amount_yi": 4.4
+      "avg_amount_yi": 4.62
     },
     {
       "ticker": "002179",
@@ -599,7 +599,7 @@
       "atr_14": 1.14,
       "atr_stop_2x": 33.72,
       "mcap_yi": 731.0,
-      "avg_amount_yi": 6.87
+      "avg_amount_yi": 7.01
     },
     {
       "ticker": "300783",
@@ -613,7 +613,7 @@
       "atr_14": 0.8,
       "atr_stop_2x": 16.44,
       "mcap_yi": 70.0,
-      "avg_amount_yi": 1.72
+      "avg_amount_yi": 1.75
     },
     {
       "ticker": "002583",
@@ -627,7 +627,7 @@
       "atr_14": 0.34,
       "atr_stop_2x": 7.8,
       "mcap_yi": 186.0,
-      "avg_amount_yi": 2.41
+      "avg_amount_yi": 2.5
     },
     {
       "ticker": "603019",
@@ -641,7 +641,7 @@
       "atr_14": 4.25,
       "atr_stop_2x": 73.95,
       "mcap_yi": 1225.0,
-      "avg_amount_yi": 22.24
+      "avg_amount_yi": 22.46
     },
     {
       "ticker": "601933",
@@ -655,7 +655,7 @@
       "atr_14": 0.11,
       "atr_stop_2x": 2.86,
       "mcap_yi": 332.0,
-      "avg_amount_yi": 3.62
+      "avg_amount_yi": 3.69
     },
     {
       "ticker": "300748",
@@ -669,7 +669,7 @@
       "atr_14": 1.57,
       "atr_stop_2x": 22.17,
       "mcap_yi": 466.0,
-      "avg_amount_yi": 5.47
+      "avg_amount_yi": 5.57
     },
     {
       "ticker": "002445",
@@ -683,7 +683,7 @@
       "atr_14": 0.16,
       "atr_stop_2x": 3.04,
       "mcap_yi": 97.0,
-      "avg_amount_yi": 1.89
+      "avg_amount_yi": 1.92
     },
     {
       "ticker": "688568",
@@ -697,7 +697,7 @@
       "atr_14": 2.01,
       "atr_stop_2x": 27.43,
       "mcap_yi": 550.0,
-      "avg_amount_yi": 3.66
+      "avg_amount_yi": 3.69
     },
     {
       "ticker": "603583",
@@ -711,7 +711,7 @@
       "atr_14": 1.61,
       "atr_stop_2x": 24.63,
       "mcap_yi": 131.0,
-      "avg_amount_yi": 1.71
+      "avg_amount_yi": 1.73
     },
     {
       "ticker": "688327",
@@ -725,7 +725,7 @@
       "atr_14": 0.61,
       "atr_stop_2x": 8.74,
       "mcap_yi": 144.0,
-      "avg_amount_yi": 2.05
+      "avg_amount_yi": 2.08
     },
     {
       "ticker": "688326",
@@ -739,7 +739,7 @@
       "atr_14": 4.59,
       "atr_stop_2x": 47.45,
       "mcap_yi": 135.0,
-      "avg_amount_yi": 2.36
+      "avg_amount_yi": 2.38
     },
     {
       "ticker": "002011",
@@ -753,7 +753,7 @@
       "atr_14": 0.49,
       "atr_stop_2x": 11.16,
       "mcap_yi": 134.0,
-      "avg_amount_yi": 2.82
+      "avg_amount_yi": 2.87
     },
     {
       "ticker": "300474",
@@ -767,7 +767,7 @@
       "atr_14": 2.78,
       "atr_stop_2x": 44.19,
       "mcap_yi": 337.0,
-      "avg_amount_yi": 4.38
+      "avg_amount_yi": 4.45
     },
     {
       "ticker": "600801",
@@ -781,7 +781,7 @@
       "atr_14": 0.95,
       "atr_stop_2x": 23.03,
       "mcap_yi": 423.0,
-      "avg_amount_yi": 2.75
+      "avg_amount_yi": 2.78
     },
     {
       "ticker": "300188",
@@ -795,7 +795,7 @@
       "atr_14": 0.44,
       "atr_stop_2x": 9.7,
       "mcap_yi": 116.0,
-      "avg_amount_yi": 1.07
+      "avg_amount_yi": 1.1
     },
     {
       "ticker": "003816",
@@ -809,7 +809,7 @@
       "atr_14": 0.14,
       "atr_stop_2x": 4.37,
       "mcap_yi": 2186.0,
-      "avg_amount_yi": 8.31
+      "avg_amount_yi": 8.47
     },
     {
       "ticker": "688158",
@@ -823,7 +823,7 @@
       "atr_14": 1.99,
       "atr_stop_2x": 24.37,
       "mcap_yi": 205.0,
-      "avg_amount_yi": 5.03
+      "avg_amount_yi": 5.1
     },
     {
       "ticker": "002406",
@@ -837,7 +837,21 @@
       "atr_14": 0.32,
       "atr_stop_2x": 5.75,
       "mcap_yi": 55.0,
-      "avg_amount_yi": 1.25
+      "avg_amount_yi": 1.27
+    },
+    {
+      "ticker": "002649",
+      "name": "博彦科技",
+      "date": "2026-12-02",
+      "close": 9.25,
+      "rsp": 2.27,
+      "rsp_ma20": 2.17,
+      "rsp_ma60": 2.16,
+      "volume_ratio": 1.8,
+      "atr_14": 0.39,
+      "atr_stop_2x": 8.46,
+      "mcap_yi": 73.0,
+      "avg_amount_yi": 1.0
     },
     {
       "ticker": "300997",
@@ -851,7 +865,7 @@
       "atr_14": 1.04,
       "atr_stop_2x": 13.85,
       "mcap_yi": 85.0,
-      "avg_amount_yi": 1.83
+      "avg_amount_yi": 1.86
     },
     {
       "ticker": "002773",
@@ -865,7 +879,7 @@
       "atr_14": 1.07,
       "atr_stop_2x": 18.52,
       "mcap_yi": 239.0,
-      "avg_amount_yi": 2.61
+      "avg_amount_yi": 2.63
     },
     {
       "ticker": "002149",
@@ -879,7 +893,21 @@
       "atr_14": 2.82,
       "atr_stop_2x": 27.04,
       "mcap_yi": 214.0,
-      "avg_amount_yi": 17.73
+      "avg_amount_yi": 17.86
+    },
+    {
+      "ticker": "301153",
+      "name": "中科江南",
+      "date": "2026-12-02",
+      "close": 17.26,
+      "rsp": 4.23,
+      "rsp_ma20": 4.09,
+      "rsp_ma60": 4.08,
+      "volume_ratio": 2.35,
+      "atr_14": 0.92,
+      "atr_stop_2x": 15.42,
+      "mcap_yi": 77.0,
+      "avg_amount_yi": 1.05
     },
     {
       "ticker": "600111",
@@ -893,7 +921,7 @@
       "atr_14": 1.8,
       "atr_stop_2x": 32.13,
       "mcap_yi": 1685.0,
-      "avg_amount_yi": 16.07
+      "avg_amount_yi": 16.38
     },
     {
       "ticker": "300041",
@@ -907,7 +935,7 @@
       "atr_14": 0.4,
       "atr_stop_2x": 9.36,
       "mcap_yi": 60.0,
-      "avg_amount_yi": 1.07
+      "avg_amount_yi": 1.09
     },
     {
       "ticker": "688228",
@@ -921,7 +949,7 @@
       "atr_14": 6.44,
       "atr_stop_2x": 65.25,
       "mcap_yi": 76.0,
-      "avg_amount_yi": 1.96
+      "avg_amount_yi": 1.98
     },
     {
       "ticker": "300010",
@@ -935,7 +963,7 @@
       "atr_14": 0.34,
       "atr_stop_2x": 3.46,
       "mcap_yi": 139.0,
-      "avg_amount_yi": 4.2
+      "avg_amount_yi": 4.22
     },
     {
       "ticker": "600118",
@@ -949,7 +977,7 @@
       "atr_14": 3.26,
       "atr_stop_2x": 47.29,
       "mcap_yi": 991.0,
-      "avg_amount_yi": 19.21
+      "avg_amount_yi": 19.35
     },
     {
       "ticker": "300045",
@@ -963,7 +991,7 @@
       "atr_14": 0.9,
       "atr_stop_2x": 10.5,
       "mcap_yi": 155.0,
-      "avg_amount_yi": 4.33
+      "avg_amount_yi": 4.36
     },
     {
       "ticker": "301301",
@@ -977,7 +1005,7 @@
       "atr_14": 0.44,
       "atr_stop_2x": 7.0,
       "mcap_yi": 244.0,
-      "avg_amount_yi": 1.59
+      "avg_amount_yi": 1.62
     },
     {
       "ticker": "688270",
@@ -991,7 +1019,7 @@
       "atr_14": 3.41,
       "atr_stop_2x": 44.42,
       "mcap_yi": 326.0,
-      "avg_amount_yi": 3.22
+      "avg_amount_yi": 3.24
     },
     {
       "ticker": "002273",
@@ -1005,7 +1033,7 @@
       "atr_14": 1.26,
       "atr_stop_2x": 20.41,
       "mcap_yi": 384.0,
-      "avg_amount_yi": 7.87
+      "avg_amount_yi": 7.93
     },
     {
       "ticker": "300455",
@@ -1019,7 +1047,7 @@
       "atr_14": 0.96,
       "atr_stop_2x": 14.27,
       "mcap_yi": 170.0,
-      "avg_amount_yi": 1.34
+      "avg_amount_yi": 1.35
     },
     {
       "ticker": "688818",
@@ -1033,7 +1061,7 @@
       "atr_14": 3.25,
       "atr_stop_2x": 34.0,
       "mcap_yi": 1146.0,
-      "avg_amount_yi": 5.15
+      "avg_amount_yi": 5.18
     },
     {
       "ticker": "002236",
@@ -1047,7 +1075,7 @@
       "atr_14": 0.41,
       "atr_stop_2x": 13.92,
       "mcap_yi": 575.0,
-      "avg_amount_yi": 3.53
+      "avg_amount_yi": 3.6
     },
     {
       "ticker": "002063",
@@ -1061,7 +1089,7 @@
       "atr_14": 0.15,
       "atr_stop_2x": 4.84,
       "mcap_yi": 137.0,
-      "avg_amount_yi": 1.04
+      "avg_amount_yi": 1.07
     },
     {
       "ticker": "300079",
@@ -1075,7 +1103,7 @@
       "atr_14": 0.22,
       "atr_stop_2x": 4.21,
       "mcap_yi": 81.0,
-      "avg_amount_yi": 1.24
+      "avg_amount_yi": 1.26
     },
     {
       "ticker": "600585",
@@ -1089,7 +1117,7 @@
       "atr_14": 0.41,
       "atr_stop_2x": 16.57,
       "mcap_yi": 1252.0,
-      "avg_amount_yi": 3.87
+      "avg_amount_yi": 3.91
     },
     {
       "ticker": "000795",
@@ -1103,7 +1131,7 @@
       "atr_14": 0.4,
       "atr_stop_2x": 7.24,
       "mcap_yi": 111.0,
-      "avg_amount_yi": 1.0
+      "avg_amount_yi": 1.02
     },
     {
       "ticker": "688088",
@@ -1117,7 +1145,7 @@
       "atr_14": 1.54,
       "atr_stop_2x": 25.5,
       "mcap_yi": 181.0,
-      "avg_amount_yi": 1.8
+      "avg_amount_yi": 1.81
     }
   ]
 }

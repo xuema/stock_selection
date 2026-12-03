@@ -3,20 +3,46 @@
   "strategy_name": "EXPMA+VOL+CR 多因子信号",
   "screen_date": "2026-12-03",
   "total_scanned": 4363,
-  "total_matched": 1,
+  "total_matched": 3,
   "stocks": [
+    {
+      "ticker": "002721",
+      "name": "金一文化",
+      "date": "2026-12-03",
+      "close": 2.47,
+      "ema5": 2.39,
+      "ema29": 2.39,
+      "vol_ma8": 83437898,
+      "vol_ma89": 81818166,
+      "cr": 106.0,
+      "mcap_yi": 83.0,
+      "jl_growth_pct": 181.72
+    },
     {
       "ticker": "600602",
       "name": "云赛智联",
       "date": "2026-12-03",
-      "close": 15.33,
+      "close": 15.34,
       "ema5": 14.77,
       "ema29": 14.69,
-      "vol_ma8": 24300339,
-      "vol_ma89": 22293050,
+      "vol_ma8": 25225690,
+      "vol_ma89": 22376228,
       "cr": 98.77,
       "mcap_yi": 310.0,
       "jl_growth_pct": 14.66
+    },
+    {
+      "ticker": "688622",
+      "name": "禾信仪器",
+      "date": "2026-12-03",
+      "close": 117.2,
+      "ema5": 108.59,
+      "ema29": 106.99,
+      "vol_ma8": 473296,
+      "vol_ma89": 469034,
+      "cr": 109.57,
+      "mcap_yi": 57.0,
+      "jl_growth_pct": 19.06
     }
   ]
 }

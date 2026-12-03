@@ -8,32 +8,44 @@
   {
     "title": "RSP趋势突破 1203",
     "image": "screen_rsp_trend_break_1203.png",
-    "count": 79,
+    "count": 81,
     "base": "screen_rsp_trend_break"
   },
   {
     "title": "RPS中长期龙头 1203",
     "image": "screen_rps_trend_v2_1203.png",
-    "count": 3,
+    "count": 10,
     "base": "screen_rps_trend_v2"
   },
   {
     "title": "EXPMA+多因子 1203",
     "image": "screen_signals_1203.png",
-    "count": 1,
+    "count": 3,
     "base": "screen_signals"
+  },
+  {
+    "title": "超级顶底买入 1203",
+    "image": "screen_super_top_bottom_buy_1203.png",
+    "count": 1,
+    "base": "screen_super_top_bottom_buy"
   },
   {
     "title": "超级顶底卖出 1203",
     "image": "screen_super_top_bottom_sell_1203.png",
-    "count": 23,
+    "count": 22,
     "base": "screen_super_top_bottom_sell"
   },
   {
     "title": "活跃中盘股 1203",
     "image": "screen_active_midcap_1203.png",
-    "count": 7,
+    "count": 16,
     "base": "screen_active_midcap"
+  },
+  {
+    "title": "RPS池·双策略入选 1203",
+    "image": "screen_rps_pool_dual_1203.png",
+    "count": 1,
+    "base": "screen_rps_pool_dual"
   },
   {
     "title": "RPS池·周线死叉卖出 1203",

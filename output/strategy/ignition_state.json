@@ -11,9 +11,9 @@
       "entry_date": "2026-11-13",
       "entry_price": 13.4,
       "status": "holding",
-      "last_close": 25.82,
+      "last_close": 25.0,
       "last_date": "2026-12-03",
-      "flow_alert": "主力净流出12.4%"
+      "flow_alert": "主力净流出10.6%"
     },
     {
       "code": "000530",
@@ -25,7 +25,7 @@
       "entry_date": "2026-11-11",
       "entry_price": 11.19,
       "status": "holding",
-      "last_close": 14.7,
+      "last_close": 14.34,
       "last_date": "2026-12-03"
     },
     {
@@ -40,7 +40,7 @@
       "status": "holding",
       "last_close": 20.39,
       "last_date": "2026-12-03",
-      "flow_alert": "主力净流出17.7%"
+      "flow_alert": "主力净流出17.9%"
     },
     {
       "code": "301391",
@@ -52,7 +52,7 @@
       "entry_date": "2026-11-18",
       "entry_price": 42.0,
       "status": "holding",
-      "last_close": 73.59,
+      "last_close": 72.3,
       "last_date": "2026-12-03"
     },
     {
@@ -66,7 +66,8 @@
       "entry_price": 12.99,
       "status": "holding",
       "last_close": 17.15,
-      "last_date": "2026-12-03"
+      "last_date": "2026-12-03",
+      "flow_alert": "主力净流出13.2%"
     },
     {
       "code": "603324",
@@ -78,7 +79,7 @@
       "entry_date": "2026-11-19",
       "entry_price": 22.72,
       "status": "holding",
-      "last_close": 36.0,
+      "last_close": 35.19,
       "last_date": "2026-12-03"
     },
     {
@@ -91,7 +92,7 @@
       "entry_date": "2026-11-13",
       "entry_price": 7.74,
       "status": "pending_sell",
-      "last_close": 9.84,
+      "last_close": 9.99,
       "last_date": "2026-12-03",
       "sell_signal_date": "2026-12-03",
       "exit_reason": "RPS10<80"
@@ -119,7 +120,7 @@
       "entry_date": "2026-11-25",
       "entry_price": 16.75,
       "status": "holding",
-      "last_close": 21.24,
+      "last_close": 20.13,
       "last_date": "2026-12-03"
     },
     {
@@ -132,7 +133,7 @@
       "entry_date": "2026-09-14",
       "entry_price": 9.71,
       "status": "holding",
-      "last_close": 37.3,
+      "last_close": 36.99,
       "last_date": "2026-12-03"
     },
     {
@@ -169,7 +170,7 @@
         "ret60_pct": 73.85,
         "vol_ratio": 2.13
       },
-      "last_close": 6.21,
+      "last_close": 6.11,
       "last_date": "2026-12-03"
     },
     {
@@ -181,7 +182,7 @@
       "signal_close": 9.56,
       "entry_date": "2026-11-30",
       "entry_price": 9.4,
-      "status": "holding",
+      "status": "pending_sell",
       "signal_snapshot": {
         "chg_pct": 10.01,
         "mf_today_yi": 0.9539,
@@ -206,8 +207,10 @@
         "ret60_pct": 11.81,
         "vol_ratio": 5.85
       },
-      "last_close": 8.22,
-      "last_date": "2026-12-03"
+      "last_close": 8.16,
+      "last_date": "2026-12-03",
+      "sell_signal_date": "2026-12-03",
+      "exit_reason": "RPS60<70"
     },
     {
       "code": "301316",
@@ -243,7 +246,7 @@
         "ret60_pct": -1.13,
         "vol_ratio": 2.2
       },
-      "last_close": 54.04,
+      "last_close": 53.1,
       "last_date": "2026-12-03"
     },
     {
@@ -280,7 +283,7 @@
         "ret60_pct": 10.86,
         "vol_ratio": 0.15
       },
-      "last_close": 9.77,
+      "last_close": 9.73,
       "last_date": "2026-12-03"
     },
     {
@@ -317,9 +320,9 @@
         "ret60_pct": 48.46,
         "vol_ratio": 1.5
       },
-      "last_close": 90.56,
+      "last_close": 91.43,
       "last_date": "2026-12-03",
-      "flow_alert": "主力净流出12.9%"
+      "flow_alert": "主力净流出11.8%"
     },
     {
       "code": "002642",
@@ -392,7 +395,7 @@
         "ret60_pct": -3.92,
         "vol_ratio": 0.96
       },
-      "last_close": 23.7,
+      "last_close": 21.63,
       "last_date": "2026-12-03"
     },
     {
@@ -429,7 +432,7 @@
         "ret60_pct": -0.82,
         "vol_ratio": 1.66
       },
-      "last_close": 23.98,
+      "last_close": 23.5,
       "last_date": "2026-12-03"
     },
     {
@@ -466,7 +469,7 @@
         "ret60_pct": 40.83,
         "vol_ratio": 1.13
       },
-      "last_close": 81.42,
+      "last_close": 81.8,
       "last_date": "2026-12-03"
     },
     {
@@ -503,7 +506,7 @@
         "ret60_pct": -0.99,
         "vol_ratio": 4.84
       },
-      "last_close": 11.31,
+      "last_close": 11.0,
       "last_date": "2026-12-03"
     },
     {
@@ -540,7 +543,7 @@
         "ret60_pct": 13.98,
         "vol_ratio": 1.81
       },
-      "last_close": 39.23,
+      "last_close": 39.48,
       "last_date": "2026-12-03"
     },
     {
@@ -577,9 +580,9 @@
         "ret60_pct": 3.02,
         "vol_ratio": 1.64
       },
-      "last_close": 9.96,
+      "last_close": 9.6,
       "last_date": "2026-12-03",
-      "flow_alert": "主力净流出18.0%"
+      "flow_alert": "主力净流出18.6%"
     },
     {
       "code": "300539",
@@ -615,7 +618,7 @@
         "ret60_pct": 35.23,
         "vol_ratio": 1.14
       },
-      "last_close": 21.82,
+      "last_close": 21.94,
       "last_date": "2026-12-03",
       "sell_signal_date": "2026-12-03",
       "exit_reason": "RPS10<80"
@@ -654,9 +657,9 @@
         "ret60_pct": -5.42,
         "vol_ratio": 1.97
       },
-      "last_close": 7.89,
+      "last_close": 7.82,
       "last_date": "2026-12-03",
-      "flow_alert": "主力净流出15.1%"
+      "flow_alert": "主力净流出12.9%"
     },
     {
       "code": "603175",
@@ -692,7 +695,7 @@
         "ret60_pct": 17.46,
         "vol_ratio": 1.52
       },
-      "last_close": 107.53,
+      "last_close": 107.6,
       "last_date": "2026-12-03"
     },
     {
@@ -729,9 +732,9 @@
         "ret60_pct": 6.24,
         "vol_ratio": 1.02
       },
-      "last_close": 10.79,
+      "last_close": 10.94,
       "last_date": "2026-12-03",
-      "flow_alert": "主力净流出11.7%"
+      "flow_alert": "主力净流出10.0%"
     },
     {
       "code": "000889",
@@ -804,7 +807,7 @@
         "ret60_pct": 31.54,
         "vol_ratio": 1.11
       },
-      "last_close": 33.3,
+      "last_close": 33.2,
       "last_date": "2026-12-03"
     },
     {
@@ -841,7 +844,7 @@
         "ret60_pct": 17.31,
         "vol_ratio": 1.42
       },
-      "last_close": 74.07,
+      "last_close": 74.0,
       "last_date": "2026-12-03"
     },
     {
@@ -915,7 +918,7 @@
         "ret60_pct": -1.98,
         "vol_ratio": 5.13
       },
-      "last_close": 42.22,
+      "last_close": 42.0,
       "last_date": "2026-12-03"
     },
     {
@@ -952,7 +955,7 @@
         "ret60_pct": 11.85,
         "vol_ratio": 2.23
       },
-      "last_close": 13.67,
+      "last_close": 13.47,
       "last_date": "2026-12-03"
     },
     {
@@ -989,7 +992,7 @@
         "ret60_pct": 17.87,
         "vol_ratio": 1.78
       },
-      "last_close": 17.91,
+      "last_close": 18.07,
       "last_date": "2026-12-03"
     },
     {
@@ -1026,7 +1029,7 @@
         "ret60_pct": 7.73,
         "vol_ratio": 1.56
       },
-      "last_close": 33.15,
+      "last_close": 33.1,
       "last_date": "2026-12-03"
     },
     {
@@ -1063,7 +1066,7 @@
         "ret60_pct": 39.35,
         "vol_ratio": 2.15
       },
-      "last_close": 37.41,
+      "last_close": 37.49,
       "last_date": "2026-12-03",
       "sell_signal_date": "2026-12-03",
       "exit_reason": "RPS10<80 + 收盘<MA20"
@@ -1102,9 +1105,8 @@
         "ret60_pct": 17.42,
         "vol_ratio": 1.36
       },
-      "last_close": 18.5,
-      "last_date": "2026-12-03",
-      "flow_alert": "主力净流出11.6%"
+      "last_close": 18.74,
+      "last_date": "2026-12-03"
     },
     {
       "code": "300940",
@@ -1140,7 +1142,7 @@
         "ret60_pct": 2.05,
         "vol_ratio": 0.96
       },
-      "last_close": 12.99,
+      "last_close": 13.03,
       "last_date": "2026-12-03",
       "sell_signal_date": "2026-12-03",
       "exit_reason": "RPS10<80 + RPS60<70"
@@ -1179,7 +1181,7 @@
         "ret60_pct": 17.31,
         "vol_ratio": 0.97
       },
-      "last_close": 8.12,
+      "last_close": 8.1,
       "last_date": "2026-12-03",
       "sell_signal_date": "2026-12-03",
       "exit_reason": "RPS10<80 + 收盘<MA20"
@@ -1218,7 +1220,7 @@
         "ret60_pct": 8.16,
         "vol_ratio": 2.4
       },
-      "last_close": 29.73,
+      "last_close": 30.0,
       "last_date": "2026-12-03"
     },
     {
@@ -1255,7 +1257,7 @@
         "ret60_pct": 21.87,
         "vol_ratio": 1.09
       },
-      "last_close": 43.3,
+      "last_close": 43.52,
       "last_date": "2026-12-03"
     },
     {
@@ -1292,7 +1294,7 @@
         "ret60_pct": 86.76,
         "vol_ratio": 1.44
       },
-      "last_close": 49.08,
+      "last_close": 49.0,
       "last_date": "2026-12-03",
       "sell_signal_date": "2026-12-03",
       "exit_reason": "收盘<MA20"
@@ -1331,7 +1333,7 @@
         "ret60_pct": -4.51,
         "vol_ratio": 1.1
       },
-      "last_close": 91.68,
+      "last_close": 90.45,
       "last_date": "2026-12-03"
     },
     {
@@ -1407,7 +1409,7 @@
       },
       "last_close": 26.4,
       "last_date": "2026-12-03",
-      "flow_alert": "主力净流出12.8%"
+      "flow_alert": "主力净流出13.2%"
     },
     {
       "code": "301318",
@@ -1480,8 +1482,9 @@
         "ret60_pct": 26.49,
         "vol_ratio": 1.22
       },
-      "last_close": 39.27,
-      "last_date": "2026-12-03"
+      "last_close": 39.87,
+      "last_date": "2026-12-03",
+      "flow_alert": "主力净流出11.9%"
     },
     {
       "code": "300287",
@@ -1517,9 +1520,9 @@
         "ret60_pct": 10.8,
         "vol_ratio": 1.54
       },
-      "last_close": 4.47,
+      "last_close": 4.49,
       "last_date": "2026-12-03",
-      "flow_alert": "主力净流出14.8%"
+      "flow_alert": "主力净流出12.6%"
     },
     {
       "code": "603236",
@@ -1555,9 +1558,9 @@
         "ret60_pct": 52.4,
         "vol_ratio": 1.0
       },
-      "last_close": 87.22,
+      "last_close": 86.78,
       "last_date": "2026-12-03",
-      "flow_alert": "主力净流出16.3%"
+      "flow_alert": "主力净流出15.0%"
     },
     {
       "code": "301236",
@@ -1593,7 +1596,7 @@
         "ret60_pct": -3.42,
         "vol_ratio": 3.98
       },
-      "last_close": 40.32,
+      "last_close": 40.12,
       "last_date": "2026-12-03"
     },
     {
@@ -1605,7 +1608,7 @@
       "signal_close": 7.76,
       "entry_date": "2026-11-30",
       "entry_price": 7.3,
-      "status": "holding",
+      "status": "pending_sell",
       "signal_snapshot": {
         "chg_pct": 10.07,
         "mf_today_yi": 1.4594,
@@ -1630,9 +1633,10 @@
         "ret60_pct": -3.48,
         "vol_ratio": 2.27
       },
-      "last_close": 7.87,
+      "last_close": 7.9,
       "last_date": "2026-12-03",
-      "flow_alert": "主力净流出14.2%"
+      "sell_signal_date": "2026-12-03",
+      "exit_reason": "RPS10<80"
     },
     {
       "code": "300703",
@@ -1668,7 +1672,7 @@
       "entry_date": "2026-12-01",
       "entry_price": 15.84,
       "status": "holding",
-      "last_close": 15.4,
+      "last_close": 15.19,
       "last_date": "2026-12-03"
     },
     {
@@ -1705,7 +1709,7 @@
       "entry_date": "2026-12-01",
       "entry_price": 7.32,
       "status": "holding",
-      "last_close": 11.36,
+      "last_close": 11.34,
       "last_date": "2026-12-03"
     },
     {
@@ -1742,7 +1746,7 @@
       "entry_date": "2026-12-01",
       "entry_price": 11.2,
       "status": "holding",
-      "last_close": 16.43,
+      "last_close": 16.41,
       "last_date": "2026-12-03"
     },
     {
@@ -1779,7 +1783,7 @@
       "entry_date": "2026-12-01",
       "entry_price": 25.7,
       "status": "holding",
-      "last_close": 34.22,
+      "last_close": 34.15,
       "last_date": "2026-12-03"
     },
     {
@@ -1816,8 +1820,9 @@
       "entry_date": "2026-12-01",
       "entry_price": 20.19,
       "status": "holding",
-      "last_close": 23.4,
-      "last_date": "2026-12-03"
+      "last_close": 23.21,
+      "last_date": "2026-12-03",
+      "flow_alert": "主力净流出12.5%"
     },
     {
       "code": "300416",
@@ -1853,8 +1858,9 @@
       "entry_date": "2026-12-01",
       "entry_price": 12.47,
       "status": "holding",
-      "last_close": 15.39,
-      "last_date": "2026-12-03"
+      "last_close": 15.18,
+      "last_date": "2026-12-03",
+      "flow_alert": "主力净流出15.6%"
     },
     {
       "code": "603926",
@@ -1890,7 +1896,7 @@
       "entry_date": "2026-12-01",
       "entry_price": 18.95,
       "status": "holding",
-      "last_close": 22.16,
+      "last_close": 22.77,
       "last_date": "2026-12-03"
     },
     {
@@ -1927,7 +1933,7 @@
       "entry_date": "2026-12-01",
       "entry_price": 11.37,
       "status": "holding",
-      "last_close": 14.45,
+      "last_close": 14.62,
       "last_date": "2026-12-03"
     },
     {
@@ -1964,7 +1970,7 @@
       "entry_date": "2026-12-01",
       "entry_price": 21.99,
       "status": "holding",
-      "last_close": 31.23,
+      "last_close": 30.88,
       "last_date": "2026-12-03"
     },
     {
@@ -2038,7 +2044,7 @@
       "entry_date": "2026-12-01",
       "entry_price": 29.98,
       "status": "holding",
-      "last_close": 35.02,
+      "last_close": 35.4,
       "last_date": "2026-12-03"
     },
     {
@@ -2075,7 +2081,7 @@
       "entry_date": "2026-12-01",
       "entry_price": 64.9,
       "status": "holding",
-      "last_close": 78.76,
+      "last_close": 78.36,
       "last_date": "2026-12-03"
     },
     {
@@ -2112,7 +2118,7 @@
       "entry_date": "2026-12-01",
       "entry_price": 25.11,
       "status": "pending_sell",
-      "last_close": 24.15,
+      "last_close": 24.31,
       "last_date": "2026-12-03",
       "sell_signal_date": "2026-12-03",
       "exit_reason": "RPS10<80"
@@ -2151,7 +2157,7 @@
       "entry_date": "2026-12-01",
       "entry_price": 29.78,
       "status": "pending_sell",
-      "last_close": 39.82,
+      "last_close": 39.98,
       "last_date": "2026-12-03",
       "sell_signal_date": "2026-12-02",
       "exit_reason": "RPS10<80"
@@ -2190,7 +2196,7 @@
       "entry_date": "2026-12-01",
       "entry_price": 31.2,
       "status": "holding",
-      "last_close": 30.9,
+      "last_close": 30.89,
       "last_date": "2026-12-03"
     },
     {
@@ -2227,7 +2233,7 @@
       "entry_date": "2026-12-01",
       "entry_price": 13.46,
       "status": "holding",
-      "last_close": 16.2,
+      "last_close": 16.29,
       "last_date": "2026-12-03"
     },
     {
@@ -2264,9 +2270,8 @@
       "entry_date": "2026-12-01",
       "entry_price": 19.3,
       "status": "holding",
-      "last_close": 20.82,
-      "last_date": "2026-12-03",
-      "flow_alert": "主力净流出10.1%"
+      "last_close": 20.94,
+      "last_date": "2026-12-03"
     },
     {
       "code": "000628",
@@ -2302,9 +2307,9 @@
       "entry_date": "2026-12-01",
       "entry_price": 45.17,
       "status": "holding",
-      "last_close": 51.02,
+      "last_close": 50.43,
       "last_date": "2026-12-03",
-      "flow_alert": "主力净流出20.6%"
+      "flow_alert": "主力净流出20.4%"
     },
     {
       "code": "603051",
@@ -2340,7 +2345,7 @@
       "entry_date": "2026-12-01",
       "entry_price": 27.17,
       "status": "holding",
-      "last_close": 26.85,
+      "last_close": 27.2,
       "last_date": "2026-12-03"
     },
     {
@@ -2377,7 +2382,7 @@
       "entry_date": "2026-12-01",
       "entry_price": 10.5,
       "status": "holding",
-      "last_close": 10.48,
+      "last_close": 10.54,
       "last_date": "2026-12-03"
     },
     {
@@ -2451,9 +2456,8 @@
       "entry_date": "2026-12-01",
       "entry_price": 9.07,
       "status": "holding",
-      "last_close": 10.37,
-      "last_date": "2026-12-03",
-      "flow_alert": "主力净流出10.3%"
+      "last_close": 10.39,
+      "last_date": "2026-12-03"
     },
     {
       "code": "603662",
@@ -2489,7 +2493,7 @@
       "entry_date": "2026-12-01",
       "entry_price": 57.28,
       "status": "holding",
-      "last_close": 54.73,
+      "last_close": 54.52,
       "last_date": "2026-12-03"
     },
     {
@@ -2526,7 +2530,7 @@
       "entry_date": "2026-12-01",
       "entry_price": 21.76,
       "status": "holding",
-      "last_close": 27.07,
+      "last_close": 27.24,
       "last_date": "2026-12-03"
     },
     {
@@ -2563,9 +2567,9 @@
       "entry_date": "2026-12-01",
       "entry_price": 7.42,
       "status": "holding",
-      "last_close": 10.23,
+      "last_close": 10.0,
       "last_date": "2026-12-03",
-      "flow_alert": "主力净流出16.1%"
+      "flow_alert": "主力净流出15.6%"
     },
     {
       "code": "301398",
@@ -2601,7 +2605,7 @@
       "entry_date": "2026-12-01",
       "entry_price": 37.97,
       "status": "holding",
-      "last_close": 42.7,
+      "last_close": 42.83,
       "last_date": "2026-12-03"
     },
     {
@@ -2638,9 +2642,9 @@
       "entry_date": "2026-12-01",
       "entry_price": 73.2,
       "status": "holding",
-      "last_close": 87.26,
+      "last_close": 87.41,
       "last_date": "2026-12-03",
-      "flow_alert": "主力净流出14.6%"
+      "flow_alert": "主力净流出13.3%"
     },
     {
       "code": "300559",
@@ -2676,7 +2680,7 @@
       "entry_date": "2026-12-01",
       "entry_price": 9.49,
       "status": "holding",
-      "last_close": 10.87,
+      "last_close": 10.95,
       "last_date": "2026-12-03"
     },
     {
@@ -2713,9 +2717,9 @@
       "entry_date": "2026-12-01",
       "entry_price": 233.22,
       "status": "holding",
-      "last_close": 219.59,
+      "last_close": 220.0,
       "last_date": "2026-12-03",
-      "flow_alert": "主力净流出12.4%"
+      "flow_alert": "主力净流出11.7%"
     },
     {
       "code": "300563",
@@ -2751,7 +2755,7 @@
       "entry_date": "2026-12-02",
       "entry_price": 16.45,
       "status": "pending_sell",
-      "last_close": 22.13,
+      "last_close": 22.44,
       "last_date": "2026-12-03",
       "sell_signal_date": "2026-12-03",
       "exit_reason": "RPS60<70"
@@ -2790,9 +2794,8 @@
       "entry_date": "2026-12-02",
       "entry_price": 20.12,
       "status": "holding",
-      "last_close": 22.05,
-      "last_date": "2026-12-03",
-      "flow_alert": "主力净流出11.4%"
+      "last_close": 21.77,
+      "last_date": "2026-12-03"
     },
     {
       "code": "600186",
@@ -2828,7 +2831,7 @@
       "entry_date": "2026-12-02",
       "entry_price": 11.44,
       "status": "holding",
-      "last_close": 10.99,
+      "last_close": 11.06,
       "last_date": "2026-12-03"
     },
     {
@@ -2865,7 +2868,7 @@
       "entry_date": "2026-12-03",
       "entry_price": 44.84,
       "status": "holding",
-      "last_close": 47.76,
+      "last_close": 47.63,
       "last_date": "2026-12-03"
     },
     {
@@ -2939,9 +2942,9 @@
       "entry_date": "2026-12-02",
       "entry_price": 4.67,
       "status": "holding",
-      "last_close": 6.75,
+      "last_close": 6.77,
       "last_date": "2026-12-03",
-      "flow_alert": "主力净流出15.4%"
+      "flow_alert": "主力净流出13.4%"
     },
     {
       "code": "300695",
@@ -2977,7 +2980,7 @@
       "entry_date": "2026-12-02",
       "entry_price": 47.2,
       "status": "holding",
-      "last_close": 66.26,
+      "last_close": 67.5,
       "last_date": "2026-12-03"
     },
     {
@@ -3051,7 +3054,7 @@
       "entry_date": "2026-12-02",
       "entry_price": 20.19,
       "status": "holding",
-      "last_close": 26.23,
+      "last_close": 26.5,
       "last_date": "2026-12-03"
     },
     {
@@ -3088,7 +3091,7 @@
       "entry_date": "2026-12-02",
       "entry_price": 18.69,
       "status": "holding",
-      "last_close": 28.73,
+      "last_close": 30.2,
       "last_date": "2026-12-03"
     },
     {
@@ -3162,7 +3165,7 @@
       "entry_date": "2026-12-02",
       "entry_price": 32.57,
       "status": "pending_sell",
-      "last_close": 32.13,
+      "last_close": 32.37,
       "last_date": "2026-12-03",
       "sell_signal_date": "2026-12-03",
       "exit_reason": "RPS10<80"
@@ -3201,7 +3204,7 @@
       "entry_date": "2026-12-02",
       "entry_price": 15.7,
       "status": "holding",
-      "last_close": 19.51,
+      "last_close": 19.5,
       "last_date": "2026-12-03"
     },
     {
@@ -3238,7 +3241,7 @@
       "entry_date": "2026-12-02",
       "entry_price": 18.23,
       "status": "holding",
-      "last_close": 23.05,
+      "last_close": 22.59,
       "last_date": "2026-12-03"
     },
     {
@@ -3275,7 +3278,7 @@
       "entry_date": "2026-12-02",
       "entry_price": 20.66,
       "status": "holding",
-      "last_close": 24.62,
+      "last_close": 24.55,
       "last_date": "2026-12-03"
     },
     {
@@ -3312,7 +3315,7 @@
       "entry_date": "2026-12-02",
       "entry_price": 26.69,
       "status": "holding",
-      "last_close": 32.67,
+      "last_close": 32.8,
       "last_date": "2026-12-03"
     },
     {
@@ -3349,7 +3352,7 @@
       "entry_date": "2026-12-02",
       "entry_price": 10.69,
       "status": "pending_sell",
-      "last_close": 12.38,
+      "last_close": 12.45,
       "last_date": "2026-12-03",
       "sell_signal_date": "2026-12-03",
       "exit_reason": "RPS10<80 + 收盘<MA20"
@@ -3388,7 +3391,7 @@
       "entry_date": "2026-12-03",
       "entry_price": 8.51,
       "status": "holding",
-      "last_close": 14.24,
+      "last_close": 14.49,
       "last_date": "2026-12-03"
     },
     {
@@ -3425,9 +3428,9 @@
       "entry_date": "2026-12-03",
       "entry_price": 24.92,
       "status": "holding",
-      "last_close": 33.94,
+      "last_close": 34.27,
       "last_date": "2026-12-03",
-      "flow_alert": "主力净流出15.6%"
+      "flow_alert": "主力净流出12.2%"
     },
     {
       "code": "603386",
@@ -3463,7 +3466,7 @@
       "entry_date": "2026-12-03",
       "entry_price": 17.83,
       "status": "holding",
-      "last_close": 17.42,
+      "last_close": 17.27,
       "last_date": "2026-12-03"
     },
     {
@@ -3500,7 +3503,7 @@
       "entry_date": "2026-12-03",
       "entry_price": 19.74,
       "status": "holding",
-      "last_close": 21.07,
+      "last_close": 21.1,
       "last_date": "2026-12-03"
     },
     {
@@ -3537,7 +3540,7 @@
       "entry_date": "2026-12-03",
       "entry_price": 27.98,
       "status": "holding",
-      "last_close": 40.9,
+      "last_close": 40.94,
       "last_date": "2026-12-03"
     },
     {
@@ -3574,7 +3577,7 @@
       "entry_date": "2026-12-03",
       "entry_price": 24.14,
       "status": "holding",
-      "last_close": 34.59,
+      "last_close": 34.22,
       "last_date": "2026-12-03"
     },
     {
@@ -3611,7 +3614,7 @@
       "entry_date": "2026-12-03",
       "entry_price": 20.0,
       "status": "holding",
-      "last_close": 19.81,
+      "last_close": 19.33,
       "last_date": "2026-12-03"
     },
     {
@@ -3648,7 +3651,7 @@
       "entry_date": "2026-12-03",
       "entry_price": 8.64,
       "status": "holding",
-      "last_close": 11.14,
+      "last_close": 11.2,
       "last_date": "2026-12-03"
     },
     {
@@ -3685,7 +3688,7 @@
       "entry_date": "2026-12-03",
       "entry_price": 28.8,
       "status": "holding",
-      "last_close": 29.2,
+      "last_close": 29.42,
       "last_date": "2026-12-03"
     },
     {
@@ -3722,7 +3725,7 @@
       "entry_date": "2026-12-03",
       "entry_price": 6.75,
       "status": "holding",
-      "last_close": 8.45,
+      "last_close": 8.21,
       "last_date": "2026-12-03"
     },
     {
@@ -3759,7 +3762,7 @@
       "entry_date": "2026-12-03",
       "entry_price": 13.57,
       "status": "holding",
-      "last_close": 17.28,
+      "last_close": 17.52,
       "last_date": "2026-12-03"
     },
     {
@@ -3796,7 +3799,7 @@
       "entry_date": "2026-12-03",
       "entry_price": 9.14,
       "status": "holding",
-      "last_close": 11.35,
+      "last_close": 11.4,
       "last_date": "2026-12-03"
     },
     {
@@ -3833,7 +3836,7 @@
       "entry_date": "2026-12-03",
       "entry_price": 19.59,
       "status": "holding",
-      "last_close": 28.79,
+      "last_close": 28.33,
       "last_date": "2026-12-03"
     },
     {
@@ -3870,7 +3873,7 @@
       "entry_date": "2026-12-03",
       "entry_price": 20.83,
       "status": "holding",
-      "last_close": 20.79,
+      "last_close": 20.85,
       "last_date": "2026-12-03"
     },
     {
@@ -3907,7 +3910,7 @@
       "entry_date": "2026-12-03",
       "entry_price": 10.11,
       "status": "holding",
-      "last_close": 11.03,
+      "last_close": 10.75,
       "last_date": "2026-12-03"
     },
     {
@@ -3944,7 +3947,7 @@
       "entry_date": "2026-12-03",
       "entry_price": 8.88,
       "status": "holding",
-      "last_close": 10.86,
+      "last_close": 10.98,
       "last_date": "2026-12-03"
     },
     {
@@ -3981,8 +3984,883 @@
       "entry_date": "2026-12-03",
       "entry_price": 26.86,
       "status": "holding",
-      "last_close": 35.49,
+      "last_close": 36.0,
       "last_date": "2026-12-03"
+    },
+    {
+      "code": "300520",
+      "name": "科大国创",
+      "type": "E1",
+      "source": "scan",
+      "signal_date": "2026-12-03",
+      "signal_close": 25.79,
+      "signal_snapshot": {
+        "chg_pct": 20.01,
+        "ret5_pct": 53.15,
+        "ret10_pct": 38.14,
+        "ret20_pct": 17.44,
+        "ret60_pct": 6.44,
+        "vol_ratio": 3.6,
+        "mf_today_yi": 3.386,
+        "mf_today_pct": 27.32,
+        "mf_5d_yi": 3.3553,
+        "mf_5d_pct": 13.09,
+        "mf_10d_yi": 3.1982,
+        "mf_10d_pct": 10.05,
+        "mf_20d_yi": 3.2289,
+        "mf_20d_pct": 6.72,
+        "mcap_yi": 114.0,
+        "t60": 7.27,
+        "rps5": 99.8,
+        "rps10": 99.1,
+        "rps60": 91.4,
+        "rps120": 56.2,
+        "score": 198.9,
+        "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延"
+      },
+      "entry_date": null,
+      "entry_price": null,
+      "status": "pending_buy"
+    },
+    {
+      "code": "301208",
+      "name": "中亦科技",
+      "type": "E1",
+      "source": "scan",
+      "signal_date": "2026-12-03",
+      "signal_close": 32.11,
+      "signal_snapshot": {
+        "chg_pct": 19.99,
+        "ret5_pct": 53.78,
+        "ret10_pct": 35.03,
+        "ret20_pct": 21.17,
+        "ret60_pct": 1.26,
+        "vol_ratio": 2.42,
+        "mf_today_yi": 0.6725,
+        "mf_today_pct": 26.02,
+        "mf_5d_yi": 0.8237,
+        "mf_5d_pct": 12.32,
+        "mf_10d_yi": 0.8635,
+        "mf_10d_pct": 10.18,
+        "mf_20d_yi": 0.8654,
+        "mf_20d_pct": 7.37,
+        "mcap_yi": 44.0,
+        "t60": 8.07,
+        "rps5": 99.8,
+        "rps10": 98.7,
+        "rps60": 86.9,
+        "rps120": 90.9,
+        "score": 198.5,
+        "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延"
+      },
+      "entry_date": null,
+      "entry_price": null,
+      "status": "pending_buy"
+    },
+    {
+      "code": "000062",
+      "name": "深圳华强",
+      "type": "E1",
+      "source": "scan",
+      "signal_date": "2026-12-03",
+      "signal_close": 26.09,
+      "signal_snapshot": {
+        "chg_pct": 9.99,
+        "ret5_pct": 55.95,
+        "ret10_pct": 31.97,
+        "ret20_pct": 31.04,
+        "ret60_pct": 5.93,
+        "vol_ratio": 2.4,
+        "mf_today_yi": 2.0826,
+        "mf_today_pct": 6.28,
+        "mf_5d_yi": 10.3259,
+        "mf_5d_pct": 11.85,
+        "mf_10d_yi": 9.2714,
+        "mf_10d_pct": 8.29,
+        "mf_20d_yi": 8.2875,
+        "mf_20d_pct": 4.86,
+        "mcap_yi": 274.0,
+        "t60": 9.42,
+        "rps5": 99.8,
+        "rps10": 98.4,
+        "rps60": 91.0,
+        "rps120": 48.1,
+        "score": 198.2,
+        "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延"
+      },
+      "entry_date": null,
+      "entry_price": null,
+      "status": "pending_buy"
+    },
+    {
+      "code": "000525",
+      "name": "红太阳",
+      "type": "E1",
+      "source": "scan",
+      "signal_date": "2026-12-03",
+      "signal_close": 5.7,
+      "signal_snapshot": {
+        "chg_pct": 10.04,
+        "ret5_pct": 37.68,
+        "ret10_pct": 39.36,
+        "ret20_pct": 25.0,
+        "ret60_pct": 20.25,
+        "vol_ratio": 1.36,
+        "mf_today_yi": 0.0828,
+        "mf_today_pct": 0.99,
+        "mf_5d_yi": 2.6084,
+        "mf_5d_pct": 8.45,
+        "mf_10d_yi": 2.7671,
+        "mf_10d_pct": 5.94,
+        "mf_20d_yi": 1.0196,
+        "mf_20d_pct": 0.88,
+        "mcap_yi": 81.0,
+        "t60": 6.49,
+        "rps5": 98.5,
+        "rps10": 99.3,
+        "rps60": 97.2,
+        "rps120": 97.5,
+        "score": 197.8,
+        "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延"
+      },
+      "entry_date": null,
+      "entry_price": null,
+      "status": "pending_buy"
+    },
+    {
+      "code": "301153",
+      "name": "中科江南",
+      "type": "E1",
+      "source": "scan",
+      "signal_date": "2026-12-03",
+      "signal_close": 20.71,
+      "signal_snapshot": {
+        "chg_pct": 19.99,
+        "ret5_pct": 44.32,
+        "ret10_pct": 31.66,
+        "ret20_pct": 14.29,
+        "ret60_pct": 13.98,
+        "vol_ratio": 3.46,
+        "mf_today_yi": 0.7743,
+        "mf_today_pct": 13.24,
+        "mf_5d_yi": 0.9162,
+        "mf_5d_pct": 7.24,
+        "mf_10d_yi": 0.8495,
+        "mf_10d_pct": 5.5,
+        "mf_20d_yi": 0.7138,
+        "mf_20d_pct": 3.35,
+        "mcap_yi": 77.0,
+        "t60": 9.47,
+        "rps5": 99.3,
+        "rps10": 98.4,
+        "rps60": 95.4,
+        "rps120": 94.0,
+        "score": 197.7,
+        "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延"
+      },
+      "entry_date": null,
+      "entry_price": null,
+      "status": "pending_buy"
+    },
+    {
+      "code": "301311",
+      "name": "昆船智能",
+      "type": "E2",
+      "source": "scan",
+      "signal_date": "2026-12-03",
+      "signal_close": 18.48,
+      "signal_snapshot": {
+        "chg_pct": 20.0,
+        "ret5_pct": 40.32,
+        "ret10_pct": 31.53,
+        "ret20_pct": -0.75,
+        "ret60_pct": 32.47,
+        "vol_ratio": 2.17,
+        "mf_today_yi": 0.5253,
+        "mf_today_pct": 12.18,
+        "mf_5d_yi": 0.8544,
+        "mf_5d_pct": 7.24,
+        "mf_10d_yi": 0.8006,
+        "mf_10d_pct": 4.47,
+        "mf_20d_yi": 0.5637,
+        "mf_20d_pct": 1.36,
+        "mcap_yi": 41.0,
+        "t60": 1.85,
+        "rps5": 98.9,
+        "rps10": 98.3,
+        "rps60": 98.6,
+        "rps120": 96.9,
+        "score": 197.2,
+        "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延"
+      },
+      "entry_date": null,
+      "entry_price": null,
+      "status": "pending_buy"
+    },
+    {
+      "code": "300921",
+      "name": "南凌科技",
+      "type": "E1",
+      "source": "scan",
+      "signal_date": "2026-12-03",
+      "signal_close": 15.54,
+      "signal_snapshot": {
+        "chg_pct": 4.02,
+        "ret5_pct": 43.62,
+        "ret10_pct": 28.64,
+        "ret20_pct": 15.54,
+        "ret60_pct": -3.0,
+        "vol_ratio": 5.89,
+        "mf_today_yi": 0.0675,
+        "mf_today_pct": 1.03,
+        "mf_5d_yi": 0.619,
+        "mf_5d_pct": 5.8,
+        "mf_10d_yi": 0.506,
+        "mf_10d_pct": 3.68,
+        "mf_20d_yi": 0.4229,
+        "mf_20d_pct": 2.02,
+        "mcap_yi": 47.0,
+        "t60": 8.52,
+        "rps5": 99.2,
+        "rps10": 97.7,
+        "rps60": 81.9,
+        "rps120": 65.2,
+        "score": 196.9,
+        "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延"
+      },
+      "entry_date": null,
+      "entry_price": null,
+      "status": "pending_buy"
+    },
+    {
+      "code": "603583",
+      "name": "捷昌驱动",
+      "type": "E1",
+      "source": "scan",
+      "signal_date": "2026-12-03",
+      "signal_close": 30.64,
+      "signal_snapshot": {
+        "chg_pct": 10.02,
+        "ret5_pct": 36.79,
+        "ret10_pct": 31.05,
+        "ret20_pct": 7.25,
+        "ret60_pct": 15.67,
+        "vol_ratio": 3.2,
+        "mf_today_yi": 1.1998,
+        "mf_today_pct": 16.5,
+        "mf_5d_yi": 1.9546,
+        "mf_5d_pct": 12.39,
+        "mf_10d_yi": 1.7593,
+        "mf_10d_pct": 7.95,
+        "mf_20d_yi": 1.4256,
+        "mf_20d_pct": 4.03,
+        "mcap_yi": 131.0,
+        "t60": 5.46,
+        "rps5": 98.4,
+        "rps10": 98.2,
+        "rps60": 96.0,
+        "rps120": 95.5,
+        "score": 196.6,
+        "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延"
+      },
+      "entry_date": null,
+      "entry_price": null,
+      "status": "pending_buy"
+    },
+    {
+      "code": "300568",
+      "name": "星源材质",
+      "type": "E1",
+      "source": "scan",
+      "signal_date": "2026-12-03",
+      "signal_close": 13.49,
+      "signal_snapshot": {
+        "chg_pct": 2.35,
+        "ret5_pct": 40.81,
+        "ret10_pct": 25.14,
+        "ret20_pct": 1.35,
+        "ret60_pct": -3.57,
+        "vol_ratio": 1.52,
+        "mf_today_yi": 0.3008,
+        "mf_today_pct": 1.38,
+        "mf_5d_yi": 3.8018,
+        "mf_5d_pct": 4.67,
+        "mf_10d_yi": 2.1595,
+        "mf_10d_pct": 2.12,
+        "mf_20d_yi": -0.737,
+        "mf_20d_pct": -0.49,
+        "mcap_yi": 208.0,
+        "t60": 3.83,
+        "rps5": 99.0,
+        "rps10": 96.6,
+        "rps60": 81.0,
+        "rps120": 36.5,
+        "score": 195.6,
+        "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延"
+      },
+      "entry_date": null,
+      "entry_price": null,
+      "status": "pending_buy"
+    },
+    {
+      "code": "003007",
+      "name": "直真科技",
+      "type": "E1",
+      "source": "scan",
+      "signal_date": "2026-12-03",
+      "signal_close": 40.7,
+      "signal_snapshot": {
+        "chg_pct": 10.0,
+        "ret5_pct": 40.3,
+        "ret10_pct": 24.85,
+        "ret20_pct": 13.78,
+        "ret60_pct": 2.39,
+        "vol_ratio": 3.31,
+        "mf_today_yi": 0.2352,
+        "mf_today_pct": 3.18,
+        "mf_5d_yi": 0.7438,
+        "mf_5d_pct": 4.86,
+        "mf_10d_yi": 1.33,
+        "mf_10d_pct": 4.89,
+        "mf_20d_yi": 1.1615,
+        "mf_20d_pct": 3.23,
+        "mcap_yi": 45.0,
+        "t60": 12.09,
+        "rps5": 98.8,
+        "rps10": 96.5,
+        "rps60": 88.0,
+        "rps120": 86.2,
+        "score": 195.3,
+        "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延"
+      },
+      "entry_date": null,
+      "entry_price": null,
+      "status": "pending_buy"
+    },
+    {
+      "code": "002065",
+      "name": "东华软件",
+      "type": "E1",
+      "source": "scan",
+      "signal_date": "2026-12-03",
+      "signal_close": 7.38,
+      "signal_snapshot": {
+        "chg_pct": 9.99,
+        "ret5_pct": 36.41,
+        "ret10_pct": 24.66,
+        "ret20_pct": 14.95,
+        "ret60_pct": 5.43,
+        "vol_ratio": 1.18,
+        "mf_today_yi": 2.3504,
+        "mf_today_pct": 38.35,
+        "mf_5d_yi": 5.2945,
+        "mf_5d_pct": 19.66,
+        "mf_10d_yi": 4.708,
+        "mf_10d_pct": 13.47,
+        "mf_20d_yi": 4.0595,
+        "mf_20d_pct": 7.98,
+        "mcap_yi": 275.0,
+        "t60": 3.81,
+        "rps5": 98.3,
+        "rps10": 96.3,
+        "rps60": 90.7,
+        "rps120": 84.0,
+        "score": 194.6,
+        "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延"
+      },
+      "entry_date": null,
+      "entry_price": null,
+      "status": "pending_buy"
+    },
+    {
+      "code": "002268",
+      "name": "电科网安",
+      "type": "E1",
+      "source": "scan",
+      "signal_date": "2026-12-03",
+      "signal_close": 15.37,
+      "signal_snapshot": {
+        "chg_pct": 10.02,
+        "ret5_pct": 36.74,
+        "ret10_pct": 23.85,
+        "ret20_pct": 8.7,
+        "ret60_pct": 8.93,
+        "vol_ratio": 1.52,
+        "mf_today_yi": 1.0334,
+        "mf_today_pct": 19.72,
+        "mf_5d_yi": 1.5543,
+        "mf_5d_pct": 8.02,
+        "mf_10d_yi": 1.1289,
+        "mf_10d_pct": 4.45,
+        "mf_20d_yi": 0.8168,
+        "mf_20d_pct": 2.28,
+        "mcap_yi": 155.0,
+        "t60": 3.31,
+        "rps5": 98.4,
+        "rps10": 96.0,
+        "rps60": 93.0,
+        "rps120": 93.9,
+        "score": 194.4,
+        "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延"
+      },
+      "entry_date": null,
+      "entry_price": null,
+      "status": "pending_buy"
+    },
+    {
+      "code": "300572",
+      "name": "安车检测",
+      "type": "E1",
+      "source": "scan",
+      "signal_date": "2026-12-03",
+      "signal_close": 24.75,
+      "signal_snapshot": {
+        "chg_pct": 13.43,
+        "ret5_pct": 38.42,
+        "ret10_pct": 23.32,
+        "ret20_pct": 8.03,
+        "ret60_pct": 3.99,
+        "vol_ratio": 4.56,
+        "mf_today_yi": 0.2105,
+        "mf_today_pct": 3.53,
+        "mf_5d_yi": 0.2575,
+        "mf_5d_pct": 2.49,
+        "mf_10d_yi": 0.1925,
+        "mf_10d_pct": 1.28,
+        "mf_20d_yi": 0.3587,
+        "mf_20d_pct": 1.54,
+        "mcap_yi": 56.0,
+        "t60": 5.82,
+        "rps5": 98.7,
+        "rps10": 95.7,
+        "rps60": 89.6,
+        "rps120": 73.6,
+        "score": 194.4,
+        "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延"
+      },
+      "entry_date": null,
+      "entry_price": null,
+      "status": "pending_buy"
+    },
+    {
+      "code": "300768",
+      "name": "迪普科技",
+      "type": "E1",
+      "source": "scan",
+      "signal_date": "2026-12-03",
+      "signal_close": 15.56,
+      "signal_snapshot": {
+        "chg_pct": 10.2,
+        "ret5_pct": 35.3,
+        "ret10_pct": 23.3,
+        "ret20_pct": 8.58,
+        "ret60_pct": 3.73,
+        "vol_ratio": 3.4,
+        "mf_today_yi": 0.3897,
+        "mf_today_pct": 7.93,
+        "mf_5d_yi": 0.3521,
+        "mf_5d_pct": 3.32,
+        "mf_10d_yi": 0.1291,
+        "mf_10d_pct": 0.93,
+        "mf_20d_yi": 0.0376,
+        "mf_20d_pct": 0.19,
+        "mcap_yi": 110.0,
+        "t60": 5.81,
+        "rps5": 98.0,
+        "rps10": 95.7,
+        "rps60": 89.4,
+        "rps120": 88.4,
+        "score": 193.7,
+        "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延"
+      },
+      "entry_date": null,
+      "entry_price": null,
+      "status": "pending_buy"
+    },
+    {
+      "code": "600797",
+      "name": "浙大网新",
+      "type": "E1",
+      "source": "scan",
+      "signal_date": "2026-12-03",
+      "signal_close": 7.21,
+      "signal_snapshot": {
+        "chg_pct": 6.34,
+        "ret5_pct": 34.51,
+        "ret10_pct": 23.04,
+        "ret20_pct": 11.96,
+        "ret60_pct": 2.56,
+        "vol_ratio": 2.79,
+        "mf_today_yi": 1.1909,
+        "mf_today_pct": 10.89,
+        "mf_5d_yi": 2.9097,
+        "mf_5d_pct": 10.37,
+        "mf_10d_yi": 2.7231,
+        "mf_10d_pct": 8.42,
+        "mf_20d_yi": 2.2565,
+        "mf_20d_pct": 5.45,
+        "mcap_yi": 95.0,
+        "t60": 13.69,
+        "rps5": 97.8,
+        "rps10": 95.5,
+        "rps60": 88.2,
+        "rps120": 79.6,
+        "score": 193.3,
+        "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延"
+      },
+      "entry_date": null,
+      "entry_price": null,
+      "status": "pending_buy"
+    },
+    {
+      "code": "000555",
+      "name": "神州信息",
+      "type": "E1",
+      "source": "scan",
+      "signal_date": "2026-12-03",
+      "signal_close": 10.73,
+      "signal_snapshot": {
+        "chg_pct": 10.05,
+        "ret5_pct": 34.12,
+        "ret10_pct": 22.21,
+        "ret20_pct": 8.82,
+        "ret60_pct": -2.9,
+        "vol_ratio": 1.38,
+        "mf_today_yi": 0.7852,
+        "mf_today_pct": 18.64,
+        "mf_5d_yi": 1.1337,
+        "mf_5d_pct": 6.74,
+        "mf_10d_yi": 0.8719,
+        "mf_10d_pct": 3.86,
+        "mf_20d_yi": 0.5297,
+        "mf_20d_pct": 1.55,
+        "mcap_yi": 172.0,
+        "t60": 3.53,
+        "rps5": 97.6,
+        "rps10": 95.1,
+        "rps60": 82.3,
+        "rps120": 73.5,
+        "score": 192.7,
+        "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延"
+      },
+      "entry_date": null,
+      "entry_price": null,
+      "status": "pending_buy"
+    },
+    {
+      "code": "002037",
+      "name": "保利联合",
+      "type": "E2",
+      "source": "scan",
+      "signal_date": "2026-12-03",
+      "signal_close": 8.24,
+      "signal_snapshot": {
+        "chg_pct": 10.01,
+        "ret5_pct": 35.53,
+        "ret10_pct": 20.29,
+        "ret20_pct": 24.66,
+        "ret60_pct": 17.38,
+        "vol_ratio": 0.27,
+        "mf_today_yi": 0.305,
+        "mf_today_pct": 65.96,
+        "mf_5d_yi": 0.4246,
+        "mf_5d_pct": 6.19,
+        "mf_10d_yi": 0.3475,
+        "mf_10d_pct": 3.34,
+        "mf_20d_yi": 0.5831,
+        "mf_20d_pct": 2.46,
+        "mcap_yi": 42.0,
+        "t60": 1.19,
+        "rps5": 98.1,
+        "rps10": 94.0,
+        "rps60": 96.6,
+        "rps120": 95.1,
+        "score": 192.1,
+        "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延"
+      },
+      "entry_date": null,
+      "entry_price": null,
+      "status": "pending_buy"
+    },
+    {
+      "code": "002439",
+      "name": "启明星辰",
+      "type": "E1",
+      "source": "scan",
+      "signal_date": "2026-12-03",
+      "signal_close": 15.66,
+      "signal_snapshot": {
+        "chg_pct": 6.46,
+        "ret5_pct": 32.49,
+        "ret10_pct": 20.65,
+        "ret20_pct": 7.11,
+        "ret60_pct": 18.01,
+        "vol_ratio": 3.52,
+        "mf_today_yi": 0.0421,
+        "mf_today_pct": 0.18,
+        "mf_5d_yi": 4.3377,
+        "mf_5d_pct": 8.52,
+        "mf_10d_yi": 3.4907,
+        "mf_10d_pct": 5.55,
+        "mf_20d_yi": 2.1897,
+        "mf_20d_pct": 2.3,
+        "mcap_yi": 167.0,
+        "t60": 6.58,
+        "rps5": 97.1,
+        "rps10": 94.2,
+        "rps60": 96.7,
+        "rps120": 94.1,
+        "score": 191.3,
+        "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延"
+      },
+      "entry_date": null,
+      "entry_price": null,
+      "status": "pending_buy"
+    },
+    {
+      "code": "300310",
+      "name": "宜通世纪",
+      "type": "E1",
+      "source": "scan",
+      "signal_date": "2026-12-03",
+      "signal_close": 5.22,
+      "signal_snapshot": {
+        "chg_pct": 8.98,
+        "ret5_pct": 29.21,
+        "ret10_pct": 23.11,
+        "ret20_pct": 19.45,
+        "ret60_pct": 14.47,
+        "vol_ratio": 3.86,
+        "mf_today_yi": 0.4301,
+        "mf_today_pct": 6.01,
+        "mf_5d_yi": 0.5143,
+        "mf_5d_pct": 3.66,
+        "mf_10d_yi": 0.4314,
+        "mf_10d_pct": 1.96,
+        "mf_20d_yi": 1.4059,
+        "mf_20d_pct": 2.9,
+        "mcap_yi": 59.0,
+        "t60": 8.22,
+        "rps5": 95.6,
+        "rps10": 95.6,
+        "rps60": 95.6,
+        "rps120": 90.3,
+        "score": 191.2,
+        "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延"
+      },
+      "entry_date": null,
+      "entry_price": null,
+      "status": "pending_buy"
+    },
+    {
+      "code": "002212",
+      "name": "天融信",
+      "type": "E1",
+      "source": "scan",
+      "signal_date": "2026-12-03",
+      "signal_close": 6.58,
+      "signal_snapshot": {
+        "chg_pct": 5.62,
+        "ret5_pct": 34.01,
+        "ret10_pct": 18.13,
+        "ret20_pct": 7.34,
+        "ret60_pct": -1.35,
+        "vol_ratio": 2.17,
+        "mf_today_yi": 0.3737,
+        "mf_today_pct": 2.96,
+        "mf_5d_yi": 2.8183,
+        "mf_5d_pct": 7.59,
+        "mf_10d_yi": 2.1459,
+        "mf_10d_pct": 4.24,
+        "mf_20d_yi": 0.7528,
+        "mf_20d_pct": 0.96,
+        "mcap_yi": 93.0,
+        "t60": 2.77,
+        "rps5": 97.6,
+        "rps10": 92.2,
+        "rps60": 84.4,
+        "rps120": 88.3,
+        "score": 189.8,
+        "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延"
+      },
+      "entry_date": null,
+      "entry_price": null,
+      "status": "pending_buy"
+    },
+    {
+      "code": "603496",
+      "name": "恒为科技",
+      "type": "E1",
+      "source": "scan",
+      "signal_date": "2026-12-03",
+      "signal_close": 22.75,
+      "signal_snapshot": {
+        "chg_pct": 1.29,
+        "ret5_pct": 32.65,
+        "ret10_pct": 17.57,
+        "ret20_pct": 15.48,
+        "ret60_pct": -0.91,
+        "vol_ratio": 2.69,
+        "mf_today_yi": 0.4732,
+        "mf_today_pct": 4.2,
+        "mf_5d_yi": 2.6451,
+        "mf_5d_pct": 9.5,
+        "mf_10d_yi": 2.201,
+        "mf_10d_pct": 5.91,
+        "mf_20d_yi": 2.4316,
+        "mf_20d_pct": 4.39,
+        "mcap_yi": 95.0,
+        "t60": 9.53,
+        "rps5": 97.1,
+        "rps10": 91.6,
+        "rps60": 85.1,
+        "rps120": 88.3,
+        "score": 188.7,
+        "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延"
+      },
+      "entry_date": null,
+      "entry_price": null,
+      "status": "pending_buy"
+    },
+    {
+      "code": "002152",
+      "name": "广电运通",
+      "type": "E1",
+      "source": "scan",
+      "signal_date": "2026-12-03",
+      "signal_close": 9.94,
+      "signal_snapshot": {
+        "chg_pct": 9.96,
+        "ret5_pct": 28.76,
+        "ret10_pct": 19.33,
+        "ret20_pct": 11.94,
+        "ret60_pct": 0.71,
+        "vol_ratio": 3.19,
+        "mf_today_yi": 2.4592,
+        "mf_today_pct": 20.31,
+        "mf_5d_yi": 3.8453,
+        "mf_5d_pct": 13.91,
+        "mf_10d_yi": 3.3361,
+        "mf_10d_pct": 9.79,
+        "mf_20d_yi": 2.7951,
+        "mf_20d_pct": 6.28,
+        "mcap_yi": 319.0,
+        "t60": 9.33,
+        "rps5": 95.2,
+        "rps10": 93.2,
+        "rps60": 86.4,
+        "rps120": 84.6,
+        "score": 188.4,
+        "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延"
+      },
+      "entry_date": null,
+      "entry_price": null,
+      "status": "pending_buy"
+    },
+    {
+      "code": "600850",
+      "name": "电科数字",
+      "type": "E1",
+      "source": "scan",
+      "signal_date": "2026-12-03",
+      "signal_close": 14.4,
+      "signal_snapshot": {
+        "chg_pct": 4.27,
+        "ret5_pct": 30.32,
+        "ret10_pct": 18.13,
+        "ret20_pct": 6.04,
+        "ret60_pct": -1.71,
+        "vol_ratio": 2.06,
+        "mf_today_yi": 0.2302,
+        "mf_today_pct": 3.97,
+        "mf_5d_yi": 1.2523,
+        "mf_5d_pct": 7.16,
+        "mf_10d_yi": 0.9601,
+        "mf_10d_pct": 4.31,
+        "mf_20d_yi": 0.7412,
+        "mf_20d_pct": 2.42,
+        "mcap_yi": 171.0,
+        "t60": 6.43,
+        "rps5": 96.1,
+        "rps10": 92.2,
+        "rps60": 83.9,
+        "rps120": 31.8,
+        "score": 188.3,
+        "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延"
+      },
+      "entry_date": null,
+      "entry_price": null,
+      "status": "pending_buy"
+    },
+    {
+      "code": "300722",
+      "name": "新余国科",
+      "type": "E1",
+      "source": "scan",
+      "signal_date": "2026-12-03",
+      "signal_close": 22.17,
+      "signal_snapshot": {
+        "chg_pct": 12.77,
+        "ret5_pct": 25.47,
+        "ret10_pct": 22.22,
+        "ret20_pct": 4.18,
+        "ret60_pct": -3.15,
+        "vol_ratio": 4.65,
+        "mf_today_yi": 0.4939,
+        "mf_today_pct": 11.78,
+        "mf_5d_yi": 0.653,
+        "mf_5d_pct": 8.76,
+        "mf_10d_yi": 0.6896,
+        "mf_10d_pct": 6.55,
+        "mf_20d_yi": 0.4177,
+        "mf_20d_pct": 2.13,
+        "mcap_yi": 82.0,
+        "t60": 4.84,
+        "rps5": 92.6,
+        "rps10": 95.2,
+        "rps60": 81.7,
+        "rps120": 79.1,
+        "score": 187.8,
+        "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延"
+      },
+      "entry_date": null,
+      "entry_price": null,
+      "status": "pending_buy"
+    },
+    {
+      "code": "002246",
+      "name": "北化股份",
+      "type": "E2",
+      "source": "scan",
+      "signal_date": "2026-12-03",
+      "signal_close": 24.74,
+      "signal_snapshot": {
+        "chg_pct": 10.0,
+        "ret5_pct": 23.45,
+        "ret10_pct": 26.48,
+        "ret20_pct": 13.43,
+        "ret60_pct": 16.92,
+        "vol_ratio": 0.1,
+        "mf_today_yi": 0.394,
+        "mf_today_pct": 51.96,
+        "mf_5d_yi": 1.264,
+        "mf_5d_pct": 4.98,
+        "mf_10d_yi": 2.1454,
+        "mf_10d_pct": 4.57,
+        "mf_20d_yi": 4.007,
+        "mf_20d_pct": 4.53,
+        "mcap_yi": 130.0,
+        "t60": 0.18,
+        "rps5": 90.3,
+        "rps10": 97.0,
+        "rps60": 96.4,
+        "rps120": 95.1,
+        "score": 187.3,
+        "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延"
+      },
+      "entry_date": null,
+      "entry_price": null,
+      "status": "pending_buy"
     }
   ],
   "closed": [
