@@ -1,0 +1,119 @@
+{
+  "total_scanned": 598,
+  "screen_date": "2026-12-03",
+  "rps_passed": 0,
+  "pool_rule": "最新季报 基金持股/流通股 > 3.0% + 北向席位持股市值 > 3000 万 + 上市满 365 天",
+  "strategy": "rps_pool_sell",
+  "strategy_name": "RPS池·卖出提示(周线RSI死叉)",
+  "total_matched": 9,
+  "stocks": [
+    {
+      "ticker": "601918",
+      "name": "新集能源",
+      "date": "2026-12-03",
+      "close": 9.59,
+      "dead_days": 1,
+      "pick_age": 37,
+      "wk_rsi1": 47.8,
+      "wk_rsi2": 46.7,
+      "rps_sum": 169.7,
+      "was": "S1+S2"
+    },
+    {
+      "ticker": "000672",
+      "name": "上峰材料",
+      "date": "2026-12-03",
+      "close": 12.33,
+      "dead_days": 1,
+      "pick_age": 99,
+      "wk_rsi1": 38.2,
+      "wk_rsi2": 38.3,
+      "rps_sum": NaN,
+      "was": "S1+S2"
+    },
+    {
+      "ticker": "002821",
+      "name": "凯莱英",
+      "date": "2026-12-03",
+      "close": 143.3,
+      "dead_days": 2,
+      "pick_age": 40,
+      "wk_rsi1": 46.5,
+      "wk_rsi2": 47.3,
+      "rps_sum": NaN,
+      "was": "S1+S2"
+    },
+    {
+      "ticker": "688120",
+      "name": "华海清科",
+      "date": "2026-12-03",
+      "close": 193.01,
+      "dead_days": 3,
+      "pick_age": 97,
+      "wk_rsi1": 44.7,
+      "wk_rsi2": 46.0,
+      "rps_sum": NaN,
+      "was": "S1+S2"
+    },
+    {
+      "ticker": "688012",
+      "name": "中微公司",
+      "date": "2026-12-03",
+      "close": 239.9,
+      "dead_days": 3,
+      "pick_age": 98,
+      "wk_rsi1": 39.3,
+      "wk_rsi2": 40.2,
+      "rps_sum": NaN,
+      "was": "S1+S2"
+    },
+    {
+      "ticker": "688019",
+      "name": "安集科技",
+      "date": "2026-12-03",
+      "close": 195.86,
+      "dead_days": 3,
+      "pick_age": 98,
+      "wk_rsi1": 45.4,
+      "wk_rsi2": 47.5,
+      "rps_sum": NaN,
+      "was": "S1+S2"
+    },
+    {
+      "ticker": "688249",
+      "name": "晶合集成",
+      "date": "2026-12-03",
+      "close": 26.63,
+      "dead_days": 3,
+      "pick_age": 99,
+      "wk_rsi1": 38.0,
+      "wk_rsi2": 38.6,
+      "rps_sum": NaN,
+      "was": "S1+S2"
+    },
+    {
+      "ticker": "600301",
+      "name": "华锡有色",
+      "date": "2026-12-03",
+      "close": 43.8,
+      "dead_days": 3,
+      "pick_age": 112,
+      "wk_rsi1": 44.4,
+      "wk_rsi2": 45.0,
+      "rps_sum": NaN,
+      "was": "S1+S2"
+    },
+    {
+      "ticker": "688072",
+      "name": "拓荆科技",
+      "date": "2026-12-03",
+      "close": 596.02,
+      "dead_days": 5,
+      "pick_age": 44,
+      "wk_rsi1": 51.3,
+      "wk_rsi2": 45.6,
+      "rps_sum": 179.3,
+      "was": "S1+S2"
+    }
+  ]
+}
