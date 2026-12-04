@@ -2,11 +2,11 @@
   "strategy": "sector_super_top_bottom",
   "strategy_name": "板块超级顶底(东财概念板块)",
   "universe": "eastmoney_concept",
-  "date": null,
-  "session": "final",
-  "bar_time": "2026-12-03 15:42",
-  "intraday": false,
-  "generated_at": "2026-12-03 15:44",
+  "date": "2026-12-04",
+  "session": "intraday",
+  "bar_time": "2026-12-04 14:10",
+  "intraday": true,
+  "generated_at": "2026-12-04 14:11",
   "params": {
     "n_rsv": 27,
     "sma1_n": 5,
@@ -19,13 +19,52 @@
     "vol_ratio_min": 1.2
   },
   "coverage": {
-    "total": 438,
-    "computed": 438,
+    "total": 307,
+    "computed": 307,
     "no_cache": 0,
     "no_hl": 0,
     "short": 0,
     "buy_no_vol": 0
   },
   "buys": [],
-  "sells": []
+  "sells": [
+    {
+      "code": "BK1068",
+      "name": "净水概念",
+      "date": "2026-12-04",
+      "close": 1207.49,
+      "trend": 86.1,
+      "trend_prev": 89.76,
+      "v_ratio": 0.83,
+      "rps5": 37.8,
+      "rps10": 48.9,
+      "rps20": 91.2,
+      "rps60": 98.4,
+      "ret20": 1.0,
+      "mf5": null,
+      "mf5_pct": null,
+      "money_sig": null,
+      "signal": "sell",
+      "signal_note": "趋势线下穿89 → 卖出"
+    },
+    {
+      "code": "BK1784",
+      "name": "中韩自贸区",
+      "date": "2026-12-04",
+      "close": 1013.8,
+      "trend": 81.1,
+      "trend_prev": 92.89,
+      "v_ratio": 0.78,
+      "rps5": 38.4,
+      "rps10": 27.7,
+      "rps20": 86.6,
+      "rps60": 92.8,
+      "ret20": -0.7,
+      "mf5": null,
+      "mf5_pct": null,
+      "money_sig": null,
+      "signal": "sell",
+      "signal_note": "趋势线下穿89 → 卖出"
+    }
+  ]
 }
