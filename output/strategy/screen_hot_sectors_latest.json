@@ -151,7 +151,7 @@
       "sector_en": "Industrials",
       "rsp": -0.0087,
       "pct": -1.42,
-      "close": 6.18,
+      "close": 6.15,
       "mcap_yi": 230.0,
       "date": "2026-12-04"
     },
@@ -162,7 +162,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0055,
       "pct": 0.0,
-      "close": 0.93,
+      "close": 0.91,
       "mcap_yi": 53.0,
       "date": "2026-12-04"
     },
@@ -173,7 +173,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0055,
       "pct": 0.0,
-      "close": 3.04,
+      "close": 3.03,
       "mcap_yi": 140.0,
       "date": "2026-12-04"
     },
@@ -206,7 +206,7 @@
       "sector_en": "Consumer Defensive",
       "rsp": 0.0072,
       "pct": 0.17,
-      "close": 5.64,
+      "close": 5.6,
       "mcap_yi": 79.0,
       "date": "2026-12-04"
     },
@@ -217,7 +217,7 @@
       "sector_en": "Technology",
       "rsp": 0.0243,
       "pct": 1.88,
-      "close": 26.66,
+      "close": 26.61,
       "mcap_yi": 486.0,
       "date": "2026-12-04"
     },
@@ -228,7 +228,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.0163,
       "pct": 1.08,
-      "close": 12.89,
+      "close": 12.78,
       "mcap_yi": 71.0,
       "date": "2026-12-04"
     },
@@ -239,7 +239,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.007,
       "pct": 0.15,
-      "close": 25.88,
+      "close": 25.9,
       "mcap_yi": 61.0,
       "date": "2026-12-04"
     },
@@ -250,7 +250,7 @@
       "sector_en": "Utilities",
       "rsp": -0.0091,
       "pct": -1.45,
-      "close": 6.0,
+      "close": 5.99,
       "mcap_yi": 345.0,
       "date": "2026-12-04"
     },
@@ -261,7 +261,7 @@
       "sector_en": "Healthcare",
       "rsp": -0.0097,
       "pct": -1.51,
-      "close": 20.07,
+      "close": 20.1,
       "mcap_yi": 144.0,
       "date": "2026-12-04"
     },
@@ -283,7 +283,7 @@
       "sector_en": "Industrials",
       "rsp": 0.065,
       "pct": 5.95,
-      "close": 11.17,
+      "close": 11.08,
       "mcap_yi": 220.0,
       "date": "2026-12-04"
     },
@@ -294,7 +294,7 @@
       "sector_en": "Technology",
       "rsp": 0.1963,
       "pct": 19.08,
-      "close": 29.09,
+      "close": 28.71,
       "mcap_yi": 257.0,
       "date": "2026-12-04"
     },
@@ -316,7 +316,7 @@
       "sector_en": "Utilities",
       "rsp": 0.0017,
       "pct": -0.38,
-      "close": 7.61,
+      "close": 7.59,
       "mcap_yi": 59.0,
       "date": "2026-12-04"
     },
@@ -327,7 +327,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0172,
       "pct": 1.17,
-      "close": 9.36,
+      "close": 9.35,
       "mcap_yi": 593.0,
       "date": "2026-12-04"
     },
@@ -338,7 +338,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.0395,
       "pct": 3.4,
-      "close": 8.47,
+      "close": 8.41,
       "mcap_yi": 64.0,
       "date": "2026-12-04"
     },
@@ -349,7 +349,7 @@
       "sector_en": "Consumer Defensive",
       "rsp": 0.0183,
       "pct": 1.28,
-      "close": 12.07,
+      "close": 12.01,
       "mcap_yi": 108.0,
       "date": "2026-12-04"
     },
@@ -360,7 +360,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0127,
       "pct": 0.73,
-      "close": 18.83,
+      "close": 18.79,
       "mcap_yi": 104.0,
       "date": "2026-12-04"
     },
@@ -371,7 +371,7 @@
       "sector_en": "Technology",
       "rsp": 0.0037,
       "pct": -0.18,
-      "close": 5.39,
+      "close": 5.38,
       "mcap_yi": 230.0,
       "date": "2026-12-04"
     },
@@ -382,7 +382,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0086,
       "pct": 0.32,
-      "close": 3.07,
+      "close": 3.06,
       "mcap_yi": 38.0,
       "date": "2026-12-04"
     },
@@ -393,7 +393,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0313,
       "pct": 2.58,
-      "close": 4.13,
+      "close": 4.11,
       "mcap_yi": 89.0,
       "date": "2026-12-04"
     },
@@ -404,7 +404,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0076,
       "pct": 0.21,
-      "close": 4.56,
+      "close": 4.55,
       "mcap_yi": 278.0,
       "date": "2026-12-04"
     },
@@ -415,7 +415,7 @@
       "sector_en": "Consumer Defensive",
       "rsp": 0.0149,
       "pct": 0.95,
-      "close": 5.24,
+      "close": 5.23,
       "mcap_yi": 168.0,
       "date": "2026-12-04"
     },
@@ -426,7 +426,7 @@
       "sector_en": "Technology",
       "rsp": 0.2156,
       "pct": 21.01,
-      "close": 27.27,
+      "close": 26.67,
       "mcap_yi": 274.0,
       "date": "2026-12-04"
     },
@@ -437,7 +437,7 @@
       "sector_en": "Technology",
       "rsp": 0.0037,
       "pct": -0.18,
-      "close": 27.18,
+      "close": 26.95,
       "mcap_yi": 1639.0,
       "date": "2026-12-04"
     },
@@ -448,7 +448,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0055,
       "pct": 0.0,
-      "close": 8.53,
+      "close": 8.48,
       "mcap_yi": 159.0,
       "date": "2026-12-04"
     },
@@ -470,7 +470,7 @@
       "sector_en": "Technology",
       "rsp": 0.0321,
       "pct": 2.66,
-      "close": 2.6,
+      "close": 2.56,
       "mcap_yi": 34.0,
       "date": "2026-12-04"
     },
@@ -492,7 +492,7 @@
       "sector_en": "Technology",
       "rsp": 0.034,
       "pct": 2.85,
-      "close": 12.05,
+      "close": 11.97,
       "mcap_yi": 136.0,
       "date": "2026-12-04"
     },
@@ -525,7 +525,7 @@
       "sector_en": "Industrials",
       "rsp": -0.0147,
       "pct": -2.02,
-      "close": 6.28,
+      "close": 6.29,
       "mcap_yi": 146.0,
       "date": "2026-12-04"
     },
@@ -536,7 +536,7 @@
       "sector_en": "Industrials",
       "rsp": -0.0103,
       "pct": -1.57,
-      "close": 2.4,
+      "close": 2.38,
       "mcap_yi": 74.0,
       "date": "2026-12-04"
     },
@@ -547,7 +547,7 @@
       "sector_en": "Energy",
       "rsp": 0.0099,
       "pct": 0.45,
-      "close": 6.5,
+      "close": 6.49,
       "mcap_yi": 58.0,
       "date": "2026-12-04"
     },
@@ -558,7 +558,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0309,
       "pct": 2.54,
-      "close": 11.13,
+      "close": 11.12,
       "mcap_yi": 151.0,
       "date": "2026-12-04"
     },
@@ -569,7 +569,7 @@
       "sector_en": "Technology",
       "rsp": 0.0179,
       "pct": 1.25,
-      "close": 4.8,
+      "close": 4.75,
       "mcap_yi": 1004.0,
       "date": "2026-12-04"
     },
@@ -591,7 +591,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0116,
       "pct": 0.61,
-      "close": 7.87,
+      "close": 7.84,
       "mcap_yi": 279.0,
       "date": "2026-12-04"
     },
@@ -602,7 +602,7 @@
       "sector_en": "Communication Services",
       "rsp": 0.0041,
       "pct": -0.14,
-      "close": 6.99,
+      "close": 6.97,
       "mcap_yi": 142.0,
       "date": "2026-12-04"
     },
@@ -613,7 +613,7 @@
       "sector_en": "Industrials",
       "rsp": -0.0254,
       "pct": -3.09,
-      "close": 5.85,
+      "close": 5.86,
       "mcap_yi": 736.0,
       "date": "2026-12-04"
     },
@@ -624,7 +624,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.2154,
       "pct": 21.0,
-      "close": 24.2,
+      "close": 24.19,
       "mcap_yi": 322.0,
       "date": "2026-12-04"
     },
@@ -635,7 +635,7 @@
       "sector_en": "Energy",
       "rsp": 0.0178,
       "pct": 1.23,
-      "close": 3.91,
+      "close": 3.92,
       "mcap_yi": 30.0,
       "date": "2026-12-04"
     },
@@ -646,7 +646,7 @@
       "sector_en": "Basic Materials",
       "rsp": -0.0137,
       "pct": -1.91,
-      "close": 8.89,
+      "close": 8.88,
       "mcap_yi": 764.0,
       "date": "2026-12-04"
     },
@@ -657,7 +657,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": -0.018,
       "pct": -2.35,
-      "close": 92.85,
+      "close": 93.56,
       "mcap_yi": 5843.0,
       "date": "2026-12-04"
     },
@@ -668,7 +668,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": -0.0288,
       "pct": -3.43,
-      "close": 18.32,
+      "close": 18.31,
       "mcap_yi": 2168.0,
       "date": "2026-12-04"
     },
@@ -679,7 +679,7 @@
       "sector_en": "Industrials",
       "rsp": -0.0062,
       "pct": -1.16,
-      "close": 25.86,
+      "close": 25.89,
       "mcap_yi": 315.0,
       "date": "2026-12-04"
     },
@@ -690,7 +690,7 @@
       "sector_en": "Basic Materials",
       "rsp": -0.0047,
       "pct": -1.02,
-      "close": 2.82,
+      "close": 2.79,
       "mcap_yi": 137.0,
       "date": "2026-12-04"
     },
@@ -701,7 +701,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0022,
       "pct": -0.32,
-      "close": 6.27,
+      "close": 6.25,
       "mcap_yi": 51.0,
       "date": "2026-12-04"
     },
@@ -723,7 +723,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0087,
       "pct": 0.32,
-      "close": 60.4,
+      "close": 60.47,
       "mcap_yi": 1137.0,
       "date": "2026-12-04"
     },
@@ -734,7 +734,7 @@
       "sector_en": "Industrials",
       "rsp": 0.1393,
       "pct": 13.38,
-      "close": 10.0,
+      "close": 10.48,
       "mcap_yi": 72.0,
       "date": "2026-12-04"
     },
@@ -745,7 +745,7 @@
       "sector_en": "Industrials",
       "rsp": -0.0442,
       "pct": -4.97,
-      "close": 5.97,
+      "close": 5.91,
       "mcap_yi": 191.0,
       "date": "2026-12-04"
     },
@@ -756,7 +756,7 @@
       "sector_en": "Healthcare",
       "rsp": 0.0088,
       "pct": 0.33,
-      "close": 8.78,
+      "close": 8.72,
       "mcap_yi": 61.0,
       "date": "2026-12-04"
     },
@@ -767,7 +767,7 @@
       "sector_en": "Industrials",
       "rsp": -0.0245,
       "pct": -3.0,
-      "close": 4.54,
+      "close": 4.51,
       "mcap_yi": 252.0,
       "date": "2026-12-04"
     },
@@ -811,7 +811,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0146,
       "pct": 0.91,
-      "close": 8.38,
+      "close": 8.34,
       "mcap_yi": 172.0,
       "date": "2026-12-04"
     },
@@ -822,7 +822,7 @@
       "sector_en": "Healthcare",
       "rsp": 0.0189,
       "pct": 1.34,
-      "close": 52.44,
+      "close": 52.28,
       "mcap_yi": 360.0,
       "date": "2026-12-04"
     },
@@ -833,7 +833,7 @@
       "sector_en": "Industrials",
       "rsp": -0.0467,
       "pct": -5.21,
-      "close": 6.03,
+      "close": 6.05,
       "mcap_yi": 1204.0,
       "date": "2026-12-04"
     },
@@ -844,7 +844,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0621,
       "pct": 5.67,
-      "close": 20.28,
+      "close": 20.5,
       "mcap_yi": 716.0,
       "date": "2026-12-04"
     },
@@ -866,7 +866,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.0039,
       "pct": -0.16,
-      "close": 6.26,
+      "close": 6.18,
       "mcap_yi": 61.0,
       "date": "2026-12-04"
     },
@@ -877,7 +877,7 @@
       "sector_en": "Healthcare",
       "rsp": 0.0449,
       "pct": 3.95,
-      "close": 6.05,
+      "close": 6.03,
       "mcap_yi": 80.0,
       "date": "2026-12-04"
     },
@@ -899,7 +899,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0332,
       "pct": 2.78,
-      "close": 12.73,
+      "close": 12.82,
       "mcap_yi": 154.0,
       "date": "2026-12-04"
     },
@@ -921,7 +921,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0426,
       "pct": 3.72,
-      "close": 2.64,
+      "close": 2.63,
       "mcap_yi": 43.0,
       "date": "2026-12-04"
     },
@@ -932,7 +932,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0758,
       "pct": 7.04,
-      "close": 8.5,
+      "close": 8.47,
       "mcap_yi": 97.0,
       "date": "2026-12-04"
     },
@@ -943,7 +943,7 @@
       "sector_en": "Healthcare",
       "rsp": 0.0038,
       "pct": -0.17,
-      "close": 29.3,
+      "close": 29.48,
       "mcap_yi": 304.0,
       "date": "2026-12-04"
     },
@@ -954,7 +954,7 @@
       "sector_en": "Healthcare",
       "rsp": 0.0055,
       "pct": 0.0,
-      "close": 4.13,
+      "close": 4.12,
       "mcap_yi": 108.0,
       "date": "2026-12-04"
     },
@@ -965,7 +965,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0373,
       "pct": 3.18,
-      "close": 12.55,
+      "close": 12.52,
       "mcap_yi": 237.0,
       "date": "2026-12-04"
     },
@@ -998,7 +998,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.0206,
       "pct": 1.52,
-      "close": 7.84,
+      "close": 7.8,
       "mcap_yi": 86.0,
       "date": "2026-12-04"
     },
@@ -1009,7 +1009,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.2157,
       "pct": 21.02,
-      "close": 5.6,
+      "close": 5.24,
       "mcap_yi": 81.0,
       "date": "2026-12-04"
     },
@@ -1020,7 +1020,7 @@
       "sector_en": "Consumer Defensive",
       "rsp": 0.0645,
       "pct": 5.91,
-      "close": 28.04,
+      "close": 27.99,
       "mcap_yi": 37.0,
       "date": "2026-12-04"
     },
@@ -1031,7 +1031,7 @@
       "sector_en": "Industrials",
       "rsp": -0.0265,
       "pct": -3.2,
-      "close": 7.36,
+      "close": 7.35,
       "mcap_yi": 196.0,
       "date": "2026-12-04"
     },
@@ -1042,7 +1042,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0027,
       "pct": -0.28,
-      "close": 13.19,
+      "close": 12.91,
       "mcap_yi": 52.0,
       "date": "2026-12-04"
     },
@@ -1053,7 +1053,7 @@
       "sector_en": "Utilities",
       "rsp": 0.0055,
       "pct": 0.0,
-      "close": 4.79,
+      "close": 4.77,
       "mcap_yi": 74.0,
       "date": "2026-12-04"
     },
@@ -1064,7 +1064,7 @@
       "sector_en": "Financial Services",
       "rsp": 0.0528,
       "pct": 4.73,
-      "close": 10.08,
+      "close": 10.06,
       "mcap_yi": 50.0,
       "date": "2026-12-04"
     },
@@ -1075,7 +1075,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0303,
       "pct": 2.49,
-      "close": 9.24,
+      "close": 9.12,
       "mcap_yi": 117.0,
       "date": "2026-12-04"
     },
@@ -1086,7 +1086,7 @@
       "sector_en": "Healthcare",
       "rsp": 0.0336,
       "pct": 2.81,
-      "close": 14.52,
+      "close": 14.37,
       "mcap_yi": 213.0,
       "date": "2026-12-04"
     },
@@ -1097,7 +1097,7 @@
       "sector_en": "Technology",
       "rsp": 0.2169,
       "pct": 21.14,
-      "close": 3.88,
+      "close": 3.97,
       "mcap_yi": 135.0,
       "date": "2026-12-04"
     },
@@ -1108,7 +1108,7 @@
       "sector_en": "Utilities",
       "rsp": 0.007,
       "pct": 0.15,
-      "close": 6.29,
+      "close": 6.27,
       "mcap_yi": 256.0,
       "date": "2026-12-04"
     },
@@ -1119,7 +1119,7 @@
       "sector_en": "Healthcare",
       "rsp": 0.0202,
       "pct": 1.47,
-      "close": 55.9,
+      "close": 56.04,
       "mcap_yi": 1014.0,
       "date": "2026-12-04"
     },
@@ -1130,7 +1130,7 @@
       "sector_en": "Utilities",
       "rsp": -0.0004,
       "pct": -0.59,
-      "close": 4.94,
+      "close": 4.91,
       "mcap_yi": 278.0,
       "date": "2026-12-04"
     },
@@ -1141,7 +1141,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0076,
       "pct": 0.21,
-      "close": 4.59,
+      "close": 4.58,
       "mcap_yi": 94.0,
       "date": "2026-12-04"
     },
@@ -1152,7 +1152,7 @@
       "sector_en": "Utilities",
       "rsp": 0.0042,
       "pct": -0.13,
-      "close": 7.42,
+      "close": 7.44,
       "mcap_yi": 201.0,
       "date": "2026-12-04"
     },
@@ -1163,7 +1163,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0343,
       "pct": 2.88,
-      "close": 6.98,
+      "close": 6.81,
       "mcap_yi": 89.0,
       "date": "2026-12-04"
     },
@@ -1185,7 +1185,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0365,
       "pct": 3.11,
-      "close": 3.47,
+      "close": 3.44,
       "mcap_yi": 44.0,
       "date": "2026-12-04"
     },
@@ -1196,7 +1196,7 @@
       "sector_en": "Technology",
       "rsp": 0.0526,
       "pct": 4.71,
-      "close": 10.84,
+      "close": 10.8,
       "mcap_yi": 485.0,
       "date": "2026-12-04"
     },
@@ -1218,7 +1218,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.0036,
       "pct": -0.19,
-      "close": 15.48,
+      "close": 15.58,
       "mcap_yi": 154.0,
       "date": "2026-12-04"
     },
@@ -1229,7 +1229,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0315,
       "pct": 2.6,
-      "close": 10.59,
+      "close": 10.52,
       "mcap_yi": 65.0,
       "date": "2026-12-04"
     },
@@ -1273,7 +1273,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0024,
       "pct": -0.31,
-      "close": 3.17,
+      "close": 3.15,
       "mcap_yi": 71.0,
       "date": "2026-12-04"
     },
@@ -1284,7 +1284,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": -0.0199,
       "pct": -2.54,
-      "close": 10.17,
+      "close": 10.19,
       "mcap_yi": 527.0,
       "date": "2026-12-04"
     },
@@ -1295,7 +1295,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0605,
       "pct": 5.5,
-      "close": 6.6,
+      "close": 6.53,
       "mcap_yi": 87.0,
       "date": "2026-12-04"
     },
@@ -1306,7 +1306,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.1415,
       "pct": 13.6,
-      "close": 1.36,
+      "close": 1.34,
       "mcap_yi": 371.0,
       "date": "2026-12-04"
     },
@@ -1317,7 +1317,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0633,
       "pct": 5.78,
-      "close": 5.15,
+      "close": 5.12,
       "mcap_yi": 33.0,
       "date": "2026-12-04"
     },
@@ -1328,7 +1328,7 @@
       "sector_en": "Healthcare",
       "rsp": 0.0109,
       "pct": 0.54,
-      "close": 3.55,
+      "close": 3.52,
       "mcap_yi": 67.0,
       "date": "2026-12-04"
     },
@@ -1339,7 +1339,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0212,
       "pct": 1.57,
-      "close": 4.33,
+      "close": 4.32,
       "mcap_yi": 39.0,
       "date": "2026-12-04"
     },
@@ -1350,7 +1350,7 @@
       "sector_en": "Industrials",
       "rsp": 0.013,
       "pct": 0.76,
-      "close": 3.7,
+      "close": 3.71,
       "mcap_yi": 54.0,
       "date": "2026-12-04"
     },
@@ -1361,7 +1361,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.0055,
       "pct": 0.0,
-      "close": 2.74,
+      "close": 2.73,
       "mcap_yi": 97.0,
       "date": "2026-12-04"
     },
@@ -1372,7 +1372,7 @@
       "sector_en": "Industrials",
       "rsp": 0.048,
       "pct": 4.25,
-      "close": 6.79,
+      "close": 6.74,
       "mcap_yi": 45.0,
       "date": "2026-12-04"
     },
@@ -1383,7 +1383,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": -0.0072,
       "pct": -1.27,
-      "close": 16.91,
+      "close": 16.85,
       "mcap_yi": 230.0,
       "date": "2026-12-04"
     },
@@ -1394,7 +1394,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0068,
       "pct": 0.13,
-      "close": 7.56,
+      "close": 7.53,
       "mcap_yi": 266.0,
       "date": "2026-12-04"
     },
@@ -1405,7 +1405,7 @@
       "sector_en": "Technology",
       "rsp": 0.0475,
       "pct": 4.2,
-      "close": 9.11,
+      "close": 9.05,
       "mcap_yi": 28.0,
       "date": "2026-12-04"
     },
@@ -1416,7 +1416,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": -0.0021,
       "pct": -0.75,
-      "close": 3.86,
+      "close": 3.85,
       "mcap_yi": 72.0,
       "date": "2026-12-04"
     },
@@ -1427,7 +1427,7 @@
       "sector_en": "Healthcare",
       "rsp": 0.0417,
       "pct": 3.62,
-      "close": 6.79,
+      "close": 6.77,
       "mcap_yi": 28.0,
       "date": "2026-12-04"
     },
@@ -1438,7 +1438,7 @@
       "sector_en": "Utilities",
       "rsp": -0.0017,
       "pct": -0.71,
-      "close": 4.06,
+      "close": 4.05,
       "mcap_yi": 245.0,
       "date": "2026-12-04"
     },
@@ -1449,7 +1449,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0157,
       "pct": 1.02,
-      "close": 5.7,
+      "close": 5.65,
       "mcap_yi": 193.0,
       "date": "2026-12-04"
     },
@@ -1460,7 +1460,7 @@
       "sector_en": "Utilities",
       "rsp": 0.0063,
       "pct": 0.09,
-      "close": 23.43,
+      "close": 22.78,
       "mcap_yi": 53.0,
       "date": "2026-12-04"
     },
@@ -1471,7 +1471,7 @@
       "sector_en": "Healthcare",
       "rsp": 0.0055,
       "pct": 0.0,
-      "close": 4.05,
+      "close": 4.04,
       "mcap_yi": 72.0,
       "date": "2026-12-04"
     },
@@ -1482,7 +1482,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.0198,
       "pct": 1.44,
-      "close": 3.4,
+      "close": 3.41,
       "mcap_yi": 51.0,
       "date": "2026-12-04"
     },
@@ -1493,7 +1493,7 @@
       "sector_en": "Utilities",
       "rsp": -0.0012,
       "pct": -0.67,
-      "close": 5.79,
+      "close": 5.76,
       "mcap_yi": 183.0,
       "date": "2026-12-04"
     },
@@ -1504,7 +1504,7 @@
       "sector_en": "Utilities",
       "rsp": 0.0036,
       "pct": -0.19,
-      "close": 5.1,
+      "close": 5.07,
       "mcap_yi": 68.0,
       "date": "2026-12-04"
     },
@@ -1515,7 +1515,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0693,
       "pct": 6.38,
-      "close": 25.29,
+      "close": 25.66,
       "mcap_yi": 273.0,
       "date": "2026-12-04"
     },
@@ -1526,7 +1526,7 @@
       "sector_en": "Utilities",
       "rsp": 0.0449,
       "pct": 3.94,
-      "close": 4.79,
+      "close": 4.8,
       "mcap_yi": 24.0,
       "date": "2026-12-04"
     },
@@ -1537,7 +1537,7 @@
       "sector_en": "Communication Services",
       "rsp": -0.003,
       "pct": -0.85,
-      "close": 3.3,
+      "close": 3.27,
       "mcap_yi": 43.0,
       "date": "2026-12-04"
     },
@@ -1548,7 +1548,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": -0.03,
       "pct": -3.55,
-      "close": 6.31,
+      "close": 6.28,
       "mcap_yi": 20.0,
       "date": "2026-12-04"
     },
@@ -1570,7 +1570,7 @@
       "sector_en": "Financial Services",
       "rsp": 0.0234,
       "pct": 1.79,
-      "close": 6.15,
+      "close": 6.13,
       "mcap_yi": 1254.0,
       "date": "2026-12-04"
     },
@@ -1581,7 +1581,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0349,
       "pct": 2.94,
-      "close": 4.0,
+      "close": 3.98,
       "mcap_yi": 23.0,
       "date": "2026-12-04"
     },
@@ -1592,7 +1592,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0266,
       "pct": 2.11,
-      "close": 2.34,
+      "close": 2.32,
       "mcap_yi": 172.0,
       "date": "2026-12-04"
     },
@@ -1603,7 +1603,7 @@
       "sector_en": "Healthcare",
       "rsp": -0.007,
       "pct": -1.24,
-      "close": 16.46,
+      "close": 16.47,
       "mcap_yi": 215.0,
       "date": "2026-12-04"
     },
@@ -1614,7 +1614,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": -0.0023,
       "pct": -0.78,
-      "close": 6.28,
+      "close": 6.29,
       "mcap_yi": 1072.0,
       "date": "2026-12-04"
     },
@@ -1625,7 +1625,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0254,
       "pct": 1.99,
-      "close": 6.39,
+      "close": 6.36,
       "mcap_yi": 40.0,
       "date": "2026-12-04"
     },
@@ -1647,7 +1647,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0094,
       "pct": 0.4,
-      "close": 2.46,
+      "close": 2.44,
       "mcap_yi": 323.0,
       "date": "2026-12-04"
     },
@@ -1658,7 +1658,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0145,
       "pct": 0.9,
-      "close": 4.3,
+      "close": 4.31,
       "mcap_yi": 931.0,
       "date": "2026-12-04"
     },
@@ -1669,7 +1669,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0489,
       "pct": 4.35,
-      "close": 4.11,
+      "close": 4.1,
       "mcap_yi": 27.0,
       "date": "2026-12-04"
     },
@@ -1680,7 +1680,7 @@
       "sector_en": "Basic Materials",
       "rsp": -0.0206,
       "pct": -2.61,
-      "close": 6.86,
+      "close": 6.8,
       "mcap_yi": 36.0,
       "date": "2026-12-04"
     },
@@ -1691,7 +1691,7 @@
       "sector_en": "Technology",
       "rsp": 0.0189,
       "pct": 1.35,
-      "close": 32.08,
+      "close": 31.74,
       "mcap_yi": 260.0,
       "date": "2026-12-04"
     },
@@ -1713,7 +1713,7 @@
       "sector_en": "Healthcare",
       "rsp": 0.0034,
       "pct": -0.21,
-      "close": 4.68,
+      "close": 4.67,
       "mcap_yi": 79.0,
       "date": "2026-12-04"
     },
@@ -1724,7 +1724,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.0015,
       "pct": -0.4,
-      "close": 40.49,
+      "close": 40.6,
       "mcap_yi": 2161.0,
       "date": "2026-12-04"
     },
@@ -1735,7 +1735,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0055,
       "pct": 0.0,
-      "close": 2.92,
+      "close": 2.9,
       "mcap_yi": 60.0,
       "date": "2026-12-04"
     },
@@ -1746,7 +1746,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.021,
       "pct": 1.55,
-      "close": 5.68,
+      "close": 5.65,
       "mcap_yi": 54.0,
       "date": "2026-12-04"
     },
@@ -1757,7 +1757,7 @@
       "sector_en": "Basic Materials",
       "rsp": -0.04,
       "pct": -4.55,
-      "close": 36.32,
+      "close": 36.16,
       "mcap_yi": 1171.0,
       "date": "2026-12-04"
     },
@@ -1768,7 +1768,7 @@
       "sector_en": "Healthcare",
       "rsp": 0.0158,
       "pct": 1.03,
-      "close": 69.06,
+      "close": 68.95,
       "mcap_yi": 358.0,
       "date": "2026-12-04"
     },
@@ -1779,7 +1779,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0459,
       "pct": 4.04,
-      "close": 4.41,
+      "close": 4.35,
       "mcap_yi": 23.0,
       "date": "2026-12-04"
     },
@@ -1790,7 +1790,7 @@
       "sector_en": "Communication Services",
       "rsp": 0.031,
       "pct": 2.55,
-      "close": 3.48,
+      "close": 3.46,
       "mcap_yi": 58.0,
       "date": "2026-12-04"
     },
@@ -1801,7 +1801,7 @@
       "sector_en": "Technology",
       "rsp": 0.0169,
       "pct": 1.14,
-      "close": 6.31,
+      "close": 6.29,
       "mcap_yi": 71.0,
       "date": "2026-12-04"
     },
@@ -1812,7 +1812,7 @@
       "sector_en": "Basic Materials",
       "rsp": -0.0161,
       "pct": -2.16,
-      "close": 11.82,
+      "close": 11.85,
       "mcap_yi": 135.0,
       "date": "2026-12-04"
     },
@@ -1823,7 +1823,7 @@
       "sector_en": "Communication Services",
       "rsp": 0.0375,
       "pct": 3.21,
-      "close": 6.5,
+      "close": 6.43,
       "mcap_yi": 91.0,
       "date": "2026-12-04"
     },
@@ -1834,7 +1834,7 @@
       "sector_en": "Industrials",
       "rsp": -0.0273,
       "pct": -3.28,
-      "close": 1.68,
+      "close": 1.69,
       "mcap_yi": 39.0,
       "date": "2026-12-04"
     },
@@ -1845,7 +1845,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": -0.0354,
       "pct": -4.09,
-      "close": 16.71,
+      "close": 16.69,
       "mcap_yi": 54.0,
       "date": "2026-12-04"
     },
@@ -1867,7 +1867,7 @@
       "sector_en": "Communication Services",
       "rsp": 0.0321,
       "pct": 2.67,
-      "close": 13.91,
+      "close": 13.82,
       "mcap_yi": 154.0,
       "date": "2026-12-04"
     },
@@ -1878,7 +1878,7 @@
       "sector_en": "Industrials",
       "rsp": 0.1517,
       "pct": 14.62,
-      "close": 9.92,
+      "close": 9.72,
       "mcap_yi": 190.0,
       "date": "2026-12-04"
     },
@@ -1889,7 +1889,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0055,
       "pct": 0.0,
-      "close": 6.11,
+      "close": 6.09,
       "mcap_yi": 304.0,
       "date": "2026-12-04"
     },
@@ -1900,7 +1900,7 @@
       "sector_en": "Utilities",
       "rsp": 0.0005,
       "pct": -0.5,
-      "close": 9.76,
+      "close": 9.75,
       "mcap_yi": 173.0,
       "date": "2026-12-04"
     },
@@ -1911,7 +1911,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0278,
       "pct": 2.24,
-      "close": 17.18,
+      "close": 17.09,
       "mcap_yi": 354.0,
       "date": "2026-12-04"
     },
@@ -1922,7 +1922,7 @@
       "sector_en": "Utilities",
       "rsp": -0.0186,
       "pct": -2.41,
-      "close": 5.62,
+      "close": 5.57,
       "mcap_yi": 107.0,
       "date": "2026-12-04"
     },
@@ -1944,7 +1944,7 @@
       "sector_en": "Utilities",
       "rsp": 0.022,
       "pct": 1.66,
-      "close": 9.33,
+      "close": 9.24,
       "mcap_yi": 33.0,
       "date": "2026-12-04"
     },
@@ -1955,7 +1955,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": -0.0391,
       "pct": -4.46,
-      "close": 15.71,
+      "close": 15.56,
       "mcap_yi": 111.0,
       "date": "2026-12-04"
     },
@@ -1966,7 +1966,7 @@
       "sector_en": "Technology",
       "rsp": 0.0229,
       "pct": 1.75,
-      "close": 4.34,
+      "close": 4.31,
       "mcap_yi": 40.0,
       "date": "2026-12-04"
     },
@@ -1977,7 +1977,7 @@
       "sector_en": "Basic Materials",
       "rsp": -0.0287,
       "pct": -3.42,
-      "close": 10.48,
+      "close": 10.46,
       "mcap_yi": 387.0,
       "date": "2026-12-04"
     },
@@ -1988,7 +1988,7 @@
       "sector_en": "Healthcare",
       "rsp": 0.0218,
       "pct": 1.63,
-      "close": 5.42,
+      "close": 5.39,
       "mcap_yi": 29.0,
       "date": "2026-12-04"
     },
@@ -1999,7 +1999,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0157,
       "pct": 1.02,
-      "close": 3.73,
+      "close": 3.7,
       "mcap_yi": 39.0,
       "date": "2026-12-04"
     },
@@ -2010,7 +2010,7 @@
       "sector_en": "Basic Materials",
       "rsp": -0.0088,
       "pct": -1.43,
-      "close": 12.4,
+      "close": 12.38,
       "mcap_yi": 877.0,
       "date": "2026-12-04"
     },
@@ -2021,7 +2021,7 @@
       "sector_en": "Basic Materials",
       "rsp": -0.0053,
       "pct": -1.08,
-      "close": 1.82,
+      "close": 1.81,
       "mcap_yi": 272.0,
       "date": "2026-12-04"
     },
@@ -2032,7 +2032,7 @@
       "sector_en": "Healthcare",
       "rsp": 0.0291,
       "pct": 2.37,
-      "close": 7.82,
+      "close": 7.81,
       "mcap_yi": 37.0,
       "date": "2026-12-04"
     },
@@ -2043,7 +2043,7 @@
       "sector_en": "Consumer Defensive",
       "rsp": 0.0113,
       "pct": 0.58,
-      "close": 5.15,
+      "close": 5.14,
       "mcap_yi": 53.0,
       "date": "2026-12-04"
     },
@@ -2054,7 +2054,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.0322,
       "pct": 2.67,
-      "close": 4.83,
+      "close": 4.78,
       "mcap_yi": 30.0,
       "date": "2026-12-04"
     },
@@ -2065,7 +2065,7 @@
       "sector_en": "Consumer Defensive",
       "rsp": 0.1245,
       "pct": 11.9,
-      "close": 6.42,
+      "close": 6.09,
       "mcap_yi": 39.0,
       "date": "2026-12-04"
     },
@@ -2076,7 +2076,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0055,
       "pct": 0.0,
-      "close": 1.79,
+      "close": 1.78,
       "mcap_yi": 61.0,
       "date": "2026-12-04"
     },
@@ -2087,7 +2087,7 @@
       "sector_en": "Communication Services",
       "rsp": -0.0059,
       "pct": -1.14,
-      "close": 12.12,
+      "close": 12.09,
       "mcap_yi": 132.0,
       "date": "2026-12-04"
     },
@@ -2098,7 +2098,7 @@
       "sector_en": "Industrials",
       "rsp": 0.046,
       "pct": 4.05,
-      "close": 2.93,
+      "close": 2.94,
       "mcap_yi": 49.0,
       "date": "2026-12-04"
     },
@@ -2109,7 +2109,7 @@
       "sector_en": "Industrials",
       "rsp": -0.0124,
       "pct": -1.79,
-      "close": 11.09,
+      "close": 11.01,
       "mcap_yi": 63.0,
       "date": "2026-12-04"
     },
@@ -2120,7 +2120,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.002,
       "pct": -0.34,
-      "close": 2.77,
+      "close": 2.75,
       "mcap_yi": 221.0,
       "date": "2026-12-04"
     },
@@ -2131,7 +2131,7 @@
       "sector_en": "Technology",
       "rsp": 0.0011,
       "pct": -0.44,
-      "close": 4.33,
+      "close": 4.3,
       "mcap_yi": 1511.0,
       "date": "2026-12-04"
     },
@@ -2142,7 +2142,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.0021,
       "pct": -0.34,
-      "close": 5.75,
+      "close": 5.73,
       "mcap_yi": 62.0,
       "date": "2026-12-04"
     },
@@ -2164,7 +2164,7 @@
       "sector_en": "Consumer Defensive",
       "rsp": 0.0073,
       "pct": 0.18,
-      "close": 11.7,
+      "close": 11.72,
       "mcap_yi": 360.0,
       "date": "2026-12-04"
     },
@@ -2175,7 +2175,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0118,
       "pct": 0.63,
-      "close": 6.0,
+      "close": 5.97,
       "mcap_yi": 41.0,
       "date": "2026-12-04"
     },
@@ -2186,7 +2186,7 @@
       "sector_en": "Technology",
       "rsp": 0.027,
       "pct": 2.15,
-      "close": 35.48,
+      "close": 35.69,
       "mcap_yi": 266.0,
       "date": "2026-12-04"
     },
@@ -2197,7 +2197,7 @@
       "sector_en": "Consumer Defensive",
       "rsp": 0.0076,
       "pct": 0.21,
-      "close": 4.69,
+      "close": 4.66,
       "mcap_yi": 81.0,
       "date": "2026-12-04"
     },
@@ -2208,7 +2208,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.024,
       "pct": 1.86,
-      "close": 9.33,
+      "close": 9.36,
       "mcap_yi": 290.0,
       "date": "2026-12-04"
     },
@@ -2219,7 +2219,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0145,
       "pct": 0.9,
-      "close": 15.28,
+      "close": 15.3,
       "mcap_yi": 297.0,
       "date": "2026-12-04"
     },
@@ -2230,7 +2230,7 @@
       "sector_en": "Healthcare",
       "rsp": 0.0148,
       "pct": 0.93,
-      "close": 19.6,
+      "close": 19.42,
       "mcap_yi": 191.0,
       "date": "2026-12-04"
     },
@@ -2252,7 +2252,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.0179,
       "pct": 1.24,
-      "close": 3.93,
+      "close": 3.89,
       "mcap_yi": 63.0,
       "date": "2026-12-04"
     },
@@ -2263,7 +2263,7 @@
       "sector_en": "Industrials",
       "rsp": -0.0095,
       "pct": -1.5,
-      "close": 4.56,
+      "close": 4.57,
       "mcap_yi": 78.0,
       "date": "2026-12-04"
     },
@@ -2274,7 +2274,7 @@
       "sector_en": "Healthcare",
       "rsp": -0.0413,
       "pct": -4.68,
-      "close": 11.82,
+      "close": 11.77,
       "mcap_yi": 102.0,
       "date": "2026-12-04"
     },
@@ -2285,7 +2285,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0055,
       "pct": 0.0,
-      "close": 4.98,
+      "close": 4.96,
       "mcap_yi": 133.0,
       "date": "2026-12-04"
     },
@@ -2296,7 +2296,7 @@
       "sector_en": "Consumer Defensive",
       "rsp": 0.0344,
       "pct": 2.89,
-      "close": 5.17,
+      "close": 5.12,
       "mcap_yi": 36.0,
       "date": "2026-12-04"
     },
@@ -2318,7 +2318,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0278,
       "pct": 2.23,
-      "close": 16.05,
+      "close": 16.01,
       "mcap_yi": 134.0,
       "date": "2026-12-04"
     },
@@ -2329,7 +2329,7 @@
       "sector_en": "Healthcare",
       "rsp": -0.0047,
       "pct": -1.02,
-      "close": 11.99,
+      "close": 11.95,
       "mcap_yi": 190.0,
       "date": "2026-12-04"
     },
@@ -2340,7 +2340,7 @@
       "sector_en": "Utilities",
       "rsp": 0.0019,
       "pct": -0.36,
-      "close": 2.68,
+      "close": 2.67,
       "mcap_yi": 116.0,
       "date": "2026-12-04"
     },
@@ -2351,7 +2351,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0001,
       "pct": -0.54,
-      "close": 19.86,
+      "close": 20.0,
       "mcap_yi": 716.0,
       "date": "2026-12-04"
     },
@@ -2362,7 +2362,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0293,
       "pct": 2.39,
-      "close": 13.9,
+      "close": 13.88,
       "mcap_yi": 102.0,
       "date": "2026-12-04"
     },
@@ -2373,7 +2373,7 @@
       "sector_en": "Basic Materials",
       "rsp": -0.0094,
       "pct": -1.48,
-      "close": 3.25,
+      "close": 3.24,
       "mcap_yi": 183.0,
       "date": "2026-12-04"
     },
@@ -2384,7 +2384,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0209,
       "pct": 1.55,
-      "close": 7.04,
+      "close": 7.0,
       "mcap_yi": 42.0,
       "date": "2026-12-04"
     },
@@ -2395,7 +2395,7 @@
       "sector_en": "Basic Materials",
       "rsp": -0.0067,
       "pct": -1.22,
-      "close": 7.0,
+      "close": 6.92,
       "mcap_yi": 37.0,
       "date": "2026-12-04"
     },
@@ -2417,7 +2417,7 @@
       "sector_en": "Healthcare",
       "rsp": 0.1063,
       "pct": 10.09,
-      "close": 4.99,
+      "close": 5.01,
       "mcap_yi": 34.0,
       "date": "2026-12-04"
     },
@@ -2428,7 +2428,7 @@
       "sector_en": "Healthcare",
       "rsp": 0.0464,
       "pct": 4.09,
-      "close": 3.21,
+      "close": 3.16,
       "mcap_yi": 24.0,
       "date": "2026-12-04"
     },
@@ -2439,7 +2439,7 @@
       "sector_en": "Utilities",
       "rsp": 0.0039,
       "pct": -0.15,
-      "close": 6.37,
+      "close": 6.36,
       "mcap_yi": 270.0,
       "date": "2026-12-04"
     },
@@ -2450,7 +2450,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0147,
       "pct": 0.92,
-      "close": 22.45,
+      "close": 22.51,
       "mcap_yi": 1786.0,
       "date": "2026-12-04"
     },
@@ -2461,7 +2461,7 @@
       "sector_en": "Basic Materials",
       "rsp": -0.047,
       "pct": -5.24,
-      "close": 7.72,
+      "close": 7.68,
       "mcap_yi": 111.0,
       "date": "2026-12-04"
     },
@@ -2472,7 +2472,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.0088,
       "pct": 0.33,
-      "close": 2.94,
+      "close": 2.93,
       "mcap_yi": 83.0,
       "date": "2026-12-04"
     },
@@ -2483,7 +2483,7 @@
       "sector_en": "Industrials",
       "rsp": -0.0063,
       "pct": -1.18,
-      "close": 4.95,
+      "close": 4.93,
       "mcap_yi": 326.0,
       "date": "2026-12-04"
     },
@@ -2494,7 +2494,7 @@
       "sector_en": "Technology",
       "rsp": 0.0657,
       "pct": 6.03,
-      "close": 9.8,
+      "close": 9.75,
       "mcap_yi": 149.0,
       "date": "2026-12-04"
     },
@@ -2505,7 +2505,7 @@
       "sector_en": "Communication Services",
       "rsp": 0.0562,
       "pct": 5.07,
-      "close": 3.58,
+      "close": 3.65,
       "mcap_yi": 27.0,
       "date": "2026-12-04"
     },
@@ -2527,7 +2527,7 @@
       "sector_en": "Utilities",
       "rsp": 0.0542,
       "pct": 4.87,
-      "close": 2.7,
+      "close": 2.71,
       "mcap_yi": 31.0,
       "date": "2026-12-04"
     },
@@ -2538,7 +2538,7 @@
       "sector_en": "Technology",
       "rsp": -0.0005,
       "pct": -0.6,
-      "close": 9.48,
+      "close": 9.4,
       "mcap_yi": 127.0,
       "date": "2026-12-04"
     },
@@ -2549,7 +2549,7 @@
       "sector_en": "Industrials",
       "rsp": 0.044,
       "pct": 3.85,
-      "close": 22.4,
+      "close": 22.26,
       "mcap_yi": 178.0,
       "date": "2026-12-04"
     },
@@ -2560,7 +2560,7 @@
       "sector_en": "Healthcare",
       "rsp": 0.0055,
       "pct": 0.0,
-      "close": 2.37,
+      "close": 2.36,
       "mcap_yi": 70.0,
       "date": "2026-12-04"
     },
@@ -2571,7 +2571,7 @@
       "sector_en": "Basic Materials",
       "rsp": -0.0108,
       "pct": -1.63,
-      "close": 15.52,
+      "close": 15.15,
       "mcap_yi": 117.0,
       "date": "2026-12-04"
     },
@@ -2582,7 +2582,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0128,
       "pct": 0.73,
-      "close": 2.66,
+      "close": 2.65,
       "mcap_yi": 48.0,
       "date": "2026-12-04"
     },
@@ -2593,7 +2593,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.062,
       "pct": 5.66,
-      "close": 9.5,
+      "close": 9.45,
       "mcap_yi": 158.0,
       "date": "2026-12-04"
     },
@@ -2604,7 +2604,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0231,
       "pct": 1.76,
-      "close": 3.3,
+      "close": 3.28,
       "mcap_yi": 60.0,
       "date": "2026-12-04"
     },
@@ -2615,7 +2615,7 @@
       "sector_en": "Technology",
       "rsp": -0.0964,
       "pct": -10.19,
-      "close": 20.1,
+      "close": 20.07,
       "mcap_yi": 85.0,
       "date": "2026-12-04"
     },
@@ -2626,7 +2626,7 @@
       "sector_en": "Basic Materials",
       "rsp": -0.0011,
       "pct": -0.65,
-      "close": 2.98,
+      "close": 2.97,
       "mcap_yi": 258.0,
       "date": "2026-12-04"
     },
@@ -2648,7 +2648,7 @@
       "sector_en": "Technology",
       "rsp": 0.0106,
       "pct": 0.51,
-      "close": 7.68,
+      "close": 7.65,
       "mcap_yi": 110.0,
       "date": "2026-12-04"
     },
@@ -2659,7 +2659,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0136,
       "pct": 0.81,
-      "close": 9.55,
+      "close": 9.53,
       "mcap_yi": 291.0,
       "date": "2026-12-04"
     },
@@ -2670,7 +2670,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0101,
       "pct": 0.46,
-      "close": 42.14,
+      "close": 41.65,
       "mcap_yi": 507.0,
       "date": "2026-12-04"
     },
@@ -2681,7 +2681,7 @@
       "sector_en": "Consumer Defensive",
       "rsp": 0.0161,
       "pct": 1.07,
-      "close": 14.5,
+      "close": 14.42,
       "mcap_yi": 198.0,
       "date": "2026-12-04"
     },
@@ -2692,7 +2692,7 @@
       "sector_en": "Industrials",
       "rsp": -0.0027,
       "pct": -0.81,
-      "close": 9.35,
+      "close": 9.36,
       "mcap_yi": 115.0,
       "date": "2026-12-04"
     },
@@ -2703,7 +2703,7 @@
       "sector_en": "Communication Services",
       "rsp": 0.0724,
       "pct": 6.69,
-      "close": 2.46,
+      "close": 2.45,
       "mcap_yi": 134.0,
       "date": "2026-12-04"
     },
@@ -2714,7 +2714,7 @@
       "sector_en": "Consumer Defensive",
       "rsp": 0.023,
       "pct": 1.75,
-      "close": 7.53,
+      "close": 7.51,
       "mcap_yi": 78.0,
       "date": "2026-12-04"
     },
@@ -2725,7 +2725,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.0175,
       "pct": 1.2,
-      "close": 3.23,
+      "close": 3.21,
       "mcap_yi": 47.0,
       "date": "2026-12-04"
     },
@@ -2736,7 +2736,7 @@
       "sector_en": "Energy",
       "rsp": 0.0249,
       "pct": 1.94,
-      "close": 4.57,
+      "close": 4.56,
       "mcap_yi": 71.0,
       "date": "2026-12-04"
     },
@@ -2747,7 +2747,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0415,
       "pct": 3.61,
-      "close": 7.98,
+      "close": 7.93,
       "mcap_yi": 24.0,
       "date": "2026-12-04"
     },
@@ -2758,7 +2758,7 @@
       "sector_en": "Basic Materials",
       "rsp": -0.0086,
       "pct": -1.41,
-      "close": 7.98,
+      "close": 7.9,
       "mcap_yi": 96.0,
       "date": "2026-12-04"
     },
@@ -2769,7 +2769,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0055,
       "pct": 0.0,
-      "close": 4.32,
+      "close": 4.31,
       "mcap_yi": 69.0,
       "date": "2026-12-04"
     },
@@ -2780,7 +2780,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.0155,
       "pct": 1.0,
-      "close": 2.93,
+      "close": 2.92,
       "mcap_yi": 43.0,
       "date": "2026-12-04"
     },
@@ -2802,7 +2802,7 @@
       "sector_en": "Consumer Defensive",
       "rsp": 0.0174,
       "pct": 1.2,
-      "close": 6.75,
+      "close": 6.74,
       "mcap_yi": 381.0,
       "date": "2026-12-04"
     },
@@ -2824,7 +2824,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0078,
       "pct": 0.24,
-      "close": 12.1,
+      "close": 12.09,
       "mcap_yi": 461.0,
       "date": "2026-12-04"
     },
@@ -2835,7 +2835,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0236,
       "pct": 1.82,
-      "close": 17.67,
+      "close": 17.6,
       "mcap_yi": 128.0,
       "date": "2026-12-04"
     },
@@ -2846,7 +2846,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0391,
       "pct": 3.36,
-      "close": 5.65,
+      "close": 5.66,
       "mcap_yi": 71.0,
       "date": "2026-12-04"
     },
@@ -2857,7 +2857,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.0207,
       "pct": 1.53,
-      "close": 1.28,
+      "close": 1.27,
       "mcap_yi": 43.0,
       "date": "2026-12-04"
     },
@@ -2879,7 +2879,7 @@
       "sector_en": "Industrials",
       "rsp": -0.0051,
       "pct": -1.05,
-      "close": 11.05,
+      "close": 11.08,
       "mcap_yi": 93.0,
       "date": "2026-12-04"
     },
@@ -2890,7 +2890,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0055,
       "pct": 0.0,
-      "close": 3.63,
+      "close": 3.62,
       "mcap_yi": 54.0,
       "date": "2026-12-04"
     },
@@ -2912,7 +2912,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": -0.0316,
       "pct": -3.7,
-      "close": 10.32,
+      "close": 10.18,
       "mcap_yi": 64.0,
       "date": "2026-12-04"
     },
@@ -2923,7 +2923,7 @@
       "sector_en": "Technology",
       "rsp": -0.0702,
       "pct": -7.57,
-      "close": 4.09,
+      "close": 4.07,
       "mcap_yi": 28.0,
       "date": "2026-12-04"
     },
@@ -2934,7 +2934,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0328,
       "pct": 2.73,
-      "close": 4.92,
+      "close": 4.9,
       "mcap_yi": 55.0,
       "date": "2026-12-04"
     },
@@ -2945,7 +2945,7 @@
       "sector_en": "Communication Services",
       "rsp": 0.0329,
       "pct": 2.74,
-      "close": 3.04,
+      "close": 3.03,
       "mcap_yi": 63.0,
       "date": "2026-12-04"
     },
@@ -2956,7 +2956,7 @@
       "sector_en": "Basic Materials",
       "rsp": -0.0175,
       "pct": -2.29,
-      "close": 29.93,
+      "close": 30.16,
       "mcap_yi": 554.0,
       "date": "2026-12-04"
     },
@@ -2967,7 +2967,7 @@
       "sector_en": "Basic Materials",
       "rsp": -0.0107,
       "pct": -1.61,
-      "close": 1.78,
+      "close": 1.8,
       "mcap_yi": 230.0,
       "date": "2026-12-04"
     },
@@ -2978,7 +2978,7 @@
       "sector_en": "Utilities",
       "rsp": 0.0007,
       "pct": -0.47,
-      "close": 8.21,
+      "close": 8.19,
       "mcap_yi": 135.0,
       "date": "2026-12-04"
     },
@@ -2989,7 +2989,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.0467,
       "pct": 4.12,
-      "close": 12.02,
+      "close": 12.0,
       "mcap_yi": 183.0,
       "date": "2026-12-04"
     },
@@ -3000,7 +3000,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0001,
       "pct": -0.54,
-      "close": 14.51,
+      "close": 14.56,
       "mcap_yi": 203.0,
       "date": "2026-12-04"
     },
@@ -3011,7 +3011,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0042,
       "pct": -0.13,
-      "close": 7.38,
+      "close": 7.35,
       "mcap_yi": 86.0,
       "date": "2026-12-04"
     },
@@ -3033,7 +3033,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0013,
       "pct": -0.41,
-      "close": 4.62,
+      "close": 4.56,
       "mcap_yi": 40.0,
       "date": "2026-12-04"
     },
@@ -3044,7 +3044,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.055,
       "pct": 4.95,
-      "close": 3.09,
+      "close": 3.1,
       "mcap_yi": 78.0,
       "date": "2026-12-04"
     },
@@ -3055,7 +3055,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.0643,
       "pct": 5.88,
-      "close": 10.36,
+      "close": 10.27,
       "mcap_yi": 83.0,
       "date": "2026-12-04"
     },
@@ -3077,7 +3077,7 @@
       "sector_en": "Communication Services",
       "rsp": 0.0161,
       "pct": 1.06,
-      "close": 5.56,
+      "close": 5.54,
       "mcap_yi": 145.0,
       "date": "2026-12-04"
     },
@@ -3088,7 +3088,7 @@
       "sector_en": "Healthcare",
       "rsp": 0.0125,
       "pct": 0.7,
-      "close": 5.56,
+      "close": 5.5,
       "mcap_yi": 44.0,
       "date": "2026-12-04"
     },
@@ -3099,7 +3099,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0183,
       "pct": 1.28,
-      "close": 9.97,
+      "close": 9.88,
       "mcap_yi": 59.0,
       "date": "2026-12-04"
     },
@@ -3110,7 +3110,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": -0.0232,
       "pct": -2.86,
-      "close": 24.15,
+      "close": 23.92,
       "mcap_yi": 313.0,
       "date": "2026-12-04"
     },
@@ -3121,7 +3121,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0097,
       "pct": 0.42,
-      "close": 9.18,
+      "close": 9.16,
       "mcap_yi": 100.0,
       "date": "2026-12-04"
     },
@@ -3132,7 +3132,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0175,
       "pct": 1.2,
-      "close": 12.82,
+      "close": 12.86,
       "mcap_yi": 124.0,
       "date": "2026-12-04"
     },
@@ -3143,7 +3143,7 @@
       "sector_en": "Technology",
       "rsp": 0.0684,
       "pct": 6.29,
-      "close": 6.39,
+      "close": 6.37,
       "mcap_yi": 51.0,
       "date": "2026-12-04"
     },
@@ -3154,7 +3154,7 @@
       "sector_en": "Industrials",
       "rsp": -0.0031,
       "pct": -0.86,
-      "close": 2.28,
+      "close": 2.26,
       "mcap_yi": 160.0,
       "date": "2026-12-04"
     },
@@ -3165,7 +3165,7 @@
       "sector_en": "Industrials",
       "rsp": -0.0099,
       "pct": -1.54,
-      "close": 5.05,
+      "close": 5.04,
       "mcap_yi": 102.0,
       "date": "2026-12-04"
     },
@@ -3176,7 +3176,7 @@
       "sector_en": "Healthcare",
       "rsp": 0.0201,
       "pct": 1.46,
-      "close": 3.35,
+      "close": 3.34,
       "mcap_yi": 37.0,
       "date": "2026-12-04"
     },
@@ -3187,7 +3187,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0024,
       "pct": -0.31,
-      "close": 3.25,
+      "close": 3.23,
       "mcap_yi": 368.0,
       "date": "2026-12-04"
     },
@@ -3198,7 +3198,7 @@
       "sector_en": "Basic Materials",
       "rsp": -0.0009,
       "pct": -0.64,
-      "close": 20.91,
+      "close": 20.88,
       "mcap_yi": 697.0,
       "date": "2026-12-04"
     },
@@ -3209,7 +3209,7 @@
       "sector_en": "Energy",
       "rsp": -0.0067,
       "pct": -1.22,
-      "close": 3.96,
+      "close": 3.98,
       "mcap_yi": 203.0,
       "date": "2026-12-04"
     },
@@ -3220,7 +3220,7 @@
       "sector_en": "Technology",
       "rsp": 0.0515,
       "pct": 4.6,
-      "close": 25.65,
+      "close": 25.58,
       "mcap_yi": 726.0,
       "date": "2026-12-04"
     },
@@ -3231,7 +3231,7 @@
       "sector_en": "Technology",
       "rsp": 0.0714,
       "pct": 6.6,
-      "close": 14.11,
+      "close": 14.02,
       "mcap_yi": 63.0,
       "date": "2026-12-04"
     },
@@ -3253,7 +3253,7 @@
       "sector_en": "Industrials",
       "rsp": -0.0579,
       "pct": -6.34,
-      "close": 17.58,
+      "close": 17.63,
       "mcap_yi": 263.0,
       "date": "2026-12-04"
     },
@@ -3264,7 +3264,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0307,
       "pct": 2.52,
-      "close": 4.21,
+      "close": 4.19,
       "mcap_yi": 23.0,
       "date": "2026-12-04"
     },
@@ -3275,7 +3275,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.018,
       "pct": 1.25,
-      "close": 3.08,
+      "close": 3.05,
       "mcap_yi": 27.0,
       "date": "2026-12-04"
     },
@@ -3286,7 +3286,7 @@
       "sector_en": "Industrials",
       "rsp": -0.0119,
       "pct": -1.73,
-      "close": 8.67,
+      "close": 8.63,
       "mcap_yi": 66.0,
       "date": "2026-12-04"
     },
@@ -3297,7 +3297,7 @@
       "sector_en": "Utilities",
       "rsp": 0.0035,
       "pct": -0.2,
-      "close": 5.11,
+      "close": 5.14,
       "mcap_yi": 1183.0,
       "date": "2026-12-04"
     },
@@ -3319,7 +3319,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0398,
       "pct": 3.43,
-      "close": 20.62,
+      "close": 20.59,
       "mcap_yi": 539.0,
       "date": "2026-12-04"
     },
@@ -3330,7 +3330,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0835,
       "pct": 7.8,
-      "close": 34.89,
+      "close": 35.12,
       "mcap_yi": 224.0,
       "date": "2026-12-04"
     },
@@ -3341,7 +3341,7 @@
       "sector_en": "Healthcare",
       "rsp": 0.0017,
       "pct": -0.37,
-      "close": 23.64,
+      "close": 23.63,
       "mcap_yi": 613.0,
       "date": "2026-12-04"
     },
@@ -3363,7 +3363,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0173,
       "pct": 1.18,
-      "close": 5.82,
+      "close": 5.79,
       "mcap_yi": 277.0,
       "date": "2026-12-04"
     },
@@ -3385,7 +3385,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0343,
       "pct": 2.88,
-      "close": 14.11,
+      "close": 14.13,
       "mcap_yi": 217.0,
       "date": "2026-12-04"
     },
@@ -3396,7 +3396,7 @@
       "sector_en": "Technology",
       "rsp": -0.0558,
       "pct": -6.12,
-      "close": 8.78,
+      "close": 8.77,
       "mcap_yi": 148.0,
       "date": "2026-12-04"
     },
@@ -3407,7 +3407,7 @@
       "sector_en": "Basic Materials",
       "rsp": -0.003,
       "pct": -0.85,
-      "close": 8.93,
+      "close": 8.85,
       "mcap_yi": 420.0,
       "date": "2026-12-04"
     },
@@ -3418,7 +3418,7 @@
       "sector_en": "Basic Materials",
       "rsp": -0.0022,
       "pct": -0.77,
-      "close": 23.23,
+      "close": 23.3,
       "mcap_yi": 810.0,
       "date": "2026-12-04"
     },
@@ -3429,7 +3429,7 @@
       "sector_en": "Technology",
       "rsp": 0.0425,
       "pct": 3.7,
-      "close": 48.82,
+      "close": 48.66,
       "mcap_yi": 889.0,
       "date": "2026-12-04"
     },
@@ -3440,7 +3440,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.0334,
       "pct": 2.8,
-      "close": 5.68,
+      "close": 5.65,
       "mcap_yi": 30.0,
       "date": "2026-12-04"
     },
@@ -3451,7 +3451,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": -0.0011,
       "pct": -0.66,
-      "close": 1.45,
+      "close": 1.44,
       "mcap_yi": 117.0,
       "date": "2026-12-04"
     },
@@ -3462,7 +3462,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.0151,
       "pct": 0.96,
-      "close": 2.08,
+      "close": 2.06,
       "mcap_yi": 420.0,
       "date": "2026-12-04"
     },
@@ -3473,7 +3473,7 @@
       "sector_en": "Energy",
       "rsp": -0.0057,
       "pct": -1.12,
-      "close": 6.01,
+      "close": 6.03,
       "mcap_yi": 391.0,
       "date": "2026-12-04"
     },
@@ -3484,7 +3484,7 @@
       "sector_en": "Financial Services",
       "rsp": -0.0007,
       "pct": -0.62,
-      "close": 6.36,
+      "close": 6.35,
       "mcap_yi": 428.0,
       "date": "2026-12-04"
     },
@@ -3495,7 +3495,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0935,
       "pct": 8.8,
-      "close": 73.94,
+      "close": 73.25,
       "mcap_yi": 1194.0,
       "date": "2026-12-04"
     },
@@ -3506,7 +3506,7 @@
       "sector_en": "Healthcare",
       "rsp": 0.0092,
       "pct": 0.38,
-      "close": 7.87,
+      "close": 7.84,
       "mcap_yi": 75.0,
       "date": "2026-12-04"
     },
@@ -3517,7 +3517,7 @@
       "sector_en": "Healthcare",
       "rsp": 0.025,
       "pct": 1.95,
-      "close": 4.48,
+      "close": 4.46,
       "mcap_yi": 122.0,
       "date": "2026-12-04"
     },
@@ -3528,7 +3528,7 @@
       "sector_en": "Utilities",
       "rsp": -0.0498,
       "pct": -5.52,
-      "close": 11.89,
+      "close": 11.8,
       "mcap_yi": 64.0,
       "date": "2026-12-04"
     },
@@ -3539,7 +3539,7 @@
       "sector_en": "Consumer Defensive",
       "rsp": -0.0026,
       "pct": -0.8,
-      "close": 16.91,
+      "close": 16.94,
       "mcap_yi": 25.0,
       "date": "2026-12-04"
     },
@@ -3550,7 +3550,7 @@
       "sector_en": "Technology",
       "rsp": 0.0736,
       "pct": 6.82,
-      "close": 17.7,
+      "close": 17.68,
       "mcap_yi": 212.0,
       "date": "2026-12-04"
     },
@@ -3561,7 +3561,7 @@
       "sector_en": "Consumer Defensive",
       "rsp": 0.0067,
       "pct": 0.13,
-      "close": 7.81,
+      "close": 7.75,
       "mcap_yi": 148.0,
       "date": "2026-12-04"
     },
@@ -3572,7 +3572,7 @@
       "sector_en": "Healthcare",
       "rsp": 0.0012,
       "pct": -0.43,
-      "close": 26.45,
+      "close": 26.41,
       "mcap_yi": 484.0,
       "date": "2026-12-04"
     },
@@ -3583,7 +3583,7 @@
       "sector_en": "Consumer Defensive",
       "rsp": 0.0408,
       "pct": 3.53,
-      "close": 18.02,
+      "close": 18.0,
       "mcap_yi": 38.0,
       "date": "2026-12-04"
     },
@@ -3594,7 +3594,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0417,
       "pct": 3.62,
-      "close": 11.17,
+      "close": 11.14,
       "mcap_yi": 27.0,
       "date": "2026-12-04"
     },
@@ -3605,7 +3605,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0257,
       "pct": 2.02,
-      "close": 14.93,
+      "close": 14.85,
       "mcap_yi": 532.0,
       "date": "2026-12-04"
     },
@@ -3616,7 +3616,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0168,
       "pct": 1.13,
-      "close": 11.28,
+      "close": 11.35,
       "mcap_yi": 27.0,
       "date": "2026-12-04"
     },
@@ -3627,7 +3627,7 @@
       "sector_en": "Consumer Defensive",
       "rsp": 0.071,
       "pct": 6.56,
-      "close": 15.44,
+      "close": 15.56,
       "mcap_yi": 36.0,
       "date": "2026-12-04"
     },
@@ -3638,7 +3638,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0238,
       "pct": 1.84,
-      "close": 15.73,
+      "close": 15.69,
       "mcap_yi": 67.0,
       "date": "2026-12-04"
     },
@@ -3649,7 +3649,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0371,
       "pct": 3.16,
-      "close": 11.02,
+      "close": 10.93,
       "mcap_yi": 127.0,
       "date": "2026-12-04"
     },
@@ -3660,7 +3660,7 @@
       "sector_en": "Technology",
       "rsp": 0.0296,
       "pct": 2.41,
-      "close": 16.84,
+      "close": 16.59,
       "mcap_yi": 33.0,
       "date": "2026-12-04"
     },
@@ -3671,7 +3671,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0485,
       "pct": 4.3,
-      "close": 24.03,
+      "close": 23.65,
       "mcap_yi": 109.0,
       "date": "2026-12-04"
     },
@@ -3682,7 +3682,7 @@
       "sector_en": "Industrials",
       "rsp": -0.0034,
       "pct": -0.88,
-      "close": 3.32,
+      "close": 3.31,
       "mcap_yi": 184.0,
       "date": "2026-12-04"
     },
@@ -3693,7 +3693,7 @@
       "sector_en": "Consumer Defensive",
       "rsp": 0.0189,
       "pct": 1.35,
-      "close": 25.9,
+      "close": 25.63,
       "mcap_yi": 32.0,
       "date": "2026-12-04"
     },
@@ -3704,7 +3704,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": -0.018,
       "pct": -2.35,
-      "close": 15.28,
+      "close": 15.06,
       "mcap_yi": 51.0,
       "date": "2026-12-04"
     },
@@ -3715,7 +3715,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0348,
       "pct": 2.93,
-      "close": 9.84,
+      "close": 9.62,
       "mcap_yi": 37.0,
       "date": "2026-12-04"
     },
@@ -3737,7 +3737,7 @@
       "sector_en": "Consumer Defensive",
       "rsp": 0.0143,
       "pct": 0.88,
-      "close": 12.36,
+      "close": 12.23,
       "mcap_yi": 37.0,
       "date": "2026-12-04"
     },
@@ -3748,7 +3748,7 @@
       "sector_en": "Industrials",
       "rsp": 0.1037,
       "pct": 9.83,
-      "close": 32.94,
+      "close": 33.4,
       "mcap_yi": 48.0,
       "date": "2026-12-04"
     },
@@ -3759,7 +3759,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0286,
       "pct": 2.31,
-      "close": 26.77,
+      "close": 26.58,
       "mcap_yi": 31.0,
       "date": "2026-12-04"
     },
@@ -3781,7 +3781,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0189,
       "pct": 1.35,
-      "close": 31.16,
+      "close": 30.86,
       "mcap_yi": 32.0,
       "date": "2026-12-04"
     },
@@ -3792,7 +3792,7 @@
       "sector_en": "Technology",
       "rsp": 0.0281,
       "pct": 2.26,
-      "close": 28.08,
+      "close": 27.99,
       "mcap_yi": 41.0,
       "date": "2026-12-04"
     },
@@ -3803,7 +3803,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0165,
       "pct": 1.1,
-      "close": 13.25,
+      "close": 13.12,
       "mcap_yi": 33.0,
       "date": "2026-12-04"
     },
@@ -3814,7 +3814,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0388,
       "pct": 3.33,
-      "close": 15.9,
+      "close": 15.74,
       "mcap_yi": 22.0,
       "date": "2026-12-04"
     },
@@ -3825,7 +3825,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.0082,
       "pct": 0.27,
-      "close": 46.01,
+      "close": 45.8,
       "mcap_yi": 122.0,
       "date": "2026-12-04"
     },
@@ -3836,7 +3836,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.0586,
       "pct": 5.31,
-      "close": 19.31,
+      "close": 19.17,
       "mcap_yi": 27.0,
       "date": "2026-12-04"
     },
@@ -3847,7 +3847,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0307,
       "pct": 2.53,
-      "close": 11.28,
+      "close": 11.11,
       "mcap_yi": 38.0,
       "date": "2026-12-04"
     },
@@ -3869,7 +3869,7 @@
       "sector_en": "Utilities",
       "rsp": 0.0238,
       "pct": 1.83,
-      "close": 8.0,
+      "close": 7.95,
       "mcap_yi": 87.0,
       "date": "2026-12-04"
     },
@@ -3880,7 +3880,7 @@
       "sector_en": "Technology",
       "rsp": 0.0048,
       "pct": -0.06,
-      "close": 29.23,
+      "close": 28.85,
       "mcap_yi": 36.0,
       "date": "2026-12-04"
     },
@@ -3891,7 +3891,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0269,
       "pct": 2.14,
-      "close": 20.1,
+      "close": 19.99,
       "mcap_yi": 335.0,
       "date": "2026-12-04"
     },
@@ -3902,7 +3902,7 @@
       "sector_en": "Technology",
       "rsp": 0.0554,
       "pct": 5.0,
-      "close": 14.68,
+      "close": 14.51,
       "mcap_yi": 48.0,
       "date": "2026-12-04"
     },
@@ -3913,7 +3913,7 @@
       "sector_en": "Technology",
       "rsp": 0.0447,
       "pct": 3.92,
-      "close": 75.8,
+      "close": 75.4,
       "mcap_yi": null,
       "date": "2026-12-04"
     },
@@ -3924,7 +3924,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0441,
       "pct": 3.87,
-      "close": 24.16,
+      "close": 24.0,
       "mcap_yi": 27.0,
       "date": "2026-12-04"
     },
@@ -3935,7 +3935,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.0273,
       "pct": 2.19,
-      "close": 12.81,
+      "close": 12.74,
       "mcap_yi": 25.0,
       "date": "2026-12-04"
     },
@@ -3946,7 +3946,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0203,
       "pct": 1.48,
-      "close": 23.52,
+      "close": 23.26,
       "mcap_yi": 52.0,
       "date": "2026-12-04"
     },
@@ -3957,7 +3957,7 @@
       "sector_en": "Energy",
       "rsp": 0.0079,
       "pct": 0.24,
-      "close": 47.52,
+      "close": 47.53,
       "mcap_yi": 1673.0,
       "date": "2026-12-04"
     },
@@ -3968,7 +3968,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": -0.0076,
       "pct": -1.31,
-      "close": 15.17,
+      "close": 15.08,
       "mcap_yi": 50.0,
       "date": "2026-12-04"
     },
@@ -3979,7 +3979,7 @@
       "sector_en": "Industrials",
       "rsp": -0.0146,
       "pct": -2.01,
-      "close": 47.7,
+      "close": 47.4,
       "mcap_yi": 63.0,
       "date": "2026-12-04"
     },
@@ -3990,7 +3990,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": -0.0002,
       "pct": -0.57,
-      "close": 25.58,
+      "close": 25.45,
       "mcap_yi": 96.0,
       "date": "2026-12-04"
     },
@@ -4001,7 +4001,7 @@
       "sector_en": "Utilities",
       "rsp": -0.0066,
       "pct": -1.21,
-      "close": 9.57,
+      "close": 9.56,
       "mcap_yi": 418.0,
       "date": "2026-12-04"
     },
@@ -4012,7 +4012,7 @@
       "sector_en": "Technology",
       "rsp": 0.0261,
       "pct": 2.06,
-      "close": 19.35,
+      "close": 19.51,
       "mcap_yi": 186.0,
       "date": "2026-12-04"
     },
@@ -4045,7 +4045,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0151,
       "pct": 0.96,
-      "close": 16.08,
+      "close": 15.91,
       "mcap_yi": 37.0,
       "date": "2026-12-04"
     },
@@ -4056,7 +4056,7 @@
       "sector_en": "Technology",
       "rsp": 0.0391,
       "pct": 3.36,
-      "close": 15.12,
+      "close": 15.08,
       "mcap_yi": 93.0,
       "date": "2026-12-04"
     },
@@ -4067,7 +4067,7 @@
       "sector_en": "Utilities",
       "rsp": 0.0354,
       "pct": 2.99,
-      "close": 7.88,
+      "close": 7.84,
       "mcap_yi": 33.0,
       "date": "2026-12-04"
     },
@@ -4078,7 +4078,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.0458,
       "pct": 4.03,
-      "close": 9.09,
+      "close": 8.98,
       "mcap_yi": 38.0,
       "date": "2026-12-04"
     },
@@ -4089,7 +4089,7 @@
       "sector_en": "Industrials",
       "rsp": -0.0147,
       "pct": -2.01,
-      "close": 40.1,
+      "close": 39.99,
       "mcap_yi": 226.0,
       "date": "2026-12-04"
     },
@@ -4100,7 +4100,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.0042,
       "pct": -0.13,
-      "close": 52.65,
+      "close": 52.13,
       "mcap_yi": 45.0,
       "date": "2026-12-04"
     },
@@ -4111,7 +4111,7 @@
       "sector_en": "Technology",
       "rsp": 0.097,
       "pct": 9.15,
-      "close": 20.32,
+      "close": 20.25,
       "mcap_yi": 140.0,
       "date": "2026-12-04"
     },
@@ -4122,7 +4122,7 @@
       "sector_en": "Technology",
       "rsp": 0.0026,
       "pct": -0.29,
-      "close": 182.52,
+      "close": 181.97,
       "mcap_yi": 848.0,
       "date": "2026-12-04"
     },
@@ -4133,7 +4133,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.0186,
       "pct": 1.31,
-      "close": 13.31,
+      "close": 13.3,
       "mcap_yi": 106.0,
       "date": "2026-12-04"
     },
@@ -4144,7 +4144,7 @@
       "sector_en": "Consumer Defensive",
       "rsp": 0.0247,
       "pct": 1.93,
-      "close": 6.21,
+      "close": 6.23,
       "mcap_yi": 48.0,
       "date": "2026-12-04"
     },
@@ -4155,7 +4155,7 @@
       "sector_en": "Technology",
       "rsp": -0.0054,
       "pct": -1.09,
-      "close": 37.39,
+      "close": 37.25,
       "mcap_yi": 65.0,
       "date": "2026-12-04"
     },
@@ -4166,7 +4166,7 @@
       "sector_en": "Industrials",
       "rsp": 0.009,
       "pct": 0.35,
-      "close": 24.64,
+      "close": 24.7,
       "mcap_yi": 53.0,
       "date": "2026-12-04"
     },
@@ -4177,7 +4177,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0338,
       "pct": 2.83,
-      "close": 36.82,
+      "close": 36.47,
       "mcap_yi": 38.0,
       "date": "2026-12-04"
     },
@@ -4188,7 +4188,7 @@
       "sector_en": "Consumer Defensive",
       "rsp": 0.0002,
       "pct": -0.53,
-      "close": 13.01,
+      "close": 12.49,
       "mcap_yi": 38.0,
       "date": "2026-12-04"
     },
@@ -4199,7 +4199,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0399,
       "pct": 3.44,
-      "close": 17.44,
+      "close": 17.33,
       "mcap_yi": 36.0,
       "date": "2026-12-04"
     },
@@ -4210,7 +4210,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0932,
       "pct": 8.78,
-      "close": 5.46,
+      "close": 5.64,
       "mcap_yi": 81.0,
       "date": "2026-12-04"
     },
@@ -4221,7 +4221,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.0067,
       "pct": 0.12,
-      "close": 15.81,
+      "close": 15.67,
       "mcap_yi": 118.0,
       "date": "2026-12-04"
     },
@@ -4232,7 +4232,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0325,
       "pct": 2.7,
-      "close": 17.97,
+      "close": 17.75,
       "mcap_yi": 28.0,
       "date": "2026-12-04"
     },
@@ -4243,7 +4243,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.0503,
       "pct": 4.48,
-      "close": 33.6,
+      "close": 33.63,
       "mcap_yi": 44.0,
       "date": "2026-12-04"
     },
@@ -4254,7 +4254,7 @@
       "sector_en": "Technology",
       "rsp": 0.0009,
       "pct": -0.46,
-      "close": 58.12,
+      "close": 58.28,
       "mcap_yi": 36.0,
       "date": "2026-12-04"
     },
@@ -4265,7 +4265,7 @@
       "sector_en": "Consumer Defensive",
       "rsp": -0.0103,
       "pct": -1.58,
-      "close": 36.47,
+      "close": 36.91,
       "mcap_yi": 55.0,
       "date": "2026-12-04"
     },
@@ -4276,7 +4276,7 @@
       "sector_en": "Communication Services",
       "rsp": -0.0001,
       "pct": -0.55,
-      "close": 5.16,
+      "close": 5.13,
       "mcap_yi": 101.0,
       "date": "2026-12-04"
     },
@@ -4287,7 +4287,7 @@
       "sector_en": "Energy",
       "rsp": 0.0126,
       "pct": 0.72,
-      "close": 26.11,
+      "close": 26.21,
       "mcap_yi": 153.0,
       "date": "2026-12-04"
     },
@@ -4298,7 +4298,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0655,
       "pct": 6.0,
-      "close": 19.65,
+      "close": 19.55,
       "mcap_yi": 59.0,
       "date": "2026-12-04"
     },
@@ -4309,7 +4309,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0402,
       "pct": 3.47,
-      "close": 26.43,
+      "close": 26.2,
       "mcap_yi": 38.0,
       "date": "2026-12-04"
     },
@@ -4320,7 +4320,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0295,
       "pct": 2.41,
-      "close": 33.46,
+      "close": 33.56,
       "mcap_yi": 215.0,
       "date": "2026-12-04"
     },
@@ -4331,7 +4331,7 @@
       "sector_en": "Consumer Defensive",
       "rsp": 0.0042,
       "pct": -0.12,
-      "close": 7.9,
+      "close": 7.86,
       "mcap_yi": 63.0,
       "date": "2026-12-04"
     },
@@ -4342,7 +4342,7 @@
       "sector_en": "Technology",
       "rsp": 0.0225,
       "pct": 1.7,
-      "close": 57.33,
+      "close": 57.42,
       "mcap_yi": 166.0,
       "date": "2026-12-04"
     },
@@ -4353,7 +4353,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0225,
       "pct": 1.7,
-      "close": 61.36,
+      "close": 61.1,
       "mcap_yi": 138.0,
       "date": "2026-12-04"
     },
@@ -4375,7 +4375,7 @@
       "sector_en": "Consumer Defensive",
       "rsp": 0.0298,
       "pct": 2.43,
-      "close": 10.07,
+      "close": 10.01,
       "mcap_yi": 21.0,
       "date": "2026-12-04"
     },
@@ -4386,7 +4386,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.044,
       "pct": 3.85,
-      "close": 22.32,
+      "close": 22.49,
       "mcap_yi": 27.0,
       "date": "2026-12-04"
     },
@@ -4397,7 +4397,7 @@
       "sector_en": "Basic Materials",
       "rsp": -0.0006,
       "pct": -0.61,
-      "close": 9.39,
+      "close": 9.31,
       "mcap_yi": 209.0,
       "date": "2026-12-04"
     },
@@ -4408,7 +4408,7 @@
       "sector_en": "Technology",
       "rsp": 0.0636,
       "pct": 5.81,
-      "close": 23.03,
+      "close": 22.91,
       "mcap_yi": 27.0,
       "date": "2026-12-04"
     },
@@ -4419,7 +4419,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0513,
       "pct": 4.58,
-      "close": 13.54,
+      "close": 13.4,
       "mcap_yi": 40.0,
       "date": "2026-12-04"
     },
@@ -4430,7 +4430,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.0161,
       "pct": 1.07,
-      "close": 13.62,
+      "close": 13.58,
       "mcap_yi": 58.0,
       "date": "2026-12-04"
     },
@@ -4441,7 +4441,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0307,
       "pct": 2.53,
-      "close": 13.66,
+      "close": 13.61,
       "mcap_yi": 91.0,
       "date": "2026-12-04"
     },
@@ -4452,7 +4452,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0105,
       "pct": 0.51,
-      "close": 15.65,
+      "close": 15.6,
       "mcap_yi": 251.0,
       "date": "2026-12-04"
     },
@@ -4463,7 +4463,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.0372,
       "pct": 3.17,
-      "close": 9.37,
+      "close": 9.53,
       "mcap_yi": 25.0,
       "date": "2026-12-04"
     },
@@ -4474,7 +4474,7 @@
       "sector_en": "Technology",
       "rsp": 0.0345,
       "pct": 2.91,
-      "close": 19.05,
+      "close": 18.9,
       "mcap_yi": 70.0,
       "date": "2026-12-04"
     },
@@ -4485,7 +4485,7 @@
       "sector_en": "Technology",
       "rsp": 0.0391,
       "pct": 3.36,
-      "close": 92.39,
+      "close": 92.29,
       "mcap_yi": 493.0,
       "date": "2026-12-04"
     },
@@ -4496,7 +4496,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0028,
       "pct": -0.27,
-      "close": 3.68,
+      "close": 3.69,
       "mcap_yi": 639.0,
       "date": "2026-12-04"
     },
@@ -4507,7 +4507,7 @@
       "sector_en": "Basic Materials",
       "rsp": -0.0042,
       "pct": -0.97,
-      "close": 73.82,
+      "close": 73.79,
       "mcap_yi": 80.0,
       "date": "2026-12-04"
     },
@@ -4518,7 +4518,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.0292,
       "pct": 2.37,
-      "close": 12.31,
+      "close": 12.24,
       "mcap_yi": 239.0,
       "date": "2026-12-04"
     },
@@ -4529,7 +4529,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0022,
       "pct": -0.33,
-      "close": 26.88,
+      "close": 26.82,
       "mcap_yi": 575.0,
       "date": "2026-12-04"
     },
@@ -4540,7 +4540,7 @@
       "sector_en": "Utilities",
       "rsp": 0.0265,
       "pct": 2.1,
-      "close": 8.36,
+      "close": 8.29,
       "mcap_yi": 235.0,
       "date": "2026-12-04"
     },
@@ -4551,7 +4551,7 @@
       "sector_en": "Healthcare",
       "rsp": -0.0272,
       "pct": -3.27,
-      "close": 24.23,
+      "close": 24.21,
       "mcap_yi": 1052.0,
       "date": "2026-12-04"
     },
@@ -4573,7 +4573,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0158,
       "pct": 1.03,
-      "close": 10.44,
+      "close": 10.39,
       "mcap_yi": 101.0,
       "date": "2026-12-04"
     },
@@ -4584,7 +4584,7 @@
       "sector_en": "Healthcare",
       "rsp": -0.0007,
       "pct": -0.62,
-      "close": 11.14,
+      "close": 11.1,
       "mcap_yi": 270.0,
       "date": "2026-12-04"
     },
@@ -4595,7 +4595,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0483,
       "pct": 4.29,
-      "close": 53.63,
+      "close": 53.5,
       "mcap_yi": 707.0,
       "date": "2026-12-04"
     },
@@ -4606,7 +4606,7 @@
       "sector_en": "Industrials",
       "rsp": -0.0051,
       "pct": -1.05,
-      "close": 15.32,
+      "close": 15.17,
       "mcap_yi": 104.0,
       "date": "2026-12-04"
     },
@@ -4628,7 +4628,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0704,
       "pct": 6.49,
-      "close": 12.44,
+      "close": 12.52,
       "mcap_yi": 134.0,
       "date": "2026-12-04"
     },
@@ -4639,7 +4639,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0002,
       "pct": -0.53,
-      "close": 5.45,
+      "close": 5.39,
       "mcap_yi": 33.0,
       "date": "2026-12-04"
     },
@@ -4650,7 +4650,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.0071,
       "pct": 0.17,
-      "close": 12.02,
+      "close": 12.01,
       "mcap_yi": 74.0,
       "date": "2026-12-04"
     },
@@ -4661,7 +4661,7 @@
       "sector_en": "Utilities",
       "rsp": 0.0311,
       "pct": 2.56,
-      "close": 11.99,
+      "close": 11.91,
       "mcap_yi": 361.0,
       "date": "2026-12-04"
     },
@@ -4672,7 +4672,7 @@
       "sector_en": "Technology",
       "rsp": 0.1447,
       "pct": 13.92,
-      "close": 13.82,
+      "close": 13.89,
       "mcap_yi": 111.0,
       "date": "2026-12-04"
     },
@@ -4683,7 +4683,7 @@
       "sector_en": "Healthcare",
       "rsp": 0.014,
       "pct": 0.85,
-      "close": 8.1,
+      "close": 8.06,
       "mcap_yi": 161.0,
       "date": "2026-12-04"
     },
@@ -4694,7 +4694,7 @@
       "sector_en": "Healthcare",
       "rsp": 0.001,
       "pct": -0.45,
-      "close": 10.94,
+      "close": 10.88,
       "mcap_yi": 130.0,
       "date": "2026-12-04"
     },
@@ -4705,7 +4705,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0194,
       "pct": 1.4,
-      "close": 2.06,
+      "close": 2.05,
       "mcap_yi": 34.0,
       "date": "2026-12-04"
     },
@@ -4716,7 +4716,7 @@
       "sector_en": "Healthcare",
       "rsp": 0.032,
       "pct": 2.65,
-      "close": 4.48,
+      "close": 4.45,
       "mcap_yi": 29.0,
       "date": "2026-12-04"
     },
@@ -4727,7 +4727,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0336,
       "pct": 2.81,
-      "close": 7.81,
+      "close": 7.75,
       "mcap_yi": 80.0,
       "date": "2026-12-04"
     },
@@ -4738,7 +4738,7 @@
       "sector_en": "Technology",
       "rsp": 0.0504,
       "pct": 4.49,
-      "close": 59.56,
+      "close": 59.71,
       "mcap_yi": 276.0,
       "date": "2026-12-04"
     },
@@ -4760,7 +4760,7 @@
       "sector_en": "Communication Services",
       "rsp": 0.0092,
       "pct": 0.38,
-      "close": 5.34,
+      "close": 5.33,
       "mcap_yi": 922.0,
       "date": "2026-12-04"
     },
@@ -4771,7 +4771,7 @@
       "sector_en": "Industrials",
       "rsp": -0.0196,
       "pct": -2.5,
-      "close": 112.38,
+      "close": 113.0,
       "mcap_yi": 1653.0,
       "date": "2026-12-04"
     },
@@ -4782,7 +4782,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": -0.008,
       "pct": -1.35,
-      "close": 6.24,
+      "close": 6.14,
       "mcap_yi": 66.0,
       "date": "2026-12-04"
     },
@@ -4793,7 +4793,7 @@
       "sector_en": "Healthcare",
       "rsp": 0.0118,
       "pct": 0.63,
-      "close": 4.67,
+      "close": 4.65,
       "mcap_yi": 83.0,
       "date": "2026-12-04"
     },
@@ -4804,7 +4804,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.0355,
       "pct": 3.0,
-      "close": 4.58,
+      "close": 4.56,
       "mcap_yi": 156.0,
       "date": "2026-12-04"
     },
@@ -4815,7 +4815,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.02,
       "pct": 1.46,
-      "close": 52.16,
+      "close": 52.02,
       "mcap_yi": 357.0,
       "date": "2026-12-04"
     },
@@ -4826,7 +4826,7 @@
       "sector_en": "Industrials",
       "rsp": -0.0032,
       "pct": -0.87,
-      "close": 13.42,
+      "close": 13.39,
       "mcap_yi": 81.0,
       "date": "2026-12-04"
     },
@@ -4837,7 +4837,7 @@
       "sector_en": "Technology",
       "rsp": 0.0922,
       "pct": 8.67,
-      "close": 6.06,
+      "close": 6.1,
       "mcap_yi": 93.0,
       "date": "2026-12-04"
     },
@@ -4848,7 +4848,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.1405,
       "pct": 13.5,
-      "close": 8.38,
+      "close": 8.08,
       "mcap_yi": 42.0,
       "date": "2026-12-04"
     },
@@ -4859,7 +4859,7 @@
       "sector_en": "Healthcare",
       "rsp": -0.025,
       "pct": -3.05,
-      "close": 4.78,
+      "close": 4.7,
       "mcap_yi": 59.0,
       "date": "2026-12-04"
     },
@@ -4870,7 +4870,7 @@
       "sector_en": "Utilities",
       "rsp": 0.0075,
       "pct": 0.2,
-      "close": 20.0,
+      "close": 19.99,
       "mcap_yi": 83.0,
       "date": "2026-12-04"
     },
@@ -4881,7 +4881,7 @@
       "sector_en": "Consumer Defensive",
       "rsp": 0.0125,
       "pct": 0.71,
-      "close": 8.51,
+      "close": 8.43,
       "mcap_yi": 95.0,
       "date": "2026-12-04"
     },
@@ -4903,7 +4903,7 @@
       "sector_en": "Healthcare",
       "rsp": 0.0148,
       "pct": 0.93,
-      "close": 4.23,
+      "close": 4.2,
       "mcap_yi": 226.0,
       "date": "2026-12-04"
     },
@@ -4914,7 +4914,7 @@
       "sector_en": "Technology",
       "rsp": 0.0055,
       "pct": 0.0,
-      "close": 8.78,
+      "close": 8.7,
       "mcap_yi": 72.0,
       "date": "2026-12-04"
     },
@@ -4936,7 +4936,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": -0.044,
       "pct": -4.95,
-      "close": 18.13,
+      "close": 18.17,
       "mcap_yi": 211.0,
       "date": "2026-12-04"
     },
@@ -4947,7 +4947,7 @@
       "sector_en": "Technology",
       "rsp": 0.0624,
       "pct": 5.7,
-      "close": 54.02,
+      "close": 53.65,
       "mcap_yi": 616.0,
       "date": "2026-12-04"
     },
@@ -4958,7 +4958,7 @@
       "sector_en": "Industrials",
       "rsp": -0.0261,
       "pct": -3.15,
-      "close": 32.35,
+      "close": 32.43,
       "mcap_yi": 1990.0,
       "date": "2026-12-04"
     },
@@ -4980,7 +4980,7 @@
       "sector_en": "Technology",
       "rsp": 0.007,
       "pct": 0.15,
-      "close": 6.34,
+      "close": 6.31,
       "mcap_yi": 88.0,
       "date": "2026-12-04"
     },
@@ -5002,7 +5002,7 @@
       "sector_en": "Technology",
       "rsp": -0.0295,
       "pct": -3.5,
-      "close": 14.93,
+      "close": 14.89,
       "mcap_yi": 353.0,
       "date": "2026-12-04"
     },
@@ -5013,7 +5013,7 @@
       "sector_en": "Technology",
       "rsp": 0.0013,
       "pct": -0.41,
-      "close": 7.03,
+      "close": 6.97,
       "mcap_yi": 71.0,
       "date": "2026-12-04"
     },
@@ -5024,7 +5024,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.0193,
       "pct": 1.39,
-      "close": 3.53,
+      "close": 3.52,
       "mcap_yi": 51.0,
       "date": "2026-12-04"
     },
@@ -5057,7 +5057,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0414,
       "pct": 3.6,
-      "close": 7.02,
+      "close": 7.0,
       "mcap_yi": 103.0,
       "date": "2026-12-04"
     },
@@ -5068,7 +5068,7 @@
       "sector_en": "Technology",
       "rsp": 0.0639,
       "pct": 5.85,
-      "close": 5.13,
+      "close": 5.1,
       "mcap_yi": 137.0,
       "date": "2026-12-04"
     },
@@ -5079,7 +5079,7 @@
       "sector_en": "Technology",
       "rsp": 0.2153,
       "pct": 20.98,
-      "close": 7.53,
+      "close": 7.35,
       "mcap_yi": 275.0,
       "date": "2026-12-04"
     },
@@ -5090,7 +5090,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0377,
       "pct": 3.23,
-      "close": 10.46,
+      "close": 10.42,
       "mcap_yi": 45.0,
       "date": "2026-12-04"
     },
@@ -5112,7 +5112,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0292,
       "pct": 2.38,
-      "close": 6.46,
+      "close": 6.42,
       "mcap_yi": 74.0,
       "date": "2026-12-04"
     },
@@ -5123,7 +5123,7 @@
       "sector_en": "Consumer Defensive",
       "rsp": 0.1219,
       "pct": 11.64,
-      "close": 4.11,
+      "close": 3.9,
       "mcap_yi": 25.0,
       "date": "2026-12-04"
     },
@@ -5134,7 +5134,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0513,
       "pct": 4.58,
-      "close": 5.16,
+      "close": 5.17,
       "mcap_yi": 26.0,
       "date": "2026-12-04"
     },
@@ -5145,7 +5145,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0055,
       "pct": 0.0,
-      "close": 5.38,
+      "close": 5.35,
       "mcap_yi": 79.0,
       "date": "2026-12-04"
     },
@@ -5156,7 +5156,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0077,
       "pct": 0.23,
-      "close": 21.38,
+      "close": 21.26,
       "mcap_yi": 683.0,
       "date": "2026-12-04"
     },
@@ -5167,7 +5167,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0055,
       "pct": 0.0,
-      "close": 2.94,
+      "close": 2.92,
       "mcap_yi": 111.0,
       "date": "2026-12-04"
     },
@@ -5178,7 +5178,7 @@
       "sector_en": "Basic Materials",
       "rsp": -0.0129,
       "pct": -1.84,
-      "close": 13.36,
+      "close": 13.32,
       "mcap_yi": 404.0,
       "date": "2026-12-04"
     },
@@ -5189,7 +5189,7 @@
       "sector_en": "Technology",
       "rsp": 0.0234,
       "pct": 1.8,
-      "close": 7.17,
+      "close": 7.13,
       "mcap_yi": 83.0,
       "date": "2026-12-04"
     },
@@ -5200,7 +5200,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.046,
       "pct": 4.05,
-      "close": 34.02,
+      "close": 33.99,
       "mcap_yi": 703.0,
       "date": "2026-12-04"
     },
@@ -5211,7 +5211,7 @@
       "sector_en": "Industrials",
       "rsp": -0.0906,
       "pct": -9.61,
-      "close": 4.49,
+      "close": 4.48,
       "mcap_yi": 96.0,
       "date": "2026-12-04"
     },
@@ -5222,7 +5222,7 @@
       "sector_en": "Healthcare",
       "rsp": -0.0052,
       "pct": -1.07,
-      "close": 7.93,
+      "close": 7.77,
       "mcap_yi": 114.0,
       "date": "2026-12-04"
     },
@@ -5233,7 +5233,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.0119,
       "pct": 0.64,
-      "close": 7.52,
+      "close": 7.49,
       "mcap_yi": 98.0,
       "date": "2026-12-04"
     },
@@ -5244,7 +5244,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.0301,
       "pct": 2.46,
-      "close": 3.53,
+      "close": 3.52,
       "mcap_yi": 27.0,
       "date": "2026-12-04"
     },
@@ -5255,7 +5255,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.0276,
       "pct": 2.22,
-      "close": 8.14,
+      "close": 8.13,
       "mcap_yi": 324.0,
       "date": "2026-12-04"
     },
@@ -5277,7 +5277,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0197,
       "pct": 1.43,
-      "close": 6.63,
+      "close": 6.55,
       "mcap_yi": 57.0,
       "date": "2026-12-04"
     },
@@ -5288,7 +5288,7 @@
       "sector_en": "Technology",
       "rsp": 0.0484,
       "pct": 4.29,
-      "close": 8.26,
+      "close": 8.18,
       "mcap_yi": 48.0,
       "date": "2026-12-04"
     },
@@ -5299,7 +5299,7 @@
       "sector_en": "Industrials",
       "rsp": -0.0026,
       "pct": -0.8,
-      "close": 7.38,
+      "close": 7.39,
       "mcap_yi": 154.0,
       "date": "2026-12-04"
     },
@@ -5310,7 +5310,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0028,
       "pct": -0.27,
-      "close": 3.56,
+      "close": 3.54,
       "mcap_yi": 184.0,
       "date": "2026-12-04"
     },
@@ -5321,7 +5321,7 @@
       "sector_en": "Technology",
       "rsp": 0.1549,
       "pct": 14.95,
-      "close": 7.59,
+      "close": 7.46,
       "mcap_yi": 99.0,
       "date": "2026-12-04"
     },
@@ -5332,7 +5332,7 @@
       "sector_en": "Consumer Defensive",
       "rsp": 0.0455,
       "pct": 4.0,
-      "close": 4.0,
+      "close": 3.99,
       "mcap_yi": 42.0,
       "date": "2026-12-04"
     },
@@ -5343,7 +5343,7 @@
       "sector_en": "Technology",
       "rsp": 0.0363,
       "pct": 3.09,
-      "close": 14.97,
+      "close": 14.94,
       "mcap_yi": 45.0,
       "date": "2026-12-04"
     },
@@ -5354,7 +5354,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0971,
       "pct": 9.16,
-      "close": 8.91,
+      "close": 8.96,
       "mcap_yi": 163.0,
       "date": "2026-12-04"
     },
@@ -5376,7 +5376,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.0158,
       "pct": 1.03,
-      "close": 6.61,
+      "close": 6.57,
       "mcap_yi": 30.0,
       "date": "2026-12-04"
     },
@@ -5387,7 +5387,7 @@
       "sector_en": "Healthcare",
       "rsp": 0.0202,
       "pct": 1.48,
-      "close": 5.56,
+      "close": 5.52,
       "mcap_yi": 104.0,
       "date": "2026-12-04"
     },
@@ -5398,7 +5398,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0209,
       "pct": 1.54,
-      "close": 7.04,
+      "close": 7.01,
       "mcap_yi": 74.0,
       "date": "2026-12-04"
     },
@@ -5409,7 +5409,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0243,
       "pct": 1.89,
-      "close": 5.72,
+      "close": 5.66,
       "mcap_yi": 42.0,
       "date": "2026-12-04"
     },
@@ -5420,7 +5420,7 @@
       "sector_en": "Industrials",
       "rsp": 0.1275,
       "pct": 12.2,
-      "close": 10.17,
+      "close": 10.23,
       "mcap_yi": 113.0,
       "date": "2026-12-04"
     },
@@ -5431,7 +5431,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": -0.0491,
       "pct": -5.46,
-      "close": 4.87,
+      "close": 4.93,
       "mcap_yi": 22.0,
       "date": "2026-12-04"
     },
@@ -5442,7 +5442,7 @@
       "sector_en": "Technology",
       "rsp": 0.026,
       "pct": 2.06,
-      "close": 8.51,
+      "close": 8.47,
       "mcap_yi": 89.0,
       "date": "2026-12-04"
     },
@@ -5453,7 +5453,7 @@
       "sector_en": "Healthcare",
       "rsp": 0.0166,
       "pct": 1.12,
-      "close": 5.26,
+      "close": 5.23,
       "mcap_yi": 36.0,
       "date": "2026-12-04"
     },
@@ -5475,7 +5475,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0301,
       "pct": 2.46,
-      "close": 2.45,
+      "close": 2.44,
       "mcap_yi": 60.0,
       "date": "2026-12-04"
     },
@@ -5497,7 +5497,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0294,
       "pct": 2.4,
-      "close": 7.4,
+      "close": 7.59,
       "mcap_yi": 54.0,
       "date": "2026-12-04"
     },
@@ -5508,7 +5508,7 @@
       "sector_en": "Technology",
       "rsp": 0.0472,
       "pct": 4.18,
-      "close": 11.29,
+      "close": 11.23,
       "mcap_yi": 74.0,
       "date": "2026-12-04"
     },
@@ -5519,7 +5519,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0179,
       "pct": 1.24,
-      "close": 5.5,
+      "close": 5.53,
       "mcap_yi": 30.0,
       "date": "2026-12-04"
     },
@@ -5530,7 +5530,7 @@
       "sector_en": "Technology",
       "rsp": 0.0399,
       "pct": 3.44,
-      "close": 8.09,
+      "close": 8.07,
       "mcap_yi": 103.0,
       "date": "2026-12-04"
     },
@@ -5541,7 +5541,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0071,
       "pct": 0.16,
-      "close": 6.1,
+      "close": 6.08,
       "mcap_yi": 48.0,
       "date": "2026-12-04"
     },
@@ -5552,7 +5552,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0445,
       "pct": 3.91,
-      "close": 6.46,
+      "close": 6.4,
       "mcap_yi": 58.0,
       "date": "2026-12-04"
     },
@@ -5563,7 +5563,7 @@
       "sector_en": "Technology",
       "rsp": 0.0265,
       "pct": 2.1,
-      "close": 19.53,
+      "close": 19.51,
       "mcap_yi": 79.0,
       "date": "2026-12-04"
     },
@@ -5574,7 +5574,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0005,
       "pct": -0.5,
-      "close": 5.94,
+      "close": 5.92,
       "mcap_yi": 194.0,
       "date": "2026-12-04"
     },
@@ -5585,7 +5585,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0105,
       "pct": 0.51,
-      "close": 3.89,
+      "close": 3.87,
       "mcap_yi": 159.0,
       "date": "2026-12-04"
     },
@@ -5596,7 +5596,7 @@
       "sector_en": "Technology",
       "rsp": 0.0664,
       "pct": 6.1,
-      "close": 7.04,
+      "close": 7.06,
       "mcap_yi": 86.0,
       "date": "2026-12-04"
     },
@@ -5618,7 +5618,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0346,
       "pct": 2.92,
-      "close": 9.82,
+      "close": 9.73,
       "mcap_yi": 94.0,
       "date": "2026-12-04"
     },
@@ -5629,7 +5629,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.0111,
       "pct": 0.57,
-      "close": 24.65,
+      "close": 24.73,
       "mcap_yi": 388.0,
       "date": "2026-12-04"
     },
@@ -5640,7 +5640,7 @@
       "sector_en": "Communication Services",
       "rsp": 0.0016,
       "pct": -0.38,
-      "close": 2.52,
+      "close": 2.51,
       "mcap_yi": 74.0,
       "date": "2026-12-04"
     },
@@ -5651,7 +5651,7 @@
       "sector_en": "Energy",
       "rsp": -0.0078,
       "pct": -1.32,
-      "close": 25.93,
+      "close": 25.9,
       "mcap_yi": 753.0,
       "date": "2026-12-04"
     },
@@ -5662,7 +5662,7 @@
       "sector_en": "Technology",
       "rsp": 0.022,
       "pct": 1.65,
-      "close": 7.72,
+      "close": 7.71,
       "mcap_yi": 410.0,
       "date": "2026-12-04"
     },
@@ -5673,7 +5673,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0455,
       "pct": 4.0,
-      "close": 13.8,
+      "close": 13.76,
       "mcap_yi": 352.0,
       "date": "2026-12-04"
     },
@@ -5684,7 +5684,7 @@
       "sector_en": "Communication Services",
       "rsp": 0.1424,
       "pct": 13.7,
-      "close": 4.43,
+      "close": 4.59,
       "mcap_yi": 520.0,
       "date": "2026-12-04"
     },
@@ -5695,7 +5695,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0188,
       "pct": 1.33,
-      "close": 2.88,
+      "close": 2.87,
       "mcap_yi": 52.0,
       "date": "2026-12-04"
     },
@@ -5706,7 +5706,7 @@
       "sector_en": "Technology",
       "rsp": 0.0278,
       "pct": 2.24,
-      "close": 16.4,
+      "close": 16.31,
       "mcap_yi": 51.0,
       "date": "2026-12-04"
     },
@@ -5717,7 +5717,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0129,
       "pct": 0.74,
-      "close": 3.88,
+      "close": 3.86,
       "mcap_yi": 74.0,
       "date": "2026-12-04"
     },
@@ -5728,7 +5728,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.047,
       "pct": 4.15,
-      "close": 9.1,
+      "close": 9.06,
       "mcap_yi": 31.0,
       "date": "2026-12-04"
     },
@@ -5739,7 +5739,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0313,
       "pct": 2.58,
-      "close": 6.54,
+      "close": 6.51,
       "mcap_yi": 47.0,
       "date": "2026-12-04"
     },
@@ -5750,7 +5750,7 @@
       "sector_en": "Technology",
       "rsp": -0.0042,
       "pct": -0.96,
-      "close": 37.54,
+      "close": 37.45,
       "mcap_yi": 308.0,
       "date": "2026-12-04"
     },
@@ -5761,7 +5761,7 @@
       "sector_en": "Technology",
       "rsp": 0.0223,
       "pct": 1.68,
-      "close": 9.51,
+      "close": 9.46,
       "mcap_yi": 162.0,
       "date": "2026-12-04"
     },
@@ -5772,7 +5772,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0169,
       "pct": 1.14,
-      "close": 8.47,
+      "close": 8.44,
       "mcap_yi": 91.0,
       "date": "2026-12-04"
     },
@@ -5783,7 +5783,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0055,
       "pct": 0.0,
-      "close": 4.51,
+      "close": 4.43,
       "mcap_yi": 42.0,
       "date": "2026-12-04"
     },
@@ -5794,7 +5794,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.0165,
       "pct": 1.1,
-      "close": 11.41,
+      "close": 11.27,
       "mcap_yi": 28.0,
       "date": "2026-12-04"
     },
@@ -5805,7 +5805,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0134,
       "pct": 0.79,
-      "close": 3.68,
+      "close": 3.63,
       "mcap_yi": 207.0,
       "date": "2026-12-04"
     },
@@ -5827,7 +5827,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.061,
       "pct": 5.55,
-      "close": 29.98,
+      "close": 29.75,
       "mcap_yi": 214.0,
       "date": "2026-12-04"
     },
@@ -5838,7 +5838,7 @@
       "sector_en": "Industrials",
       "rsp": -0.0133,
       "pct": -1.88,
-      "close": 16.26,
+      "close": 16.21,
       "mcap_yi": 125.0,
       "date": "2026-12-04"
     },
@@ -5849,7 +5849,7 @@
       "sector_en": "Technology",
       "rsp": 0.0338,
       "pct": 2.83,
-      "close": 23.62,
+      "close": 23.54,
       "mcap_yi": 242.0,
       "date": "2026-12-04"
     },
@@ -5860,7 +5860,7 @@
       "sector_en": "Industrials",
       "rsp": 0.1708,
       "pct": 16.53,
-      "close": 9.28,
+      "close": 9.33,
       "mcap_yi": 319.0,
       "date": "2026-12-04"
     },
@@ -5871,7 +5871,7 @@
       "sector_en": "Technology",
       "rsp": 0.0639,
       "pct": 5.85,
-      "close": 6.95,
+      "close": 6.9,
       "mcap_yi": 301.0,
       "date": "2026-12-04"
     },
@@ -5882,7 +5882,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": -0.0035,
       "pct": -0.9,
-      "close": 3.2,
+      "close": 3.19,
       "mcap_yi": 56.0,
       "date": "2026-12-04"
     },
@@ -5904,7 +5904,7 @@
       "sector_en": "Technology",
       "rsp": 0.0347,
       "pct": 2.92,
-      "close": 42.9,
+      "close": 42.85,
       "mcap_yi": 696.0,
       "date": "2026-12-04"
     },
@@ -5915,7 +5915,7 @@
       "sector_en": "Consumer Defensive",
       "rsp": 0.0055,
       "pct": 0.0,
-      "close": 2.92,
+      "close": 2.91,
       "mcap_yi": 302.0,
       "date": "2026-12-04"
     },
@@ -5926,7 +5926,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0222,
       "pct": 1.67,
-      "close": 19.71,
+      "close": 19.56,
       "mcap_yi": 130.0,
       "date": "2026-12-04"
     },
@@ -5937,7 +5937,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.0182,
       "pct": 1.27,
-      "close": 12.38,
+      "close": 12.29,
       "mcap_yi": 31.0,
       "date": "2026-12-04"
     },
@@ -5948,7 +5948,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0116,
       "pct": 0.62,
-      "close": 3.13,
+      "close": 3.12,
       "mcap_yi": 57.0,
       "date": "2026-12-04"
     },
@@ -5959,7 +5959,7 @@
       "sector_en": "Technology",
       "rsp": 0.0555,
       "pct": 5.0,
-      "close": 4.65,
+      "close": 4.6,
       "mcap_yi": 51.0,
       "date": "2026-12-04"
     },
@@ -5981,7 +5981,7 @@
       "sector_en": "Industrials",
       "rsp": -0.1039,
       "pct": -10.94,
-      "close": 23.41,
+      "close": 23.51,
       "mcap_yi": 67.0,
       "date": "2026-12-04"
     },
@@ -5992,7 +5992,7 @@
       "sector_en": "Basic Materials",
       "rsp": -0.0025,
       "pct": -0.8,
-      "close": 6.82,
+      "close": 6.71,
       "mcap_yi": 73.0,
       "date": "2026-12-04"
     },
@@ -6003,7 +6003,7 @@
       "sector_en": "Consumer Defensive",
       "rsp": -0.0475,
       "pct": -5.3,
-      "close": 5.82,
+      "close": 5.78,
       "mcap_yi": 66.0,
       "date": "2026-12-04"
     },
@@ -6014,7 +6014,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0104,
       "pct": 0.49,
-      "close": 11.52,
+      "close": 11.5,
       "mcap_yi": 108.0,
       "date": "2026-12-04"
     },
@@ -6025,7 +6025,7 @@
       "sector_en": "Technology",
       "rsp": 0.0363,
       "pct": 3.08,
-      "close": 7.61,
+      "close": 7.53,
       "mcap_yi": 121.0,
       "date": "2026-12-04"
     },
@@ -6036,7 +6036,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0034,
       "pct": -0.21,
-      "close": 9.22,
+      "close": 9.2,
       "mcap_yi": 122.0,
       "date": "2026-12-04"
     },
@@ -6047,7 +6047,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0233,
       "pct": 1.79,
-      "close": 7.65,
+      "close": 7.59,
       "mcap_yi": 183.0,
       "date": "2026-12-04"
     },
@@ -6058,7 +6058,7 @@
       "sector_en": "Basic Materials",
       "rsp": -0.0349,
       "pct": -4.03,
-      "close": 4.42,
+      "close": 4.37,
       "mcap_yi": 29.0,
       "date": "2026-12-04"
     },
@@ -6069,7 +6069,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.0505,
       "pct": 4.51,
-      "close": 15.94,
+      "close": 15.68,
       "mcap_yi": 118.0,
       "date": "2026-12-04"
     },
@@ -6080,7 +6080,7 @@
       "sector_en": "Communication Services",
       "rsp": 0.0044,
       "pct": -0.11,
-      "close": 8.7,
+      "close": 8.71,
       "mcap_yi": 101.0,
       "date": "2026-12-04"
     },
@@ -6091,7 +6091,7 @@
       "sector_en": "Technology",
       "rsp": 0.0499,
       "pct": 4.44,
-      "close": 2.29,
+      "close": 2.28,
       "mcap_yi": 44.0,
       "date": "2026-12-04"
     },
@@ -6113,7 +6113,7 @@
       "sector_en": "Industrials",
       "rsp": 0.076,
       "pct": 7.06,
-      "close": 4.24,
+      "close": 4.21,
       "mcap_yi": 44.0,
       "date": "2026-12-04"
     },
@@ -6124,7 +6124,7 @@
       "sector_en": "Technology",
       "rsp": 0.0148,
       "pct": 0.93,
-      "close": 36.18,
+      "close": 36.2,
       "mcap_yi": 731.0,
       "date": "2026-12-04"
     },
@@ -6135,7 +6135,7 @@
       "sector_en": "Technology",
       "rsp": 0.0299,
       "pct": 2.44,
-      "close": 14.6,
+      "close": 14.48,
       "mcap_yi": 255.0,
       "date": "2026-12-04"
     },
@@ -6146,7 +6146,7 @@
       "sector_en": "Communication Services",
       "rsp": -0.0115,
       "pct": -1.7,
-      "close": 8.28,
+      "close": 8.15,
       "mcap_yi": 121.0,
       "date": "2026-12-04"
     },
@@ -6157,7 +6157,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0118,
       "pct": 0.64,
-      "close": 9.12,
+      "close": 9.07,
       "mcap_yi": 165.0,
       "date": "2026-12-04"
     },
@@ -6168,7 +6168,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0874,
       "pct": 8.19,
-      "close": 3.67,
+      "close": 3.65,
       "mcap_yi": 136.0,
       "date": "2026-12-04"
     },
@@ -6179,7 +6179,7 @@
       "sector_en": "Technology",
       "rsp": 0.0436,
       "pct": 3.82,
-      "close": 8.93,
+      "close": 8.88,
       "mcap_yi": 42.0,
       "date": "2026-12-04"
     },
@@ -6190,7 +6190,7 @@
       "sector_en": "Technology",
       "rsp": 0.0206,
       "pct": 1.51,
-      "close": 14.31,
+      "close": 14.17,
       "mcap_yi": 445.0,
       "date": "2026-12-04"
     },
@@ -6201,7 +6201,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.0357,
       "pct": 3.02,
-      "close": 8.24,
+      "close": 8.17,
       "mcap_yi": 29.0,
       "date": "2026-12-04"
     },
@@ -6212,7 +6212,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": -0.0018,
       "pct": -0.73,
-      "close": 5.18,
+      "close": 5.12,
       "mcap_yi": 42.0,
       "date": "2026-12-04"
     },
@@ -6223,7 +6223,7 @@
       "sector_en": "Technology",
       "rsp": 0.0419,
       "pct": 3.64,
-      "close": 4.31,
+      "close": 4.26,
       "mcap_yi": 20.0,
       "date": "2026-12-04"
     },
@@ -6234,7 +6234,7 @@
       "sector_en": "Technology",
       "rsp": 0.0678,
       "pct": 6.23,
-      "close": 16.22,
+      "close": 16.12,
       "mcap_yi": 52.0,
       "date": "2026-12-04"
     },
@@ -6245,7 +6245,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": -0.0296,
       "pct": -3.51,
-      "close": 21.94,
+      "close": 22.0,
       "mcap_yi": 115.0,
       "date": "2026-12-04"
     },
@@ -6256,7 +6256,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.0492,
       "pct": 4.38,
-      "close": 3.01,
+      "close": 2.99,
       "mcap_yi": 57.0,
       "date": "2026-12-04"
     },
@@ -6267,7 +6267,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0397,
       "pct": 3.42,
-      "close": 41.63,
+      "close": 41.64,
       "mcap_yi": 148.0,
       "date": "2026-12-04"
     },
@@ -6278,7 +6278,7 @@
       "sector_en": "Technology",
       "rsp": 0.0303,
       "pct": 2.49,
-      "close": 9.24,
+      "close": 9.1,
       "mcap_yi": 80.0,
       "date": "2026-12-04"
     },
@@ -6289,7 +6289,7 @@
       "sector_en": "Technology",
       "rsp": 0.0528,
       "pct": 4.73,
-      "close": 5.2,
+      "close": 5.18,
       "mcap_yi": 530.0,
       "date": "2026-12-04"
     },
@@ -6300,7 +6300,7 @@
       "sector_en": "Industrials",
       "rsp": -0.0056,
       "pct": -1.11,
-      "close": 8.53,
+      "close": 8.4,
       "mcap_yi": 68.0,
       "date": "2026-12-04"
     },
@@ -6311,7 +6311,7 @@
       "sector_en": "Technology",
       "rsp": 0.0417,
       "pct": 3.62,
-      "close": 10.26,
+      "close": 10.12,
       "mcap_yi": 50.0,
       "date": "2026-12-04"
     },
@@ -6322,7 +6322,7 @@
       "sector_en": "Healthcare",
       "rsp": 0.0268,
       "pct": 2.14,
-      "close": 2.75,
+      "close": 2.73,
       "mcap_yi": 37.0,
       "date": "2026-12-04"
     },
@@ -6333,7 +6333,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.034,
       "pct": 2.85,
-      "close": 7.21,
+      "close": 7.14,
       "mcap_yi": 76.0,
       "date": "2026-12-04"
     },
@@ -6344,7 +6344,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0055,
       "pct": 0.0,
-      "close": 13.13,
+      "close": 13.06,
       "mcap_yi": 1259.0,
       "date": "2026-12-04"
     },
@@ -6355,7 +6355,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0395,
       "pct": 3.4,
-      "close": 12.81,
+      "close": 12.86,
       "mcap_yi": 327.0,
       "date": "2026-12-04"
     },
@@ -6377,7 +6377,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0177,
       "pct": 1.22,
-      "close": 9.15,
+      "close": 9.12,
       "mcap_yi": 25.0,
       "date": "2026-12-04"
     },
@@ -6388,7 +6388,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0013,
       "pct": -0.42,
-      "close": 4.62,
+      "close": 4.6,
       "mcap_yi": 74.0,
       "date": "2026-12-04"
     },
@@ -6399,7 +6399,7 @@
       "sector_en": "Energy",
       "rsp": 0.0295,
       "pct": 2.4,
-      "close": 4.95,
+      "close": 4.98,
       "mcap_yi": 29.0,
       "date": "2026-12-04"
     },
@@ -6410,7 +6410,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0187,
       "pct": 1.32,
-      "close": 11.05,
+      "close": 10.98,
       "mcap_yi": 30.0,
       "date": "2026-12-04"
     },
@@ -6421,7 +6421,7 @@
       "sector_en": "Utilities",
       "rsp": 0.0171,
       "pct": 1.16,
-      "close": 1.67,
+      "close": 1.66,
       "mcap_yi": 77.0,
       "date": "2026-12-04"
     },
@@ -6432,7 +6432,7 @@
       "sector_en": "Technology",
       "rsp": 0.1439,
       "pct": 13.84,
-      "close": 6.35,
+      "close": 6.37,
       "mcap_yi": 93.0,
       "date": "2026-12-04"
     },
@@ -6443,7 +6443,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.0363,
       "pct": 3.09,
-      "close": 21.5,
+      "close": 21.38,
       "mcap_yi": 67.0,
       "date": "2026-12-04"
     },
@@ -6454,7 +6454,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.004,
       "pct": -0.15,
-      "close": 6.43,
+      "close": 6.46,
       "mcap_yi": 100.0,
       "date": "2026-12-04"
     },
@@ -6465,7 +6465,7 @@
       "sector_en": "Consumer Defensive",
       "rsp": 0.0264,
       "pct": 2.1,
-      "close": 11.76,
+      "close": 11.81,
       "mcap_yi": 101.0,
       "date": "2026-12-04"
     },
@@ -6476,7 +6476,7 @@
       "sector_en": "Technology",
       "rsp": 0.0311,
       "pct": 2.56,
-      "close": 1.15,
+      "close": 1.14,
       "mcap_yi": 192.0,
       "date": "2026-12-04"
     },
@@ -6487,7 +6487,7 @@
       "sector_en": "Technology",
       "rsp": 0.0386,
       "pct": 3.31,
-      "close": 3.01,
+      "close": 2.98,
       "mcap_yi": 84.0,
       "date": "2026-12-04"
     },
@@ -6520,7 +6520,7 @@
       "sector_en": "Technology",
       "rsp": 0.0309,
       "pct": 2.54,
-      "close": 57.62,
+      "close": 57.55,
       "mcap_yi": 276.0,
       "date": "2026-12-04"
     },
@@ -6542,7 +6542,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0087,
       "pct": 0.32,
-      "close": 3.11,
+      "close": 3.1,
       "mcap_yi": 41.0,
       "date": "2026-12-04"
     },
@@ -6553,7 +6553,7 @@
       "sector_en": "Industrials",
       "rsp": -0.0152,
       "pct": -2.07,
-      "close": 2.73,
+      "close": 2.71,
       "mcap_yi": 68.0,
       "date": "2026-12-04"
     },
@@ -6575,7 +6575,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0268,
       "pct": 2.14,
-      "close": 5.08,
+      "close": 5.06,
       "mcap_yi": 24.0,
       "date": "2026-12-04"
     },
@@ -6586,7 +6586,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.0092,
       "pct": 0.37,
-      "close": 2.61,
+      "close": 2.59,
       "mcap_yi": 49.0,
       "date": "2026-12-04"
     },
@@ -6597,7 +6597,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0389,
       "pct": 3.34,
-      "close": 8.78,
+      "close": 8.71,
       "mcap_yi": 83.0,
       "date": "2026-12-04"
     },
@@ -6608,7 +6608,7 @@
       "sector_en": "Technology",
       "rsp": 0.0297,
       "pct": 2.42,
-      "close": 36.44,
+      "close": 36.39,
       "mcap_yi": 1134.0,
       "date": "2026-12-04"
     },
@@ -6619,7 +6619,7 @@
       "sector_en": "Technology",
       "rsp": 0.1439,
       "pct": 13.84,
-      "close": 14.48,
+      "close": 14.51,
       "mcap_yi": 73.0,
       "date": "2026-12-04"
     },
@@ -6630,7 +6630,7 @@
       "sector_en": "Basic Materials",
       "rsp": -0.0351,
       "pct": -4.06,
-      "close": 7.5,
+      "close": 7.49,
       "mcap_yi": 113.0,
       "date": "2026-12-04"
     },
@@ -6641,7 +6641,7 @@
       "sector_en": "Consumer Defensive",
       "rsp": 0.0339,
       "pct": 2.84,
-      "close": 5.93,
+      "close": 5.9,
       "mcap_yi": 32.0,
       "date": "2026-12-04"
     },
@@ -6652,7 +6652,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.054,
       "pct": 4.86,
-      "close": 6.05,
+      "close": 6.06,
       "mcap_yi": 55.0,
       "date": "2026-12-04"
     },
@@ -6663,7 +6663,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0476,
       "pct": 4.22,
-      "close": 14.61,
+      "close": 14.63,
       "mcap_yi": 575.0,
       "date": "2026-12-04"
     },
@@ -6674,7 +6674,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0238,
       "pct": 1.84,
-      "close": 10.14,
+      "close": 10.18,
       "mcap_yi": 218.0,
       "date": "2026-12-04"
     },
@@ -6685,7 +6685,7 @@
       "sector_en": "Communication Services",
       "rsp": 0.0417,
       "pct": 3.62,
-      "close": 5.77,
+      "close": 5.75,
       "mcap_yi": 56.0,
       "date": "2026-12-04"
     },
@@ -6707,7 +6707,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0487,
       "pct": 4.33,
-      "close": 17.26,
+      "close": 17.17,
       "mcap_yi": 369.0,
       "date": "2026-12-04"
     },
@@ -6718,7 +6718,7 @@
       "sector_en": "Technology",
       "rsp": -0.0645,
       "pct": -6.99,
-      "close": 21.62,
+      "close": 21.55,
       "mcap_yi": 893.0,
       "date": "2026-12-04"
     },
@@ -6729,7 +6729,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": -0.1081,
       "pct": -11.36,
-      "close": 37.47,
+      "close": 35.6,
       "mcap_yi": 79.0,
       "date": "2026-12-04"
     },
@@ -6740,7 +6740,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.0476,
       "pct": 4.21,
-      "close": 6.19,
+      "close": 6.18,
       "mcap_yi": 117.0,
       "date": "2026-12-04"
     },
@@ -6751,7 +6751,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0228,
       "pct": 1.73,
-      "close": 9.97,
+      "close": 9.9,
       "mcap_yi": 208.0,
       "date": "2026-12-04"
     },
@@ -6762,7 +6762,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.1016,
       "pct": 9.61,
-      "close": 25.38,
+      "close": 24.59,
       "mcap_yi": 130.0,
       "date": "2026-12-04"
     },
@@ -6773,7 +6773,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": -0.0006,
       "pct": -0.61,
-      "close": 6.32,
+      "close": 6.29,
       "mcap_yi": 245.0,
       "date": "2026-12-04"
     },
@@ -6784,7 +6784,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0141,
       "pct": 0.86,
-      "close": 12.47,
+      "close": 12.39,
       "mcap_yi": 135.0,
       "date": "2026-12-04"
     },
@@ -6795,7 +6795,7 @@
       "sector_en": "Healthcare",
       "rsp": -0.027,
       "pct": -3.25,
-      "close": 4.41,
+      "close": 4.39,
       "mcap_yi": 399.0,
       "date": "2026-12-04"
     },
@@ -6806,7 +6806,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0375,
       "pct": 3.2,
-      "close": 8.72,
+      "close": 8.73,
       "mcap_yi": 96.0,
       "date": "2026-12-04"
     },
@@ -6817,7 +6817,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0283,
       "pct": 2.28,
-      "close": 6.15,
+      "close": 6.09,
       "mcap_yi": 112.0,
       "date": "2026-12-04"
     },
@@ -6828,7 +6828,7 @@
       "sector_en": "Utilities",
       "rsp": 0.0055,
       "pct": 0.0,
-      "close": 2.33,
+      "close": 2.31,
       "mcap_yi": 78.0,
       "date": "2026-12-04"
     },
@@ -6839,7 +6839,7 @@
       "sector_en": "Energy",
       "rsp": 0.0202,
       "pct": 1.47,
-      "close": 3.2,
+      "close": 3.21,
       "mcap_yi": 43.0,
       "date": "2026-12-04"
     },
@@ -6850,7 +6850,7 @@
       "sector_en": "Technology",
       "rsp": 0.1119,
       "pct": 10.64,
-      "close": 31.99,
+      "close": 32.36,
       "mcap_yi": 448.0,
       "date": "2026-12-04"
     },
@@ -6861,7 +6861,7 @@
       "sector_en": "Healthcare",
       "rsp": -0.0072,
       "pct": -1.26,
-      "close": 22.47,
+      "close": 22.46,
       "mcap_yi": 224.0,
       "date": "2026-12-04"
     },
@@ -6872,7 +6872,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.0165,
       "pct": 1.1,
-      "close": 2.65,
+      "close": 2.61,
       "mcap_yi": 65.0,
       "date": "2026-12-04"
     },
@@ -6883,7 +6883,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.0218,
       "pct": 1.63,
-      "close": 5.36,
+      "close": 5.26,
       "mcap_yi": 56.0,
       "date": "2026-12-04"
     },
@@ -6894,7 +6894,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.0611,
       "pct": 5.56,
-      "close": 22.66,
+      "close": 22.5,
       "mcap_yi": 221.0,
       "date": "2026-12-04"
     },
@@ -6905,7 +6905,7 @@
       "sector_en": "Industrials",
       "rsp": -0.0028,
       "pct": -0.82,
-      "close": 3.5,
+      "close": 3.49,
       "mcap_yi": 253.0,
       "date": "2026-12-04"
     },
@@ -6916,7 +6916,7 @@
       "sector_en": "Energy",
       "rsp": 0.007,
       "pct": 0.15,
-      "close": 6.47,
+      "close": 6.46,
       "mcap_yi": 90.0,
       "date": "2026-12-04"
     },
@@ -6938,7 +6938,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0121,
       "pct": 0.66,
-      "close": 19.41,
+      "close": 19.37,
       "mcap_yi": 284.0,
       "date": "2026-12-04"
     },
@@ -6949,7 +6949,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0087,
       "pct": 0.32,
-      "close": 9.24,
+      "close": 9.15,
       "mcap_yi": 352.0,
       "date": "2026-12-04"
     },
@@ -6960,7 +6960,7 @@
       "sector_en": "Industrials",
       "rsp": 0.071,
       "pct": 6.55,
-      "close": 12.37,
+      "close": 12.36,
       "mcap_yi": 87.0,
       "date": "2026-12-04"
     },
@@ -6971,7 +6971,7 @@
       "sector_en": "Technology",
       "rsp": -0.0277,
       "pct": -3.32,
-      "close": 21.63,
+      "close": 21.54,
       "mcap_yi": 384.0,
       "date": "2026-12-04"
     },
@@ -6982,7 +6982,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.1015,
       "pct": 9.6,
-      "close": 4.55,
+      "close": 4.57,
       "mcap_yi": 61.0,
       "date": "2026-12-04"
     },
@@ -6993,7 +6993,7 @@
       "sector_en": "Healthcare",
       "rsp": -0.0489,
       "pct": -5.43,
-      "close": 12.73,
+      "close": 12.7,
       "mcap_yi": 81.0,
       "date": "2026-12-04"
     },
@@ -7004,7 +7004,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0274,
       "pct": 2.19,
-      "close": 8.6,
+      "close": 8.58,
       "mcap_yi": 147.0,
       "date": "2026-12-04"
     },
@@ -7015,7 +7015,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.0114,
       "pct": 0.6,
-      "close": 4.85,
+      "close": 4.83,
       "mcap_yi": 98.0,
       "date": "2026-12-04"
     },
@@ -7026,7 +7026,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0291,
       "pct": 2.36,
-      "close": 6.24,
+      "close": 6.19,
       "mcap_yi": 48.0,
       "date": "2026-12-04"
     },
@@ -7037,7 +7037,7 @@
       "sector_en": "Technology",
       "rsp": 0.0797,
       "pct": 7.43,
-      "close": 5.69,
+      "close": 5.68,
       "mcap_yi": 71.0,
       "date": "2026-12-04"
     },
@@ -7048,7 +7048,7 @@
       "sector_en": "Technology",
       "rsp": 0.1798,
       "pct": 17.43,
-      "close": 112.18,
+      "close": 112.0,
       "mcap_yi": 670.0,
       "date": "2026-12-04"
     },
@@ -7070,7 +7070,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": -0.015,
       "pct": -2.04,
-      "close": 6.5,
+      "close": 6.46,
       "mcap_yi": 104.0,
       "date": "2026-12-04"
     },
@@ -7081,7 +7081,7 @@
       "sector_en": "Healthcare",
       "rsp": 0.0055,
       "pct": 0.0,
-      "close": 9.06,
+      "close": 8.89,
       "mcap_yi": 34.0,
       "date": "2026-12-04"
     },
@@ -7092,7 +7092,7 @@
       "sector_en": "Healthcare",
       "rsp": 0.001,
       "pct": -0.44,
-      "close": 17.76,
+      "close": 17.8,
       "mcap_yi": 133.0,
       "date": "2026-12-04"
     },
@@ -7103,7 +7103,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0358,
       "pct": 3.03,
-      "close": 36.87,
+      "close": 36.53,
       "mcap_yi": 151.0,
       "date": "2026-12-04"
     },
@@ -7114,7 +7114,7 @@
       "sector_en": "Communication Services",
       "rsp": 0.0094,
       "pct": 0.39,
-      "close": 4.92,
+      "close": 4.85,
       "mcap_yi": 60.0,
       "date": "2026-12-04"
     },
@@ -7125,7 +7125,7 @@
       "sector_en": "Communication Services",
       "rsp": 0.0016,
       "pct": -0.39,
-      "close": 7.36,
+      "close": 7.32,
       "mcap_yi": 115.0,
       "date": "2026-12-04"
     },
@@ -7136,7 +7136,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.0086,
       "pct": 0.32,
-      "close": 12.77,
+      "close": 12.79,
       "mcap_yi": 77.0,
       "date": "2026-12-04"
     },
@@ -7147,7 +7147,7 @@
       "sector_en": "Healthcare",
       "rsp": 0.0021,
       "pct": -0.34,
-      "close": 26.06,
+      "close": 26.1,
       "mcap_yi": 647.0,
       "date": "2026-12-04"
     },
@@ -7158,7 +7158,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0593,
       "pct": 5.38,
-      "close": 7.01,
+      "close": 6.97,
       "mcap_yi": 28.0,
       "date": "2026-12-04"
     },
@@ -7169,7 +7169,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0375,
       "pct": 3.2,
-      "close": 7.84,
+      "close": 7.78,
       "mcap_yi": 46.0,
       "date": "2026-12-04"
     },
@@ -7180,7 +7180,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0427,
       "pct": 3.72,
-      "close": 12.8,
+      "close": 12.73,
       "mcap_yi": 63.0,
       "date": "2026-12-04"
     },
@@ -7202,7 +7202,7 @@
       "sector_en": "Consumer Defensive",
       "rsp": 0.016,
       "pct": 1.05,
-      "close": 16.48,
+      "close": 16.56,
       "mcap_yi": 204.0,
       "date": "2026-12-04"
     },
@@ -7213,7 +7213,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0144,
       "pct": 0.9,
-      "close": 6.47,
+      "close": 6.41,
       "mcap_yi": 70.0,
       "date": "2026-12-04"
     },
@@ -7224,7 +7224,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0166,
       "pct": 1.12,
-      "close": 6.1,
+      "close": 6.02,
       "mcap_yi": 53.0,
       "date": "2026-12-04"
     },
@@ -7235,7 +7235,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0181,
       "pct": 1.26,
-      "close": 3.91,
+      "close": 3.92,
       "mcap_yi": 81.0,
       "date": "2026-12-04"
     },
@@ -7246,7 +7246,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.0103,
       "pct": 0.48,
-      "close": 3.98,
+      "close": 3.95,
       "mcap_yi": 59.0,
       "date": "2026-12-04"
     },
@@ -7257,7 +7257,7 @@
       "sector_en": "Industrials",
       "rsp": -0.0128,
       "pct": -1.83,
-      "close": 2.56,
+      "close": 2.55,
       "mcap_yi": 74.0,
       "date": "2026-12-04"
     },
@@ -7268,7 +7268,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0229,
       "pct": 1.75,
-      "close": 2.23,
+      "close": 2.21,
       "mcap_yi": 104.0,
       "date": "2026-12-04"
     },
@@ -7279,7 +7279,7 @@
       "sector_en": "Industrials",
       "rsp": -0.0075,
       "pct": -1.3,
-      "close": 2.2,
+      "close": 2.19,
       "mcap_yi": 208.0,
       "date": "2026-12-04"
     },
@@ -7290,7 +7290,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0671,
       "pct": 6.17,
-      "close": 6.75,
+      "close": 6.69,
       "mcap_yi": 214.0,
       "date": "2026-12-04"
     },
@@ -7301,7 +7301,7 @@
       "sector_en": "Technology",
       "rsp": 0.0269,
       "pct": 2.14,
-      "close": 7.71,
+      "close": 7.67,
       "mcap_yi": 33.0,
       "date": "2026-12-04"
     },
@@ -7312,7 +7312,7 @@
       "sector_en": "Technology",
       "rsp": -0.0046,
       "pct": -1.01,
-      "close": 26.01,
+      "close": 25.93,
       "mcap_yi": 128.0,
       "date": "2026-12-04"
     },
@@ -7334,7 +7334,7 @@
       "sector_en": "Healthcare",
       "rsp": 0.0467,
       "pct": 4.12,
-      "close": 22.73,
+      "close": 22.67,
       "mcap_yi": 149.0,
       "date": "2026-12-04"
     },
@@ -7345,7 +7345,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0037,
       "pct": -0.18,
-      "close": 16.72,
+      "close": 16.73,
       "mcap_yi": 321.0,
       "date": "2026-12-04"
     },
@@ -7356,7 +7356,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0454,
       "pct": 3.99,
-      "close": 7.17,
+      "close": 7.1,
       "mcap_yi": 27.0,
       "date": "2026-12-04"
     },
@@ -7367,7 +7367,7 @@
       "sector_en": "Consumer Defensive",
       "rsp": 0.0112,
       "pct": 0.57,
-      "close": 1.7,
+      "close": 1.71,
       "mcap_yi": 46.0,
       "date": "2026-12-04"
     },
@@ -7378,7 +7378,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0217,
       "pct": 1.63,
-      "close": 13.01,
+      "close": 12.94,
       "mcap_yi": 51.0,
       "date": "2026-12-04"
     },
@@ -7400,7 +7400,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0376,
       "pct": 3.21,
-      "close": 8.59,
+      "close": 8.48,
       "mcap_yi": 171.0,
       "date": "2026-12-04"
     },
@@ -7411,7 +7411,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0286,
       "pct": 2.31,
-      "close": 12.42,
+      "close": 12.38,
       "mcap_yi": 200.0,
       "date": "2026-12-04"
     },
@@ -7422,7 +7422,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0327,
       "pct": 2.73,
-      "close": 5.78,
+      "close": 5.76,
       "mcap_yi": 53.0,
       "date": "2026-12-04"
     },
@@ -7433,7 +7433,7 @@
       "sector_en": "Consumer Defensive",
       "rsp": 0.0334,
       "pct": 2.79,
-      "close": 3.56,
+      "close": 3.57,
       "mcap_yi": 31.0,
       "date": "2026-12-04"
     },
@@ -7444,7 +7444,7 @@
       "sector_en": "Consumer Defensive",
       "rsp": 0.0226,
       "pct": 1.71,
-      "close": 3.44,
+      "close": 3.41,
       "mcap_yi": 30.0,
       "date": "2026-12-04"
     },
@@ -7455,7 +7455,7 @@
       "sector_en": "Technology",
       "rsp": 0.1181,
       "pct": 11.27,
-      "close": 7.29,
+      "close": 7.22,
       "mcap_yi": 37.0,
       "date": "2026-12-04"
     },
@@ -7466,7 +7466,7 @@
       "sector_en": "Healthcare",
       "rsp": -0.0075,
       "pct": -1.3,
-      "close": 8.26,
+      "close": 8.24,
       "mcap_yi": 88.0,
       "date": "2026-12-04"
     },
@@ -7477,7 +7477,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0158,
       "pct": 1.03,
-      "close": 5.68,
+      "close": 5.67,
       "mcap_yi": 71.0,
       "date": "2026-12-04"
     },
@@ -7499,7 +7499,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0306,
       "pct": 2.51,
-      "close": 3.92,
+      "close": 3.91,
       "mcap_yi": 39.0,
       "date": "2026-12-04"
     },
@@ -7510,7 +7510,7 @@
       "sector_en": "Technology",
       "rsp": 0.0116,
       "pct": 0.61,
-      "close": 40.6,
+      "close": 40.45,
       "mcap_yi": 119.0,
       "date": "2026-12-04"
     },
@@ -7521,7 +7521,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0481,
       "pct": 4.27,
-      "close": 5.92,
+      "close": 5.87,
       "mcap_yi": 60.0,
       "date": "2026-12-04"
     },
@@ -7543,7 +7543,7 @@
       "sector_en": "Industrials",
       "rsp": 0.029,
       "pct": 2.36,
-      "close": 5.82,
+      "close": 5.8,
       "mcap_yi": 123.0,
       "date": "2026-12-04"
     },
@@ -7554,7 +7554,7 @@
       "sector_en": "Communication Services",
       "rsp": -0.048,
       "pct": -5.35,
-      "close": 5.92,
+      "close": 5.9,
       "mcap_yi": 31.0,
       "date": "2026-12-04"
     },
@@ -7565,7 +7565,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": -0.0343,
       "pct": -3.98,
-      "close": 3.5,
+      "close": 3.47,
       "mcap_yi": 53.0,
       "date": "2026-12-04"
     },
@@ -7576,7 +7576,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.0497,
       "pct": 4.43,
-      "close": 7.83,
+      "close": 7.89,
       "mcap_yi": 90.0,
       "date": "2026-12-04"
     },
@@ -7587,7 +7587,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0424,
       "pct": 3.69,
-      "close": 13.47,
+      "close": 13.33,
       "mcap_yi": 91.0,
       "date": "2026-12-04"
     },
@@ -7598,7 +7598,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0214,
       "pct": 1.59,
-      "close": 5.41,
+      "close": 5.37,
       "mcap_yi": 43.0,
       "date": "2026-12-04"
     },
@@ -7609,7 +7609,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": -0.0175,
       "pct": -2.29,
-      "close": 7.36,
+      "close": 7.29,
       "mcap_yi": 82.0,
       "date": "2026-12-04"
     },
@@ -7620,7 +7620,7 @@
       "sector_en": "Healthcare",
       "rsp": 0.0086,
       "pct": 0.31,
-      "close": 6.25,
+      "close": 6.19,
       "mcap_yi": 63.0,
       "date": "2026-12-04"
     },
@@ -7631,7 +7631,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0582,
       "pct": 5.27,
-      "close": 9.87,
+      "close": 9.71,
       "mcap_yi": 74.0,
       "date": "2026-12-04"
     },
@@ -7642,7 +7642,7 @@
       "sector_en": "Technology",
       "rsp": -0.0131,
       "pct": -1.85,
-      "close": 11.51,
+      "close": 11.45,
       "mcap_yi": 98.0,
       "date": "2026-12-04"
     },
@@ -7653,7 +7653,7 @@
       "sector_en": "Industrials",
       "rsp": -0.0065,
       "pct": -1.2,
-      "close": 32.34,
+      "close": 32.35,
       "mcap_yi": 1917.0,
       "date": "2026-12-04"
     },
@@ -7664,7 +7664,7 @@
       "sector_en": "Energy",
       "rsp": 0.0183,
       "pct": 1.28,
-      "close": 71.6,
+      "close": 71.87,
       "mcap_yi": 1003.0,
       "date": "2026-12-04"
     },
@@ -7675,7 +7675,7 @@
       "sector_en": "Communication Services",
       "rsp": 0.0026,
       "pct": -0.29,
-      "close": 6.6,
+      "close": 6.56,
       "mcap_yi": 95.0,
       "date": "2026-12-04"
     },
@@ -7697,7 +7697,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.0055,
       "pct": 0.0,
-      "close": 1.93,
+      "close": 1.91,
       "mcap_yi": 58.0,
       "date": "2026-12-04"
     },
@@ -7708,7 +7708,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0177,
       "pct": 1.22,
-      "close": 9.89,
+      "close": 9.82,
       "mcap_yi": 45.0,
       "date": "2026-12-04"
     },
@@ -7719,7 +7719,7 @@
       "sector_en": "Industrials",
       "rsp": -0.0055,
       "pct": -1.09,
-      "close": 4.42,
+      "close": 4.38,
       "mcap_yi": 80.0,
       "date": "2026-12-04"
     },
@@ -7730,7 +7730,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0289,
       "pct": 2.34,
-      "close": 7.86,
+      "close": 7.76,
       "mcap_yi": 113.0,
       "date": "2026-12-04"
     },
@@ -7741,7 +7741,7 @@
       "sector_en": "Technology",
       "rsp": 0.0563,
       "pct": 5.08,
-      "close": 14.58,
+      "close": 14.45,
       "mcap_yi": 46.0,
       "date": "2026-12-04"
     },
@@ -7752,7 +7752,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.033,
       "pct": 2.75,
-      "close": 5.7,
+      "close": 5.69,
       "mcap_yi": 34.0,
       "date": "2026-12-04"
     },
@@ -7763,7 +7763,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0392,
       "pct": 3.37,
-      "close": 21.96,
+      "close": 21.85,
       "mcap_yi": 171.0,
       "date": "2026-12-04"
     },
@@ -7774,7 +7774,7 @@
       "sector_en": "Healthcare",
       "rsp": 0.0273,
       "pct": 2.18,
-      "close": 10.85,
+      "close": 10.8,
       "mcap_yi": 37.0,
       "date": "2026-12-04"
     },
@@ -7785,7 +7785,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0435,
       "pct": 3.81,
-      "close": 4.86,
+      "close": 4.84,
       "mcap_yi": 162.0,
       "date": "2026-12-04"
     },
@@ -7796,7 +7796,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0217,
       "pct": 1.62,
-      "close": 4.9,
+      "close": 4.89,
       "mcap_yi": 56.0,
       "date": "2026-12-04"
     },
@@ -7807,7 +7807,7 @@
       "sector_en": "Technology",
       "rsp": 0.0656,
       "pct": 6.01,
-      "close": 12.52,
+      "close": 12.54,
       "mcap_yi": 126.0,
       "date": "2026-12-04"
     },
@@ -7818,7 +7818,7 @@
       "sector_en": "Technology",
       "rsp": 0.0508,
       "pct": 4.54,
-      "close": 4.93,
+      "close": 4.91,
       "mcap_yi": 38.0,
       "date": "2026-12-04"
     },
@@ -7829,7 +7829,7 @@
       "sector_en": "Healthcare",
       "rsp": 0.0154,
       "pct": 0.99,
-      "close": 3.96,
+      "close": 3.92,
       "mcap_yi": 45.0,
       "date": "2026-12-04"
     },
@@ -7840,7 +7840,7 @@
       "sector_en": "Technology",
       "rsp": -0.0213,
       "pct": -2.67,
-      "close": 546.13,
+      "close": 548.87,
       "mcap_yi": 3319.0,
       "date": "2026-12-04"
     },
@@ -7862,7 +7862,7 @@
       "sector_en": "Technology",
       "rsp": 0.0567,
       "pct": 5.12,
-      "close": 7.42,
+      "close": 7.38,
       "mcap_yi": 148.0,
       "date": "2026-12-04"
     },
@@ -7873,7 +7873,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.0095,
       "pct": 0.4,
-      "close": 2.42,
+      "close": 2.4,
       "mcap_yi": 33.0,
       "date": "2026-12-04"
     },
@@ -7895,7 +7895,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0325,
       "pct": 2.71,
-      "close": 5.86,
+      "close": 5.82,
       "mcap_yi": 61.0,
       "date": "2026-12-04"
     },
@@ -7906,7 +7906,7 @@
       "sector_en": "Basic Materials",
       "rsp": -0.0481,
       "pct": -5.36,
-      "close": 15.56,
+      "close": 15.53,
       "mcap_yi": 414.0,
       "date": "2026-12-04"
     },
@@ -7917,7 +7917,7 @@
       "sector_en": "Technology",
       "rsp": 0.0288,
       "pct": 2.33,
-      "close": 23.63,
+      "close": 23.53,
       "mcap_yi": 90.0,
       "date": "2026-12-04"
     },
@@ -7928,7 +7928,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.0295,
       "pct": 2.4,
-      "close": 4.96,
+      "close": 4.94,
       "mcap_yi": 26.0,
       "date": "2026-12-04"
     },
@@ -7939,7 +7939,7 @@
       "sector_en": "Healthcare",
       "rsp": 0.0154,
       "pct": 0.99,
-      "close": 4.97,
+      "close": 4.95,
       "mcap_yi": 78.0,
       "date": "2026-12-04"
     },
@@ -7950,7 +7950,7 @@
       "sector_en": "Technology",
       "rsp": 0.1374,
       "pct": 13.19,
-      "close": 6.43,
+      "close": 6.36,
       "mcap_yi": 74.0,
       "date": "2026-12-04"
     },
@@ -7961,7 +7961,7 @@
       "sector_en": "Technology",
       "rsp": 0.0157,
       "pct": 1.02,
-      "close": 80.79,
+      "close": 80.58,
       "mcap_yi": 2032.0,
       "date": "2026-12-04"
     },
@@ -7972,7 +7972,7 @@
       "sector_en": "Consumer Defensive",
       "rsp": -0.0014,
       "pct": -0.68,
-      "close": 2.88,
+      "close": 2.86,
       "mcap_yi": 175.0,
       "date": "2026-12-04"
     },
@@ -7983,7 +7983,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0207,
       "pct": 1.52,
-      "close": 4.42,
+      "close": 4.41,
       "mcap_yi": 83.0,
       "date": "2026-12-04"
     },
@@ -7994,7 +7994,7 @@
       "sector_en": "Technology",
       "rsp": 0.0619,
       "pct": 5.64,
-      "close": 6.45,
+      "close": 6.47,
       "mcap_yi": 118.0,
       "date": "2026-12-04"
     },
@@ -8005,7 +8005,7 @@
       "sector_en": "Industrials",
       "rsp": 0.2149,
       "pct": 20.94,
-      "close": 5.57,
+      "close": 5.56,
       "mcap_yi": 26.0,
       "date": "2026-12-04"
     },
@@ -8016,7 +8016,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0167,
       "pct": 1.12,
-      "close": 16.22,
+      "close": 16.43,
       "mcap_yi": 230.0,
       "date": "2026-12-04"
     },
@@ -8027,7 +8027,7 @@
       "sector_en": "Healthcare",
       "rsp": -0.0017,
       "pct": -0.71,
-      "close": 2.69,
+      "close": 2.68,
       "mcap_yi": 61.0,
       "date": "2026-12-04"
     },
@@ -8038,7 +8038,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0231,
       "pct": 1.76,
-      "close": 4.46,
+      "close": 4.45,
       "mcap_yi": 39.0,
       "date": "2026-12-04"
     },
@@ -8049,7 +8049,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.007,
       "pct": 0.16,
-      "close": 6.16,
+      "close": 6.13,
       "mcap_yi": 90.0,
       "date": "2026-12-04"
     },
@@ -8060,7 +8060,7 @@
       "sector_en": "Healthcare",
       "rsp": 0.0098,
       "pct": 0.43,
-      "close": 11.35,
+      "close": 11.26,
       "mcap_yi": 52.0,
       "date": "2026-12-04"
     },
@@ -8071,7 +8071,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.0226,
       "pct": 1.71,
-      "close": 9.19,
+      "close": 9.05,
       "mcap_yi": 41.0,
       "date": "2026-12-04"
     },
@@ -8082,7 +8082,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.0319,
       "pct": 2.64,
-      "close": 10.08,
+      "close": 10.0,
       "mcap_yi": 45.0,
       "date": "2026-12-04"
     },
@@ -8093,7 +8093,7 @@
       "sector_en": "Technology",
       "rsp": 0.063,
       "pct": 5.75,
-      "close": 23.97,
+      "close": 23.93,
       "mcap_yi": 175.0,
       "date": "2026-12-04"
     },
@@ -8104,7 +8104,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.0234,
       "pct": 1.79,
-      "close": 2.7,
+      "close": 2.68,
       "mcap_yi": 26.0,
       "date": "2026-12-04"
     },
@@ -8126,7 +8126,7 @@
       "sector_en": "Healthcare",
       "rsp": -0.0002,
       "pct": -0.57,
-      "close": 8.47,
+      "close": 8.4,
       "mcap_yi": 161.0,
       "date": "2026-12-04"
     },
@@ -8137,7 +8137,7 @@
       "sector_en": "Communication Services",
       "rsp": 0.0343,
       "pct": 2.88,
-      "close": 5.56,
+      "close": 5.53,
       "mcap_yi": 143.0,
       "date": "2026-12-04"
     },
@@ -8148,7 +8148,7 @@
       "sector_en": "Technology",
       "rsp": 0.0767,
       "pct": 7.12,
-      "close": 11.14,
+      "close": 11.11,
       "mcap_yi": 59.0,
       "date": "2026-12-04"
     },
@@ -8159,7 +8159,7 @@
       "sector_en": "Technology",
       "rsp": 0.0271,
       "pct": 2.17,
-      "close": 15.09,
+      "close": 14.99,
       "mcap_yi": 282.0,
       "date": "2026-12-04"
     },
@@ -8170,7 +8170,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.0103,
       "pct": 0.48,
-      "close": 10.11,
+      "close": 10.05,
       "mcap_yi": 39.0,
       "date": "2026-12-04"
     },
@@ -8192,7 +8192,7 @@
       "sector_en": "Technology",
       "rsp": 0.0474,
       "pct": 4.19,
-      "close": 5.57,
+      "close": 5.59,
       "mcap_yi": 265.0,
       "date": "2026-12-04"
     },
@@ -8203,7 +8203,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.0612,
       "pct": 5.57,
-      "close": 6.27,
+      "close": 6.28,
       "mcap_yi": 55.0,
       "date": "2026-12-04"
     },
@@ -8214,7 +8214,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.1205,
       "pct": 11.51,
-      "close": 21.38,
+      "close": 21.37,
       "mcap_yi": 367.0,
       "date": "2026-12-04"
     },
@@ -8225,7 +8225,7 @@
       "sector_en": "Technology",
       "rsp": 0.0537,
       "pct": 4.83,
-      "close": 88.05,
+      "close": 87.97,
       "mcap_yi": 405.0,
       "date": "2026-12-04"
     },
@@ -8236,7 +8236,7 @@
       "sector_en": "Technology",
       "rsp": 0.043,
       "pct": 3.75,
-      "close": 7.89,
+      "close": 7.85,
       "mcap_yi": 206.0,
       "date": "2026-12-04"
     },
@@ -8247,7 +8247,7 @@
       "sector_en": "Healthcare",
       "rsp": 0.0112,
       "pct": 0.57,
-      "close": 6.76,
+      "close": 6.72,
       "mcap_yi": 33.0,
       "date": "2026-12-04"
     },
@@ -8258,7 +8258,7 @@
       "sector_en": "Technology",
       "rsp": 0.0368,
       "pct": 3.13,
-      "close": 6.78,
+      "close": 6.75,
       "mcap_yi": 178.0,
       "date": "2026-12-04"
     },
@@ -8269,7 +8269,7 @@
       "sector_en": "Technology",
       "rsp": 0.0513,
       "pct": 4.58,
-      "close": 10.79,
+      "close": 10.73,
       "mcap_yi": 579.0,
       "date": "2026-12-04"
     },
@@ -8280,7 +8280,7 @@
       "sector_en": "Technology",
       "rsp": -0.0045,
       "pct": -1.0,
-      "close": 33.92,
+      "close": 33.88,
       "mcap_yi": 2910.0,
       "date": "2026-12-04"
     },
@@ -8291,7 +8291,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.035,
       "pct": 2.95,
-      "close": 6.82,
+      "close": 6.78,
       "mcap_yi": 146.0,
       "date": "2026-12-04"
     },
@@ -8302,7 +8302,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0214,
       "pct": 1.6,
-      "close": 3.61,
+      "close": 3.59,
       "mcap_yi": 52.0,
       "date": "2026-12-04"
     },
@@ -8313,7 +8313,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.0055,
       "pct": 0.0,
-      "close": 4.03,
+      "close": 3.99,
       "mcap_yi": 66.0,
       "date": "2026-12-04"
     },
@@ -8324,7 +8324,7 @@
       "sector_en": "Technology",
       "rsp": 0.0262,
       "pct": 2.07,
-      "close": 6.0,
+      "close": 5.97,
       "mcap_yi": 32.0,
       "date": "2026-12-04"
     },
@@ -8335,7 +8335,7 @@
       "sector_en": "Technology",
       "rsp": 0.0493,
       "pct": 4.38,
-      "close": 2.72,
+      "close": 2.71,
       "mcap_yi": 57.0,
       "date": "2026-12-04"
     },
@@ -8346,7 +8346,7 @@
       "sector_en": "Healthcare",
       "rsp": 0.0046,
       "pct": -0.09,
-      "close": 44.9,
+      "close": 45.2,
       "mcap_yi": 549.0,
       "date": "2026-12-04"
     },
@@ -8357,7 +8357,7 @@
       "sector_en": "Financial Services",
       "rsp": 0.0145,
       "pct": 0.9,
-      "close": 8.82,
+      "close": 8.8,
       "mcap_yi": 253.0,
       "date": "2026-12-04"
     },
@@ -8368,7 +8368,7 @@
       "sector_en": "Communication Services",
       "rsp": 0.0023,
       "pct": -0.32,
-      "close": 2.89,
+      "close": 2.87,
       "mcap_yi": 33.0,
       "date": "2026-12-04"
     },
@@ -8390,7 +8390,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.0351,
       "pct": 2.96,
-      "close": 3.66,
+      "close": 3.65,
       "mcap_yi": 72.0,
       "date": "2026-12-04"
     },
@@ -8401,7 +8401,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0387,
       "pct": 3.32,
-      "close": 70.34,
+      "close": 70.16,
       "mcap_yi": 258.0,
       "date": "2026-12-04"
     },
@@ -8423,7 +8423,7 @@
       "sector_en": "Industrials",
       "rsp": -0.0046,
       "pct": -1.01,
-      "close": 24.9,
+      "close": 24.7,
       "mcap_yi": 271.0,
       "date": "2026-12-04"
     },
@@ -8445,7 +8445,7 @@
       "sector_en": "Healthcare",
       "rsp": 0.0057,
       "pct": 0.02,
-      "close": 51.63,
+      "close": 51.13,
       "mcap_yi": 289.0,
       "date": "2026-12-04"
     },
@@ -8456,7 +8456,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.0055,
       "pct": 0.0,
-      "close": 5.24,
+      "close": 5.23,
       "mcap_yi": 114.0,
       "date": "2026-12-04"
     },
@@ -8467,7 +8467,7 @@
       "sector_en": "Technology",
       "rsp": 0.1263,
       "pct": 12.09,
-      "close": 32.33,
+      "close": 32.18,
       "mcap_yi": 380.0,
       "date": "2026-12-04"
     },
@@ -8478,7 +8478,7 @@
       "sector_en": "Healthcare",
       "rsp": 0.0091,
       "pct": 0.36,
-      "close": 2.66,
+      "close": 2.64,
       "mcap_yi": 71.0,
       "date": "2026-12-04"
     },
@@ -8489,7 +8489,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0204,
       "pct": 1.49,
-      "close": 11.29,
+      "close": 11.2,
       "mcap_yi": 89.0,
       "date": "2026-12-04"
     },
@@ -8500,7 +8500,7 @@
       "sector_en": "Technology",
       "rsp": 0.1768,
       "pct": 17.13,
-      "close": 15.1,
+      "close": 15.09,
       "mcap_yi": 167.0,
       "date": "2026-12-04"
     },
@@ -8511,7 +8511,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0158,
       "pct": 1.04,
-      "close": 9.31,
+      "close": 9.26,
       "mcap_yi": 126.0,
       "date": "2026-12-04"
     },
@@ -8522,7 +8522,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0178,
       "pct": 1.24,
-      "close": 7.96,
+      "close": 7.94,
       "mcap_yi": 59.0,
       "date": "2026-12-04"
     },
@@ -8544,7 +8544,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.1014,
       "pct": 9.59,
-      "close": 10.39,
+      "close": 10.33,
       "mcap_yi": 49.0,
       "date": "2026-12-04"
     },
@@ -8555,7 +8555,7 @@
       "sector_en": "Industrials",
       "rsp": -0.0006,
       "pct": -0.6,
-      "close": 25.93,
+      "close": 25.82,
       "mcap_yi": 361.0,
       "date": "2026-12-04"
     },
@@ -8577,7 +8577,7 @@
       "sector_en": "Technology",
       "rsp": 0.0593,
       "pct": 5.38,
-      "close": 6.42,
+      "close": 6.38,
       "mcap_yi": 92.0,
       "date": "2026-12-04"
     },
@@ -8588,7 +8588,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": -0.0009,
       "pct": -0.63,
-      "close": 8.98,
+      "close": 8.94,
       "mcap_yi": 83.0,
       "date": "2026-12-04"
     },
@@ -8599,7 +8599,7 @@
       "sector_en": "Technology",
       "rsp": 0.0247,
       "pct": 1.93,
-      "close": 5.65,
+      "close": 5.61,
       "mcap_yi": 57.0,
       "date": "2026-12-04"
     },
@@ -8610,7 +8610,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0405,
       "pct": 3.51,
-      "close": 5.96,
+      "close": 5.93,
       "mcap_yi": 44.0,
       "date": "2026-12-04"
     },
@@ -8621,7 +8621,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0063,
       "pct": 0.09,
-      "close": 11.16,
+      "close": 11.05,
       "mcap_yi": 69.0,
       "date": "2026-12-04"
     },
@@ -8632,7 +8632,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0562,
       "pct": 5.07,
-      "close": 4.88,
+      "close": 4.83,
       "mcap_yi": 50.0,
       "date": "2026-12-04"
     },
@@ -8643,7 +8643,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.0292,
       "pct": 2.38,
-      "close": 4.17,
+      "close": 4.16,
       "mcap_yi": 48.0,
       "date": "2026-12-04"
     },
@@ -8654,7 +8654,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0387,
       "pct": 3.32,
-      "close": 5.16,
+      "close": 5.12,
       "mcap_yi": 90.0,
       "date": "2026-12-04"
     },
@@ -8665,7 +8665,7 @@
       "sector_en": "Technology",
       "rsp": 0.0264,
       "pct": 2.1,
-      "close": 5.2,
+      "close": 5.18,
       "mcap_yi": 325.0,
       "date": "2026-12-04"
     },
@@ -8676,7 +8676,7 @@
       "sector_en": "Industrials",
       "rsp": -0.0223,
       "pct": -2.78,
-      "close": 9.94,
+      "close": 9.91,
       "mcap_yi": 37.0,
       "date": "2026-12-04"
     },
@@ -8687,7 +8687,7 @@
       "sector_en": "Consumer Defensive",
       "rsp": -0.0035,
       "pct": -0.9,
-      "close": 6.6,
+      "close": 6.57,
       "mcap_yi": 105.0,
       "date": "2026-12-04"
     },
@@ -8698,7 +8698,7 @@
       "sector_en": "Technology",
       "rsp": 0.0169,
       "pct": 1.14,
-      "close": 5.11,
+      "close": 5.07,
       "mcap_yi": 421.0,
       "date": "2026-12-04"
     },
@@ -8720,7 +8720,7 @@
       "sector_en": "Healthcare",
       "rsp": 0.0239,
       "pct": 1.84,
-      "close": 9.65,
+      "close": 9.62,
       "mcap_yi": 41.0,
       "date": "2026-12-04"
     },
@@ -8731,7 +8731,7 @@
       "sector_en": "Technology",
       "rsp": 0.0188,
       "pct": 1.33,
-      "close": 85.2,
+      "close": 85.16,
       "mcap_yi": 1561.0,
       "date": "2026-12-04"
     },
@@ -8742,7 +8742,7 @@
       "sector_en": "Technology",
       "rsp": 0.0419,
       "pct": 3.65,
-      "close": 9.11,
+      "close": 9.09,
       "mcap_yi": 384.0,
       "date": "2026-12-04"
     },
@@ -8753,7 +8753,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0231,
       "pct": 1.77,
-      "close": 32.1,
+      "close": 32.03,
       "mcap_yi": 923.0,
       "date": "2026-12-04"
     },
@@ -8764,7 +8764,7 @@
       "sector_en": "Communication Services",
       "rsp": 0.0582,
       "pct": 5.28,
-      "close": 4.28,
+      "close": 4.26,
       "mcap_yi": 103.0,
       "date": "2026-12-04"
     },
@@ -8775,7 +8775,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0117,
       "pct": 0.62,
-      "close": 14.64,
+      "close": 14.66,
       "mcap_yi": 214.0,
       "date": "2026-12-04"
     },
@@ -8786,7 +8786,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0214,
       "pct": 1.6,
-      "close": 4.85,
+      "close": 4.8,
       "mcap_yi": 58.0,
       "date": "2026-12-04"
     },
@@ -8797,7 +8797,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0285,
       "pct": 2.3,
-      "close": 1.65,
+      "close": 1.64,
       "mcap_yi": 99.0,
       "date": "2026-12-04"
     },
@@ -8808,7 +8808,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0268,
       "pct": 2.13,
-      "close": 4.15,
+      "close": 4.14,
       "mcap_yi": 112.0,
       "date": "2026-12-04"
     },
@@ -8819,7 +8819,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": -0.0219,
       "pct": -2.74,
-      "close": 40.69,
+      "close": 40.92,
       "mcap_yi": 324.0,
       "date": "2026-12-04"
     },
@@ -8830,7 +8830,7 @@
       "sector_en": "Technology",
       "rsp": 0.1114,
       "pct": 10.59,
-      "close": 5.62,
+      "close": 5.63,
       "mcap_yi": 50.0,
       "date": "2026-12-04"
     },
@@ -8841,7 +8841,7 @@
       "sector_en": "Technology",
       "rsp": 0.0057,
       "pct": 0.02,
-      "close": 48.19,
+      "close": 47.9,
       "mcap_yi": 3594.0,
       "date": "2026-12-04"
     },
@@ -8852,7 +8852,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.046,
       "pct": 4.05,
-      "close": 3.67,
+      "close": 3.64,
       "mcap_yi": 35.0,
       "date": "2026-12-04"
     },
@@ -8863,7 +8863,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0177,
       "pct": 1.22,
-      "close": 4.77,
+      "close": 4.75,
       "mcap_yi": 107.0,
       "date": "2026-12-04"
     },
@@ -8874,7 +8874,7 @@
       "sector_en": "Utilities",
       "rsp": 0.0095,
       "pct": 0.4,
-      "close": 4.85,
+      "close": 4.84,
       "mcap_yi": 48.0,
       "date": "2026-12-04"
     },
@@ -8885,7 +8885,7 @@
       "sector_en": "Industrials",
       "rsp": 0.015,
       "pct": 0.95,
-      "close": 5.1,
+      "close": 5.18,
       "mcap_yi": 52.0,
       "date": "2026-12-04"
     },
@@ -8896,7 +8896,7 @@
       "sector_en": "Consumer Defensive",
       "rsp": 0.0005,
       "pct": -0.5,
-      "close": 3.92,
+      "close": 3.89,
       "mcap_yi": 60.0,
       "date": "2026-12-04"
     },
@@ -8918,7 +8918,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0055,
       "pct": 0.0,
-      "close": 5.29,
+      "close": 5.25,
       "mcap_yi": 65.0,
       "date": "2026-12-04"
     },
@@ -8929,7 +8929,7 @@
       "sector_en": "Technology",
       "rsp": 0.0367,
       "pct": 3.13,
-      "close": 33.23,
+      "close": 33.32,
       "mcap_yi": 243.0,
       "date": "2026-12-04"
     },
@@ -8940,7 +8940,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.0326,
       "pct": 2.71,
-      "close": 2.54,
+      "close": 2.49,
       "mcap_yi": 21.0,
       "date": "2026-12-04"
     },
@@ -8951,7 +8951,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0044,
       "pct": -0.11,
-      "close": 25.72,
+      "close": 25.51,
       "mcap_yi": 448.0,
       "date": "2026-12-04"
     },
@@ -8962,7 +8962,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.0221,
       "pct": 1.66,
-      "close": 5.82,
+      "close": 5.8,
       "mcap_yi": 120.0,
       "date": "2026-12-04"
     },
@@ -8973,7 +8973,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.001,
       "pct": -0.44,
-      "close": 2.18,
+      "close": 2.17,
       "mcap_yi": 69.0,
       "date": "2026-12-04"
     },
@@ -8984,7 +8984,7 @@
       "sector_en": "Energy",
       "rsp": 0.0055,
       "pct": 0.0,
-      "close": 5.74,
+      "close": 5.72,
       "mcap_yi": 92.0,
       "date": "2026-12-04"
     },
@@ -9006,7 +9006,7 @@
       "sector_en": "Basic Materials",
       "rsp": -0.0211,
       "pct": -2.66,
-      "close": 10.35,
+      "close": 10.31,
       "mcap_yi": 1129.0,
       "date": "2026-12-04"
     },
@@ -9017,7 +9017,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.0442,
       "pct": 3.88,
-      "close": 3.79,
+      "close": 3.78,
       "mcap_yi": 18.0,
       "date": "2026-12-04"
     },
@@ -9028,7 +9028,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0828,
       "pct": 7.73,
-      "close": 11.46,
+      "close": 11.41,
       "mcap_yi": 254.0,
       "date": "2026-12-04"
     },
@@ -9039,7 +9039,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0173,
       "pct": 1.18,
-      "close": 4.99,
+      "close": 4.96,
       "mcap_yi": 298.0,
       "date": "2026-12-04"
     },
@@ -9072,7 +9072,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.0218,
       "pct": 1.63,
-      "close": 5.4,
+      "close": 5.36,
       "mcap_yi": 73.0,
       "date": "2026-12-04"
     },
@@ -9083,7 +9083,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0475,
       "pct": 4.2,
-      "close": 3.71,
+      "close": 3.73,
       "mcap_yi": 27.0,
       "date": "2026-12-04"
     },
@@ -9094,7 +9094,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0055,
       "pct": 0.0,
-      "close": 2.13,
+      "close": 2.09,
       "mcap_yi": 34.0,
       "date": "2026-12-04"
     },
@@ -9105,7 +9105,7 @@
       "sector_en": "Consumer Defensive",
       "rsp": 0.0401,
       "pct": 3.46,
-      "close": 4.76,
+      "close": 4.77,
       "mcap_yi": 68.0,
       "date": "2026-12-04"
     },
@@ -9116,7 +9116,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.0055,
       "pct": 0.0,
-      "close": 4.85,
+      "close": 4.84,
       "mcap_yi": 86.0,
       "date": "2026-12-04"
     },
@@ -9127,7 +9127,7 @@
       "sector_en": "Communication Services",
       "rsp": 0.0295,
       "pct": 2.4,
-      "close": 14.17,
+      "close": 14.15,
       "mcap_yi": 410.0,
       "date": "2026-12-04"
     },
@@ -9138,7 +9138,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0377,
       "pct": 3.22,
-      "close": 25.01,
+      "close": 25.0,
       "mcap_yi": 266.0,
       "date": "2026-12-04"
     },
@@ -9149,7 +9149,7 @@
       "sector_en": "Technology",
       "rsp": 0.0393,
       "pct": 3.38,
-      "close": 4.43,
+      "close": 4.42,
       "mcap_yi": 89.0,
       "date": "2026-12-04"
     },
@@ -9160,7 +9160,7 @@
       "sector_en": "Industrials",
       "rsp": -0.016,
       "pct": -2.15,
-      "close": 6.52,
+      "close": 6.53,
       "mcap_yi": 46.0,
       "date": "2026-12-04"
     },
@@ -9171,7 +9171,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.0297,
       "pct": 2.42,
-      "close": 4.43,
+      "close": 4.39,
       "mcap_yi": 49.0,
       "date": "2026-12-04"
     },
@@ -9182,7 +9182,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0055,
       "pct": 0.0,
-      "close": 2.96,
+      "close": 2.95,
       "mcap_yi": 59.0,
       "date": "2026-12-04"
     },
@@ -9193,7 +9193,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0453,
       "pct": 3.99,
-      "close": 3.21,
+      "close": 3.2,
       "mcap_yi": 22.0,
       "date": "2026-12-04"
     },
@@ -9204,7 +9204,7 @@
       "sector_en": "Industrials",
       "rsp": -0.0019,
       "pct": -0.74,
-      "close": 2.57,
+      "close": 2.56,
       "mcap_yi": 61.0,
       "date": "2026-12-04"
     },
@@ -9215,7 +9215,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0915,
       "pct": 8.61,
-      "close": 10.66,
+      "close": 10.68,
       "mcap_yi": 95.0,
       "date": "2026-12-04"
     },
@@ -9237,7 +9237,7 @@
       "sector_en": "Industrials",
       "rsp": -0.0062,
       "pct": -1.16,
-      "close": 5.67,
+      "close": 5.66,
       "mcap_yi": 201.0,
       "date": "2026-12-04"
     },
@@ -9248,7 +9248,7 @@
       "sector_en": "Basic Materials",
       "rsp": -0.0033,
       "pct": -0.88,
-      "close": 9.77,
+      "close": 9.81,
       "mcap_yi": 713.0,
       "date": "2026-12-04"
     },
@@ -9259,7 +9259,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0006,
       "pct": -0.49,
-      "close": 10.1,
+      "close": 10.04,
       "mcap_yi": 101.0,
       "date": "2026-12-04"
     },
@@ -9270,7 +9270,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0368,
       "pct": 3.13,
-      "close": 13.25,
+      "close": 13.3,
       "mcap_yi": 158.0,
       "date": "2026-12-04"
     },
@@ -9292,7 +9292,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.0454,
       "pct": 4.0,
-      "close": 27.24,
+      "close": 27.25,
       "mcap_yi": 216.0,
       "date": "2026-12-04"
     },
@@ -9303,7 +9303,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.0651,
       "pct": 5.96,
-      "close": 5.37,
+      "close": 5.35,
       "mcap_yi": 101.0,
       "date": "2026-12-04"
     },
@@ -9314,7 +9314,7 @@
       "sector_en": "Basic Materials",
       "rsp": -0.0032,
       "pct": -0.87,
-      "close": 5.58,
+      "close": 5.57,
       "mcap_yi": 60.0,
       "date": "2026-12-04"
     },
@@ -9325,7 +9325,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0035,
       "pct": -0.19,
-      "close": 10.01,
+      "close": 10.02,
       "mcap_yi": 166.0,
       "date": "2026-12-04"
     },
@@ -9336,7 +9336,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0055,
       "pct": 0.0,
-      "close": 4.49,
+      "close": 4.46,
       "mcap_yi": 81.0,
       "date": "2026-12-04"
     },
@@ -9347,7 +9347,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0003,
       "pct": -0.52,
-      "close": 16.8,
+      "close": 16.79,
       "mcap_yi": 156.0,
       "date": "2026-12-04"
     },
@@ -9358,7 +9358,7 @@
       "sector_en": "Industrials",
       "rsp": 0.1184,
       "pct": 11.29,
-      "close": 1.34,
+      "close": 1.36,
       "mcap_yi": 58.0,
       "date": "2026-12-04"
     },
@@ -9369,7 +9369,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.0264,
       "pct": 2.09,
-      "close": 6.14,
+      "close": 6.08,
       "mcap_yi": 68.0,
       "date": "2026-12-04"
     },
@@ -9380,7 +9380,7 @@
       "sector_en": "Technology",
       "rsp": 0.0767,
       "pct": 7.12,
-      "close": 14.12,
+      "close": 14.02,
       "mcap_yi": 185.0,
       "date": "2026-12-04"
     },
@@ -9391,7 +9391,7 @@
       "sector_en": "Basic Materials",
       "rsp": -0.0052,
       "pct": -1.07,
-      "close": 10.49,
+      "close": 10.45,
       "mcap_yi": 340.0,
       "date": "2026-12-04"
     },
@@ -9402,7 +9402,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0302,
       "pct": 2.48,
-      "close": 5.2,
+      "close": 5.17,
       "mcap_yi": 88.0,
       "date": "2026-12-04"
     },
@@ -9413,7 +9413,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0479,
       "pct": 4.24,
-      "close": 1.61,
+      "close": 1.6,
       "mcap_yi": 39.0,
       "date": "2026-12-04"
     },
@@ -9435,7 +9435,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.1245,
       "pct": 11.9,
-      "close": 11.91,
+      "close": 11.7,
       "mcap_yi": 138.0,
       "date": "2026-12-04"
     },
@@ -9446,7 +9446,7 @@
       "sector_en": "Healthcare",
       "rsp": 0.0531,
       "pct": 4.76,
-      "close": 6.39,
+      "close": 6.33,
       "mcap_yi": 92.0,
       "date": "2026-12-04"
     },
@@ -9457,7 +9457,7 @@
       "sector_en": "Healthcare",
       "rsp": 0.0281,
       "pct": 2.26,
-      "close": 2.6,
+      "close": 2.59,
       "mcap_yi": 29.0,
       "date": "2026-12-04"
     },
@@ -9468,7 +9468,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0841,
       "pct": 7.86,
-      "close": 30.81,
+      "close": 30.74,
       "mcap_yi": 73.0,
       "date": "2026-12-04"
     },
@@ -9479,7 +9479,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.0084,
       "pct": 0.29,
-      "close": 13.39,
+      "close": 13.19,
       "mcap_yi": 89.0,
       "date": "2026-12-04"
     },
@@ -9501,7 +9501,7 @@
       "sector_en": "Communication Services",
       "rsp": -0.0044,
       "pct": -0.99,
-      "close": 13.89,
+      "close": 13.84,
       "mcap_yi": 518.0,
       "date": "2026-12-04"
     },
@@ -9512,7 +9512,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.0352,
       "pct": 2.97,
-      "close": 3.97,
+      "close": 3.95,
       "mcap_yi": 57.0,
       "date": "2026-12-04"
     },
@@ -9523,7 +9523,7 @@
       "sector_en": "Consumer Defensive",
       "rsp": 0.018,
       "pct": 1.25,
-      "close": 20.92,
+      "close": 20.78,
       "mcap_yi": 108.0,
       "date": "2026-12-04"
     },
@@ -9534,7 +9534,7 @@
       "sector_en": "Communication Services",
       "rsp": -0.0003,
       "pct": -0.58,
-      "close": 18.27,
+      "close": 18.19,
       "mcap_yi": 665.0,
       "date": "2026-12-04"
     },
@@ -9545,7 +9545,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0227,
       "pct": 1.73,
-      "close": 7.47,
+      "close": 7.41,
       "mcap_yi": 57.0,
       "date": "2026-12-04"
     },
@@ -9556,7 +9556,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0404,
       "pct": 3.5,
-      "close": 5.14,
+      "close": 5.09,
       "mcap_yi": 52.0,
       "date": "2026-12-04"
     },
@@ -9567,7 +9567,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.0117,
       "pct": 0.62,
-      "close": 6.3,
+      "close": 6.2,
       "mcap_yi": 33.0,
       "date": "2026-12-04"
     },
@@ -9589,7 +9589,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": -0.0044,
       "pct": -0.99,
-      "close": 6.06,
+      "close": 6.05,
       "mcap_yi": 136.0,
       "date": "2026-12-04"
     },
@@ -9600,7 +9600,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0437,
       "pct": 3.83,
-      "close": 3.75,
+      "close": 3.69,
       "mcap_yi": 57.0,
       "date": "2026-12-04"
     },
@@ -9622,7 +9622,7 @@
       "sector_en": "Healthcare",
       "rsp": 0.0238,
       "pct": 1.83,
-      "close": 5.35,
+      "close": 5.32,
       "mcap_yi": 26.0,
       "date": "2026-12-04"
     },
@@ -9633,7 +9633,7 @@
       "sector_en": "Consumer Defensive",
       "rsp": 0.0174,
       "pct": 1.2,
-      "close": 4.22,
+      "close": 4.26,
       "mcap_yi": 56.0,
       "date": "2026-12-04"
     },
@@ -9644,7 +9644,7 @@
       "sector_en": "Consumer Defensive",
       "rsp": 0.0157,
       "pct": 1.02,
-      "close": 9.53,
+      "close": 9.47,
       "mcap_yi": 41.0,
       "date": "2026-12-04"
     },
@@ -9655,7 +9655,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": -0.0004,
       "pct": -0.58,
-      "close": 6.7,
+      "close": 6.68,
       "mcap_yi": 119.0,
       "date": "2026-12-04"
     },
@@ -9666,7 +9666,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0206,
       "pct": 1.51,
-      "close": 2.59,
+      "close": 2.58,
       "mcap_yi": 58.0,
       "date": "2026-12-04"
     },
@@ -9688,7 +9688,7 @@
       "sector_en": "Consumer Cyclical",
       "rsp": 0.0503,
       "pct": 4.48,
-      "close": 4.21,
+      "close": 4.18,
       "mcap_yi": 53.0,
       "date": "2026-12-04"
     },
@@ -9699,7 +9699,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0289,
       "pct": 2.34,
-      "close": 12.58,
+      "close": 12.46,
       "mcap_yi": 31.0,
       "date": "2026-12-04"
     },
@@ -9710,7 +9710,7 @@
       "sector_en": "Technology",
       "rsp": 0.0084,
       "pct": 0.29,
-      "close": 16.39,
+      "close": 16.29,
       "mcap_yi": 47.0,
       "date": "2026-12-04"
     },
@@ -9721,7 +9721,7 @@
       "sector_en": "Basic Materials",
       "rsp": 0.013,
       "pct": 0.75,
-      "close": 4.11,
+      "close": 4.13,
       "mcap_yi": 32.0,
       "date": "2026-12-04"
     },
@@ -9743,7 +9743,7 @@
       "sector_en": "Industrials",
       "rsp": 0.0138,
       "pct": 0.84,
-      "close": 14.87,
+      "close": 14.7,
       "mcap_yi": 61.0,
       "date": "2026-12-04"
     },
@@ -9754,7 +9754,7 @@
       "sector_en": "Consumer Defensive",
       "rsp": 0.0128,
       "pct": 0.73,
-      "close": 9.32,
+      "close": 9.29,
       "mcap_yi": 47.0,
       "date": "2026-12-04"
     },
@@ -9765,7 +9765,7 @@
       "sector_en": "Technology",
       "rsp": 0.1126,
       "pct": 10.71,
-      "close": 8.64,
+      "close": 8.67,
       "mcap_yi": 186.0,
       "date": "2026-12-04"
     }
@@ -9777,35 +9777,35 @@
         "name": "华映科技",
         "rsp": 0.217,
         "pct": 21.14,
-        "close": 3.88
+        "close": 3.97
       },
       {
         "ticker": "000062",
         "name": "深圳华强",
         "rsp": 0.216,
         "pct": 21.01,
-        "close": 27.27
+        "close": 26.67
       },
       {
         "ticker": "002065",
         "name": "东华软件",
         "rsp": 0.215,
         "pct": 20.98,
-        "close": 7.53
+        "close": 7.35
       },
       {
         "ticker": "000034",
         "name": "神州数码",
         "rsp": 0.196,
         "pct": 19.08,
-        "close": 29.09
+        "close": 28.71
       },
       {
         "ticker": "002281",
         "name": "光迅科技",
         "rsp": 0.18,
         "pct": 17.43,
-        "close": 112.18
+        "close": 112.0
       }
     ],
     "基础材料": [
@@ -9814,14 +9814,14 @@
         "name": "红太阳",
         "rsp": 0.216,
         "pct": 21.02,
-        "close": 5.6
+        "close": 5.24
       },
       {
         "ticker": "002037",
         "name": "保利联合",
         "rsp": 0.14,
         "pct": 13.5,
-        "close": 8.38
+        "close": 8.08
       },
       {
         "ticker": "001255",
@@ -9835,14 +9835,14 @@
         "name": "凯美特气",
         "rsp": 0.124,
         "pct": 11.9,
-        "close": 11.91
+        "close": 11.7
       },
       {
         "ticker": "002407",
         "name": "多氟多",
         "rsp": 0.12,
         "pct": 11.51,
-        "close": 21.38
+        "close": 21.37
       }
     ],
     "工业制造": [
@@ -9851,14 +9851,14 @@
         "name": "新亚制程",
         "rsp": 0.215,
         "pct": 20.94,
-        "close": 5.57
+        "close": 5.56
       },
       {
         "ticker": "002152",
         "name": "广电运通",
         "rsp": 0.171,
         "pct": 16.53,
-        "close": 9.28
+        "close": 9.33
       },
       {
         "ticker": "002046",
@@ -9872,14 +9872,14 @@
         "name": "东方电子",
         "rsp": 0.152,
         "pct": 14.62,
-        "close": 9.92
+        "close": 9.72
       },
       {
         "ticker": "000409",
         "name": "云鼎科技",
         "rsp": 0.139,
         "pct": 13.38,
-        "close": 10.0
+        "close": 10.48
       }
     ],
     "传媒通信": [
@@ -9888,35 +9888,35 @@
         "name": "利欧股份",
         "rsp": 0.142,
         "pct": 13.7,
-        "close": 4.43
+        "close": 4.59
       },
       {
         "ticker": "000839",
         "name": "国安股份",
         "rsp": 0.072,
         "pct": 6.69,
-        "close": 2.46
+        "close": 2.45
       },
       {
         "ticker": "002467",
         "name": "二六三",
         "rsp": 0.058,
         "pct": 5.28,
-        "close": 4.28
+        "close": 4.26
       },
       {
         "ticker": "000802",
         "name": "北京文化",
         "rsp": 0.056,
         "pct": 5.07,
-        "close": 3.58
+        "close": 3.65
       },
       {
         "ticker": "002238",
         "name": "天威视讯",
         "rsp": 0.042,
         "pct": 3.62,
-        "close": 5.77
+        "close": 5.75
       }
     ],
     "必选消费": [
@@ -9925,28 +9925,28 @@
         "name": "黑芝麻",
         "rsp": 0.124,
         "pct": 11.9,
-        "close": 6.42
+        "close": 6.09
       },
       {
         "ticker": "002069",
         "name": "獐子岛",
         "rsp": 0.122,
         "pct": 11.64,
-        "close": 4.11
+        "close": 3.9
       },
       {
         "ticker": "001206",
         "name": "依依股份",
         "rsp": 0.071,
         "pct": 6.56,
-        "close": 15.44
+        "close": 15.56
       },
       {
         "ticker": "000526",
         "name": "学大教育",
         "rsp": 0.064,
         "pct": 5.91,
-        "close": 28.04
+        "close": 27.99
       },
       {
         "ticker": "002086",
@@ -9962,14 +9962,14 @@
         "name": "常山北明",
         "rsp": 0.215,
         "pct": 21.0,
-        "close": 24.2
+        "close": 24.19
       },
       {
         "ticker": "000564",
         "name": "供销大集",
         "rsp": 0.142,
         "pct": 13.6,
-        "close": 1.36
+        "close": 1.34
       },
       {
         "ticker": "002565",
@@ -9983,14 +9983,14 @@
         "name": "海联金汇",
         "rsp": 0.065,
         "pct": 5.96,
-        "close": 5.37
+        "close": 5.35
       },
       {
         "ticker": "000913",
         "name": "钱江摩托",
         "rsp": 0.064,
         "pct": 5.88,
-        "close": 10.36
+        "close": 10.27
       }
     ],
     "金融": [
@@ -9999,28 +9999,28 @@
         "name": "华金资本",
         "rsp": 0.053,
         "pct": 4.73,
-        "close": 10.08
+        "close": 10.06
       },
       {
         "ticker": "000617",
         "name": "中油资本",
         "rsp": 0.023,
         "pct": 1.79,
-        "close": 6.15
+        "close": 6.13
       },
       {
         "ticker": "002423",
         "name": "中粮资本",
         "rsp": 0.014,
         "pct": 0.9,
-        "close": 8.82
+        "close": 8.8
       },
       {
         "ticker": "000987",
         "name": "越秀资本",
         "rsp": -0.001,
         "pct": -0.62,
-        "close": 6.36
+        "close": 6.35
       },
       {
         "ticker": "001227",
@@ -10036,35 +10036,35 @@
         "name": "北大医药",
         "rsp": 0.106,
         "pct": 10.09,
-        "close": 4.99
+        "close": 5.01
       },
       {
         "ticker": "002550",
         "name": "千红制药",
         "rsp": 0.053,
         "pct": 4.76,
-        "close": 6.39
+        "close": 6.33
       },
       {
         "ticker": "002317",
         "name": "众生药业",
         "rsp": 0.047,
         "pct": 4.12,
-        "close": 22.73
+        "close": 22.67
       },
       {
         "ticker": "000790",
         "name": "华神科技",
         "rsp": 0.046,
         "pct": 4.09,
-        "close": 3.21
+        "close": 3.16
       },
       {
         "ticker": "000503",
         "name": "国新健康",
         "rsp": 0.045,
         "pct": 3.95,
-        "close": 6.05
+        "close": 6.03
       }
     ],
     "能源": [
@@ -10073,14 +10073,14 @@
         "name": "准油股份",
         "rsp": 0.03,
         "pct": 2.4,
-        "close": 4.95
+        "close": 4.98
       },
       {
         "ticker": "000852",
         "name": "石化机械",
         "rsp": 0.025,
         "pct": 1.94,
-        "close": 4.57
+        "close": 4.56
       },
       {
         "ticker": "000554",
@@ -10094,14 +10094,14 @@
         "name": "升达林业",
         "rsp": 0.02,
         "pct": 1.47,
-        "close": 3.2
+        "close": 3.21
       },
       {
         "ticker": "002353",
         "name": "杰瑞股份",
         "rsp": 0.018,
         "pct": 1.28,
-        "close": 71.6
+        "close": 71.87
       }
     ],
     "公用事业": [
@@ -10110,35 +10110,35 @@
         "name": "和展能源",
         "rsp": 0.054,
         "pct": 4.87,
-        "close": 2.7
+        "close": 2.71
       },
       {
         "ticker": "000605",
         "name": "渤海股份",
         "rsp": 0.045,
         "pct": 3.94,
-        "close": 4.79
+        "close": 4.8
       },
       {
         "ticker": "001299",
         "name": "美能能源",
         "rsp": 0.035,
         "pct": 2.99,
-        "close": 7.88
+        "close": 7.84
       },
       {
         "ticker": "002015",
         "name": "协鑫能科",
         "rsp": 0.031,
         "pct": 2.56,
-        "close": 11.99
+        "close": 11.91
       },
       {
         "ticker": "001896",
         "name": "豫能控股",
         "rsp": 0.026,
         "pct": 2.1,
-        "close": 8.36
+        "close": 8.29
       }
     ],
     "房地产": [
@@ -10147,21 +10147,21 @@
         "name": "粤宏远A",
         "rsp": 0.05,
         "pct": 4.46,
-        "close": 3.88
+        "close": 3.85
       },
       {
         "ticker": "000863",
         "name": "三湘印象",
         "rsp": 0.049,
         "pct": 4.39,
-        "close": 3.45
+        "close": 3.47
       },
       {
         "ticker": "000632",
         "name": "三木集团",
         "rsp": 0.048,
         "pct": 4.23,
-        "close": 2.98
+        "close": 3.04
       },
       {
         "ticker": "002146",
@@ -10175,7 +10175,7 @@
         "name": "深赛格",
         "rsp": 0.025,
         "pct": 1.92,
-        "close": 5.65
+        "close": 5.6
       }
     ]
   }
