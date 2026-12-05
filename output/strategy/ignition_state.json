@@ -2365,45 +2365,6 @@
       "last_date": "2026-12-04"
     },
     {
-      "code": "300563",
-      "name": "神宇股份",
-      "type": "E1",
-      "source": "scan",
-      "signal_date": "2026-12-01",
-      "signal_close": 24.6,
-      "signal_snapshot": {
-        "chg_pct": 20.0,
-        "ret5_pct": 42.2,
-        "ret10_pct": 31.34,
-        "ret20_pct": 31.2,
-        "ret60_pct": -2.15,
-        "vol_ratio": 4.43,
-        "mf_today_yi": 1.6745,
-        "mf_today_pct": 29.06,
-        "mf_5d_yi": 2.0181,
-        "mf_5d_pct": 20.1,
-        "mf_10d_yi": 1.8567,
-        "mf_10d_pct": 13.75,
-        "mf_20d_yi": 1.7517,
-        "mf_20d_pct": 8.84,
-        "mcap_yi": 57.0,
-        "t60": 7.02,
-        "rps5": 99.9,
-        "rps10": 98.9,
-        "rps60": 84.4,
-        "rps120": 49.7,
-        "score": 198.8,
-        "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延"
-      },
-      "entry_date": "2026-12-02",
-      "entry_price": 16.45,
-      "status": "pending_sell",
-      "last_close": 21.22,
-      "last_date": "2026-12-04",
-      "sell_signal_date": "2026-12-03",
-      "exit_reason": "RPS60<70"
-    },
-    {
       "code": "000823",
       "name": "超声电子",
       "type": "E2",
@@ -4563,7 +4524,7 @@
         "t60": 7.58,
         "rps5": 99.1,
         "rps10": 98.7,
-        "rps60": 88.0,
+        "rps60": 87.9,
         "rps120": 95.7,
         "score": 197.8,
         "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延"
@@ -4593,7 +4554,7 @@
         "mf_5d_yi": 4.6038,
         "mf_5d_pct": 15.44,
         "mf_10d_yi": 5.0857,
-        "mf_10d_pct": 13.96,
+        "mf_10d_pct": 13.97,
         "mf_20d_yi": 5.0402,
         "mf_20d_pct": 9.81,
         "mcap_yi": 135.0,
@@ -4786,7 +4747,7 @@
         "rps5": 96.0,
         "rps10": 96.4,
         "rps60": 91.6,
-        "rps120": 95.8,
+        "rps120": 95.7,
         "score": 192.4,
         "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延"
       },
@@ -4889,7 +4850,7 @@
         "mf_5d_yi": 3.9812,
         "mf_5d_pct": 9.21,
         "mf_10d_yi": 4.0405,
-        "mf_10d_pct": 4.97,
+        "mf_10d_pct": 4.94,
         "mf_20d_yi": 2.305,
         "mf_20d_pct": 1.64,
         "mcap_yi": 25.0,
@@ -4963,7 +4924,7 @@
         "mf_5d_yi": 2.678,
         "mf_5d_pct": 9.83,
         "mf_10d_yi": 2.7942,
-        "mf_10d_pct": 6.63,
+        "mf_10d_pct": 6.62,
         "mf_20d_yi": 1.837,
         "mf_20d_pct": 1.81,
         "mcap_yi": 53.0,
@@ -5045,7 +5006,7 @@
         "rps5": 97.1,
         "rps10": 93.5,
         "rps60": 97.9,
-        "rps120": 94.6,
+        "rps120": 94.5,
         "score": 190.6,
         "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延"
       },
@@ -5155,7 +5116,7 @@
         "t60": 6.27,
         "rps5": 95.8,
         "rps10": 95.1,
-        "rps60": 86.7,
+        "rps60": 86.6,
         "rps120": 82.8,
         "score": 190.9,
         "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延"
@@ -5183,7 +5144,7 @@
         "mf_today_yi": 3.089,
         "mf_today_pct": 43.32,
         "mf_5d_yi": 2.9054,
-        "mf_5d_pct": 16.22,
+        "mf_5d_pct": 16.2,
         "mf_10d_yi": 2.8299,
         "mf_10d_pct": 9.9,
         "mf_20d_yi": 2.1138,
@@ -5229,7 +5190,7 @@
         "t60": 2.09,
         "rps5": 94.8,
         "rps10": 90.4,
-        "rps60": 89.8,
+        "rps60": 89.7,
         "rps120": 59.9,
         "score": 185.2,
         "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延"
@@ -5273,7 +5234,9 @@
       },
       "entry_date": null,
       "entry_price": null,
-      "status": "pending_buy"
+      "status": "pending_buy",
+      "last_close": 7.59,
+      "last_date": "2026-12-04"
     },
     {
       "code": "300659",
@@ -5308,7 +5271,9 @@
       },
       "entry_date": null,
       "entry_price": null,
-      "status": "pending_buy"
+      "status": "pending_buy",
+      "last_close": 10.91,
+      "last_date": "2026-12-04"
     },
     {
       "code": "300354",
@@ -5343,7 +5308,9 @@
       },
       "entry_date": null,
       "entry_price": null,
-      "status": "pending_buy"
+      "status": "pending_buy",
+      "last_close": 31.21,
+      "last_date": "2026-12-04"
     },
     {
       "code": "002298",
@@ -5378,7 +5345,9 @@
       },
       "entry_date": null,
       "entry_price": null,
-      "status": "pending_buy"
+      "status": "pending_buy",
+      "last_close": 8.69,
+      "last_date": "2026-12-04"
     },
     {
       "code": "600510",
@@ -5397,9 +5366,9 @@
         "mf_today_yi": 0.0204,
         "mf_today_pct": 1.01,
         "mf_5d_yi": 0.5249,
-        "mf_5d_pct": 5.65,
+        "mf_5d_pct": 5.67,
         "mf_10d_yi": 0.8495,
-        "mf_10d_pct": 5.72,
+        "mf_10d_pct": 5.73,
         "mf_20d_yi": 0.8563,
         "mf_20d_pct": 2.84,
         "mcap_yi": 78.0,
@@ -5413,7 +5382,9 @@
       },
       "entry_date": null,
       "entry_price": null,
-      "status": "pending_buy"
+      "status": "pending_buy",
+      "last_close": 7.74,
+      "last_date": "2026-12-04"
     },
     {
       "code": "600120",
@@ -5434,7 +5405,7 @@
         "mf_5d_yi": 3.1275,
         "mf_5d_pct": 17.92,
         "mf_10d_yi": 2.8442,
-        "mf_10d_pct": 11.98,
+        "mf_10d_pct": 11.96,
         "mf_20d_yi": 2.147,
         "mf_20d_pct": 5.22,
         "mcap_yi": 201.0,
@@ -5448,7 +5419,9 @@
       },
       "entry_date": null,
       "entry_price": null,
-      "status": "pending_buy"
+      "status": "pending_buy",
+      "last_close": 4.6,
+      "last_date": "2026-12-04"
     },
     {
       "code": "603097",
@@ -5483,7 +5456,9 @@
       },
       "entry_date": null,
       "entry_price": null,
-      "status": "pending_buy"
+      "status": "pending_buy",
+      "last_close": 22.26,
+      "last_date": "2026-12-04"
     },
     {
       "code": "002338",
@@ -5502,9 +5477,9 @@
         "mf_today_yi": 0.0168,
         "mf_today_pct": 0.32,
         "mf_5d_yi": 0.4136,
-        "mf_5d_pct": 2.36,
+        "mf_5d_pct": 2.37,
         "mf_10d_yi": 0.7922,
-        "mf_10d_pct": 2.75,
+        "mf_10d_pct": 2.76,
         "mf_20d_yi": 0.6907,
         "mf_20d_pct": 1.39,
         "mcap_yi": 119.0,
@@ -5518,7 +5493,9 @@
       },
       "entry_date": null,
       "entry_price": null,
-      "status": "pending_buy"
+      "status": "pending_buy",
+      "last_close": 40.45,
+      "last_date": "2026-12-04"
     }
   ],
   "closed": [
@@ -5784,6 +5761,18 @@
       "exit_price": 10.69,
       "ret_pct": -0.2,
       "reason": "RPS10<80 + 收盘<MA20",
+      "source": "scan"
+    },
+    {
+      "code": "300563",
+      "name": "神宇股份",
+      "type": "E1",
+      "entry_date": "2026-12-02",
+      "entry_price": 16.45,
+      "exit_date": "2026-12-04",
+      "exit_price": 22.44,
+      "ret_pct": 36.14,
+      "reason": "RPS60<70",
       "source": "scan"
     }
   ],

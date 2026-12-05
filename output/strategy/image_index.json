@@ -1,50 +1,50 @@
 [
   {
-    "title": "RSP热门板块 1204",
-    "image": "screen_hot_sectors_1204.png",
+    "title": "RSP热门板块 1205",
+    "image": "screen_hot_sectors_1205.png",
     "count": 50,
     "base": "screen_hot_sectors"
   },
   {
-    "title": "RSP趋势突破 1204",
-    "image": "screen_rsp_trend_break_1204.png",
-    "count": 61,
+    "title": "RSP趋势突破 1205",
+    "image": "screen_rsp_trend_break_1205.png",
+    "count": 97,
     "base": "screen_rsp_trend_break"
   },
   {
-    "title": "RPS中长期龙头 1204",
-    "image": "screen_rps_trend_v2_1204.png",
+    "title": "RPS中长期龙头 1205",
+    "image": "screen_rps_trend_v2_1205.png",
     "count": 35,
     "base": "screen_rps_trend_v2"
   },
   {
-    "title": "EXPMA+多因子 1204",
-    "image": "screen_signals_1204.png",
+    "title": "EXPMA+多因子 1205",
+    "image": "screen_signals_1205.png",
     "count": 1,
     "base": "screen_signals"
   },
   {
-    "title": "超级顶底卖出 1204",
-    "image": "screen_super_top_bottom_sell_1204.png",
-    "count": 63,
+    "title": "超级顶底卖出 1205",
+    "image": "screen_super_top_bottom_sell_1205.png",
+    "count": 62,
     "base": "screen_super_top_bottom_sell"
   },
   {
-    "title": "活跃中盘股 1204",
-    "image": "screen_active_midcap_1204.png",
+    "title": "活跃中盘股 1205",
+    "image": "screen_active_midcap_1205.png",
     "count": 8,
     "base": "screen_active_midcap"
   },
   {
-    "title": "RPS池·双策略入选 1204",
-    "image": "screen_rps_pool_dual_1204.png",
+    "title": "RPS池·双策略入选 1205",
+    "image": "screen_rps_pool_dual_1205.png",
     "count": 1,
     "base": "screen_rps_pool_dual"
   },
   {
-    "title": "RPS池·周线死叉卖出 1204",
-    "image": "screen_rps_pool_sell_1204.png",
-    "count": 10,
+    "title": "RPS池·周线死叉卖出 1205",
+    "image": "screen_rps_pool_sell_1205.png",
+    "count": 11,
     "base": "screen_rps_pool_sell"
   }
 ]

@@ -5,7 +5,7 @@
   "pool_rule": "最新季报 基金持股/流通股 > 3.0% + 北向席位持股市值 > 3000 万 + 上市满 365 天",
   "strategy": "rps_pool_sell",
   "strategy_name": "RPS池·卖出提示(周线RSI死叉)",
-  "total_matched": 10,
+  "total_matched": 11,
   "stocks": [
     {
       "ticker": "688202",
@@ -16,7 +16,7 @@
       "pick_age": 41,
       "wk_rsi1": 40.9,
       "wk_rsi2": 41.8,
-      "rps_sum": 184.6,
+      "rps_sum": 184.8,
       "was": "S1+S2"
     },
     {
@@ -40,7 +40,7 @@
       "pick_age": 100,
       "wk_rsi1": 36.0,
       "wk_rsi2": 37.9,
-      "rps_sum": 125.7,
+      "rps_sum": 126.0,
       "was": "S1+S2"
     },
     {
@@ -56,15 +56,27 @@
       "was": "S1+S2"
     },
     {
+      "ticker": "000739",
+      "name": "普洛药业",
+      "date": "2026-12-04",
+      "close": 19.42,
+      "dead_days": 3,
+      "pick_age": 41,
+      "wk_rsi1": 45.8,
+      "wk_rsi2": 46.7,
+      "rps_sum": 187.2,
+      "was": "S1+S2"
+    },
+    {
       "ticker": "300001",
       "name": "特锐德",
       "date": "2026-12-04",
-      "close": 28.38,
+      "close": 28.09,
       "dead_days": 3,
       "pick_age": 83,
-      "wk_rsi1": 40.6,
-      "wk_rsi2": 41.8,
-      "rps_sum": 125.3,
+      "wk_rsi1": 40.0,
+      "wk_rsi2": 41.7,
+      "rps_sum": 122.5,
       "was": "S1"
     },
     {

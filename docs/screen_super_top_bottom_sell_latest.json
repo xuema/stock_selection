@@ -2,9 +2,9 @@
   "strategy": "screen_super_top_bottom_sell",
   "strategy_name": "超级顶底 卖出信号",
   "signal_type": "sell",
-  "screen_date": "2026-12-04",
+  "screen_date": "2026-12-05",
   "total_scanned": 4363,
-  "total_matched": 63,
+  "total_matched": 62,
   "stocks": [
     {
       "ticker": "000593",
@@ -368,7 +368,7 @@
       "atr": 3.75,
       "mcap_yi": null,
       "signal_note": "趋势线下穿89 → 卖出",
-      "atr_stop_price(反向)": 62.38
+      "atr_stop_price(反向)": 62.39
     },
     {
       "ticker": "300873",
@@ -469,10 +469,10 @@
       "trend_line": 81.29,
       "trend_prev": 92.77,
       "v_ratio": 0.93,
-      "atr": 10.51,
+      "atr": 10.52,
       "mcap_yi": null,
       "signal_note": "趋势线下穿89 → 卖出",
-      "atr_stop_price(反向)": 100.95
+      "atr_stop_price(反向)": 100.96
     },
     {
       "ticker": "301611",
@@ -486,19 +486,6 @@
       "mcap_yi": null,
       "signal_note": "趋势线下穿89 → 卖出",
       "atr_stop_price(反向)": 80.62
-    },
-    {
-      "ticker": "302132",
-      "name": "中航成飞",
-      "date": "2026-12-04",
-      "close": 58.63,
-      "trend_line": 55.39,
-      "trend_prev": 100.76,
-      "v_ratio": 1.0,
-      "atr": 1.0,
-      "mcap_yi": null,
-      "signal_note": "趋势线下穿89 → 卖出",
-      "atr_stop_price(反向)": 60.63
     },
     {
       "ticker": "600186",
