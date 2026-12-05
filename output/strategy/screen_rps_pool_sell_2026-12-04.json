@@ -5,7 +5,7 @@
   "pool_rule": "最新季报 基金持股/流通股 > 3.0% + 北向席位持股市值 > 3000 万 + 上市满 365 天",
   "strategy": "rps_pool_sell",
   "strategy_name": "RPS池·卖出提示(周线RSI死叉)",
-  "total_matched": 11,
+  "total_matched": 10,
   "stocks": [
     {
       "ticker": "688202",
@@ -16,7 +16,7 @@
       "pick_age": 41,
       "wk_rsi1": 40.9,
       "wk_rsi2": 41.8,
-      "rps_sum": 184.8,
+      "rps_sum": 185.4,
       "was": "S1+S2"
     },
     {
@@ -40,7 +40,7 @@
       "pick_age": 100,
       "wk_rsi1": 36.0,
       "wk_rsi2": 37.9,
-      "rps_sum": 126.0,
+      "rps_sum": 127.5,
       "was": "S1+S2"
     },
     {
@@ -64,7 +64,7 @@
       "pick_age": 41,
       "wk_rsi1": 45.8,
       "wk_rsi2": 46.7,
-      "rps_sum": 187.2,
+      "rps_sum": 187.9,
       "was": "S1+S2"
     },
     {
@@ -76,7 +76,7 @@
       "pick_age": 83,
       "wk_rsi1": 40.0,
       "wk_rsi2": 41.7,
-      "rps_sum": 122.5,
+      "rps_sum": 123.7,
       "was": "S1"
     },
     {
@@ -112,18 +112,6 @@
       "pick_age": 99,
       "wk_rsi1": 45.4,
       "wk_rsi2": 47.5,
-      "rps_sum": NaN,
-      "was": "S1+S2"
-    },
-    {
-      "ticker": "688249",
-      "name": "晶合集成",
-      "date": "2026-12-04",
-      "close": 26.63,
-      "dead_days": 4,
-      "pick_age": 100,
-      "wk_rsi1": 38.0,
-      "wk_rsi2": 38.6,
       "rps_sum": NaN,
       "was": "S1+S2"
     },
