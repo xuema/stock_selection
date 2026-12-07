@@ -28,7 +28,7 @@
       "pick_age": 111,
       "wk_rsi1": 30.7,
       "wk_rsi2": 30.9,
-      "rps_sum": 88.3,
+      "rps_sum": 88.9,
       "was": "S1"
     },
     {
@@ -100,7 +100,7 @@
       "pick_age": 114,
       "wk_rsi1": 46.2,
       "wk_rsi2": 45.5,
-      "rps_sum": 127.2,
+      "rps_sum": 127.8,
       "was": "S1+S2"
     },
     {
@@ -112,7 +112,7 @@
       "pick_age": 35,
       "wk_rsi1": 55.4,
       "wk_rsi2": 51.4,
-      "rps_sum": 187.4,
+      "rps_sum": 187.5,
       "was": "S1+S2"
     },
     {
@@ -148,7 +148,7 @@
       "pick_age": 42,
       "wk_rsi1": 47.0,
       "wk_rsi2": 45.8,
-      "rps_sum": 190.8,
+      "rps_sum": 191.2,
       "was": "S1+S2"
     },
     {
