@@ -1,0 +1,35 @@
+{
+  "strategy": "expma_vol_cr_signals",
+  "strategy_name": "EXPMA+VOL+CR 多因子信号",
+  "screen_date": "2026-12-07",
+  "total_scanned": 4363,
+  "total_matched": 2,
+  "stocks": [
+    {
+      "ticker": "002396",
+      "name": "星网锐捷",
+      "date": "2026-12-07",
+      "close": 24.8,
+      "ema5": 24.24,
+      "ema29": 24.09,
+      "vol_ma8": 68495711,
+      "vol_ma89": 65746938,
+      "cr": 118.22,
+      "mcap_yi": 175.0,
+      "jl_growth_pct": 85.28
+    },
+    {
+      "ticker": "301371",
+      "name": "敷尔佳",
+      "date": "2026-12-07",
+      "close": 20.45,
+      "ema5": 19.93,
+      "ema29": 19.81,
+      "vol_ma8": 2419000,
+      "vol_ma89": 2387606,
+      "cr": 105.44,
+      "mcap_yi": 112.0,
+      "jl_growth_pct": 11.35
+    }
+  ]
+}
