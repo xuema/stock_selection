@@ -29,6 +29,10 @@ h1{font-size:1.4rem}
 .th{display:inline-flex;align-items:center;gap:5px;color:var(--blue);white-space:nowrap}
 .th input{width:74px;background:var(--card);border:1px solid rgba(88,166,255,.55);color:var(--text);border-radius:8px;padding:3px 6px;font-size:.8rem}
 .th input:focus{outline:none;border-color:var(--blue)}
+.th input:disabled{opacity:.55;border-color:var(--border);color:var(--muted)}
+#btn-pct{background:transparent;border:1px solid var(--border);color:var(--muted);border-radius:8px;padding:3px 10px;font-size:.78rem;cursor:pointer;white-space:nowrap}
+#btn-pct:hover{color:var(--text)}
+#btn-pct.on{background:rgba(139,195,74,.12);border-color:rgba(139,195,74,.45);color:var(--lime)}
 .funnel{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:9px 14px;margin-bottom:12px;font-size:.8rem;color:var(--muted);line-height:1.8}
 .funnel b{color:var(--text);font-weight:600}
 .funnel .hl{color:var(--green)}
@@ -77,18 +81,20 @@ tbody td.nm{position:sticky;left:38px;z-index:2;box-shadow:inset -1px 0 0 var(--
 <div class="toggle">
   <span class="kbd">阈值（可调）</span>
   <span class="th">DDX &gt; <input id="th-ddx" type="number" step="0.1" value="0.5" inputmode="decimal"></span>
+  <button id="btn-pct" title="开启后 DDX 阈值自动取当日横截面 95 分位（约全市场前 5%），随行情刷新自动重算；DDX 输入框不可用">DDX 自动前5%</button>
   <span class="th">DDY &gt; <input id="th-ddy" type="number" step="0.1" value="0.5" inputmode="decimal"></span>
   <span class="th">DDZ &gt; <input id="th-ddz" type="number" step="0.5" value="5" inputmode="decimal"></span>
+  <span class="th">昨日DDX &gt; <input id="th-yddx" type="number" step="0.1" inputmode="decimal" placeholder="不限" title="昨日主力净额÷昨日流通市值×100，正值=昨天主力净流入"></span>
   <span>留空 = 不限</span>
 </div>
 <div class="funnel" id="funnel">正在抓取全市场行情…</div>
 <div id="wrap"><div class="hint">正在准备股票池并逐批抓取行情（约 13 批，批间隔 3 秒左右，首屏约 40 秒）…<br>
-口径：DDX = 今日主力净额 ÷ 流通市值 × 100；DDY = (今日主力净额 − 小单净额) ÷ 流通市值 × 100；DDZ = DDX − 上一交易日 DDX（表内另列「昨日DDX」便于对照；东财金额口径近似，与通达信 DDE 数值不同）；今日净占比 = 主力净额 ÷ 当日成交额（东财 f184，与行情同批返回，不增加请求）。已涨停股票按涨停价精确剔除。</div></div>
+口径：DDX = 今日主力净额 ÷ 流通市值 × 100；DDY = (今日主力净额 − 小单净额) ÷ 流通市值 × 100；DDZ = DDX − 上一交易日 DDX（表内另列「昨日DDX」便于对照；东财金额口径近似，与通达信 DDE 数值不同）；今日净占比 = 主力净额 ÷ 当日成交额（东财 f184，与行情同批返回，不增加请求）。「DDX 自动前5%」开启时，DDX 阈值自动取当日横截面 95 分位（约全市场前 5%），随刷新自动重算，DDX 输入框不可用。已涨停股票按涨停价精确剔除。</div></div>
 <p class="foot">数据源：东方财富 ulist 批量行情（每批 ≤300 只，串行、批间 2.5~4.1s 随机间隔，全市场约 13 批/轮）+ push2his fflow（逐股上一交易日主力净额，仅对通过 DDX/DDY 的候选拉取，同样串行；当日缓存，隔日不再重复请求）；clist 分页扫描只在点击「重建股票池」时执行（同样串行）。纯前端直连、无后端。<br>
 股票池：首次打开取内置列表或本地缓存（约 3800 只，停牌/新上市可能不在内），之后每轮刷新沿用；需要纳入新上市股票时点「重建股票池」（建议收盘后）。股票池已剔除 ST/*ST（名称含 ST）、科创板 688/689、北交所（43/81/83/87/88/92 开头，含 920xxx）。<br>
 涨停剔除：按涨停价判定，主板（60/00 开头）10%、创业板（3 开头）20%，现价 ≥ 涨停价即视为已涨停（新股无涨跌幅限制的也按此近似处理）。<br>
-DDZ 口径（东财近似）：DDX − 昨日主力净额 ÷ 昨日流通市值 × 100；昨日流通市值 ≈ 今日流通市值 × 昨收 ÷ 现价；昨日数据逐股取东财日线资金（当日缓存，失败显示「—」且不计入 DDZ 筛选）。<br>
-刷新：打开即抓，不自动刷新；需要更新时点「立即刷新」。所有东财请求自动轮换多个镜像（push2/82/1/21/23，历史接口 push2his 同理），单请求按镜像依次重试。抓取失败不自动重试，5 分钟内重开页面也不探测；失败时显示上次成功结果，需要重试时点「立即刷新」手动重试一次。东财 push2 集群无公开配额，短时间批量遍历（尤其 ulist 循环 + push2his 混用）可能触发间歇丢包/封锁：轻度数分钟恢复，大量遍历可能更久；确认恢复时用单只股票轻测一次即可，不要批量试。阈值改动立即重筛（DDZ 新候选会自动补拉昨日资金）。本页不含板块共振筛选。</p>
+DDZ 口径（东财近似）：DDX − 昨日主力净额 ÷ 昨日流通市值 × 100；昨日流通市值 ≈ 今日流通市值 × 昨收 ÷ 现价；昨日数据逐股取东财日线资金（当日缓存，失败显示「—」且不计入筛选）。昨日DDX 阈值栏留空=不限；用它可区分「昨日也强、今天更强」与「昨日流出、今天修复」。<br>
+刷新：打开即抓，不自动刷新；需要更新时点「立即刷新」。所有东财请求自动轮换多个镜像（push2/82/1/21/23，历史接口 push2his 同理），单请求按镜像依次重试。抓取失败不自动重试，5 分钟内重开页面也不探测；失败时显示上次成功结果，需要重试时点「立即刷新」手动重试一次。东财 push2 集群无公开配额，短时间批量遍历（尤其 ulist 循环 + push2his 混用）可能触发间歇丢包/封锁：轻度数分钟恢复，大量遍历可能更久；确认恢复时用单只股票轻测一次即可，不要批量试。阈值改动立即重筛（昨日DDX/DDZ 新候选会自动补拉昨日资金）。本页不含板块共振筛选。</p>
 <script>
 var UT='b2884a393a59ad64002292a3e90d46a5';
 var EM_HOSTS=['https://push2.eastmoney.com','https://82.push2.eastmoney.com','https://1.push2.eastmoney.com','https://21.push2.eastmoney.com','https://23.push2.eastmoney.com'];
@@ -176,6 +182,7 @@ var state={
   rows:null,rawN:0,reqN:0,curDt:null,byCode:{},
   hist:{},histFail:{},pend:{},histDay:null,
   sortKey:'ddz',sortDir:-1,
+  autoPct:true,
   busy:false,univN:0,univSrc:''
 };
 var wrapEl=document.getElementById('wrap');
@@ -186,6 +193,8 @@ var funnelEl=document.getElementById('funnel');
 var thDdx=document.getElementById('th-ddx');
 var thDdy=document.getElementById('th-ddy');
 var thDdz=document.getElementById('th-ddz');
+var thYddx=document.getElementById('th-yddx');
+var btnPct=document.getElementById('btn-pct');
 
 // ── 阈值 ──
 function numOrNull(el){
@@ -194,19 +203,42 @@ function numOrNull(el){
   var n=parseFloat(v);
   return isNaN(n)?null:n;
 }
-function readThr(){return {ddx:numOrNull(thDdx),ddy:numOrNull(thDdy),ddz:numOrNull(thDdz)}}
+function ddxP95(){
+  var vs=(state.rows||[]).map(function(x){return x.ddx}).filter(function(v){return typeof v==='number'&&isFinite(v)});
+  if(!vs.length)return null;
+  vs.sort(function(a,b){return b-a});
+  var k=Math.max(0,Math.ceil(vs.length*0.05)-1);
+  return Math.floor(vs[k]*100)/100;
+}
+function readThr(){
+  var t={ddx:numOrNull(thDdx),ddy:numOrNull(thDdy),ddz:numOrNull(thDdz),yddx:numOrNull(thYddx)};
+  if(state.autoPct){
+    var q=ddxP95();
+    if(q!=null){t.ddx=q;thDdx.value=q}
+  }
+  return t;
+}
 function thrText(v){return v==null?'不限':String(v)}
+function syncPctBtn(){
+  if(state.autoPct)btnPct.classList.add('on');else btnPct.classList.remove('on');
+  btnPct.textContent=state.autoPct?'DDX 自动前5%：开':'DDX 自动前5%：关';
+  thDdx.disabled=state.autoPct;
+}
 function loadThr(){
   try{
     var o=JSON.parse(localStorage.getItem(LS_THR)||'null');
-    if(!o)return;
-    if(o.ddx===null||typeof o.ddx==='number')thDdx.value=o.ddx===null?'':o.ddx;
-    if(o.ddy===null||typeof o.ddy==='number')thDdy.value=o.ddy===null?'':o.ddy;
-    if(o.ddz===null||typeof o.ddz==='number')thDdz.value=o.ddz===null?'':o.ddz;
+    if(o){
+      if(o.ddx===null||typeof o.ddx==='number')thDdx.value=o.ddx===null?'':o.ddx;
+      if(o.ddy===null||typeof o.ddy==='number')thDdy.value=o.ddy===null?'':o.ddy;
+      if(o.ddz===null||typeof o.ddz==='number')thDdz.value=o.ddz===null?'':o.ddz;
+      if(o.yddx===null||typeof o.yddx==='number')thYddx.value=o.yddx===null?'':o.yddx;
+      if(typeof o.autoPct==='boolean')state.autoPct=o.autoPct;
+    }
   }catch(e){}
+  syncPctBtn();
 }
 function saveThr(){
-  try{localStorage.setItem(LS_THR,JSON.stringify(readThr()))}catch(e){}
+  try{localStorage.setItem(LS_THR,JSON.stringify({ddx:numOrNull(thDdx),ddy:numOrNull(thDdy),ddz:numOrNull(thDdz),yddx:numOrNull(thYddx),autoPct:state.autoPct}))}catch(e){}
 }
 
 // ── 全市场行情分页 ──
@@ -588,26 +620,33 @@ function apply(){
   var b=T.ddy==null?a:a.filter(function(x){return x.ddy>T.ddy});
   var limRows=b.filter(function(x){return x.lim});
   var c=b.filter(function(x){return !x.lim});
+  var needHist=T.ddz!=null||T.yddx!=null;
   var fetchOk=c.length<=HIST_CAP;
   if(fetchOk)ensureHist(c.map(function(x){return x.code}));
-  var blocked=T.ddz!=null&&!fetchOk; // 要按 DDZ 筛但候选过多，无法逐股取昨日资金
-  var survivors=[],maxD=null,failN=0,pendN=0;
+  var blocked=needHist&&!fetchOk; // 要按昨日数据筛但候选过多，无法逐股取昨日资金
+  var gateName=T.yddx!=null&&T.ddz!=null?'昨日DDX/DDZ':(T.yddx!=null?'昨日DDX':'DDZ');
+  var survivors=[],maxD=null,failN=0,pendN=0,y1=T.yddx==null?c.length:0;
   c.forEach(function(x){
-    var d=ddzOf(x);
-    if(d==null){
+    var d=ddzOf(x),y=yddxOf(x);
+    if(y==null){
       if(state.histFail[x.code]===state.histDay)failN++;
       else if(state.pend[x.code])pendN++;
-      if(T.ddz!=null)return; // 需要 DDZ 时，未知值不参与筛选
+      if(needHist)return; // 需要昨日数据时，未知值不参与筛选
     }else if(maxD==null||d>maxD)maxD=d;
-    if(T.ddz==null||(d!=null&&d>T.ddz))survivors.push(x);
+    var okY=T.yddx==null||(y!=null&&y>T.yddx);
+    if(T.yddx!=null&&y!=null&&y>T.yddx)y1++;
+    if(!okY)return;
+    if(T.ddz!=null&&(d==null||!(d>T.ddz)))return;
+    survivors.push(x);
   });
   var fl='有效标的 <b>'+rows.length+'</b>（股票池 '+(state.reqN||state.rawN)+' 只，剔除 ST/科创/北交所及停牌缺数据 '+((state.reqN||state.rawN)-rows.length)+'）'
     +' · DDX&gt;'+thrText(T.ddx)+'：<b>'+a.length+'</b>'
     +' · +DDY&gt;'+thrText(T.ddy)+'：<b>'+b.length+'</b>'
     +' · 剔除涨停 <b>'+limRows.length+'</b> 只，剩 <b>'+c.length+'</b>'
-    +(blocked?' <span class="warn">· 候选 '+c.length+' 只超过 '+HIST_CAP+'，DDZ 未计算</span>':(T.ddz==null?'':' · +DDZ&gt;'+thrText(T.ddz)+'：<b class="hl">'+survivors.length+'</b>'))
-    +(pendN?' <span class="warn">（DDZ 计算中 '+pendN+'）</span>':'')
-    +(failN?' <span class="warn">· DDZ 取数失败 '+failN+'（不计入）</span>':'');
+    +(T.yddx!=null?' · 昨日DDX&gt;'+thrText(T.yddx)+'：<b>'+y1+'</b>':'')
+    +(blocked?' <span class="warn">· 候选 '+c.length+' 只超过 '+HIST_CAP+'，'+gateName+' 未计算</span>':(T.ddz==null?'':' · +DDZ&gt;'+thrText(T.ddz)+'：<b class="hl">'+survivors.length+'</b>'))
+    +(pendN?' <span class="warn">（'+gateName+' 计算中 '+pendN+'）</span>':'')
+    +(failN?' <span class="warn">· 昨日数据取数失败 '+failN+'（不计入）</span>':'');
   funnelEl.innerHTML=fl;
   scheduleLast(fl,survivors,pendN);
 
@@ -615,9 +654,9 @@ function apply(){
   if(!tb)return;
   var h='';
   if(blocked){
-    h='<tr><td class="l" colspan="12" style="padding:18px 12px;color:var(--muted)">通过 DDX/DDY 且未涨停的候选有 '+c.length+' 只，超过 '+HIST_CAP+' 只上限，未逐股拉取昨日资金，无法按 DDZ 筛选。请收紧 DDX 或 DDY 阈值。</td></tr>';
+    h='<tr><td class="l" colspan="12" style="padding:18px 12px;color:var(--muted)">通过 DDX/DDY 且未涨停的候选有 '+c.length+' 只，超过 '+HIST_CAP+' 只上限，未逐股拉取昨日资金，无法按 '+gateName+' 筛选。请收紧 DDX 或 DDY 阈值。</td></tr>';
   }else if(c.length&&survivors.length===0&&pendN>0){
-    h='<tr><td class="l" colspan="12" style="padding:18px 12px;color:var(--muted)">正在拉取 '+c.length+' 只候选的昨日主力资金并计算 DDZ…</td></tr>';
+    h='<tr><td class="l" colspan="12" style="padding:18px 12px;color:var(--muted)">正在拉取 '+c.length+' 只候选的昨日主力资金并计算 '+gateName+'…</td></tr>';
   }else if(survivors.length){
     var top=sortBy(survivors,state.sortKey,state.sortDir);
     top.forEach(function(x,i){h+=rowHtml(x,ddzOf(x),i)});
@@ -627,6 +666,7 @@ function apply(){
     else if(!a.length)em='没有 DDX > '+thrText(T.ddx)+' 的股票';
     else if(!b.length)em='过 DDX 的 '+a.length+' 只中没有 DDY > '+thrText(T.ddy)+' 的股票';
     else if(!c.length)em='过 DDX/DDY 的 '+b.length+' 只全部已涨停，已按规则剔除';
+    else if(T.yddx!=null&&!y1)em='过 DDX/DDY 且未涨停的 '+c.length+' 只中，没有昨日DDX > '+thrText(T.yddx)+' 的（可调低或清空昨日DDX）';
     else{
       em='过 DDX/DDY 且未涨停的 '+c.length+' 只中，DDZ 最高 '+(maxD==null?'—':maxD.toFixed(2))+'，未达到 DDZ > '+thrText(T.ddz)+'（可调低门槛或清空 DDZ）';
       if(failN)em+='；另有 '+failN+' 只昨日资金取数失败';
@@ -646,7 +686,7 @@ wrapEl.addEventListener('click',function(e){
   else{state.sortKey=k;state.sortDir=-1}
   apply();
 });
-[thDdx,thDdy,thDdz].forEach(function(el){
+[thDdx,thDdy,thDdz,thYddx].forEach(function(el){
   el.addEventListener('change',function(){
     saveThr();
     if(state.rows)apply();
@@ -654,6 +694,12 @@ wrapEl.addEventListener('click',function(e){
   el.addEventListener('keydown',function(e){
     if(e.key==='Enter'){el.blur();}
   });
+});
+btnPct.addEventListener('click',function(){
+  state.autoPct=!state.autoPct;
+  syncPctBtn();
+  saveThr();
+  if(state.rows)apply();
 });
 btnEl.addEventListener('click',function(){refresh()});
 document.getElementById('btn-univ').addEventListener('click',function(){
