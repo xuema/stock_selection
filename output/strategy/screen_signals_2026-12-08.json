@@ -3,20 +3,33 @@
   "strategy_name": "EXPMA+VOL+CR 多因子信号",
   "screen_date": "2026-12-08",
   "total_scanned": 4363,
-  "total_matched": 1,
+  "total_matched": 2,
   "stocks": [
     {
       "ticker": "300662",
       "name": "科锐国际",
       "date": "2026-12-08",
-      "close": 21.39,
-      "ema5": 20.03,
+      "close": 21.44,
+      "ema5": 20.05,
       "ema29": 19.93,
-      "vol_ma8": 3649707,
-      "vol_ma89": 3538501,
+      "vol_ma8": 3789520,
+      "vol_ma89": 3551068,
       "cr": 129.61,
       "mcap_yi": 50.0,
       "jl_growth_pct": 2.81
+    },
+    {
+      "ticker": "301393",
+      "name": "昊帆生物",
+      "date": "2026-12-08",
+      "close": 56.3,
+      "ema5": 51.39,
+      "ema29": 51.17,
+      "vol_ma8": 2546810,
+      "vol_ma89": 2387935,
+      "cr": 95.83,
+      "mcap_yi": 54.0,
+      "jl_growth_pct": 8.76
     }
   ]
 }

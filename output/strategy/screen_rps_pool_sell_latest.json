@@ -5,7 +5,7 @@
   "pool_rule": "最新季报 基金持股/流通股 > 3.0% + 北向席位持股市值 > 3000 万 + 上市满 365 天",
   "strategy": "rps_pool_sell",
   "strategy_name": "RPS池·卖出提示(周线RSI死叉)",
-  "total_matched": 17,
+  "total_matched": 18,
   "stocks": [
     {
       "ticker": "688037",
@@ -100,7 +100,7 @@
       "pick_age": 106,
       "wk_rsi1": 35.6,
       "wk_rsi2": 35.6,
-      "rps_sum": 90.9,
+      "rps_sum": 89.5,
       "was": "S1+S2"
     },
     {
@@ -124,7 +124,7 @@
       "pick_age": 57,
       "wk_rsi1": 37.2,
       "wk_rsi2": 34.1,
-      "rps_sum": 148.8,
+      "rps_sum": 145.2,
       "was": "S1+S2"
     },
     {
@@ -150,6 +150,18 @@
       "wk_rsi2": 45.5,
       "rps_sum": NaN,
       "was": "S1+S2"
+    },
+    {
+      "ticker": "603876",
+      "name": "鼎胜新材",
+      "date": "2026-12-08",
+      "close": 11.71,
+      "dead_days": 2,
+      "pick_age": 111,
+      "wk_rsi1": 27.3,
+      "wk_rsi2": 26.7,
+      "rps_sum": 68.0,
+      "was": "S1"
     },
     {
       "ticker": "601918",
@@ -179,12 +191,12 @@
       "ticker": "300001",
       "name": "特锐德",
       "date": "2026-12-08",
-      "close": 28.09,
+      "close": 28.11,
       "dead_days": 5,
       "pick_age": 85,
-      "wk_rsi1": 40.0,
+      "wk_rsi1": 40.1,
       "wk_rsi2": 40.5,
-      "rps_sum": NaN,
+      "rps_sum": 127.1,
       "was": "S1"
     },
     {
