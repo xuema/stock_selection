@@ -1,0 +1,22 @@
+{
+  "strategy": "rsi_stb_resonance",
+  "strategy_name": "RSI 金叉 + 超级顶底 双重共振",
+  "screen_date": "2026-12-08",
+  "total_scanned": 4363,
+  "total_matched": 1,
+  "stocks": [
+    {
+      "ticker": "000933",
+      "name": "神火股份",
+      "date": "2026-12-08",
+      "close": 21.54,
+      "volume": 21176849,
+      "rsi12": 44.34,
+      "rsi_ma56": 38.22,
+      "trend_line": 11.75,
+      "trend_prev": 9.89,
+      "mcap_yi": 697.0,
+      "jl_growth_pct": 114.54
+    }
+  ]
+}

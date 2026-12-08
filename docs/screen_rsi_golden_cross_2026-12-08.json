@@ -1,0 +1,33 @@
+{
+  "strategy": "rsi_golden_cross",
+  "strategy_name": "RSI(12,56) 金叉",
+  "screen_date": "2026-12-08",
+  "total_scanned": 4363,
+  "total_matched": 1,
+  "stocks": [
+    {
+      "ticker": "600418",
+      "name": "江淮汽车",
+      "date": "2026-12-08",
+      "close": 19.14,
+      "volume": 110037805,
+      "rsi12": 63.94,
+      "rsi_ma56": 45.87,
+      "cross_angle": 18.08,
+      "v_ratio": 1.56,
+      "turnover_yi": 21.06,
+      "score": 95.8,
+      "ret_5_pct": 5.0,
+      "ret_20_pct": -4.4,
+      "ret_60_pct": -7.4,
+      "mcap_yi": 1099.0,
+      "jl_growth_pct": 20.46,
+      "mf_today_yi": 2.0568,
+      "mf_today_pct": 12.84,
+      "mf_5d_yi": -0.1693,
+      "mf_10d_yi": -2.3612,
+      "chg_pct": 1.58,
+      "flow_date": "2026-12-07"
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DDE 盘后池</title>
+<style>
+:root{--bg:#0d1117;--card:#161b22;--border:#30363d;--text:#e6edf3;--muted:#8b949e;--green:#3fb950;--red:#f85149;--orange:#d29922;--lime:#8bc34a;--blue:#9ecbff}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans SC',sans-serif;background:var(--bg);color:var(--text);padding:20px;max-width:1100px;margin:0 auto}
+.header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+h1{font-size:1.4rem}
+.badge{background:var(--border);padding:4px 12px;border-radius:20px;font-size:.82rem;color:var(--muted)}
+.back-link{color:var(--lime);text-decoration:none;font-size:.9rem;opacity:.8}
+.back-link:hover{opacity:1}
+.status{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 14px;margin-bottom:12px;font-size:.85rem;color:var(--muted)}
+.status b{color:var(--text);font-weight:600}
+.status .sep{opacity:.4}
+.mode-exact{color:var(--green)}
+.mode-approx{color:var(--orange)}
+.concl{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--blue);border-radius:10px;padding:12px 16px;margin-bottom:12px;font-size:.82rem;color:var(--muted);line-height:1.9}
+.concl b{color:var(--text)}
+.concl .hl{color:var(--blue)}
+.concl .warn{color:var(--orange)}
+.funnel{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:9px 14px;margin-bottom:12px;font-size:.8rem;color:var(--muted);line-height:1.8}
+.funnel b{color:var(--text);font-weight:600}
+.funnel .hl{color:var(--green)}
+.toggle{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:.82rem;color:var(--muted);flex-wrap:wrap}
+#q{width:200px;background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:5px 10px;font-size:.82rem}
+#q:focus{outline:none;border-color:var(--blue)}
+.tblwrap{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:auto;max-height:72vh}
+table{width:100%;border-collapse:collapse;font-size:.84rem;white-space:nowrap}
+thead th{position:sticky;top:0;z-index:3;background:var(--card);color:var(--muted);font-weight:500;text-align:right;padding:11px 10px;border-bottom:1px solid var(--border);font-size:.78rem}
+thead th.l{text-align:left}
+thead th.s{cursor:pointer;user-select:none}
+thead th.s:hover{color:var(--text)}
+thead th.act{color:var(--lime)}
+thead th:first-child{left:0;width:38px;min-width:38px;padding-left:0;padding-right:0;text-align:center;z-index:4}
+thead th:nth-child(2),thead th:nth-child(3){z-index:4}
+thead th:nth-child(3){box-shadow:inset -1px 0 0 var(--border)}
+tbody td{padding:9px 10px;text-align:right;border-bottom:1px solid rgba(48,54,61,.5);background:var(--card)}
+tbody td.l{text-align:left}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:#1d2524}
+tbody td.rk{position:sticky;left:0;z-index:2;width:38px;min-width:38px;padding-left:0;padding-right:0;text-align:center;color:var(--muted);font-size:.78rem}
+tbody td.cd{position:sticky;left:38px;z-index:2;text-align:left;color:var(--muted);font-size:.78rem;font-family:ui-monospace,Menlo,monospace}
+tbody td.nm{position:sticky;left:104px;z-index:2;box-shadow:inset -1px 0 0 var(--border);text-align:left}
+.nm b{font-weight:600}
+.hint{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px;color:var(--muted);font-size:.86rem;line-height:1.8}
+.err{background:rgba(248,81,73,.08);border:1px solid rgba(248,81,73,.4);border-radius:10px;padding:14px;color:var(--red);font-size:.88rem}
+.foot{font-size:.75rem;color:var(--muted);line-height:1.8;margin-top:16px}
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>DDE 盘后池</h1>
+  <span class="badge">新浪资金流口径</span>
+  <a class="back-link" href="portal.html">← 返回总入口</a>
+</div>
+<div class="status">
+  <span>交易日 <b id="st-date">—</b></span><span class="sep">|</span>
+  <span>生成时间 <b id="st-gen">—</b></span><span class="sep">|</span>
+  <span>数据模式 <b id="st-mode">—</b></span><span class="sep">|</span>
+  <span>本页为静态快照，数值以下午收盘后计算为准</span>
+</div>
+<div class="concl">
+  <b>研究结论（800 只 × 近 2 年 39.8 万条样本）</b>：
+  ① DDX / DDY / DDZ 的当日值对未来 1~20 日收益<span class="warn">无正预测力</span>（IC≈0，|t|&lt;2），DDY 与 DDX 近乎重复（相关 0.997）。
+  ② 真正有统计强度的是「5 日累计主力占比」的<span class="hl">过热反转</span>：极端流入组未来 20 日超额 −0.73%（t=−8.6），极端流出组 −0.44%，中间带（约 −0.5% ~ +0.7%）最稳，近期 120 日该效应更强。
+  ③ 因此本池<span class="warn">不是涨幅预测</span>，而是「资金面健康」关注名单（5 日占比中间带 + 当日 DDX&gt;0，剔涨停/ST/科创/北交），按当日 DDX 排序；统计预期≈市场平均，请叠加你自己的技术面（点火/转强/超级顶底）二次筛选。
+</div>
+<div class="funnel" id="funnel">加载中…</div>
+<div class="toggle">
+  <span>搜索 <input id="q" placeholder="代码 / 名称"></span>
+  <span id="cnt"></span>
+</div>
+<div class="tblwrap">
+  <table>
+    <thead><tr>
+      <th>#</th>
+      <th class="l">代码</th>
+      <th class="l">名称</th>
+      <th class="s" data-key="trade">收盘</th>
+      <th class="s" data-key="chg">涨幅%</th>
+      <th class="s act" data-key="ddx">DDX</th>
+      <th class="s" data-key="ddy">DDY</th>
+      <th class="s" data-key="yddx">昨日DDX</th>
+      <th class="s" data-key="ddz">DDZ</th>
+      <th class="s" data-key="mf5">5日主力占比%</th>
+      <th class="s" data-key="mf10">10日主力占比%</th>
+      <th class="s" data-key="today_main">今日主力净额(万)</th>
+      <th class="s" data-key="cap_yi">流通市值(亿)</th>
+    </tr></thead>
+    <tbody id="tb"></tbody>
+  </table>
+</div>
+<div class="foot">
+  口径：主力净额=超大单+大单（新浪逐单分类）；DDX=今日主力净额÷流通市值×100；DDY=(主力−小单)÷流通市值×100；DDZ=DDX−昨日DDX。
+  新浪口径≠东财 Level-2 DDE（DDX 方向一致，数值不可直接对比）。5日/10日主力占比=近 5/10 个交易日主力净额合计÷今日流通市值×100。
+  风险提示：名单仅作资金面观察，不构成买卖建议；统计上的过热警示——若你持仓的 5 日主力占比&gt;+0.7%，未来 2~4 周历史平均偏弱。
+</div>
+<script>
+var state={rows:[],sortKey:'ddx',sortDir:-1,q:''};
+function fmt2(v){return (v>=0?'+':'')+v.toFixed(2)}
+function fmt3(v){return (v>=0?'+':'')+v.toFixed(3)}
+function colorOf(v){return v==null?'var(--muted)':(v>0?'var(--green)':v<0?'var(--red)':'var(--muted)')}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function renderFunnel(d){
+  var f=d.funnel||{};
+  var el=document.getElementById('funnel');
+  var s='全市场 <b>'+(f.universe!=null?f.universe:'—')+'</b>（剔 ST/科创/北交/涨停后）'
+    +' → 候选 <b>'+(f.cand!=null?f.cand:'—')+'</b> → 精确数据 <b>'+(f.exact!=null?f.exact:'—')+'</b>'
+    +' → 5日占比中间带 <b>'+(f.mf5_mid!=null?f.mf5_mid:'—')+'</b> → 当日DDX&gt;0 <b>'+(f.ddx_gt0!=null?f.ddx_gt0:'—')+'</b>'
+    +' → <span class="hl">输出 '+(d.rows||[]).length+' 只</span>';
+  el.innerHTML=s;
+}
+function rowsView(){
+  var q=state.q.trim().toLowerCase();
+  var rs=state.rows.filter(function(x){
+    return !q||String(x.code).toLowerCase().indexOf(q)>=0||String(x.name).toLowerCase().indexOf(q)>=0;
+  });
+  var k=state.sortKey,dir=state.sortDir;
+  rs.sort(function(a,b){
+    var va=a[k],vb=b[k];
+    if(va==null&&vb==null)return 0;
+    if(va==null)return 1;
+    if(vb==null)return -1;
+    return (va-vb)*dir;
+  });
+  return rs;
+}
+function render(){
+  var rs=rowsView();
+  var html='';
+  rs.forEach(function(x,i){
+    var mainW=x.today_main==null?null:x.today_main/1e4;
+    html+='<tr>'
+      +'<td class="rk">'+(i+1)+'</td>'
+      +'<td class="cd">'+esc(x.code)+'</td>'
+      +'<td class="nm"><b>'+esc(x.name)+'</b></td>'
+      +'<td>'+(x.trade==null?'—':x.trade.toFixed(2))+'</td>'
+      +'<td style="color:'+colorOf(x.chg)+'"><b>'+(x.chg==null?'—':fmt2(x.chg)+'%')+'</b></td>'
+      +'<td style="color:'+colorOf(x.ddx)+'"><b>'+(x.ddx==null?'—':fmt3(x.ddx))+'</b></td>'
+      +'<td style="color:'+colorOf(x.ddy)+'">'+(x.ddy==null?'—':fmt3(x.ddy))+'</td>'
+      +'<td style="color:'+colorOf(x.yddx)+'">'+(x.yddx==null?'—':fmt3(x.yddx))+'</td>'
+      +'<td style="color:'+colorOf(x.ddz)+'">'+(x.ddz==null?'—':fmt3(x.ddz))+'</td>'
+      +'<td style="color:'+colorOf(x.mf5)+'">'+(x.mf5==null?'—':fmt2(x.mf5)+'%')+'</td>'
+      +'<td style="color:'+colorOf(x.mf10)+'">'+(x.mf10==null?'—':fmt2(x.mf10)+'%')+'</td>'
+      +'<td style="color:'+colorOf(mainW)+'">'+(mainW==null?'—':fmt2(mainW))+'</td>'
+      +'<td>'+(x.cap_yi==null?'—':x.cap_yi.toFixed(1))+'</td>'
+      +'</tr>';
+  });
+  if(!rs.length)html='<tr><td colspan="13" class="l" style="color:var(--muted);padding:24px">无匹配行</td></tr>';
+  document.getElementById('tb').innerHTML=html;
+  document.getElementById('cnt').textContent='共 '+rs.length+' 只（点击表头排序，DDX 默认降序）';
+  document.querySelectorAll('thead th.s').forEach(function(th){
+    th.classList.toggle('act',th.getAttribute('data-key')===state.sortKey);
+  });
+}
+function load(){
+  fetch('dde_pool_data.json?t='+Date.now()).then(function(r){return r.json()}).then(function(d){
+    state.rows=d.rows||[];
+    document.getElementById('st-date').textContent=d.date||'—';
+    document.getElementById('st-gen').textContent=d.generated||'—';
+    var m=document.getElementById('st-mode');
+    m.textContent=d.mode||'—';
+    m.className=d.mode==='精确'?'mode-exact':'mode-approx';
+    renderFunnel(d);
+    render();
+  }).catch(function(e){
+    document.getElementById('funnel').innerHTML='<span style="color:var(--red)">数据加载失败：'+esc(e.message)+'（请确认已生成 dde_pool_data.json）</span>';
+  });
+}
+document.querySelectorAll('thead th.s').forEach(function(th){
+  th.addEventListener('click',function(){
+    var k=th.getAttribute('data-key');
+    if(state.sortKey===k)state.sortDir=-state.sortDir;
+    else{state.sortKey=k;state.sortDir=-1}
+    render();
+  });
+});
+document.getElementById('q').addEventListener('input',function(e){state.q=e.target.value;render()});
+load();
+</script>
+</body>
+</html>

@@ -42,6 +42,7 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
     <a class="tab" data-key="money" href="#money">主力资金查询</a>
     <a class="tab" data-key="momentum" href="#momentum">RPS 转强监测</a>
     <a class="tab" data-key="dde" href="#dde">DDE 选股</a>
+    <a class="tab" data-key="ddepool" href="#ddepool">DDE 盘后池</a>
     <a class="tab" data-key="ignition" href="#ignition">点火雷达</a>
     <div class="navfoot">
       <a class="tab" href="index.html">← 主看板首页</a>
@@ -57,9 +58,10 @@ var PAGES = {
   money:      {file: 'money_lookup.html', title: '主力资金查询'},
   momentum:   {file: 'rps_momentum.html', title: 'RPS 转强监测'},
   dde:        {file: 'dde_screen.html',   title: 'DDE 选股'},
+  ddepool:    {file: 'dde_pool.html',     title: 'DDE 盘后池'},
   ignition:   {file: 'ignition_radar.html', title: '点火雷达'}
 };
-var ORDER = ['sector_rps', 'sector_stb', 'sector_mom', 'money', 'momentum', 'dde', 'ignition'];
+var ORDER = ['sector_rps', 'sector_stb', 'sector_mom', 'money', 'momentum', 'dde', 'ddepool', 'ignition'];
 var STORE_KEY = 'portal.tab';
 var frames = {};
 var curKey = null;

@@ -1,61 +1,67 @@
 [
   {
-    "title": "RSP热门板块 1207",
-    "image": "screen_hot_sectors_1207.png",
+    "title": "RSP热门板块 1208",
+    "image": "screen_hot_sectors_1208.png",
     "count": 50,
     "base": "screen_hot_sectors"
   },
   {
-    "title": "RSP趋势突破 1207",
-    "image": "screen_rsp_trend_break_1207.png",
-    "count": 101,
+    "title": "RSP趋势突破 1208",
+    "image": "screen_rsp_trend_break_1208.png",
+    "count": 137,
     "base": "screen_rsp_trend_break"
   },
   {
-    "title": "RPS中长期龙头 1207",
-    "image": "screen_rps_trend_v2_1207.png",
-    "count": 63,
+    "title": "RPS中长期龙头 1208",
+    "image": "screen_rps_trend_v2_1208.png",
+    "count": 16,
     "base": "screen_rps_trend_v2"
   },
   {
-    "title": "RSI金叉 1207",
-    "image": "screen_rsi_golden_cross_1207.png",
-    "count": 2,
+    "title": "RSI金叉 1208",
+    "image": "screen_rsi_golden_cross_1208.png",
+    "count": 1,
     "base": "screen_rsi_golden_cross"
   },
   {
-    "title": "EXPMA+多因子 1207",
-    "image": "screen_signals_1207.png",
-    "count": 2,
+    "title": "EXPMA+多因子 1208",
+    "image": "screen_signals_1208.png",
+    "count": 1,
     "base": "screen_signals"
   },
   {
-    "title": "超级顶底买入 1207",
-    "image": "screen_super_top_bottom_buy_1207.png",
-    "count": 18,
+    "title": "超级顶底买入 1208",
+    "image": "screen_super_top_bottom_buy_1208.png",
+    "count": 2,
     "base": "screen_super_top_bottom_buy"
   },
   {
-    "title": "超级顶底卖出 1207",
-    "image": "screen_super_top_bottom_sell_1207.png",
-    "count": 36,
+    "title": "超级顶底卖出 1208",
+    "image": "screen_super_top_bottom_sell_1208.png",
+    "count": 20,
     "base": "screen_super_top_bottom_sell"
   },
   {
-    "title": "RSI共振 1207",
-    "image": "screen_rsi_stb_resonance_1207.png",
-    "count": 3,
+    "title": "RSI共振 1208",
+    "image": "screen_rsi_stb_resonance_1208.png",
+    "count": 1,
     "base": "screen_rsi_stb_resonance"
   },
   {
-    "title": "活跃中盘股 1207",
-    "image": "screen_active_midcap_1207.png",
-    "count": 6,
+    "title": "活跃中盘股 1208",
+    "image": "screen_active_midcap_1208.png",
+    "count": 5,
     "base": "screen_active_midcap"
   },
   {
-    "title": "RPS池·周线死叉卖出 1207",
-    "image": "screen_rps_pool_sell_1207.png",
+    "title": "RPS池·双策略入选 1208",
+    "image": "screen_rps_pool_dual_1208.png",
+    "count": 1,
+    "base": "screen_rps_pool_dual"
+  },
+  {
+    "title": "RPS池·周线死叉卖出 1208",
+    "image": "screen_rps_pool_sell_1208.png",
     "count": 17,
     "base": "screen_rps_pool_sell"
   }
