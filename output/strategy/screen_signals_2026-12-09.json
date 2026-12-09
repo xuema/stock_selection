@@ -1,0 +1,35 @@
+{
+  "strategy": "expma_vol_cr_signals",
+  "strategy_name": "EXPMA+VOL+CR 多因子信号",
+  "screen_date": "2026-12-09",
+  "total_scanned": 4363,
+  "total_matched": 2,
+  "stocks": [
+    {
+      "ticker": "300215",
+      "name": "电科院",
+      "date": "2026-12-09",
+      "close": 5.84,
+      "ema5": 5.23,
+      "ema29": 5.21,
+      "vol_ma8": 12707543,
+      "vol_ma89": 10213638,
+      "cr": 109.42,
+      "mcap_yi": 73.0,
+      "jl_growth_pct": 220.26
+    },
+    {
+      "ticker": "600255",
+      "name": "鑫科材料",
+      "date": "2026-12-09",
+      "close": 3.12,
+      "ema5": 2.84,
+      "ema29": 2.79,
+      "vol_ma8": 73446634,
+      "vol_ma89": 56434566,
+      "cr": 101.89,
+      "mcap_yi": 61.0,
+      "jl_growth_pct": 81.72
+    }
+  ]
+}
