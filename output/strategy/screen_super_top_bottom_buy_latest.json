@@ -4,6 +4,21 @@
   "signal_type": "buy",
   "screen_date": "2026-12-09",
   "total_scanned": 4363,
-  "total_matched": 0,
-  "stocks": []
+  "total_matched": 1,
+  "stocks": [
+    {
+      "ticker": "002434",
+      "name": "万里扬",
+      "date": "2026-12-09",
+      "close": 5.43,
+      "trend_line": 15.6,
+      "trend_prev": 10.94,
+      "v_ratio": 1.23,
+      "atr": 0.31,
+      "score": 82.5,
+      "mcap_yi": null,
+      "atr_stop_price": 4.82,
+      "signal_note": "趋势线上穿11 → 买入"
+    }
+  ]
 }

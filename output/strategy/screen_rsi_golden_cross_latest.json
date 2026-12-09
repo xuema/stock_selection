@@ -3,6 +3,31 @@
   "strategy_name": "RSI(12,56) 金叉",
   "screen_date": "2026-12-09",
   "total_scanned": 4363,
-  "total_matched": 0,
-  "stocks": []
+  "total_matched": 1,
+  "stocks": [
+    {
+      "ticker": "603179",
+      "name": "新泉股份",
+      "date": "2026-12-09",
+      "close": 47.39,
+      "volume": 37488397,
+      "rsi12": 62.7,
+      "rsi_ma56": 52.32,
+      "cross_angle": 10.37,
+      "v_ratio": 1.36,
+      "turnover_yi": 17.77,
+      "score": 54.3,
+      "ret_5_pct": 0.2,
+      "ret_20_pct": -5.2,
+      "ret_60_pct": 15.0,
+      "mcap_yi": 386.0,
+      "jl_growth_pct": 2.49,
+      "mf_today_yi": 1.5413,
+      "mf_today_pct": 9.15,
+      "mf_5d_yi": 0.4755,
+      "mf_10d_yi": 1.1559,
+      "chg_pct": 10.0,
+      "flow_date": "2026-12-09"
+    }
+  ]
 }
