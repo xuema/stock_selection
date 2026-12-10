@@ -6,6 +6,8 @@ __pycache__/
 # 行情缓存(yfinance CSV, 几万个小文件)
 data_cache_daily/
 data_cache_daily_5y/
+# DDE 盘后池每日归档（新浪口径全市场排行+候选资金流）
+data_cache_dde/
 
 # 虚拟环境
 venv/
