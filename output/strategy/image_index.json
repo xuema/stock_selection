@@ -1,62 +1,50 @@
 [
   {
-    "title": "RSP热门板块 1209",
-    "image": "screen_hot_sectors_1209.png",
+    "title": "RSP热门板块 1210",
+    "image": "screen_hot_sectors_1210.png",
     "count": 50,
     "base": "screen_hot_sectors"
   },
   {
-    "title": "RSP趋势突破 1209",
-    "image": "screen_rsp_trend_break_1209.png",
-    "count": 123,
+    "title": "RSP趋势突破 1210",
+    "image": "screen_rsp_trend_break_1210.png",
+    "count": 121,
     "base": "screen_rsp_trend_break"
   },
   {
-    "title": "RPS中长期龙头 1209",
-    "image": "screen_rps_trend_v2_1209.png",
-    "count": 47,
+    "title": "RPS中长期龙头 1210",
+    "image": "screen_rps_trend_v2_1210.png",
+    "count": 12,
     "base": "screen_rps_trend_v2"
   },
   {
-    "title": "RSI金叉 1209",
-    "image": "screen_rsi_golden_cross_1209.png",
+    "title": "RSI金叉 1210",
+    "image": "screen_rsi_golden_cross_1210.png",
     "count": 1,
     "base": "screen_rsi_golden_cross"
   },
   {
-    "title": "EXPMA+多因子 1209",
-    "image": "screen_signals_1209.png",
-    "count": 2,
+    "title": "EXPMA+多因子 1210",
+    "image": "screen_signals_1210.png",
+    "count": 1,
     "base": "screen_signals"
   },
   {
-    "title": "超级顶底买入 1209",
-    "image": "screen_super_top_bottom_buy_1209.png",
-    "count": 1,
-    "base": "screen_super_top_bottom_buy"
-  },
-  {
-    "title": "超级顶底卖出 1209",
-    "image": "screen_super_top_bottom_sell_1209.png",
+    "title": "超级顶底卖出 1210",
+    "image": "screen_super_top_bottom_sell_1210.png",
     "count": 28,
     "base": "screen_super_top_bottom_sell"
   },
   {
-    "title": "活跃中盘股 1209",
-    "image": "screen_active_midcap_1209.png",
-    "count": 11,
+    "title": "活跃中盘股 1210",
+    "image": "screen_active_midcap_1210.png",
+    "count": 14,
     "base": "screen_active_midcap"
   },
   {
-    "title": "RPS池·双策略入选 1209",
-    "image": "screen_rps_pool_dual_1209.png",
-    "count": 2,
-    "base": "screen_rps_pool_dual"
-  },
-  {
-    "title": "RPS池·周线死叉卖出 1209",
-    "image": "screen_rps_pool_sell_1209.png",
-    "count": 16,
+    "title": "RPS池·周线死叉卖出 1210",
+    "image": "screen_rps_pool_sell_1210.png",
+    "count": 14,
     "base": "screen_rps_pool_sell"
   }
 ]
