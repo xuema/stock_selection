@@ -1,12 +1,36 @@
 {
   "total_scanned": 598,
   "screen_date": "2026-12-10",
-  "rps_passed": 0,
+  "rps_passed": 2,
   "pool_rule": "最新季报 基金持股/流通股 > 3.0% + 北向席位持股市值 > 3000 万 + 上市满 365 天",
   "strategy": "rps_pool_sell",
   "strategy_name": "RPS池·卖出提示(周线RSI死叉)",
-  "total_matched": 14,
+  "total_matched": 15,
   "stocks": [
+    {
+      "ticker": "301306",
+      "name": "西测测试",
+      "date": "2026-12-10",
+      "close": 63.83,
+      "dead_days": 1,
+      "pick_age": 108,
+      "wk_rsi1": 35.6,
+      "wk_rsi2": 35.6,
+      "rps_sum": 89.0,
+      "was": "S1+S2"
+    },
+    {
+      "ticker": "301580",
+      "name": "爱迪特",
+      "date": "2026-12-10",
+      "close": 38.66,
+      "dead_days": 1,
+      "pick_age": 117,
+      "wk_rsi1": 41.7,
+      "wk_rsi2": 39.3,
+      "rps_sum": 144.8,
+      "was": "S1+S2"
+    },
     {
       "ticker": "688037",
       "name": "芯源微",
@@ -68,6 +92,18 @@
       "was": "S1+S2"
     },
     {
+      "ticker": "301536",
+      "name": "星宸科技",
+      "date": "2026-12-10",
+      "close": 87.74,
+      "dead_days": 3,
+      "pick_age": 62,
+      "wk_rsi1": 44.8,
+      "wk_rsi2": 44.2,
+      "rps_sum": 142.1,
+      "was": "S1"
+    },
+    {
       "ticker": "301021",
       "name": "英诺激光",
       "date": "2026-12-10",
@@ -80,18 +116,6 @@
       "was": "S1+S2"
     },
     {
-      "ticker": "001267",
-      "name": "汇绿生态",
-      "date": "2026-12-10",
-      "close": 18.68,
-      "dead_days": 3,
-      "pick_age": 114,
-      "wk_rsi1": 30.7,
-      "wk_rsi2": 30.9,
-      "rps_sum": NaN,
-      "was": "S1"
-    },
-    {
       "ticker": "688372",
       "name": "伟测科技",
       "date": "2026-12-10",
@@ -100,18 +124,6 @@
       "pick_age": 104,
       "wk_rsi1": 36.4,
       "wk_rsi2": 36.9,
-      "rps_sum": NaN,
-      "was": "S1+S2"
-    },
-    {
-      "ticker": "301306",
-      "name": "西测测试",
-      "date": "2026-12-10",
-      "close": 63.8,
-      "dead_days": 4,
-      "pick_age": 108,
-      "wk_rsi1": 35.6,
-      "wk_rsi2": 35.6,
       "rps_sum": NaN,
       "was": "S1+S2"
     },
