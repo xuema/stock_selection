@@ -24,6 +24,9 @@ h1{font-size:1.4rem}
 #btn-univ{background:transparent;border:1px solid var(--border);color:var(--muted);border-radius:8px;padding:5px 12px;font-size:.78rem;cursor:pointer}
 #btn-univ:hover{color:var(--text);border-color:var(--muted)}
 #btn-univ:disabled{opacity:.4;cursor:default}
+#btn-copy{background:transparent;border:1px solid rgba(139,195,74,.35);color:var(--lime);border-radius:8px;padding:5px 12px;font-size:.78rem;cursor:pointer}
+#btn-copy:hover{background:rgba(139,195,74,.12);border-color:rgba(139,195,74,.6)}
+#btn-copy.ok{background:rgba(139,195,74,.18);border-color:rgba(139,195,74,.6)}
 .toggle{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:.82rem;color:var(--muted);flex-wrap:wrap}
 .toggle .kbd{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:1px 7px;font-size:.75rem;color:var(--lime)}
 .th{display:inline-flex;align-items:center;gap:5px;color:var(--blue);white-space:nowrap}
@@ -77,6 +80,7 @@ tbody td.nm{position:sticky;left:38px;z-index:2;box-shadow:inset -1px 0 0 var(--
   <span id="asof">行情 —</span>
   <button id="btn-refresh">立即刷新</button>
   <button id="btn-univ" title="重新扫描全市场重建股票池（约 60 个分页请求，建议收盘后执行）">重建股票池</button>
+  <button id="btn-copy" title="复制当前表格全部股票（代码+名称，每行一只，遵循当前排序）；按住 Shift 点击只复制代码">📋 复制股票</button>
 </div>
 <div class="toggle">
   <span class="kbd">阈值（可调）</span>
@@ -706,6 +710,36 @@ document.getElementById('btn-univ').addEventListener('click',function(){
   if(state.busy)return;
   if(!confirm('重建股票池需要扫描全市场约 60 页（请求量较大，建议收盘后执行）。现在执行？'))return;
   refresh(true);
+});
+var btnCopy=document.getElementById('btn-copy'),copyLabel=btnCopy.textContent,copyTimer=null;
+btnCopy.addEventListener('click',function(e){
+  var lines=Array.prototype.map.call(document.querySelectorAll('#tb tr'),function(tr){
+    var nm=tr.querySelector('td.nm');if(!nm)return '';
+    var b=nm.querySelector('b'),sb=nm.querySelector('.sub');
+    var name=b?b.textContent.trim():'';
+    var code=sb?(sb.textContent.trim().split(/[\s\u3000]+/)[0]||''):'';
+    if(!/^\d{6}$/.test(code))return '';
+    return e.shiftKey?code:code+'\t'+name;
+  }).filter(Boolean);
+  var done=function(n){
+    btnCopy.textContent=n?('✅ 已复制 '+n+' 只'):'⚠️ 没有可复制的股票';
+    btnCopy.classList.toggle('ok',!!n);
+    if(copyTimer)clearTimeout(copyTimer);
+    copyTimer=setTimeout(function(){btnCopy.textContent=copyLabel;btnCopy.classList.remove('ok')},1600);
+  };
+  if(!lines.length){done(0);return}
+  var txt=lines.join('\n');
+  var fallback=function(){
+    var ta=document.createElement('textarea');
+    ta.value=txt;ta.style.position='fixed';ta.style.top='-1000px';
+    document.body.appendChild(ta);ta.select();
+    var ok=false;try{ok=document.execCommand('copy')}catch(err){}
+    document.body.removeChild(ta);
+    done(ok?lines.length:0);
+  };
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(function(){done(lines.length)},fallback);
+  }else fallback();
 });
 loadThr();
 var lastFail=0;
