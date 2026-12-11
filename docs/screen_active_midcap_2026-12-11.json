@@ -1,0 +1,97 @@
+{
+  "strategy": "screen_active_midcap",
+  "strategy_name": "活跃中盘股",
+  "screen_date": "2026-12-11",
+  "total_scanned": 4363,
+  "total_matched": 8,
+  "stocks": [
+    {
+      "ticker": "002059",
+      "name": "云南旅游",
+      "date": "2026-12-11",
+      "close": 4.18,
+      "pct": 2.2,
+      "turnover_pct": 9.33,
+      "v_ratio": 4.5,
+      "board": "mb",
+      "mcap_yi": 51.0
+    },
+    {
+      "ticker": "002612",
+      "name": "朗姿股份",
+      "date": "2026-12-11",
+      "close": 18.39,
+      "pct": 4.55,
+      "turnover_pct": 6.6,
+      "v_ratio": 2.35,
+      "board": "mb",
+      "mcap_yi": 69.0
+    },
+    {
+      "ticker": "002631",
+      "name": "德尔未来",
+      "date": "2026-12-11",
+      "close": 8.74,
+      "pct": 2.1,
+      "turnover_pct": 6.38,
+      "v_ratio": 2.23,
+      "board": "mb",
+      "mcap_yi": 63.0
+    },
+    {
+      "ticker": "002657",
+      "name": "中科金财",
+      "date": "2026-12-11",
+      "close": 15.6,
+      "pct": 3.11,
+      "turnover_pct": 7.3,
+      "v_ratio": 2.01,
+      "board": "mb",
+      "mcap_yi": 85.0
+    },
+    {
+      "ticker": "603662",
+      "name": "柯力传感",
+      "date": "2026-12-11",
+      "close": 62.62,
+      "pct": 3.95,
+      "turnover_pct": 8.02,
+      "v_ratio": 1.51,
+      "board": "mb",
+      "mcap_yi": 168.0
+    },
+    {
+      "ticker": "600505",
+      "name": "西昌电力",
+      "date": "2026-12-11",
+      "close": 11.41,
+      "pct": 4.58,
+      "turnover_pct": 7.93,
+      "v_ratio": 1.23,
+      "board": "mb",
+      "mcap_yi": 54.0
+    },
+    {
+      "ticker": "688787",
+      "name": "海天瑞声",
+      "date": "2026-12-11",
+      "close": 120.52,
+      "pct": 3.95,
+      "turnover_pct": 10.67,
+      "v_ratio": 1.21,
+      "board": "cx",
+      "mcap_yi": 92.0
+    },
+    {
+      "ticker": "300695",
+      "name": "兆丰股份",
+      "date": "2026-12-11",
+      "close": 82.0,
+      "pct": 7.33,
+      "turnover_pct": 6.67,
+      "v_ratio": 1.06,
+      "board": "cx",
+      "mcap_yi": 75.0
+    }
+  ]
+}

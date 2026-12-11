@@ -1,0 +1,80 @@
+{
+  "strategy": "screen_super_top_bottom_buy",
+  "strategy_name": "超级顶底 买入信号(Top20+评分)",
+  "signal_type": "buy",
+  "screen_date": "2026-12-11",
+  "total_scanned": 4363,
+  "total_matched": 5,
+  "stocks": [
+    {
+      "ticker": "002580",
+      "name": "圣阳股份",
+      "date": "2026-12-11",
+      "close": 15.34,
+      "trend_line": 12.79,
+      "trend_prev": 8.76,
+      "v_ratio": 2.0,
+      "atr": 0.71,
+      "score": 116.8,
+      "mcap_yi": null,
+      "atr_stop_price": 13.93,
+      "signal_note": "趋势线上穿11 → 买入"
+    },
+    {
+      "ticker": "603128",
+      "name": "华贸物流",
+      "date": "2026-12-11",
+      "close": 4.95,
+      "trend_line": 11.23,
+      "trend_prev": 3.13,
+      "v_ratio": 1.58,
+      "atr": 0.11,
+      "score": 110.4,
+      "mcap_yi": null,
+      "atr_stop_price": 4.74,
+      "signal_note": "趋势线上穿11 → 买入"
+    },
+    {
+      "ticker": "000723",
+      "name": "美锦能源",
+      "date": "2026-12-11",
+      "close": 2.84,
+      "trend_line": 14.61,
+      "trend_prev": 10.33,
+      "v_ratio": 1.63,
+      "atr": 0.09,
+      "score": 98.3,
+      "mcap_yi": null,
+      "atr_stop_price": 2.65,
+      "signal_note": "趋势线上穿11 → 买入"
+    },
+    {
+      "ticker": "601187",
+      "name": "厦门银行",
+      "date": "2026-12-11",
+      "close": 6.4,
+      "trend_line": 20.79,
+      "trend_prev": 10.41,
+      "v_ratio": 1.94,
+      "atr": 0.13,
+      "score": 83.1,
+      "mcap_yi": null,
+      "atr_stop_price": 6.13,
+      "signal_note": "趋势线上穿11 → 买入"
+    },
+    {
+      "ticker": "002694",
+      "name": "顾地科技",
+      "date": "2026-12-11",
+      "close": 2.96,
+      "trend_line": 24.65,
+      "trend_prev": 6.99,
+      "v_ratio": 1.51,
+      "atr": 0.13,
+      "score": 54.6,
+      "mcap_yi": null,
+      "atr_stop_price": 2.71,
+      "signal_note": "趋势线上穿11 → 买入"
+    }
+  ]
+}
