@@ -8,49 +8,55 @@
   {
     "title": "RSP趋势突破 1211",
     "image": "screen_rsp_trend_break_1211.png",
-    "count": 167,
+    "count": 168,
     "base": "screen_rsp_trend_break"
   },
   {
     "title": "RPS中长期龙头 1211",
     "image": "screen_rps_trend_v2_1211.png",
-    "count": 29,
+    "count": 67,
     "base": "screen_rps_trend_v2"
+  },
+  {
+    "title": "RSI金叉 1211",
+    "image": "screen_rsi_golden_cross_1211.png",
+    "count": 2,
+    "base": "screen_rsi_golden_cross"
   },
   {
     "title": "EXPMA+多因子 1211",
     "image": "screen_signals_1211.png",
-    "count": 1,
+    "count": 2,
     "base": "screen_signals"
   },
   {
     "title": "超级顶底买入 1211",
     "image": "screen_super_top_bottom_buy_1211.png",
-    "count": 5,
+    "count": 13,
     "base": "screen_super_top_bottom_buy"
   },
   {
     "title": "超级顶底卖出 1211",
     "image": "screen_super_top_bottom_sell_1211.png",
-    "count": 38,
+    "count": 33,
     "base": "screen_super_top_bottom_sell"
   },
   {
     "title": "活跃中盘股 1211",
     "image": "screen_active_midcap_1211.png",
-    "count": 8,
+    "count": 14,
     "base": "screen_active_midcap"
   },
   {
     "title": "RPS池·双策略入选 1211",
     "image": "screen_rps_pool_dual_1211.png",
-    "count": 1,
+    "count": 2,
     "base": "screen_rps_pool_dual"
   },
   {
     "title": "RPS池·周线死叉卖出 1211",
     "image": "screen_rps_pool_sell_1211.png",
-    "count": 16,
+    "count": 17,
     "base": "screen_rps_pool_sell"
   }
 ]
