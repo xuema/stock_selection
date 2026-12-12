@@ -117,7 +117,7 @@ tbody td.nm{position:sticky;left:38px;z-index:2;box-shadow:inset -1px 0 0 var(--
 <div id="wrap"><div class="hint">正在准备清单与行情（热门板块同步约需 20~30 秒，fFlow 昨日资金逐只串行补算）…<br>
 可买条件：未涨停 · 今日主力净额&gt;0 · 5日主力占比在 −0.5%~+0.7% 中间带 · 今日涨幅≤7%；排序用推荐分 = 板块RPS5×0.45 + DDX分×0.35 + 今日净占比分×0.20。</div></div>
 <p class="foot">数据源：东方财富 ulist 批量行情（清单 ≤300 只，1~2 批，串行、批间 2.5~4.1s 随机间隔）+ push2his fflow 逐股上一交易日主力净额（仅对「可买」候选串行拉取，当日缓存）；热门板块来自 <b>sector_rps.json</b>（每天 13:50 / 08:30 由板块RPS流水线更新），板块成分股经 clist 分页接口按成交额降序抓取（每板块 1 个请求，串行带间隔）。纯前端直连、无后端。<br>
-热门板块规则：RPS5≥80 且 RPS5&gt;RPS10（转强）优先、按 Δ5-10 降序，不足 N 个时用 RPS5 最高补足；每板块取成交额最高的 60/00/30 开头、非 ST/退、流通市值≥20 亿的股票。自动项只随「热门板块变化」增删；你手动删除的自动项当天不再补回，手动添加的股票永远保留。<br>
+热门板块规则：RPS5≥80 且 RPS5&gt;RPS10（转强）优先、按 Δ5-10 降序，不足 N 个时用 RPS5 最高补足；每板块取成交额最高的 60/00/30 开头、非 ST/退、流通市值≥20 亿的股票。自动项只随「热门板块变化」增删；你手动删除的自动项当天不再补回，手动添加的股票永远保留。首次打开页面会自动导入内置热门题材自选清单（54 只：DeepSeek/量子/安全/网络安全/F5G/华为鲲鹏昇腾/算力/大消费/半导体/机器人/物理AI），导入一次后删除不会复活。<br>
 口径：DDX = 今日主力净额 ÷ 流通市值 × 100；DDY = (今日主力净额 − 小单净额) ÷ 流通市值 × 100；DDZ = DDX − 昨日DDX（昨日主力净额逐股取东财日线资金，当日缓存，失败显示「—」）；5日主力占比 = 5日主力净额 ÷ 流通市值 × 100；板块RPS5 = 该股所属热门板块的 RPS5（手动股不在热门板块成分内时显示「—」，推荐分按板块 60 分中性计）。<br>
 研究结论（用于定门槛，须诚实对待）：800 只 × 近 2 年面板显示 DDX/DDY/DDZ 单日值对未来收益没有正向预测力（IC≈0）；5日主力净流入占比极端（&gt;+0.7% 或 &lt;−0.5%）之后 2~4 周跑输，中间带最稳。因此本页把 5 日资金中间带作为硬门槛，DDX/DDY 仅作资金强弱展示。「推荐」是资金面关注名单，不是买入保证；涨停剔除按现价 ≥ 昨收×(1+涨跌幅限制)−0.005 判定（主板 10%、创业板 20%）。<br>
 刷新：打开即抓，不自动刷新；需要更新行情时点「立即刷新」（只重取行情，不重复抓板块成分）。抓取失败不自动重试，5 分钟内重开页面不探测；失败时保留上次表格，点「立即刷新」手动重试一次。所有东财请求自动轮换多个镜像（push2/82/1/21/23，历史接口 push2his 同理）。</p>
@@ -139,6 +139,21 @@ var LS_LIST='hotlist.v1';
 var LS_CFG='hotlist.cfg';
 var LS_HIST='hotlist.hist.';
 var LS_FAIL='hotlist.failAt';
+var LS_SEEDV='hotlist.seedv';
+var SEED_V='1';
+// 内置自选清单（2026-12-12 用户提供的热门题材股票，按名称解析；盛剑股份=盛剑科技 603324 合并）
+var SEED=[
+  ['002432','九安医疗'],['300766','每日互动'],
+  ['600198','大唐电信'],['002268','电科网安'],['002017','东信和平'],['603232','格尔软件'],['300579','数字认证'],['003029','吉大正元'],['600571','信雅达'],
+  ['300369','绿盟科技'],['002439','启明星辰'],['300454','深信服'],['002212','天融信'],['300287','飞利信'],
+  ['002792','通宇通讯'],['600601','方正科技'],['000988','华工科技'],['002281','光迅科技'],['601869','长飞光纤'],['300136','信维通信'],
+  ['603496','恒为科技'],['002642','荣联科技'],
+  ['002197','证通电子'],['000158','常山北明'],['002261','拓维信息'],['600410','华胜天成'],
+  ['600126','杭钢股份'],['600797','浙大网新'],['000409','云鼎科技'],['603324','盛剑科技'],['603738','泰晶科技'],
+  ['600749','西藏旅游'],['000978','桂林旅游'],['000530','冰山冷热'],['000888','峨眉山A'],['600381','青海春天'],['600127','金健米业'],['603696','安记食品'],['605179','一鸣食品'],['000759','中百集团'],
+  ['002811','郑中设计'],['002406','远东传动'],['002354','天娱数科'],['301313','凡拓数创'],
+  ['603203','快克智能'],['300567','精测电子'],['300475','香农芯创'],['300450','先导智能'],['002409','雅克科技'],['002579','中京电子'],['301511','德福科技'],['600584','长电科技'],['002916','深南电路'],['300666','江丰电子']
+];
 
 var seq=0;
 function jitterMs(){return GAP_BASE+Math.round((Math.random()*2-1)*GAP_JIT)}
@@ -255,6 +270,23 @@ function loadList(){
 }
 function saveList(){
   try{localStorage.setItem(LS_LIST,JSON.stringify({items:state.items,hidden:state.hidden,sync:state.syncMeta}))}catch(e){}
+}
+function seedMerge(){
+  var v=null;
+  try{v=localStorage.getItem(LS_SEEDV)}catch(e){}
+  if(v===SEED_V)return;
+  var changed=false;
+  SEED.forEach(function(s){
+    var code=s[0];
+    var it=state.items.filter(function(x){return x.code===code})[0];
+    if(it){ if(it.src!=='manual'){it.src='manual';changed=true} return; }
+    if(state.hidden.indexOf(code)>=0)return;
+    if(state.items.length>=300)return;
+    state.items.push({code:code,name:s[1],src:'manual'});
+    changed=true;
+  });
+  if(changed){state.gen++;saveList();}
+  try{localStorage.setItem(LS_SEEDV,SEED_V)}catch(e){}
 }
 
 // ── 板块RPS / 热门板块 ──
@@ -853,7 +885,7 @@ function syncToggles(){
 }
 
 // ── 初始化 ──
-loadCfg();loadList();
+loadCfg();loadList();seedMerge();
 state.hotBoards=(state.syncMeta&&state.syncMeta.boards)||[];
 state.boardMap={};
 state.hotBoards.forEach(function(b){state.boardMap[b.code]=b});
