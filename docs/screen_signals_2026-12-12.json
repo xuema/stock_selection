@@ -1,0 +1,35 @@
+{
+  "strategy": "expma_vol_cr_signals",
+  "strategy_name": "EXPMA+VOL+CR 多因子信号",
+  "screen_date": "2026-12-12",
+  "total_scanned": 4363,
+  "total_matched": 2,
+  "stocks": [
+    {
+      "ticker": "002180",
+      "name": "纳思达",
+      "date": "2026-12-11",
+      "close": 15.18,
+      "ema5": 15.01,
+      "ema29": 15.0,
+      "vol_ma8": 11632367,
+      "vol_ma89": 9504030,
+      "cr": 81.49,
+      "mcap_yi": 255.0,
+      "jl_growth_pct": 138.05
+    },
+    {
+      "ticker": "600693",
+      "name": "东百集团",
+      "date": "2026-12-11",
+      "close": 8.89,
+      "ema5": 8.39,
+      "ema29": 8.34,
+      "vol_ma8": 82854853,
+      "vol_ma89": 74994781,
+      "cr": 101.79,
+      "mcap_yi": 91.0,
+      "jl_growth_pct": 51.13
+    }
+  ]
+}

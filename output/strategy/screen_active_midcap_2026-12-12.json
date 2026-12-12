@@ -1,0 +1,163 @@
+{
+  "strategy": "screen_active_midcap",
+  "strategy_name": "活跃中盘股",
+  "screen_date": "2026-12-12",
+  "total_scanned": 4363,
+  "total_matched": 14,
+  "stocks": [
+    {
+      "ticker": "002612",
+      "name": "朗姿股份",
+      "date": "2026-12-11",
+      "close": 18.25,
+      "pct": 3.75,
+      "turnover_pct": 8.12,
+      "v_ratio": 2.91,
+      "board": "mb",
+      "mcap_yi": 69.0
+    },
+    {
+      "ticker": "000905",
+      "name": "厦门港务",
+      "date": "2026-12-11",
+      "close": 9.27,
+      "pct": 4.16,
+      "turnover_pct": 5.18,
+      "v_ratio": 2.62,
+      "board": "mb",
+      "mcap_yi": 86.0
+    },
+    {
+      "ticker": "002631",
+      "name": "德尔未来",
+      "date": "2026-12-11",
+      "close": 8.78,
+      "pct": 2.57,
+      "turnover_pct": 7.16,
+      "v_ratio": 2.49,
+      "board": "mb",
+      "mcap_yi": 63.0
+    },
+    {
+      "ticker": "600933",
+      "name": "爱柯迪",
+      "date": "2026-12-11",
+      "close": 16.43,
+      "pct": 6.0,
+      "turnover_pct": 5.03,
+      "v_ratio": 2.41,
+      "board": "mb",
+      "mcap_yi": 181.0
+    },
+    {
+      "ticker": "002657",
+      "name": "中科金财",
+      "date": "2026-12-11",
+      "close": 15.63,
+      "pct": 3.3,
+      "turnover_pct": 8.44,
+      "v_ratio": 2.32,
+      "board": "mb",
+      "mcap_yi": 85.0
+    },
+    {
+      "ticker": "000070",
+      "name": "特发信息",
+      "date": "2026-12-11",
+      "close": 12.63,
+      "pct": 3.95,
+      "turnover_pct": 6.54,
+      "v_ratio": 2.17,
+      "board": "mb",
+      "mcap_yi": 136.0
+    },
+    {
+      "ticker": "600505",
+      "name": "西昌电力",
+      "date": "2026-12-11",
+      "close": 11.34,
+      "pct": 3.94,
+      "turnover_pct": 9.28,
+      "v_ratio": 1.45,
+      "board": "mb",
+      "mcap_yi": 54.0
+    },
+    {
+      "ticker": "603667",
+      "name": "五洲新春",
+      "date": "2026-12-11",
+      "close": 55.49,
+      "pct": 5.47,
+      "turnover_pct": 8.71,
+      "v_ratio": 1.44,
+      "board": "mb",
+      "mcap_yi": 244.0
+    },
+    {
+      "ticker": "688787",
+      "name": "海天瑞声",
+      "date": "2026-12-11",
+      "close": 121.22,
+      "pct": 4.55,
+      "turnover_pct": 12.83,
+      "v_ratio": 1.44,
+      "board": "cx",
+      "mcap_yi": 92.0
+    },
+    {
+      "ticker": "600120",
+      "name": "浙江东方",
+      "date": "2026-12-11",
+      "close": 4.85,
+      "pct": 2.75,
+      "turnover_pct": 5.13,
+      "v_ratio": 1.37,
+      "board": "mb",
+      "mcap_yi": 201.0
+    },
+    {
+      "ticker": "603270",
+      "name": "金帝股份",
+      "date": "2026-12-11",
+      "close": 32.07,
+      "pct": 5.91,
+      "turnover_pct": 9.2,
+      "v_ratio": 1.33,
+      "board": "mb",
+      "mcap_yi": 55.0
+    },
+    {
+      "ticker": "300695",
+      "name": "兆丰股份",
+      "date": "2026-12-11",
+      "close": 80.88,
+      "pct": 5.86,
+      "turnover_pct": 7.88,
+      "v_ratio": 1.27,
+      "board": "cx",
+      "mcap_yi": 75.0
+    },
+    {
+      "ticker": "002959",
+      "name": "小熊电器",
+      "date": "2026-12-11",
+      "close": 40.78,
+      "pct": 3.37,
+      "turnover_pct": 6.97,
+      "v_ratio": 1.13,
+      "board": "mb",
+      "mcap_yi": 67.0
+    },
+    {
+      "ticker": "603708",
+      "name": "家家悦",
+      "date": "2026-12-11",
+      "close": 11.08,
+      "pct": 3.94,
+      "turnover_pct": 8.22,
+      "v_ratio": 1.04,
+      "board": "mb",
+      "mcap_yi": 70.0
+    }
+  ]
+}
