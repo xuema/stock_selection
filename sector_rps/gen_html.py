@@ -95,3 +95,10 @@ dates_js = "window.SECTOR_RPS_DATES = " + json.dumps(index, ensure_ascii=False, 
 print(f"Written {hist_dir}/  ({len(index)} 个交易日, 合计 {total_kb} KB)")
 for item in index[:7]:
     print(f"    {item['date']} {item['session']} 板块{item['boards']} 资金{item['money']} 覆盖{item['cover']}")
+
+# ─── 热门板块成分股快照（hotlist 页面数据源；失败不影响主流程，页面会回退实时抓取）───
+try:
+    import gen_board_top
+    gen_board_top.main()
+except Exception as exc:
+    print(f"  ⚠️ 热门板块成分快照生成失败({exc.__class__.__name__}: {exc})，hotlist 将回退实时抓取")
