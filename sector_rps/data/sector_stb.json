@@ -2,11 +2,11 @@
   "strategy": "sector_super_top_bottom",
   "strategy_name": "板块超级顶底(东财概念板块)",
   "universe": "eastmoney_concept",
-  "date": "2026-12-11",
-  "session": "intraday",
-  "bar_time": "2026-12-12 13:52",
+  "date": null,
+  "session": "final",
+  "bar_time": "2026-12-12 15:30",
   "intraday": false,
-  "generated_at": "2026-12-12 13:54",
+  "generated_at": "2026-12-12 15:33",
   "params": {
     "n_rsv": 27,
     "sma1_n": 5,
@@ -19,33 +19,13 @@
     "vol_ratio_min": 1.2
   },
   "coverage": {
-    "total": 445,
-    "computed": 445,
+    "total": 408,
+    "computed": 408,
     "no_cache": 0,
     "no_hl": 0,
     "short": 0,
     "buy_no_vol": 0
   },
   "buys": [],
-  "sells": [
-    {
-      "code": "BK0655",
-      "name": "网络安全",
-      "date": "2026-12-11",
-      "close": 4302.96,
-      "trend": 88.44,
-      "trend_prev": 89.38,
-      "v_ratio": 0.85,
-      "rps5": 38.4,
-      "rps10": 98.4,
-      "rps20": 98.4,
-      "rps60": 97.1,
-      "ret20": 6.4,
-      "mf5": null,
-      "mf5_pct": null,
-      "money_sig": null,
-      "signal": "sell",
-      "signal_note": "趋势线下穿89 → 卖出"
-    }
-  ]
+  "sells": []
 }
