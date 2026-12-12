@@ -41,6 +41,7 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
     <a class="tab" data-key="sector_mom" href="#sector_mom">板块转强</a>
     <a class="tab" data-key="money" href="#money">主力资金查询</a>
     <a class="tab" data-key="momentum" href="#momentum">RPS 转强监测</a>
+    <a class="tab" data-key="hotlist" href="#hotlist">今日可买</a>
     <a class="tab" data-key="dde" href="#dde">DDE 选股</a>
     <a class="tab" data-key="ddepool" href="#ddepool">DDE 盘后池</a>
     <a class="tab" data-key="ignition" href="#ignition">点火雷达</a>
@@ -57,11 +58,12 @@ var PAGES = {
   sector_mom: {file: 'sector_momentum.html', title: '板块RPS转强监测'},
   money:      {file: 'money_lookup.html', title: '主力资金查询'},
   momentum:   {file: 'rps_momentum.html', title: 'RPS 转强监测'},
+  hotlist:    {file: 'hotlist.html',      title: '今日可买'},
   dde:        {file: 'dde_screen.html',   title: 'DDE 选股'},
   ddepool:    {file: 'dde_pool.html',     title: 'DDE 盘后池'},
   ignition:   {file: 'ignition_radar.html', title: '点火雷达'}
 };
-var ORDER = ['sector_rps', 'sector_stb', 'sector_mom', 'money', 'momentum', 'dde', 'ddepool', 'ignition'];
+var ORDER = ['sector_rps', 'sector_stb', 'sector_mom', 'money', 'momentum', 'hotlist', 'dde', 'ddepool', 'ignition'];
 var STORE_KEY = 'portal.tab';
 var frames = {};
 var curKey = null;
