@@ -306,7 +306,7 @@ function renderTable(d){
     var cls=curSort===k?(curSortDir==='asc'?'s-asc':'s-desc'):'';
     h+='<th class="'+cls+'" data-k="'+k+'">'+l+'</th>';
   });
-  h+='<th>收盘</th><th>5日涨幅</th><th>120日涨幅</th><th>趋势</th></tr></thead><tbody>';
+  h+='<th>收盘</th><th>5日涨幅</th><th>20日涨幅</th><th>120日涨幅</th><th>趋势</th></tr></thead><tbody>';
 
   d.forEach(function(s,i){
     var spVals=['RPS5','RPS10','RPS20','RPS30','RPS60','RPS120'].map(function(k){return s[k]||0});
@@ -354,7 +354,12 @@ function renderTable(d){
     var c5=r5!=null?(r5>=0?'var(--green)':'var(--red)'):'var(--muted)';
     var v5=r5!=null?(r5>=0?'+':'')+r5.toFixed(1)+'%':'-';
     h+='<td style="color:'+c5+'">'+v5+'</td>';
-    
+
+    var r20=s.ret_20;
+    var c20=r20!=null?(r20>=0?'var(--green)':'var(--red)'):'var(--muted)';
+    var v20=r20!=null?(r20>=0?'+':'')+r20.toFixed(1)+'%':'-';
+    h+='<td style="color:'+c20+'">'+v20+'</td>';
+
     var c120=r120!=null?(r120>=0?'var(--green)':'var(--red)'):'var(--muted)';
     var v120=r120!=null?(r120>=0?'+':'')+r120.toFixed(1)+'%':'-';
     h+='<td style="color:'+c120+'">'+v120+'</td>';
