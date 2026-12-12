@@ -94,13 +94,13 @@ tbody td.nm{position:sticky;left:38px;z-index:2;box-shadow:inset -1px 0 0 var(--
   <span class="sep">·</span>
   <span id="asof">行情 —</span>
   <button id="btn-refresh">立即刷新</button>
-  <button id="btn-sync" title="重新读取板块RPS排名，抓取热门板块成分股并重建自动清单（约 N 个板块请求，串行带间隔）">同步热门板块</button>
+  <button id="btn-sync" title="重新读取板块RPS排名，取 RPS5>95 且 RPS10>95 且 RPS20>90 的板块并抓取成分股重建自动清单（每板块 1 个请求，串行带间隔）">同步热门板块</button>
   <button id="btn-copy" title="复制当前表格全部股票（代码+名称，每行一只，遵循当前排序）；按住 Shift 点击只复制代码">📋 复制股票</button>
 </div>
 <div class="toggle">
-  <button id="btn-auto" class="tbtn" title="开启时：打开页面自动读取最新板块RPS，热门板块变化时自动增删自动项；手动添加的股票永远保留">自动跟随热门板块</button>
-  <span class="kbd">板块数</span>
-  <select id="cfg-boards"><option value="4">4</option><option value="6" selected>6</option><option value="8">8</option><option value="10">10</option></select>
+  <button id="btn-auto" class="tbtn" title="开启时：打开页面自动读取最新板块RPS，取 RPS5>95 且 RPS10>95 且 RPS20>90 的板块成分股，随板块变化自动增删自动项；手动添加的股票永远保留">自动跟随热门板块</button>
+  <span class="kbd" title="RPS5>95 且 RPS10>95 且 RPS20>90 的板块可能较多，可按 RPS5 降序取前 N 个；默认全部">板块上限</span>
+  <select id="cfg-boards"><option value="0" selected>全部</option><option value="10">10</option><option value="15">15</option><option value="20">20</option></select>
   <span class="kbd">每板块</span>
   <select id="cfg-per"><option value="5">5</option><option value="8" selected>8</option><option value="10">10</option><option value="12">12</option></select>
   <span class="sep" style="opacity:.4">·</span>
@@ -114,10 +114,10 @@ tbody td.nm{position:sticky;left:38px;z-index:2;box-shadow:inset -1px 0 0 var(--
 </div>
 <div class="funnel" id="funnel">准备中…</div>
 <div class="boards" id="boards" hidden></div>
-<div id="wrap"><div class="hint">正在准备清单与行情（热门板块同步约需 20~30 秒，fFlow 昨日资金逐只串行补算）…<br>
+<div id="wrap"><div class="hint">正在准备清单与行情（热门板块同步约需 40~60 秒，fFlow 昨日资金逐只串行补算）…<br>
 可买条件：未涨停 · 今日主力净额&gt;0 · 5日主力占比在 −0.5%~+0.7% 中间带 · 今日涨幅≤7%；排序用推荐分 = 板块RPS5×0.45 + DDX分×0.35 + 今日净占比分×0.20。</div></div>
 <p class="foot">数据源：东方财富 ulist 批量行情（清单 ≤300 只，1~2 批，串行、批间 2.5~4.1s 随机间隔）+ push2his fflow 逐股上一交易日主力净额（仅对「可买」候选串行拉取，当日缓存）；热门板块来自 <b>sector_rps.json</b>（每天 13:50 / 08:30 由板块RPS流水线更新），板块成分股经 clist 分页接口按成交额降序抓取（每板块 1 个请求，串行带间隔）。纯前端直连、无后端。<br>
-热门板块规则：RPS5≥80 且 RPS5&gt;RPS10（转强）优先、按 Δ5-10 降序，不足 N 个时用 RPS5 最高补足；每板块取成交额最高的 60/00/30 开头、非 ST/退、流通市值≥20 亿的股票。自动项只随「热门板块变化」增删；你手动删除的自动项当天不再补回，手动添加的股票永远保留。首次打开页面会自动导入内置热门题材自选清单（54 只：DeepSeek/量子/安全/网络安全/F5G/华为鲲鹏昇腾/算力/大消费/半导体/机器人/物理AI），导入一次后删除不会复活。<br>
+热门板块规则：直接取 <b>板块RPS5&gt;95 且 板块RPS10&gt;95 且 板块RPS20&gt;90</b>（5日/10日极强、20日强）的板块，按 RPS5 降序全部纳入（可用「板块上限」限制个数，默认全部）；每板块取成交额最高的 60/00/30 开头、非 ST/退、流通市值≥20 亿的股票（每板块只数可调）。自动项只随「热门板块变化」增删；你手动删除的自动项当天不再补回，手动添加的股票永远保留。首次打开页面会自动导入内置热门题材自选清单（54 只：DeepSeek/量子/安全/网络安全/F5G/华为鲲鹏昇腾/算力/大消费/半导体/机器人/物理AI），导入一次后删除不会复活。<br>
 口径：DDX = 今日主力净额 ÷ 流通市值 × 100；DDY = (今日主力净额 − 小单净额) ÷ 流通市值 × 100；DDZ = DDX − 昨日DDX（昨日主力净额逐股取东财日线资金，当日缓存，失败显示「—」）；5日主力占比 = 5日主力净额 ÷ 流通市值 × 100；板块RPS5 = 该股所属热门板块的 RPS5（手动股不在热门板块成分内时显示「—」，推荐分按板块 60 分中性计）。<br>
 研究结论（用于定门槛，须诚实对待）：800 只 × 近 2 年面板显示 DDX/DDY/DDZ 单日值对未来收益没有正向预测力（IC≈0）；5日主力净流入占比极端（&gt;+0.7% 或 &lt;−0.5%）之后 2~4 周跑输，中间带最稳。因此本页把 5 日资金中间带作为硬门槛，DDX/DDY 仅作资金强弱展示。「推荐」是资金面关注名单，不是买入保证；涨停剔除按现价 ≥ 昨收×(1+涨跌幅限制)−0.005 判定（主板 10%、创业板 20%）。<br>
 刷新：打开即抓，不自动刷新；需要更新行情时点「立即刷新」（只重取行情，不重复抓板块成分）。抓取失败不自动重试，5 分钟内重开页面不探测；失败时保留上次表格，点「立即刷新」手动重试一次。所有东财请求自动轮换多个镜像（push2/82/1/21/23，历史接口 push2his 同理）。</p>
@@ -226,7 +226,7 @@ var state={
   quotesBy:null,rows:null,names:null,
   hotBoards:[],boardMap:{},sectors:null,sectorsDate:null,
   hist:{},histFail:{},histDay:null,pend:{},
-  onlyBuy:true,autoOn:true,cfg:{boards:6,per:8},
+  onlyBuy:true,autoOn:true,cfg:{boards:0,per:8},
   busy:false,sortKey:'score',sortDir:-1,gen:0
 };
 var wrapEl=document.getElementById('wrap');
@@ -250,13 +250,14 @@ function loadCfg(){
     if(o){
       if(o.autoOn===false)state.autoOn=false;
       if(o.onlyBuy===false)state.onlyBuy=false;
-      if(o.boards)state.cfg.boards=+o.boards;
+      // v2：板块筛选规则改为 RPS5>95·RPS10>95·RPS20>90，旧 cfg 的板块数（4/6/8/10）不再适用，重置为「全部」
+      if(o.v===2&&o.boards!=null)state.cfg.boards=+o.boards;
       if(o.per)state.cfg.per=+o.per;
     }
   }catch(e){}
 }
 function saveCfg(){
-  try{localStorage.setItem(LS_CFG,JSON.stringify({autoOn:state.autoOn,onlyBuy:state.onlyBuy,boards:state.cfg.boards,per:state.cfg.per}))}catch(e){}
+  try{localStorage.setItem(LS_CFG,JSON.stringify({v:2,autoOn:state.autoOn,onlyBuy:state.onlyBuy,boards:state.cfg.boards,per:state.cfg.per}))}catch(e){}
 }
 function loadList(){
   try{
@@ -298,25 +299,24 @@ function ensureSectors(cb){
   }).catch(function(){cb(null)});
 }
 function pickHotBoards(n){
-  var ss=state.sectors.sectors.filter(function(s){return typeof s.RPS5==='number'&&typeof s.RPS10==='number'});
-  var seen={};
-  var turn=ss.filter(function(s){return s.RPS5>=80&&s.RPS5>s.RPS10}).sort(function(a,b){
-    var da=a.RPS5-a.RPS10,db=b.RPS5-b.RPS10;
-    return (db-da)||(b.RPS5-a.RPS5);
+  var ss=state.sectors.sectors.filter(function(s){
+    return typeof s.RPS5==='number'&&typeof s.RPS10==='number'&&typeof s.RPS20==='number';
   });
-  turn.forEach(function(s){seen[s.code]=1});
-  var rest=ss.slice().sort(function(a,b){return b.RPS5-a.RPS5}).filter(function(s){return !seen[s.code]});
-  return turn.concat(rest).slice(0,n).map(function(s){
-    return {code:s.code,name:s.name,rps5:Math.round(s.RPS5*10)/10,rps10:Math.round(s.RPS10*10)/10,d510:Math.round((s.RPS5-s.RPS10)*10)/10};
+  var hot=ss.filter(function(s){return s.RPS5>95&&s.RPS10>95&&s.RPS20>90}).sort(function(a,b){
+    return (b.RPS5-a.RPS5)||(b.RPS10-a.RPS10)||(b.RPS20-a.RPS20);
+  });
+  if(n>0)hot=hot.slice(0,n);
+  return hot.map(function(s){
+    return {code:s.code,name:s.name,rps5:Math.round(s.RPS5*10)/10,rps10:Math.round(s.RPS10*10)/10,rps20:Math.round(s.RPS20*10)/10};
   });
 }
 function renderBoards(){
   if(!state.hotBoards.length){boardsEl.hidden=true;return}
   boardsEl.hidden=false;
-  var h='<span>热门板块（RPS '+(state.sectorsDate||(state.syncMeta&&state.syncMeta.sectorDate)||'—')+'）：</span>';
+  var h='<span>热门板块（RPS5&gt;95 · RPS10&gt;95 · RPS20&gt;90，快照 '+(state.sectorsDate||(state.syncMeta&&state.syncMeta.sectorDate)||'—')+'）：</span>';
   state.hotBoards.forEach(function(b){
-    var turn=b.d510>0&&b.rps5>=80;
-    h+='<span class="chip'+(turn?' turn':'')+'">'+esc(b.name)+'<small>RPS5 '+b.rps5.toFixed(0)+(turn?' · Δ'+fmt2(b.d510):'')+'</small></span>';
+    var r20=(typeof b.rps20==='number')?b.rps20.toFixed(0):'—';
+    h+='<span class="chip turn">'+esc(b.name)+'<small>RPS '+b.rps5.toFixed(0)+' / '+b.rps10.toFixed(0)+' / '+r20+'</small></span>';
   });
   boardsEl.innerHTML=h;
 }
@@ -349,6 +349,7 @@ function syncBoards(force){
       return;
     }
     var auto=[],i=0,fails=0;
+    var manN=state.items.filter(function(x){return x.src==='manual'}).length;
     function step(){
       if(state.gen!==gen){syncAbort();return}
       if(i>=boards.length){afterSync(auto,fails,boards,sec,gen);return}
@@ -359,6 +360,7 @@ function syncBoards(force){
         var got=0;
         diff.forEach(function(r){
           if(got>=state.cfg.per)return;
+          if(manN+auto.length>=300)return;
           var code=String(r.f12||'');
           if(!/^(60|00|30)/.test(code))return;
           var name=String(r.f14||'');
@@ -716,6 +718,7 @@ function apply(){
   var mn=rows.filter(function(x){return x.src==='manual'}).length;
   var fl='清单 <b>'+rows.length+'</b> 只（手动 '+mn+' / 自动 '+(rows.length-mn)+'）'
     +' · 热门板块 <b>'+state.hotBoards.length+'</b> 个'
+    +(state.autoOn&&!state.hotBoards.length?' <span class="warn">（当前无 RPS5&gt;95·RPS10&gt;95·RPS20&gt;90 板块，仅手动清单）</span>':'')
     +' · 有效行情 <b>'+valid.length+'</b>'
     +' · 未涨停 <b>'+notLim.length+'</b>'
     +' · 今日主力净流入 <b>'+inflow.length+'</b>'
