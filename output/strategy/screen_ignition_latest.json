@@ -2,7 +2,7 @@
   "strategy": "screen_ignition",
   "strategy_name": "点火策略 v1.3",
   "signal_type": "buy",
-  "screen_date": "2026-12-12",
+  "screen_date": "2026-12-13",
   "market_date": "2026-12-11",
   "session": "final",
   "total_matched": 21,
