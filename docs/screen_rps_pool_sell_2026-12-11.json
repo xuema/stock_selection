@@ -1,7 +1,7 @@
 {
   "total_scanned": 598,
   "screen_date": "2026-12-11",
-  "rps_passed": 2,
+  "rps_passed": 3,
   "pool_rule": "最新季报 基金持股/流通股 > 3.0% + 北向席位持股市值 > 3000 万 + 上市满 365 天",
   "strategy": "rps_pool_sell",
   "strategy_name": "RPS池·卖出提示(周线RSI死叉)",
@@ -16,7 +16,7 @@
       "pick_age": 114,
       "wk_rsi1": 31.7,
       "wk_rsi2": 32.3,
-      "rps_sum": 97.4,
+      "rps_sum": 97.1,
       "was": "S1+S2"
     },
     {
