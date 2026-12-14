@@ -5098,7 +5098,7 @@
         "mf_today_yi": 0.4622,
         "mf_today_pct": 8.58,
         "mf_5d_yi": 1.7137,
-        "mf_5d_pct": 13.41,
+        "mf_5d_pct": 13.42,
         "mf_10d_yi": 1.5523,
         "mf_10d_pct": 10.29,
         "mf_20d_yi": 1.2822,
@@ -5114,7 +5114,9 @@
       },
       "entry_date": null,
       "entry_price": null,
-      "status": "pending_buy"
+      "status": "pending_buy",
+      "last_close": 13.53,
+      "last_date": "2026-12-14"
     },
     {
       "code": "300215",
@@ -5133,7 +5135,7 @@
         "mf_today_yi": 0.1332,
         "mf_today_pct": 3.35,
         "mf_5d_yi": 0.909,
-        "mf_5d_pct": 5.66,
+        "mf_5d_pct": 5.65,
         "mf_10d_yi": 0.8595,
         "mf_10d_pct": 4.93,
         "mf_20d_yi": 0.7673,
@@ -5149,7 +5151,9 @@
       },
       "entry_date": null,
       "entry_price": null,
-      "status": "pending_buy"
+      "status": "pending_buy",
+      "last_close": 6.52,
+      "last_date": "2026-12-14"
     },
     {
       "code": "603608",
@@ -5170,7 +5174,7 @@
         "mf_5d_yi": 1.1283,
         "mf_5d_pct": 3.57,
         "mf_10d_yi": -0.3442,
-        "mf_10d_pct": -0.51,
+        "mf_10d_pct": -0.5,
         "mf_20d_yi": 0.3724,
         "mf_20d_pct": 0.43,
         "mcap_yi": 40.0,
@@ -5184,7 +5188,9 @@
       },
       "entry_date": null,
       "entry_price": null,
-      "status": "pending_buy"
+      "status": "pending_buy",
+      "last_close": 22.44,
+      "last_date": "2026-12-14"
     },
     {
       "code": "605099",
@@ -5203,7 +5209,7 @@
         "mf_today_yi": 0.2974,
         "mf_today_pct": 36.16,
         "mf_5d_yi": 0.2598,
-        "mf_5d_pct": 8.17,
+        "mf_5d_pct": 8.16,
         "mf_10d_yi": 0.2695,
         "mf_10d_pct": 5.34,
         "mf_20d_yi": 0.1997,
@@ -5219,7 +5225,9 @@
       },
       "entry_date": null,
       "entry_price": null,
-      "status": "pending_buy"
+      "status": "pending_buy",
+      "last_close": 31.93,
+      "last_date": "2026-12-14"
     },
     {
       "code": "001201",
@@ -5238,9 +5246,9 @@
         "mf_today_yi": 0.5381,
         "mf_today_pct": 22.29,
         "mf_5d_yi": 0.4261,
-        "mf_5d_pct": 3.65,
+        "mf_5d_pct": 3.7,
         "mf_10d_yi": 0.5146,
-        "mf_10d_pct": 2.4,
+        "mf_10d_pct": 2.41,
         "mf_20d_yi": -0.3541,
         "mf_20d_pct": -0.85,
         "mcap_yi": 38.0,
@@ -5254,7 +5262,9 @@
       },
       "entry_date": null,
       "entry_price": null,
-      "status": "pending_buy"
+      "status": "pending_buy",
+      "last_close": 22.28,
+      "last_date": "2026-12-14"
     },
     {
       "code": "300258",
@@ -5273,9 +5283,9 @@
         "mf_today_yi": 2.079,
         "mf_today_pct": 30.52,
         "mf_5d_yi": 2.162,
-        "mf_5d_pct": 20.75,
+        "mf_5d_pct": 20.74,
         "mf_10d_yi": 1.9468,
-        "mf_10d_pct": 13.17,
+        "mf_10d_pct": 13.18,
         "mf_20d_yi": 1.7168,
         "mf_20d_pct": 6.72,
         "mcap_yi": 83.0,
@@ -5289,7 +5299,9 @@
       },
       "entry_date": null,
       "entry_price": null,
-      "status": "pending_buy"
+      "status": "pending_buy",
+      "last_close": 10.2,
+      "last_date": "2026-12-14"
     },
     {
       "code": "600126",
@@ -5308,9 +5320,9 @@
         "mf_today_yi": 0.2324,
         "mf_today_pct": 13.15,
         "mf_5d_yi": 2.396,
-        "mf_5d_pct": 14.3,
+        "mf_5d_pct": 14.29,
         "mf_10d_yi": 2.999,
-        "mf_10d_pct": 7.4,
+        "mf_10d_pct": 7.39,
         "mf_20d_yi": 2.6262,
         "mf_20d_pct": 4.23,
         "mcap_yi": 312.0,
@@ -5324,7 +5336,9 @@
       },
       "entry_date": null,
       "entry_price": null,
-      "status": "pending_buy"
+      "status": "pending_buy",
+      "last_close": 6.51,
+      "last_date": "2026-12-14"
     },
     {
       "code": "603667",
@@ -5359,7 +5373,9 @@
       },
       "entry_date": null,
       "entry_price": null,
-      "status": "pending_buy"
+      "status": "pending_buy",
+      "last_close": 61.04,
+      "last_date": "2026-12-14"
     },
     {
       "code": "301512",
@@ -5394,7 +5410,9 @@
       },
       "entry_date": null,
       "entry_price": null,
-      "status": "pending_buy"
+      "status": "pending_buy",
+      "last_close": 31.48,
+      "last_date": "2026-12-14"
     },
     {
       "code": "300674",
@@ -5415,7 +5433,7 @@
         "mf_5d_yi": 2.4472,
         "mf_5d_pct": 7.71,
         "mf_10d_yi": 2.4314,
-        "mf_10d_pct": 4.26,
+        "mf_10d_pct": 4.27,
         "mf_20d_yi": 2.09,
         "mf_20d_pct": 2.71,
         "mcap_yi": 153.0,
@@ -5429,7 +5447,9 @@
       },
       "entry_date": null,
       "entry_price": null,
-      "status": "pending_buy"
+      "status": "pending_buy",
+      "last_close": 16.63,
+      "last_date": "2026-12-14"
     },
     {
       "code": "000910",
@@ -5448,7 +5468,7 @@
         "mf_today_yi": 0.348,
         "mf_today_pct": 13.47,
         "mf_5d_yi": 0.5606,
-        "mf_5d_pct": 9.3,
+        "mf_5d_pct": 9.31,
         "mf_10d_yi": 0.4429,
         "mf_10d_pct": 5.51,
         "mf_20d_yi": 0.5367,
@@ -5464,7 +5484,9 @@
       },
       "entry_date": null,
       "entry_price": null,
-      "status": "pending_buy"
+      "status": "pending_buy",
+      "last_close": 5.38,
+      "last_date": "2026-12-14"
     },
     {
       "code": "002010",
@@ -5483,7 +5505,7 @@
         "mf_today_yi": 1.138,
         "mf_today_pct": 27.46,
         "mf_5d_yi": 1.1892,
-        "mf_5d_pct": 16.94,
+        "mf_5d_pct": 16.96,
         "mf_10d_yi": 1.3089,
         "mf_10d_pct": 13.16,
         "mf_20d_yi": 0.9373,
@@ -5499,7 +5521,9 @@
       },
       "entry_date": null,
       "entry_price": null,
-      "status": "pending_buy"
+      "status": "pending_buy",
+      "last_close": 4.73,
+      "last_date": "2026-12-14"
     },
     {
       "code": "600223",
@@ -5534,7 +5558,9 @@
       },
       "entry_date": null,
       "entry_price": null,
-      "status": "pending_buy"
+      "status": "pending_buy",
+      "last_close": 6.13,
+      "last_date": "2026-12-14"
     },
     {
       "code": "601800",
@@ -5553,7 +5579,7 @@
         "mf_today_yi": 1.0351,
         "mf_today_pct": 13.49,
         "mf_5d_yi": 1.8604,
-        "mf_5d_pct": 10.04,
+        "mf_5d_pct": 10.05,
         "mf_10d_yi": 1.4045,
         "mf_10d_pct": 5.13,
         "mf_20d_yi": 1.6458,
@@ -5569,7 +5595,9 @@
       },
       "entry_date": null,
       "entry_price": null,
-      "status": "pending_buy"
+      "status": "pending_buy",
+      "last_close": 6.55,
+      "last_date": "2026-12-14"
     }
   ],
   "closed": [
