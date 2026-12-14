@@ -102,3 +102,10 @@ try:
     gen_board_top.main()
 except Exception as exc:
     print(f"  ⚠️ 热门板块成分快照生成失败({exc.__class__.__name__}: {exc})，hotlist 将回退实时抓取")
+
+# ─── 指数ETF 份额/规模快照（etf_flow 页面数据源；失败不影响主流程）───
+try:
+    import gen_etf_flow
+    gen_etf_flow.main()
+except Exception as exc:
+    print(f"  ⚠️ ETF份额规模快照生成失败({exc.__class__.__name__}: {exc})，etf_flow 页面保持上一版")

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ETF 份额规模 · 指数ETF资金监测</title>
+<style>
+:root{--bg:#0d1117;--card:#161b22;--border:#30363d;--text:#e6edf3;--muted:#8b949e;--green:#3fb950;--red:#f85149;--orange:#d29922;--accent:#58a6ff;--lime:#8bc34a}
+*{box-sizing:border-box}
+body{margin:0;padding:20px;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",sans-serif;font-size:14px}
+.header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.header h1{margin:0;font-size:1.25rem}
+.hdr-right{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
+.back-link{color:var(--muted);text-decoration:none;font-size:.82rem}
+.back-link:hover{color:var(--accent)}
+.status{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--card);border:1px solid var(--border);padding:10px 14px;border-radius:10px;margin-bottom:12px}
+.status .sep{color:var(--border)}
+#st{font-weight:600}
+#asof{color:var(--muted);font-size:.85rem}
+.badge{background:var(--border);padding:4px 12px;border-radius:20px;font-size:.82rem;color:var(--muted)}
+button{background:var(--border);color:var(--text);border:none;border-radius:8px;padding:7px 16px;font-size:.85rem;cursor:pointer}
+button:hover:not(:disabled){background:#3d444d}
+button:disabled{opacity:.5;cursor:default}
+.stats{color:var(--muted);font-size:.82rem;margin:0 0 10px;line-height:1.8}
+.stats b{color:var(--text)}
+.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+#q{background:var(--card);border:1px solid var(--border);border-radius:8px;color:var(--text);padding:7px 12px;font-size:.85rem;width:220px;outline:none}
+#q:focus{border-color:var(--accent)}
+.chk{display:flex;align-items:center;gap:5px;color:var(--muted);font-size:.82rem;cursor:pointer;user-select:none}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.pill{background:var(--card);border:1px solid var(--border);color:var(--muted);border-radius:16px;padding:5px 12px;font-size:.78rem;cursor:pointer}
+.pill:hover{color:var(--text)}
+.pill.act{border-color:var(--lime);color:var(--lime);background:rgba(139,195,74,.08)}
+.hint{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;color:var(--muted);font-size:.82rem;line-height:1.8}
+.err{background:rgba(248,81,73,.1);border:1px solid rgba(248,81,73,.4);border-radius:8px;padding:10px 14px;color:var(--red);font-size:.85rem;margin-bottom:10px}
+.tblwrap{overflow:auto;max-height:72vh;background:var(--card);border:1px solid var(--border);border-radius:10px}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:.84rem;min-width:1180px}
+thead th{position:sticky;top:0;z-index:3;background:var(--card);color:var(--muted);font-weight:500;text-align:right;padding:9px 10px;border-bottom:1px solid var(--border);font-size:.76rem;white-space:nowrap}
+thead tr.h1 th{top:0;height:30px}
+thead tr.h1 th[colspan]{text-align:center;border-bottom:1px solid rgba(48,54,61,.45);color:var(--text);font-weight:600;letter-spacing:.5px}
+thead tr.h2 th{top:30px;height:28px;font-size:.72rem}
+thead th.l{text-align:left}
+thead th.s{cursor:pointer;user-select:none}
+thead th.s:hover{color:var(--text)}
+thead th.act{color:var(--lime)}
+thead th.s.grp{cursor:default}
+tbody td{padding:7px 10px;border-bottom:1px solid rgba(48,54,61,.45);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tbody tr:hover td{background:rgba(88,166,255,.06)}
+tbody td.l{text-align:left}
+tbody td.rk{color:var(--muted);text-align:right;width:44px}
+tbody td.code{color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.8rem}
+tbody td.nm b{font-weight:600}
+tbody td.ix{color:var(--muted);max-width:230px;overflow:hidden;text-overflow:ellipsis}
+.up{color:var(--red)}
+.down{color:var(--green)}
+.zero,.na{color:var(--muted)}
+tbody td.cur{font-weight:600}
+tbody tr.grp-sep td{padding-top:9px}
+.foot{margin-top:24px;color:var(--muted);font-size:.78rem;line-height:1.9}
+.foot b{color:var(--text);font-weight:600}
+@media (max-width:720px){
+  body{padding:12px}
+  .pills{margin-left:0}
+  #q{width:170px}
+  .tblwrap{max-height:65vh}
+}
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>📊 指数ETF 份额·规模监测</h1>
+  <span class="badge">每类指数取成交额最大ETF · 份额/规模 日·周·月变化</span>
+  <span class="hdr-right">
+    <a class="back-link" href="index.html">← 看板首页</a>
+    <a class="back-link" href="hotlist.html">今日可买</a>
+    <a class="back-link" href="sector_rps.html">板块RPS</a>
+    <a class="back-link" href="money_lookup.html">资金查询</a>
+  </span>
+</div>
+<div class="status">
+  <span id="st">读取快照中…</span>
+  <span class="sep">·</span>
+  <span id="asof">—</span>
+  <span class="badge">份额为交易所最新披露（T-1）· 行情为快照生成时点</span>
+  <button id="btn-refresh" style="margin-left:auto">立即刷新</button>
+</div>
+<div class="stats" id="stats"></div>
+<div class="toolbar">
+  <input id="q" type="search" placeholder="搜索 代码 / 名称 / 指数…">
+  <label class="chk"><input type="checkbox" id="onlyin">只看周份额净流入</label>
+  <span class="pills" id="pills">
+    <button class="pill" data-k="share_d5">周增份额</button>
+    <button class="pill" data-k="share_d20">月增份额</button>
+    <button class="pill" data-k="share_d1">日增份额</button>
+    <button class="pill" data-k="amount">成交额</button>
+    <button class="pill" data-k="size">最新规模</button>
+  </span>
+</div>
+<div id="msg"></div>
+<div class="tblwrap" id="wrap">
+  <div class="hint">正在读取 etf_flow.json…</div>
+</div>
+<p class="foot">
+<b>口径说明</b>：<b>类型 / 代表ETF</b>：按东财「跟踪指数」分组（全部 1745 只 ETF → 482 组，其中 480 个跟踪指数 + 货币ETF/主动ETF 兜底组 2 个），每组只取<b>成交额最大</b>的一只作为代表——例如中证1000、科创50 等每类指数只保留一只龙头 ETF。<br>
+<b>份额（亿份）</b>：上交所 ETF 规模日报（按日全量）+ 深交所基金规模报表，交易所官方披露，通常滞后一个交易日（T-1 晚间 / 次日早间更新）。<b>规模（亿元）= 份额 × 单位净值</b>，净值取东财基金筛选器隐含净值（= 规模 ÷ 份额，已抽检与交易所净值一致：159915 为 2.3334、588170 为 0.8068）。<br>
+<b>日 / 周 / 月变化</b>：最新披露日 vs <b>1 / 5 / 20 个交易日前</b>（交易日历取自深交所份额披露序列）；份额变化单位亿份、规模变化单位亿元，正数红色（净申购 / 增），负数绿色（净赎回 / 减）。<b>成交额 / 涨跌幅</b>为快照生成时点的最近交易日行情。极少数显示「—」：新上市 ETF 历史不足（如 526020 港股通汽车ETF），或交易所无份额披露的品种（如 511880 银华日利ETF）。<br>
+<b>更新方式</b>：每日早间板块定版（08:30 流水线）与收盘定版各生成一次快照 <code>etf_flow.json</code>，历史逐日累积在 <code>sector_rps/data/history/etf_flow_history.json</code>；页面打开即读快照、<b>不自动刷新</b>，点「立即刷新」重新读取。
+</p>
+<script>
+var DATA = null;
+var state = {key: 'share_d5', dir: -1, q: '', onlyIn: false};
+
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function num(v){return (v==null||isNaN(v))?null:+v}
+function fmt2(v){var n=num(v);return n==null?'<span class="na">—</span>':n.toFixed(2)}
+function fmtSgn(v){var n=num(v);if(n==null)return '<span class="na">—</span>';
+  var s=n>0?'+'+n.toFixed(2):n.toFixed(2);
+  return '<span class="'+(n>0?'up':n<0?'down':'zero')+'">'+s+'</span>'}
+function fmtPct(v){var n=num(v);if(n==null)return '<span class="na">—</span>';
+  var s=(n>0?'+':'')+n.toFixed(2)+'%';
+  return '<span class="'+(n>0?'up':n<0?'down':'zero')+'">'+s+'</span>'}
+
+function filteredRows(){
+  var q=state.q.trim().toLowerCase();
+  var rows=DATA.rows.filter(function(r){
+    if(state.onlyIn){
+      var d5=num(r.share_d5);
+      if(d5==null||d5<=0) return false;
+    }
+    if(!q) return true;
+    return (r.code+' '+r.name+' '+r.index_name+' '+r.index).toLowerCase().indexOf(q)>=0;
+  });
+  var k=state.key, dir=state.dir;
+  rows.sort(function(a,b){
+    var x=num(a[k]), y=num(b[k]);
+    if(k==='code'){x=a.code;y=b.code;var c=x<y?-1:x>y?1:0;return c*dir}
+    var xn=(x==null), yn=(y==null);
+    if(xn&&yn) return 0;
+    if(xn) return 1;
+    if(yn) return -1;
+    if(x===y){var c2=a.code<b.code?-1:1;return c2}
+    return (x-y)*dir;
+  });
+  return rows;
+}
+
+function renderStats(){
+  var rows=DATA.rows, n=rows.length;
+  var in5=0,out5=0,in20=0,out20=0;
+  rows.forEach(function(r){
+    var d5=num(r.share_d5), d20=num(r.share_d20);
+    if(d5!=null){d5>0?in5++:out5++}
+    if(d20!=null){d20>0?in20++:out20++}
+  });
+  document.getElementById('stats').innerHTML =
+    '覆盖 <b>'+n+'</b> 组指数（每组取成交额最大 ETF） · 周(5日)份额净流入 <b class="up">'+in5+'</b> 组 / 净流出 <b class="down">'+out5+'</b> 组'
+    + ' · 月(20日)净流入 <b class="up">'+in20+'</b> 组 / 净流出 <b class="down">'+out20+'</b> 组'
+    + ' · 当前显示 <b id="shown">0</b> 组';
+}
+
+function renderTable(){
+  if(!DATA) return;
+  var rows=filteredRows();
+  var h='<table><thead>'
+    +'<tr class="h1">'
+    +'<th class="l" rowspan="2" style="width:44px">#</th>'
+    +'<th class="l s" rowspan="2" data-k="code">代码</th>'
+    +'<th class="l" rowspan="2">名称</th>'
+    +'<th class="l" rowspan="2">跟踪指数（类型）</th>'
+    +'<th class="s" rowspan="2" data-k="amount">成交额(亿)</th>'
+    +'<th class="s" rowspan="2" data-k="pct">涨跌幅</th>'
+    +'<th colspan="4">份额（亿份）</th>'
+    +'<th colspan="4">规模（亿元）</th>'
+    +'</tr><tr class="h2">'
+    +'<th class="s" data-k="share">最新</th><th class="s" data-k="share_d1">日变化</th><th class="s" data-k="share_d5">周变化</th><th class="s" data-k="share_d20">月变化</th>'
+    +'<th class="s" data-k="size">最新</th><th class="s" data-k="size_d1">日变化</th><th class="s" data-k="size_d5">周变化</th><th class="s" data-k="size_d20">月变化</th>'
+    +'</tr></thead><tbody>';
+  var out=[];
+  for(var i=0;i<rows.length;i++){
+    var r=rows[i];
+    out.push('<tr>'
+      +'<td class="rk">'+(i+1)+'</td>'
+      +'<td class="l code">'+esc(r.code)+'</td>'
+      +'<td class="l nm"><b>'+esc(r.name)+'</b></td>'
+      +'<td class="l ix" title="'+esc(r.index_name)+'">'+esc(r.index_name)+'</td>'
+      +'<td>'+fmt2(r.amount)+'</td>'
+      +'<td>'+fmtPct(r.pct)+'</td>'
+      +'<td class="cur">'+fmt2(r.share)+'</td>'
+      +'<td>'+fmtSgn(r.share_d1)+'</td>'
+      +'<td>'+fmtSgn(r.share_d5)+'</td>'
+      +'<td>'+fmtSgn(r.share_d20)+'</td>'
+      +'<td class="cur">'+fmt2(r.size)+'</td>'
+      +'<td>'+fmtSgn(r.size_d1)+'</td>'
+      +'<td>'+fmtSgn(r.size_d5)+'</td>'
+      +'<td>'+fmtSgn(r.size_d20)+'</td>'
+      +'</tr>');
+  }
+  if(!rows.length){
+    out.push('<tr><td colspan="14" class="l" style="color:var(--muted);padding:18px">没有匹配的 ETF，清空搜索词或取消筛选。</td></tr>');
+  }
+  h+=out.join('')+'</tbody></table>';
+  document.getElementById('wrap').innerHTML=h;
+  var shown=document.getElementById('shown');
+  if(shown) shown.textContent=rows.length;
+  // 表头排序高亮
+  var ths=document.querySelectorAll('#wrap thead th[data-k]');
+  for(var j=0;j<ths.length;j++){
+    var k=ths[j].getAttribute('data-k');
+    ths[j].classList.toggle('act', k===state.key);
+    if(k===state.key){ ths[j].textContent = ths[j].textContent.replace(/[↑↓]\s*$/,'') + (state.dir<0?' ↓':' ↑'); }
+  }
+  var pills=document.querySelectorAll('#pills .pill');
+  for(var p=0;p<pills.length;p++){
+    pills[p].classList.toggle('act', pills[p].getAttribute('data-k')===state.key);
+  }
+}
+
+function load(manual){
+  var btn=document.getElementById('btn-refresh');
+  btn.disabled=true;
+  if(manual) btn.textContent='刷新中…';
+  var url='etf_flow.json?_='+Date.now();
+  fetch(url,{cache:'no-store'}).then(function(r){
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    return r.json();
+  }).then(function(d){
+    if(!d||!d.rows||!d.rows.length) throw new Error('快照为空');
+    DATA=d;
+    var sh=d.date_sh||d.date, sz=d.date_sz||d.date;
+    var dd=sh===sz?sh:(sh+'(沪) / '+sz+'(深)');
+    document.getElementById('st').textContent='份额披露日 '+dd;
+    document.getElementById('asof').textContent='快照生成 '+(d.generated_at||'—')+' · '+d.rows.length+' 组';
+    document.getElementById('msg').innerHTML='';
+    renderStats();
+    renderTable();
+  }).catch(function(e){
+    document.getElementById('msg').innerHTML='<div class="err">读取快照失败：'+esc(e.message||e)+'（若直接双击打开本地文件，请改用服务器 / GitHub Pages 访问）</div>';
+    if(!DATA){document.getElementById('wrap').innerHTML='<div class="hint">暂无数据。稍后再试或点「立即刷新」。</div>';}
+  }).then(function(){
+    btn.disabled=false;
+    btn.textContent='立即刷新';
+  });
+}
+
+document.getElementById('pills').addEventListener('click',function(e){
+  var b=e.target.closest('.pill');
+  if(!b) return;
+  var k=b.getAttribute('data-k');
+  if(state.key===k){ state.dir=-state.dir; } else { state.key=k; state.dir=-1; }
+  renderTable();
+});
+document.getElementById('q').addEventListener('input',function(){
+  state.q=this.value; renderTable();
+});
+document.getElementById('onlyin').addEventListener('change',function(){
+  state.onlyIn=this.checked; renderTable();
+});
+document.getElementById('btn-refresh').addEventListener('click',function(){ load(true); });
+
+// 复用表头点击排序：用事件委托挂到容器上
+document.getElementById('wrap').addEventListener('click',function(e){
+  var th=e.target.closest('thead th[data-k]');
+  if(!th) return;
+  var k=th.getAttribute('data-k');
+  if(state.key===k){ state.dir=-state.dir; } else { state.key=k; state.dir=-1; }
+  renderTable();
+});
+
+load(false);
+</script>
+</body>
+</html>
