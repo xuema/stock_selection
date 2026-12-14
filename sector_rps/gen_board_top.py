@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """热门板块成分股快照 (board_top.json)
 
-规则与 hotlist 页面一致：RPS5>95 且 RPS10>95 且 RPS20>90 的概念板块，
-每板块用 clist 按成交额(f6)降序取前 100 只，原始字段落地，页面端复用同一套过滤逻辑。
-页面优先读 docs/board_top.json（含日期/会话校验），缺失或过期才回退实时 clist，
-避免浏览器端被东财成分接口风控时整个板块无股票可用。
+板块双轨（与 hotlist 页面 TODAY_RULE 保持一致）：
+  ①历史强势：RPS5>95 且 RPS10>95 且 RPS20>90；
+  ②今日走强：今日上涨(ret_d1>0) 且 今日主力净占比>=2.5%，按净占比降序取前 8（页面默认取前 5）；
+两轨按代码去重合并。每板块用 clist 按成交额(f6)降序取前 100 只，原始字段落地，
+页面端复用同一套过滤逻辑。页面优先读 docs/board_top.json（含日期/会话校验），
+缺失或过期才回退实时 clist，避免浏览器端被东财成分接口风控时整个板块无股票可用。
 """
 import json
 import os
@@ -22,6 +24,8 @@ DATA_DIR = Path(os.environ.get("RPS_DATA_DIR") or HERE / "data")
 DOCS_DIR = Path(os.environ.get("RPS_DOCS_DIR") or HERE.parent / "docs")
 
 RPS_RULE = (95.0, 95.0, 90.0)
+# 与页面 TODAY_RULE 一致：今日上涨(ret_d1>0) 且 主力净占比>=2.5%，按净占比降序取前 TOP
+TODAY_RULE = {"chg_min": 0.0, "mf_pct_min": 2.5, "top": 8}
 PAGE_SIZE = 100
 STOCK_FIELDS = "f12,f14,f6,f21"
 GAP_MIN, GAP_MAX = 2.5, 4.1
@@ -44,18 +48,48 @@ def _fetch_board_top(bk, retries=3):
     return []
 
 
+def _today_fields(s):
+    return (s.get("ret_d1") if isinstance(s.get("ret_d1"), (int, float)) else None,
+            s.get("mf_today_pct") if isinstance(s.get("mf_today_pct"), (int, float)) else None)
+
+
 def load_hot_boards(snap):
-    hot = []
+    """双轨板块：历史强势 + 今日走强（去重合并，历史强势在前）。"""
+    rps_hot = []
     for s in snap.get("sectors", []):
         try:
             r5, r10, r20 = float(s["RPS5"]), float(s["RPS10"]), float(s["RPS20"])
         except (KeyError, TypeError, ValueError):
             continue
         if r5 > RPS_RULE[0] and r10 > RPS_RULE[1] and r20 > RPS_RULE[2]:
-            hot.append({"code": s["code"], "name": s.get("name", ""),
-                        "rps5": r5, "rps10": r10, "rps20": r20})
-    hot.sort(key=lambda b: (-b["rps5"], -b["rps10"], -b["rps20"]))
-    return hot
+            ret1, mfpct = _today_fields(s)
+            rps_hot.append({"code": s["code"], "name": s.get("name", ""), "track": "rps",
+                            "rps5": r5, "rps10": r10, "rps20": r20,
+                            "ret1": ret1, "mfpct": mfpct})
+    rps_hot.sort(key=lambda b: (-b["rps5"], -b["rps10"], -b["rps20"]))
+
+    rps_codes = {b["code"] for b in rps_hot}
+    today_hot = []
+    for s in snap.get("sectors", []):
+        code = s.get("code")
+        if not code or code in rps_codes:
+            continue
+        ret1, mfpct = _today_fields(s)
+        if ret1 is None or mfpct is None:
+            continue
+        if ret1 > TODAY_RULE["chg_min"] and mfpct >= TODAY_RULE["mf_pct_min"]:
+            today_hot.append({"code": code, "name": s.get("name", ""), "track": "today",
+                              "rps5": _num_or_none(s.get("RPS5")),
+                              "rps10": _num_or_none(s.get("RPS10")),
+                              "rps20": _num_or_none(s.get("RPS20")),
+                              "ret1": ret1, "mfpct": mfpct})
+    today_hot.sort(key=lambda b: -b["mfpct"])
+    today_hot = today_hot[:TODAY_RULE["top"]]
+    return rps_hot + today_hot
+
+
+def _num_or_none(v):
+    return round(float(v), 2) if isinstance(v, (int, float)) else None
 
 
 def _write_snapshot(out):
@@ -98,10 +132,12 @@ def main(force=False):
             print(f"  板块成分快照已是最新({date} {session}，{len(hot)} 个板块)，跳过")
             return 0
 
+    rule_meta = {"rps5": RPS_RULE[0], "rps10": RPS_RULE[1], "rps20": RPS_RULE[2],
+                 "today": dict(TODAY_RULE)}
     if not hot:
         out = {"date": date, "session": session,
                "generated_at": datetime.now().strftime("%Y-%m-%d %H:%M"),
-               "rule": {"rps5": RPS_RULE[0], "rps10": RPS_RULE[1], "rps20": RPS_RULE[2]},
+               "rule": rule_meta,
                "boards": []}
         _write_snapshot(out)
         print(f"  ⚠️ 当前无符合 RPS 条件的热门板块({date} {session})，快照写空")
@@ -127,7 +163,8 @@ def main(force=False):
                                "f6": _parse_num(r.get("f6")), "f21": _parse_num(r.get("f21"))})
             if stocks:
                 boards.append({**b, "stocks": stocks})
-                print(f"  ✅ {b['code']} {b['name']}: {len(stocks)} 只")
+                tag = "今日走强" if b.get("track") == "today" else "历史强势"
+                print(f"  ✅ [{tag}] {b['code']} {b['name']}: {len(stocks)} 只")
             else:
                 failed.append(b["code"])
                 print(f"  ⚠️ {b['code']} {b['name']}: 返回数据无有效股票")
@@ -143,7 +180,7 @@ def main(force=False):
 
     out = {"date": date, "session": session,
            "generated_at": datetime.now().strftime("%Y-%m-%d %H:%M"),
-           "rule": {"rps5": RPS_RULE[0], "rps10": RPS_RULE[1], "rps20": RPS_RULE[2]},
+           "rule": rule_meta,
            "boards": boards}
     if failed:
         out["failed"] = failed
