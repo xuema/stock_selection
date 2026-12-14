@@ -2,8 +2,8 @@
 """热门板块成分股快照 (board_top.json)
 
 板块双轨（与 hotlist 页面 TODAY_RULE 保持一致）：
-  ①历史强势：RPS5>95 且 RPS10>95 且 RPS20>90；
-  ②今日走强：今日上涨(ret_d1>0) 且 今日主力净占比>=2.5%，按净占比降序取前 8（页面默认取前 5）；
+  ①历史强势：RPS5>95 且 RPS10>95 且 RPS20>90 且 今日主力净流入(mf_today_pct>0)；
+  ②今日走强：今日主力净流入(mf_today_pct>0)，按净占比降序取前 8（页面默认取前 5）；
 两轨按代码去重合并。每板块用 clist 按成交额(f6)降序取前 100 只，原始字段落地，
 页面端复用同一套过滤逻辑。页面优先读 docs/board_top.json（含日期/会话校验），
 缺失或过期才回退实时 clist，避免浏览器端被东财成分接口风控时整个板块无股票可用。
@@ -24,8 +24,8 @@ DATA_DIR = Path(os.environ.get("RPS_DATA_DIR") or HERE / "data")
 DOCS_DIR = Path(os.environ.get("RPS_DOCS_DIR") or HERE.parent / "docs")
 
 RPS_RULE = (95.0, 95.0, 90.0)
-# 与页面 TODAY_RULE 一致：今日上涨(ret_d1>0) 且 主力净占比>=2.5%，按净占比降序取前 TOP
-TODAY_RULE = {"chg_min": 0.0, "mf_pct_min": 2.5, "top": 8}
+# 与页面 TODAY_RULE 一致：两轨均要求今日主力净流入（mf_today_pct>mf_pct_min），今日轨按净占比降序取前 TOP
+TODAY_RULE = {"mf_pct_min": 0.0, "top": 8}
 PAGE_SIZE = 100
 STOCK_FIELDS = "f12,f14,f6,f21"
 GAP_MIN, GAP_MAX = 2.5, 4.1
@@ -54,7 +54,7 @@ def _today_fields(s):
 
 
 def load_hot_boards(snap):
-    """双轨板块：历史强势 + 今日走强（去重合并，历史强势在前）。"""
+    """双轨板块：历史强势（RPS 强且今日主力净流入）+ 今日走强（今日主力净流入前N），去重合并，历史强势在前。"""
     rps_hot = []
     for s in snap.get("sectors", []):
         try:
@@ -63,6 +63,8 @@ def load_hot_boards(snap):
             continue
         if r5 > RPS_RULE[0] and r10 > RPS_RULE[1] and r20 > RPS_RULE[2]:
             ret1, mfpct = _today_fields(s)
+            if mfpct is None or mfpct <= TODAY_RULE["mf_pct_min"]:
+                continue
             rps_hot.append({"code": s["code"], "name": s.get("name", ""), "track": "rps",
                             "rps5": r5, "rps10": r10, "rps20": r20,
                             "ret1": ret1, "mfpct": mfpct})
@@ -75,14 +77,13 @@ def load_hot_boards(snap):
         if not code or code in rps_codes:
             continue
         ret1, mfpct = _today_fields(s)
-        if ret1 is None or mfpct is None:
+        if mfpct is None or mfpct <= TODAY_RULE["mf_pct_min"]:
             continue
-        if ret1 > TODAY_RULE["chg_min"] and mfpct >= TODAY_RULE["mf_pct_min"]:
-            today_hot.append({"code": code, "name": s.get("name", ""), "track": "today",
-                              "rps5": _num_or_none(s.get("RPS5")),
-                              "rps10": _num_or_none(s.get("RPS10")),
-                              "rps20": _num_or_none(s.get("RPS20")),
-                              "ret1": ret1, "mfpct": mfpct})
+        today_hot.append({"code": code, "name": s.get("name", ""), "track": "today",
+                          "rps5": _num_or_none(s.get("RPS5")),
+                          "rps10": _num_or_none(s.get("RPS10")),
+                          "rps20": _num_or_none(s.get("RPS20")),
+                          "ret1": ret1, "mfpct": mfpct})
     today_hot.sort(key=lambda b: -b["mfpct"])
     today_hot = today_hot[:TODAY_RULE["top"]]
     return rps_hot + today_hot
