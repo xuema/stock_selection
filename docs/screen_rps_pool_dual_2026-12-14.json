@@ -1,0 +1,47 @@
+{
+  "total_scanned": 598,
+  "screen_date": "2026-12-14",
+  "rps_passed": 2,
+  "pool_rule": "最新季报 基金持股/流通股 > 3.0% + 北向席位持股市值 > 3000 万 + 上市满 365 天",
+  "strategy": "rps_pool_dual",
+  "strategy_name": "RPS池·双策略入选(S1=周线RSI确认 / S2=接近一年新高)",
+  "total_matched": 2,
+  "stocks": [
+    {
+      "ticker": "603766",
+      "name": "隆鑫通用",
+      "date": "2026-12-14",
+      "close": 17.55,
+      "rps_120": 99.2,
+      "rps_250": 93.1,
+      "rps_sum": 192.3,
+      "newhigh_pct": 0.9783,
+      "wk_rsi1": 69.4,
+      "wk_rsi2": 66.3,
+      "gold_days": 5,
+      "turnover_pct": 1.18,
+      "fund_pct": 4.12,
+      "north_yi": 28.98,
+      "strat": "S1+S2",
+      "buy_price": 17.55
+    },
+    {
+      "ticker": "000423",
+      "name": "东阿阿胶",
+      "date": "2026-12-14",
+      "close": 54.4,
+      "rps_120": 92.9,
+      "rps_250": 92.9,
+      "rps_sum": 185.8,
+      "newhigh_pct": 0.987,
+      "wk_rsi1": 67.1,
+      "wk_rsi2": 63.4,
+      "gold_days": 6,
+      "turnover_pct": 1.37,
+      "fund_pct": 7.86,
+      "north_yi": 6.88,
+      "strat": "S1+S2",
+      "buy_price": 54.4
+    }
+  ]
+}
