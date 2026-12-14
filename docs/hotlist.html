@@ -54,6 +54,10 @@ h1{font-size:1.4rem}
 .chip.turn small{color:var(--lime)}
 .chip.hot{border-color:rgba(210,153,34,.55)}
 .chip.hot small{color:var(--orange)}
+.chip.pick{cursor:pointer;user-select:none}
+.chip.pick:hover{border-color:var(--orange)}
+.chip.sel{border-color:var(--orange);background:rgba(210,153,34,.14)}
+.chip.sel small{color:var(--orange)}
 .tblwrap{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:auto;max-height:70vh}
 table{width:100%;border-collapse:collapse;font-size:.84rem;white-space:nowrap}
 thead th{position:sticky;top:0;z-index:3;background:var(--card);color:var(--muted);font-weight:500;text-align:right;padding:11px 10px;border-bottom:1px solid var(--border);font-size:.78rem}
@@ -238,7 +242,7 @@ var NET={
 var state={
   items:[],hidden:[],syncMeta:null,
   quotesBy:null,rows:null,names:null,
-  hotBoards:[],boardMap:{},sectors:null,sectorsDate:null,
+  hotBoards:[],boardFilter:null,boardMap:{},sectors:null,sectorsDate:null,
   boardTopSnap:null,boardTopMap:null,
   hist:{},histFail:{},histDay:null,pend:{},
   onlyBuy:true,autoOn:true,cfg:{boards:0,per:5,todayN:5},
@@ -363,24 +367,38 @@ function pickTodayBoards(n,aCodes){
   });
 }
 function pctStr(v){return (v>0?'+':'')+v.toFixed(2)+'%'}
+function boardNameOf(code){
+  var b=state.boardMap[code];
+  return (b&&b.name)||code;
+}
 function renderBoards(){
+  if(state.boardFilter&&!state.hotBoards.some(function(b){return b.code===state.boardFilter}))state.boardFilter=null;
   if(!state.hotBoards.length){boardsEl.hidden=true;return}
   boardsEl.hidden=false;
   var na=state.hotBoards.filter(function(b){return b.src!=='today'}).length;
   var nb=state.hotBoards.length-na;
-  var h='<span>热门板块（历史强势 <b>'+na+'</b> · 今日走强 <b>'+nb+'</b>；规则：RPS5&gt;95·RPS10&gt;95·RPS20&gt;90 且今日主力净流入，或今日主力净流入取前 '+state.cfg.todayN+'；快照 '+(state.sectorsDate||(state.syncMeta&&state.syncMeta.sectorDate)||'—')+'）：</span>';
+  var h='<span>热门板块（历史强势 <b>'+na+'</b> · 今日走强 <b>'+nb+'</b>；规则：RPS5&gt;95·RPS10&gt;95·RPS20&gt;90 且今日主力净流入，或今日主力净流入取前 '+state.cfg.todayN+'；快照 '+(state.sectorsDate||(state.syncMeta&&state.syncMeta.sectorDate)||'—')+'；点击板块只看其成分股，再点取消）：</span>';
   state.hotBoards.forEach(function(b){
     var mf=(b.mfpct!=null?pctStr(b.mfpct):'—');
+    var cls=' pick'+(state.boardFilter===b.code?' sel':'');
     if(b.src==='today'){
-      h+='<span class="chip hot" title="今日走强板块：今日主力净流入（主力净占比>0），按净占比降序取前 N">'+esc(b.name)
+      h+='<span class="chip hot'+cls+'" data-bcode="'+esc(b.code)+'" title="今日走强板块：今日主力净流入（主力净占比>0），按净占比降序取前 N；点击只看该板块成分股">'+esc(b.name)
         +'<small>主力 '+mf+'</small></span>';
     }else{
       var r20=(typeof b.rps20==='number')?b.rps20.toFixed(0):'—';
-      h+='<span class="chip turn">'+esc(b.name)+'<small>RPS '+b.rps5.toFixed(0)+' / '+b.rps10.toFixed(0)+' / '+r20+' · 主力 '+mf+'</small></span>';
+      h+='<span class="chip turn'+cls+'" data-bcode="'+esc(b.code)+'" title="历史强势板块（RPS5>95·RPS10>95·RPS20>90 且今日主力净流入）；点击只看该板块成分股">'+esc(b.name)+'<small>RPS '+b.rps5.toFixed(0)+' / '+b.rps10.toFixed(0)+' / '+r20+' · 主力 '+mf+'</small></span>';
     }
   });
   boardsEl.innerHTML=h;
 }
+boardsEl.addEventListener('click',function(e){
+  var el=e.target.closest?e.target.closest('.chip[data-bcode]'):null;
+  if(!el)return;
+  var code=el.dataset.bcode;
+  state.boardFilter=(state.boardFilter===code)?null:code;
+  renderBoards();
+  if(state.rows)apply();
+});
 
 // ── 同步热门板块 ──
 function syncBoards(force){
@@ -780,6 +798,7 @@ function syncHeadLoose(){}
 function apply(){
   if(!state.rows)return;
   var rows=state.rows;
+  if(state.boardFilter)rows=rows.filter(function(x){return x.board===state.boardFilter});
   var valid=rows.filter(function(x){return !x.noQuote});
   var notLim=valid.filter(function(x){return !x.lim});
   var inflow=notLim.filter(function(x){return x.mf0!=null&&x.mf0>0});
@@ -791,6 +810,7 @@ function apply(){
     +' · 热门板块 <b>'+state.hotBoards.length+'</b> 个'
     +(state.hotBoards.length?'（历史强 '+state.hotBoards.filter(function(b){return b.src!=='today'}).length+' · 今日强 '+state.hotBoards.filter(function(b){return b.src==='today'}).length+'）':'')
     +(state.autoOn&&!state.hotBoards.length?' <span class="warn">（当前无历史强势/今日走强板块，仅手动清单）</span>':'')
+    +(state.boardFilter?' · <span class="warn">仅看板块 '+esc(boardNameOf(state.boardFilter))+'</span>':'')
     +' · 有效行情 <b>'+valid.length+'</b>'
     +' · 未涨停 <b>'+notLim.length+'</b>'
     +' · 今日主力净流入 <b>'+inflow.length+'</b>'
@@ -804,10 +824,13 @@ function apply(){
   var tb=document.getElementById('tb');
   if(!tb)return;
   var h='';
+  var bfName=state.boardFilter?esc(boardNameOf(state.boardFilter)):'';
   if(!rows.length){
-    h='<tr><td class="l" colspan="16" style="padding:18px 12px;color:var(--muted)">清单为空：点「同步热门板块」从热门板块补充，或在上方输入代码手动添加。</td></tr>';
+    h=state.boardFilter
+      ?'<tr><td class="l" colspan="16" style="padding:18px 12px;color:var(--muted)">板块「'+bfName+'」当前清单内没有股票（可能已随同步移除），点击该板块 chip 取消筛选或重新同步。</td></tr>'
+      :'<tr><td class="l" colspan="16" style="padding:18px 12px;color:var(--muted)">清单为空：点「同步热门板块」从热门板块补充，或在上方输入代码手动添加。</td></tr>';
   }else if(state.onlyBuy&&!pass.length){
-    h='<tr><td class="l" colspan="16" style="padding:18px 12px;color:var(--muted)">当前清单没有满足全部可买条件的股票（见上方漏斗，从断点处放宽）。关闭「只看可买」可查看全部 '+rows.length+' 只及未通过原因。</td></tr>';
+    h='<tr><td class="l" colspan="16" style="padding:18px 12px;color:var(--muted)">'+(state.boardFilter?'板块「'+bfName+'」内':'当前清单')+'没有满足全部可买条件的股票（见上方漏斗，从断点处放宽）。关闭「只看可买」可查看全部 '+rows.length+' 只及未通过原因。</td></tr>';
   }else{
     sorted.forEach(function(x,i){h+=rowHtml(x,i)});
   }
@@ -915,7 +938,7 @@ document.getElementById('btn-clear').addEventListener('click',function(){
   if(!state.items.length){addMsg.className='addmsg';addMsg.textContent='清单已经是空的';return}
   if(!confirm('清空整个清单（含自动项，自动项当天不再补回）？'))return;
   state.items=[];state.rows=null;state.hidden=[];state.syncMeta=null;
-  state.hotBoards=[];state.boardMap={};
+  state.hotBoards=[];state.boardFilter=null;state.boardMap={};
   state.gen++;
   saveList();
   addMsg.className='addmsg';addMsg.textContent='';
