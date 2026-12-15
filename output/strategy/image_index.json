@@ -14,13 +14,13 @@
   {
     "title": "RPS中长期龙头 1215",
     "image": "screen_rps_trend_v2_1215.png",
-    "count": 15,
+    "count": 34,
     "base": "screen_rps_trend_v2"
   },
   {
     "title": "RSI金叉 1215",
     "image": "screen_rsi_golden_cross_1215.png",
-    "count": 1,
+    "count": 3,
     "base": "screen_rsi_golden_cross"
   },
   {
@@ -32,20 +32,32 @@
   {
     "title": "超级顶底买入 1215",
     "image": "screen_super_top_bottom_buy_1215.png",
-    "count": 1,
+    "count": 5,
     "base": "screen_super_top_bottom_buy"
   },
   {
     "title": "超级顶底卖出 1215",
     "image": "screen_super_top_bottom_sell_1215.png",
-    "count": 49,
+    "count": 61,
     "base": "screen_super_top_bottom_sell"
+  },
+  {
+    "title": "RSI共振 1215",
+    "image": "screen_rsi_stb_resonance_1215.png",
+    "count": 1,
+    "base": "screen_rsi_stb_resonance"
   },
   {
     "title": "活跃中盘股 1215",
     "image": "screen_active_midcap_1215.png",
-    "count": 11,
+    "count": 14,
     "base": "screen_active_midcap"
+  },
+  {
+    "title": "RPS池·双策略入选 1215",
+    "image": "screen_rps_pool_dual_1215.png",
+    "count": 1,
+    "base": "screen_rps_pool_dual"
   },
   {
     "title": "RPS池·周线死叉卖出 1215",
