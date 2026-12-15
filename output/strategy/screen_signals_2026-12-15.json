@@ -1,0 +1,35 @@
+{
+  "strategy": "expma_vol_cr_signals",
+  "strategy_name": "EXPMA+VOL+CR 多因子信号",
+  "screen_date": "2026-12-15",
+  "total_scanned": 4363,
+  "total_matched": 2,
+  "stocks": [
+    {
+      "ticker": "603135",
+      "name": "中重科技",
+      "date": "2026-12-15",
+      "close": 8.93,
+      "ema5": 8.18,
+      "ema29": 7.97,
+      "vol_ma8": 11739356,
+      "vol_ma89": 10602895,
+      "cr": 105.35,
+      "mcap_yi": 62.0,
+      "jl_growth_pct": 2039.11
+    },
+    {
+      "ticker": "688778",
+      "name": "厦钨新能",
+      "date": "2026-12-15",
+      "close": 39.01,
+      "ema5": 35.62,
+      "ema29": 35.37,
+      "vol_ma8": 6269067,
+      "vol_ma89": 5897801,
+      "cr": 85.09,
+      "mcap_yi": 386.0,
+      "jl_growth_pct": 34.97
+    }
+  ]
+}

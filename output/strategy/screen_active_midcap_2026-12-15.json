@@ -1,0 +1,130 @@
+{
+  "strategy": "screen_active_midcap",
+  "strategy_name": "活跃中盘股",
+  "screen_date": "2026-12-15",
+  "total_scanned": 4363,
+  "total_matched": 11,
+  "stocks": [
+    {
+      "ticker": "605011",
+      "name": "杭州热电",
+      "date": "2026-12-15",
+      "close": 18.31,
+      "pct": 4.27,
+      "turnover_pct": 7.42,
+      "v_ratio": 4.97,
+      "board": "mb",
+      "mcap_yi": 84.0
+    },
+    {
+      "ticker": "603897",
+      "name": "长城科技",
+      "date": "2026-12-15",
+      "close": 27.37,
+      "pct": 4.23,
+      "turnover_pct": 6.91,
+      "v_ratio": 2.24,
+      "board": "mb",
+      "mcap_yi": 61.0
+    },
+    {
+      "ticker": "002339",
+      "name": "积成电子",
+      "date": "2026-12-15",
+      "close": 7.2,
+      "pct": 3.3,
+      "turnover_pct": 8.64,
+      "v_ratio": 2.19,
+      "board": "mb",
+      "mcap_yi": 60.0
+    },
+    {
+      "ticker": "600173",
+      "name": "卧龙新能",
+      "date": "2026-12-15",
+      "close": 5.88,
+      "pct": 6.52,
+      "turnover_pct": 6.44,
+      "v_ratio": 2.16,
+      "board": "mb",
+      "mcap_yi": 55.0
+    },
+    {
+      "ticker": "002045",
+      "name": "国光电器",
+      "date": "2026-12-15",
+      "close": 10.28,
+      "pct": 4.47,
+      "turnover_pct": 9.67,
+      "v_ratio": 1.79,
+      "board": "mb",
+      "mcap_yi": 72.0
+    },
+    {
+      "ticker": "603286",
+      "name": "日盈电子",
+      "date": "2026-12-15",
+      "close": 59.54,
+      "pct": 4.82,
+      "turnover_pct": 7.26,
+      "v_ratio": 1.62,
+      "board": "mb",
+      "mcap_yi": 69.0
+    },
+    {
+      "ticker": "600255",
+      "name": "鑫科材料",
+      "date": "2026-12-15",
+      "close": 3.16,
+      "pct": 2.93,
+      "turnover_pct": 9.64,
+      "v_ratio": 1.49,
+      "board": "mb",
+      "mcap_yi": 61.0
+    },
+    {
+      "ticker": "603666",
+      "name": "亿嘉和",
+      "date": "2026-12-15",
+      "close": 32.24,
+      "pct": 4.51,
+      "turnover_pct": 7.78,
+      "v_ratio": 1.24,
+      "board": "mb",
+      "mcap_yi": 58.0
+    },
+    {
+      "ticker": "603068",
+      "name": "博通集成",
+      "date": "2026-12-15",
+      "close": 32.7,
+      "pct": 2.67,
+      "turnover_pct": 5.24,
+      "v_ratio": 1.11,
+      "board": "mb",
+      "mcap_yi": 50.0
+    },
+    {
+      "ticker": "002747",
+      "name": "埃斯顿",
+      "date": "2026-12-15",
+      "close": 28.36,
+      "pct": 2.83,
+      "turnover_pct": 6.3,
+      "v_ratio": 1.08,
+      "board": "mb",
+      "mcap_yi": 197.0
+    },
+    {
+      "ticker": "002979",
+      "name": "雷赛智能",
+      "date": "2026-12-15",
+      "close": 53.07,
+      "pct": 3.41,
+      "turnover_pct": 5.85,
+      "v_ratio": 1.04,
+      "board": "mb",
+      "mcap_yi": 120.0
+    }
+  ]
+}
