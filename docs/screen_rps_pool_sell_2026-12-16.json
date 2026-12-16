@@ -1,12 +1,24 @@
 {
   "total_scanned": 598,
   "screen_date": "2026-12-16",
-  "rps_passed": 0,
+  "rps_passed": 5,
   "pool_rule": "最新季报 基金持股/流通股 > 3.0% + 北向席位持股市值 > 3000 万 + 上市满 365 天",
   "strategy": "rps_pool_sell",
   "strategy_name": "RPS池·卖出提示(周线RSI死叉)",
-  "total_matched": 6,
+  "total_matched": 9,
   "stocks": [
+    {
+      "ticker": "688012",
+      "name": "中微公司",
+      "date": "2026-12-16",
+      "close": 273.38,
+      "dead_days": 2,
+      "pick_age": 107,
+      "wk_rsi1": 46.2,
+      "wk_rsi2": 44.8,
+      "rps_sum": 128.8,
+      "was": "S1+S2"
+    },
     {
       "ticker": "688347",
       "name": "华虹宏力",
@@ -20,15 +32,15 @@
       "was": "S1+S2"
     },
     {
-      "ticker": "002138",
-      "name": "顺络电子",
+      "ticker": "002980",
+      "name": "华盛昌",
       "date": "2026-12-16",
-      "close": 36.03,
+      "close": 66.95,
       "dead_days": 2,
-      "pick_age": 114,
-      "wk_rsi1": 40.7,
-      "wk_rsi2": 41.0,
-      "rps_sum": NaN,
+      "pick_age": 58,
+      "wk_rsi1": 41.4,
+      "wk_rsi2": 39.9,
+      "rps_sum": 112.6,
       "was": "S1+S2"
     },
     {
@@ -42,6 +54,18 @@
       "wk_rsi2": 45.0,
       "rps_sum": NaN,
       "was": "S1+S2"
+    },
+    {
+      "ticker": "600673",
+      "name": "东阳光",
+      "date": "2026-12-16",
+      "close": 20.97,
+      "dead_days": 2,
+      "pick_age": 106,
+      "wk_rsi1": 33.2,
+      "wk_rsi2": 32.4,
+      "rps_sum": 96.5,
+      "was": "S1"
     },
     {
       "ticker": "301377",
@@ -66,6 +90,18 @@
       "wk_rsi2": 34.3,
       "rps_sum": NaN,
       "was": "S1+S2"
+    },
+    {
+      "ticker": "300661",
+      "name": "圣邦股份",
+      "date": "2026-12-16",
+      "close": 70.23,
+      "dead_days": 5,
+      "pick_age": 53,
+      "wk_rsi1": 37.0,
+      "wk_rsi2": 37.0,
+      "rps_sum": 92.0,
+      "was": "S1"
     },
     {
       "ticker": "603083",
