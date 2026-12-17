@@ -28,15 +28,15 @@
       "mcap_yi": 74.0
     },
     {
-      "ticker": "603370",
-      "name": "华新精科",
+      "ticker": "603135",
+      "name": "中重科技",
       "date": "2026-12-17",
-      "close": 36.52,
-      "pct": 4.46,
-      "turnover_pct": 9.8,
-      "v_ratio": 2.22,
+      "close": 9.1,
+      "pct": 3.29,
+      "turnover_pct": 5.11,
+      "v_ratio": 2.36,
       "board": "mb",
-      "mcap_yi": 82.0
+      "mcap_yi": 62.0
     },
     {
       "ticker": "605011",
@@ -61,17 +61,6 @@
       "mcap_yi": 80.0
     },
     {
-      "ticker": "603068",
-      "name": "博通集成",
-      "date": "2026-12-17",
-      "close": 33.86,
-      "pct": 4.02,
-      "turnover_pct": 9.49,
-      "v_ratio": 1.72,
-      "board": "mb",
-      "mcap_yi": 50.0
-    },
-    {
       "ticker": "603286",
       "name": "日盈电子",
       "date": "2026-12-17",
@@ -81,6 +70,17 @@
       "v_ratio": 1.56,
       "board": "mb",
       "mcap_yi": 69.0
+    },
+    {
+      "ticker": "603166",
+      "name": "福达股份",
+      "date": "2026-12-17",
+      "close": 13.8,
+      "pct": 3.68,
+      "turnover_pct": 7.79,
+      "v_ratio": 1.48,
+      "board": "mb",
+      "mcap_yi": 93.0
     },
     {
       "ticker": "600114",
@@ -94,17 +94,6 @@
       "mcap_yi": 176.0
     },
     {
-      "ticker": "603166",
-      "name": "福达股份",
-      "date": "2026-12-17",
-      "close": 13.74,
-      "pct": 3.23,
-      "turnover_pct": 7.16,
-      "v_ratio": 1.37,
-      "board": "mb",
-      "mcap_yi": 93.0
-    },
-    {
       "ticker": "001339",
       "name": "智微智能",
       "date": "2026-12-17",
@@ -114,6 +103,17 @@
       "v_ratio": 1.35,
       "board": "mb",
       "mcap_yi": 166.0
+    },
+    {
+      "ticker": "300652",
+      "name": "雷迪克",
+      "date": "2026-12-17",
+      "close": 37.39,
+      "pct": 3.03,
+      "turnover_pct": 8.57,
+      "v_ratio": 1.15,
+      "board": "cx",
+      "mcap_yi": 61.0
     }
   ]
 }

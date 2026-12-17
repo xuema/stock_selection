@@ -8,7 +8,7 @@
   {
     "title": "RSP趋势突破 1217",
     "image": "screen_rsp_trend_break_1217.png",
-    "count": 89,
+    "count": 93,
     "base": "screen_rsp_trend_break"
   },
   {
@@ -38,7 +38,7 @@
   {
     "title": "超级顶底卖出 1217",
     "image": "screen_super_top_bottom_sell_1217.png",
-    "count": 55,
+    "count": 58,
     "base": "screen_super_top_bottom_sell"
   },
   {
@@ -56,7 +56,7 @@
   {
     "title": "RPS池·双策略入选 1217",
     "image": "screen_rps_pool_dual_1217.png",
-    "count": 2,
+    "count": 4,
     "base": "screen_rps_pool_dual"
   },
   {
