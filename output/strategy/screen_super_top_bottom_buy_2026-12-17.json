@@ -1,0 +1,38 @@
+{
+  "strategy": "screen_super_top_bottom_buy",
+  "strategy_name": "超级顶底 买入信号(Top20+评分)",
+  "signal_type": "buy",
+  "screen_date": "2026-12-17",
+  "total_scanned": 4363,
+  "total_matched": 2,
+  "stocks": [
+    {
+      "ticker": "301591",
+      "name": "肯特股份",
+      "date": "2026-12-17",
+      "close": 33.09,
+      "trend_line": 15.06,
+      "trend_prev": 10.89,
+      "v_ratio": 1.68,
+      "atr": 1.99,
+      "score": 98.1,
+      "mcap_yi": null,
+      "atr_stop_price": 29.12,
+      "signal_note": "趋势线上穿11 → 买入"
+    },
+    {
+      "ticker": "002389",
+      "name": "航天彩虹",
+      "date": "2026-12-17",
+      "close": 15.58,
+      "trend_line": 14.28,
+      "trend_prev": 7.87,
+      "v_ratio": 1.53,
+      "atr": 0.58,
+      "score": 96.9,
+      "mcap_yi": null,
+      "atr_stop_price": 14.43,
+      "signal_note": "趋势线上穿11 → 买入"
+    }
+  ]
+}

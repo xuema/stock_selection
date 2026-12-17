@@ -1,35 +1,22 @@
 {
   "strategy": "rsi_stb_resonance",
   "strategy_name": "RSI 金叉 + 超级顶底 双重共振",
-  "screen_date": "2026-12-16",
+  "screen_date": "2026-12-17",
   "total_scanned": 4363,
-  "total_matched": 2,
+  "total_matched": 1,
   "stocks": [
     {
-      "ticker": "002028",
-      "name": "思源电气",
-      "date": "2026-12-16",
-      "close": 100.42,
-      "volume": 14521594,
-      "rsi12": 38.65,
-      "rsi_ma56": 38.0,
-      "trend_line": 15.38,
-      "trend_prev": 9.64,
-      "mcap_yi": 1653.0,
-      "jl_growth_pct": 9.66
-    },
-    {
-      "ticker": "300661",
-      "name": "圣邦股份",
-      "date": "2026-12-16",
-      "close": 70.23,
-      "volume": 15163675,
-      "rsi12": 42.98,
-      "rsi_ma56": 37.06,
-      "trend_line": 14.4,
-      "trend_prev": 9.48,
-      "mcap_yi": 449.0,
-      "jl_growth_pct": 115.28
+      "ticker": "000807",
+      "name": "云铝股份",
+      "date": "2026-12-17",
+      "close": 20.26,
+      "volume": 22030522,
+      "rsi12": 42.37,
+      "rsi_ma56": 36.1,
+      "trend_line": 13.6,
+      "trend_prev": 10.12,
+      "mcap_yi": 1205.0,
+      "jl_growth_pct": 164.01
     }
   ]
 }

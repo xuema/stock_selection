@@ -1,0 +1,107 @@
+{
+  "total_scanned": 598,
+  "screen_date": "2026-12-17",
+  "rps_passed": 2,
+  "pool_rule": "最新季报 基金持股/流通股 > 3.0% + 北向席位持股市值 > 3000 万 + 上市满 365 天",
+  "strategy": "rps_pool_sell",
+  "strategy_name": "RPS池·卖出提示(周线RSI死叉)",
+  "total_matched": 8,
+  "stocks": [
+    {
+      "ticker": "688012",
+      "name": "中微公司",
+      "date": "2026-12-17",
+      "close": 273.38,
+      "dead_days": 3,
+      "pick_age": 108,
+      "wk_rsi1": 46.2,
+      "wk_rsi2": 44.8,
+      "rps_sum": NaN,
+      "was": "S1+S2"
+    },
+    {
+      "ticker": "688347",
+      "name": "华虹宏力",
+      "date": "2026-12-17",
+      "close": 180.3,
+      "dead_days": 3,
+      "pick_age": 100,
+      "wk_rsi1": 46.0,
+      "wk_rsi2": 46.4,
+      "rps_sum": NaN,
+      "was": "S1+S2"
+    },
+    {
+      "ticker": "002980",
+      "name": "华盛昌",
+      "date": "2026-12-17",
+      "close": 66.95,
+      "dead_days": 3,
+      "pick_age": 59,
+      "wk_rsi1": 41.4,
+      "wk_rsi2": 39.9,
+      "rps_sum": NaN,
+      "was": "S1+S2"
+    },
+    {
+      "ticker": "300806",
+      "name": "斯迪克",
+      "date": "2026-12-17",
+      "close": 39.58,
+      "dead_days": 3,
+      "pick_age": 115,
+      "wk_rsi1": 44.6,
+      "wk_rsi2": 45.0,
+      "rps_sum": NaN,
+      "was": "S1+S2"
+    },
+    {
+      "ticker": "002938",
+      "name": "鹏鼎控股",
+      "date": "2026-12-17",
+      "close": 46.5,
+      "dead_days": 3,
+      "pick_age": 82,
+      "wk_rsi1": 33.6,
+      "wk_rsi2": 32.2,
+      "rps_sum": 80.6,
+      "was": "S1"
+    },
+    {
+      "ticker": "600673",
+      "name": "东阳光",
+      "date": "2026-12-17",
+      "close": 20.97,
+      "dead_days": 3,
+      "pick_age": 107,
+      "wk_rsi1": 33.2,
+      "wk_rsi2": 32.4,
+      "rps_sum": NaN,
+      "was": "S1"
+    },
+    {
+      "ticker": "301377",
+      "name": "鼎泰高科",
+      "date": "2026-12-17",
+      "close": 179.69,
+      "dead_days": 4,
+      "pick_age": 118,
+      "wk_rsi1": 33.9,
+      "wk_rsi2": 32.9,
+      "rps_sum": NaN,
+      "was": "S1+S2"
+    },
+    {
+      "ticker": "301306",
+      "name": "西测测试",
+      "date": "2026-12-17",
+      "close": 61.85,
+      "dead_days": 4,
+      "pick_age": 113,
+      "wk_rsi1": 34.9,
+      "wk_rsi2": 34.3,
+      "rps_sum": NaN,
+      "was": "S1+S2"
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "strategy": "screen_active_midcap",
+  "strategy_name": "活跃中盘股",
+  "screen_date": "2026-12-17",
+  "total_scanned": 4363,
+  "total_matched": 10,
+  "stocks": [
+    {
+      "ticker": "000818",
+      "name": "航锦科技",
+      "date": "2026-12-17",
+      "close": 11.95,
+      "pct": 5.47,
+      "turnover_pct": 9.29,
+      "v_ratio": 4.5,
+      "board": "mb",
+      "mcap_yi": 158.0
+    },
+    {
+      "ticker": "300278",
+      "name": "华昌达",
+      "date": "2026-12-17",
+      "close": 4.46,
+      "pct": 3.72,
+      "turnover_pct": 11.31,
+      "v_ratio": 3.31,
+      "board": "cx",
+      "mcap_yi": 74.0
+    },
+    {
+      "ticker": "603370",
+      "name": "华新精科",
+      "date": "2026-12-17",
+      "close": 36.52,
+      "pct": 4.46,
+      "turnover_pct": 9.8,
+      "v_ratio": 2.22,
+      "board": "mb",
+      "mcap_yi": 82.0
+    },
+    {
+      "ticker": "605011",
+      "name": "杭州热电",
+      "date": "2026-12-17",
+      "close": 17.45,
+      "pct": 2.65,
+      "turnover_pct": 6.27,
+      "v_ratio": 2.12,
+      "board": "mb",
+      "mcap_yi": 84.0
+    },
+    {
+      "ticker": "603683",
+      "name": "晶华新材",
+      "date": "2026-12-17",
+      "close": 15.01,
+      "pct": 3.3,
+      "turnover_pct": 6.67,
+      "v_ratio": 1.79,
+      "board": "mb",
+      "mcap_yi": 80.0
+    },
+    {
+      "ticker": "603068",
+      "name": "博通集成",
+      "date": "2026-12-17",
+      "close": 33.86,
+      "pct": 4.02,
+      "turnover_pct": 9.49,
+      "v_ratio": 1.72,
+      "board": "mb",
+      "mcap_yi": 50.0
+    },
+    {
+      "ticker": "603286",
+      "name": "日盈电子",
+      "date": "2026-12-17",
+      "close": 61.32,
+      "pct": 5.0,
+      "turnover_pct": 8.42,
+      "v_ratio": 1.56,
+      "board": "mb",
+      "mcap_yi": 69.0
+    },
+    {
+      "ticker": "600114",
+      "name": "东睦股份",
+      "date": "2026-12-17",
+      "close": 23.64,
+      "pct": 5.25,
+      "turnover_pct": 5.29,
+      "v_ratio": 1.44,
+      "board": "mb",
+      "mcap_yi": 176.0
+    },
+    {
+      "ticker": "603166",
+      "name": "福达股份",
+      "date": "2026-12-17",
+      "close": 13.74,
+      "pct": 3.23,
+      "turnover_pct": 7.16,
+      "v_ratio": 1.37,
+      "board": "mb",
+      "mcap_yi": 93.0
+    },
+    {
+      "ticker": "001339",
+      "name": "智微智能",
+      "date": "2026-12-17",
+      "close": 61.35,
+      "pct": 2.25,
+      "turnover_pct": 5.55,
+      "v_ratio": 1.35,
+      "board": "mb",
+      "mcap_yi": 166.0
+    }
+  ]
+}
