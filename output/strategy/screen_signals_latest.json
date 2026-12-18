@@ -1,48 +1,8 @@
 {
   "strategy": "expma_vol_cr_signals",
   "strategy_name": "EXPMA+VOL+CR 多因子信号",
-  "screen_date": "2026-12-17",
+  "screen_date": "2026-12-18",
   "total_scanned": 4363,
-  "total_matched": 3,
-  "stocks": [
-    {
-      "ticker": "000676",
-      "name": "智度股份",
-      "date": "2026-12-17",
-      "close": 6.71,
-      "ema5": 6.52,
-      "ema29": 6.44,
-      "vol_ma8": 68458354,
-      "vol_ma89": 61840413,
-      "cr": 92.97,
-      "mcap_yi": 91.0,
-      "jl_growth_pct": 102.48
-    },
-    {
-      "ticker": "300643",
-      "name": "万通智控",
-      "date": "2026-12-17",
-      "close": 16.63,
-      "ema5": 15.79,
-      "ema29": 15.55,
-      "vol_ma8": 5321985,
-      "vol_ma89": 4202881,
-      "cr": 100.09,
-      "mcap_yi": 52.0,
-      "jl_growth_pct": 7.86
-    },
-    {
-      "ticker": "688368",
-      "name": "晶丰明源",
-      "date": "2026-12-17",
-      "close": 89.0,
-      "ema5": 85.46,
-      "ema29": 85.19,
-      "vol_ma8": 4747509,
-      "vol_ma89": 4540070,
-      "cr": 92.43,
-      "mcap_yi": 114.0,
-      "jl_growth_pct": 977.18
-    }
-  ]
+  "total_matched": 0,
+  "stocks": []
 }
