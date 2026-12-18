@@ -1,7 +1,7 @@
 {
   "total_scanned": 598,
   "screen_date": "2026-12-18",
-  "rps_passed": 0,
+  "rps_passed": 2,
   "pool_rule": "最新季报 基金持股/流通股 > 3.0% + 北向席位持股市值 > 3000 万 + 上市满 365 天",
   "strategy": "rps_pool_sell",
   "strategy_name": "RPS池·卖出提示(周线RSI死叉)",
@@ -95,12 +95,12 @@
       "ticker": "301306",
       "name": "西测测试",
       "date": "2026-12-18",
-      "close": 61.85,
+      "close": 60.67,
       "dead_days": 5,
       "pick_age": 114,
-      "wk_rsi1": 34.9,
-      "wk_rsi2": 34.3,
-      "rps_sum": NaN,
+      "wk_rsi1": 34.4,
+      "wk_rsi2": 34.2,
+      "rps_sum": 78.8,
       "was": "S1+S2"
     }
   ]

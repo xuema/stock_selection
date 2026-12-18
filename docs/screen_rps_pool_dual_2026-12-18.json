@@ -1,10 +1,47 @@
 {
   "total_scanned": 598,
   "screen_date": "2026-12-18",
-  "rps_passed": 0,
+  "rps_passed": 2,
   "pool_rule": "最新季报 基金持股/流通股 > 3.0% + 北向席位持股市值 > 3000 万 + 上市满 365 天",
   "strategy": "rps_pool_dual",
   "strategy_name": "RPS池·双策略入选(S1=周线RSI确认 / S2=接近一年新高)",
-  "total_matched": 0,
-  "stocks": []
+  "total_matched": 2,
+  "stocks": [
+    {
+      "ticker": "603129",
+      "name": "春风动力",
+      "date": "2026-12-18",
+      "close": 333.22,
+      "rps_120": 97.9,
+      "rps_250": 92.4,
+      "rps_sum": 190.3,
+      "newhigh_pct": 0.9673,
+      "wk_rsi1": 66.7,
+      "wk_rsi2": 61.2,
+      "gold_days": 4,
+      "turnover_pct": 0.75,
+      "fund_pct": 13.86,
+      "north_yi": 26.32,
+      "strat": "S1+S2",
+      "buy_price": 333.22
+    },
+    {
+      "ticker": "603259",
+      "name": "药明康德",
+      "date": "2026-12-18",
+      "close": 153.5,
+      "rps_120": 96.5,
+      "rps_250": 98.4,
+      "rps_sum": 194.9,
+      "newhigh_pct": 0.8871,
+      "wk_rsi1": 58.2,
+      "wk_rsi2": 56.2,
+      "gold_days": 2,
+      "turnover_pct": 0.87,
+      "fund_pct": 19.82,
+      "north_yi": 518.29,
+      "strat": "S1",
+      "buy_price": 153.5
+    }
+  ]
 }
