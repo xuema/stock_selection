@@ -2,11 +2,11 @@
   "strategy": "sector_super_top_bottom",
   "strategy_name": "板块超级顶底(东财概念板块)",
   "universe": "eastmoney_concept",
-  "date": "2026-12-16",
-  "session": "final",
-  "bar_time": "2026-12-17 16:06",
+  "date": null,
+  "session": "intraday",
+  "bar_time": "2026-12-18 14:17",
   "intraday": false,
-  "generated_at": "2026-12-17 16:12",
+  "generated_at": "2026-12-18 14:19",
   "params": {
     "n_rsv": 27,
     "sma1_n": 5,
@@ -27,25 +27,5 @@
     "buy_no_vol": 0
   },
   "buys": [],
-  "sells": [
-    {
-      "code": "BK1784",
-      "name": "中韩自贸区",
-      "date": "2026-12-16",
-      "close": 1064.08,
-      "trend": 87.27,
-      "trend_prev": 94.9,
-      "v_ratio": 0.86,
-      "rps5": 85.2,
-      "rps10": 95.3,
-      "rps20": 64.9,
-      "rps60": 97.1,
-      "ret20": 4.9,
-      "mf5": -5.97,
-      "mf5_pct": -2.6,
-      "money_sig": null,
-      "signal": "sell",
-      "signal_note": "趋势线下穿89 → 卖出"
-    }
-  ]
+  "sells": []
 }
