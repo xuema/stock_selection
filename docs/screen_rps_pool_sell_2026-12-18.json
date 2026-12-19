@@ -1,12 +1,36 @@
 {
   "total_scanned": 598,
   "screen_date": "2026-12-18",
-  "rps_passed": 2,
+  "rps_passed": 3,
   "pool_rule": "最新季报 基金持股/流通股 > 3.0% + 北向席位持股市值 > 3000 万 + 上市满 365 天",
   "strategy": "rps_pool_sell",
   "strategy_name": "RPS池·卖出提示(周线RSI死叉)",
-  "total_matched": 8,
+  "total_matched": 10,
   "stocks": [
+    {
+      "ticker": "002916",
+      "name": "深南电路",
+      "date": "2026-12-18",
+      "close": 217.34,
+      "dead_days": 0,
+      "pick_age": 55,
+      "wk_rsi1": 36.4,
+      "wk_rsi2": 36.4,
+      "rps_sum": 95.5,
+      "was": "S1+S2"
+    },
+    {
+      "ticker": "300857",
+      "name": "协创数据",
+      "date": "2026-12-18",
+      "close": 128.28,
+      "dead_days": 0,
+      "pick_age": 68,
+      "wk_rsi1": 32.9,
+      "wk_rsi2": 33.0,
+      "rps_sum": 97.0,
+      "was": "S1+S2"
+    },
     {
       "ticker": "688012",
       "name": "中微公司",
@@ -100,7 +124,7 @@
       "pick_age": 114,
       "wk_rsi1": 34.4,
       "wk_rsi2": 34.2,
-      "rps_sum": 78.8,
+      "rps_sum": 79.3,
       "was": "S1+S2"
     }
   ]

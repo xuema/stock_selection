@@ -4993,14 +4993,16 @@
         "t60": 11.61,
         "rps5": 99.3,
         "rps10": 99.4,
-        "rps60": 91.3,
+        "rps60": 91.2,
         "rps120": 50.1,
         "score": 198.7,
         "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延"
       },
       "entry_date": null,
       "entry_price": null,
-      "status": "pending_buy"
+      "status": "pending_buy",
+      "last_close": 12.67,
+      "last_date": "2026-12-18"
     },
     {
       "code": "301602",
@@ -5028,14 +5030,16 @@
         "t60": 12.13,
         "rps5": 99.3,
         "rps10": 98.7,
-        "rps60": 82.0,
+        "rps60": 81.9,
         "rps120": 84.9,
         "score": 198.0,
         "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延"
       },
       "entry_date": null,
       "entry_price": null,
-      "status": "pending_buy"
+      "status": "pending_buy",
+      "last_close": 15.25,
+      "last_date": "2026-12-18"
     },
     {
       "code": "605011",
@@ -5070,7 +5074,9 @@
       },
       "entry_date": null,
       "entry_price": null,
-      "status": "pending_buy"
+      "status": "pending_buy",
+      "last_close": 18.68,
+      "last_date": "2026-12-18"
     },
     {
       "code": "002660",
@@ -5105,7 +5111,9 @@
       },
       "entry_date": null,
       "entry_price": null,
-      "status": "pending_buy"
+      "status": "pending_buy",
+      "last_close": 8.02,
+      "last_date": "2026-12-18"
     },
     {
       "code": "000881",
@@ -5140,7 +5148,9 @@
       },
       "entry_date": null,
       "entry_price": null,
-      "status": "pending_buy"
+      "status": "pending_buy",
+      "last_close": 6.88,
+      "last_date": "2026-12-18"
     },
     {
       "code": "002583",
@@ -5159,7 +5169,7 @@
         "mf_today_yi": 1.1233,
         "mf_today_pct": 50.24,
         "mf_5d_yi": 2.8414,
-        "mf_5d_pct": 17.05,
+        "mf_5d_pct": 17.06,
         "mf_10d_yi": 2.3744,
         "mf_10d_pct": 5.99,
         "mf_20d_yi": 2.474,
@@ -5175,7 +5185,9 @@
       },
       "entry_date": null,
       "entry_price": null,
-      "status": "pending_buy"
+      "status": "pending_buy",
+      "last_close": 10.25,
+      "last_date": "2026-12-18"
     },
     {
       "code": "301608",
@@ -5203,14 +5215,16 @@
         "t60": 2.78,
         "rps5": 98.9,
         "rps10": 95.3,
-        "rps60": 90.2,
+        "rps60": 90.1,
         "rps120": 77.8,
         "score": 194.2,
         "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延"
       },
       "entry_date": null,
       "entry_price": null,
-      "status": "pending_buy"
+      "status": "pending_buy",
+      "last_close": 52.01,
+      "last_date": "2026-12-18"
     },
     {
       "code": "301575",
@@ -5245,7 +5259,9 @@
       },
       "entry_date": null,
       "entry_price": null,
-      "status": "pending_buy"
+      "status": "pending_buy",
+      "last_close": 33.41,
+      "last_date": "2026-12-18"
     },
     {
       "code": "603169",
@@ -5280,7 +5296,9 @@
       },
       "entry_date": null,
       "entry_price": null,
-      "status": "pending_buy"
+      "status": "pending_buy",
+      "last_close": 6.57,
+      "last_date": "2026-12-18"
     },
     {
       "code": "301491",
@@ -5315,7 +5333,9 @@
       },
       "entry_date": null,
       "entry_price": null,
-      "status": "pending_buy"
+      "status": "pending_buy",
+      "last_close": 36.14,
+      "last_date": "2026-12-18"
     },
     {
       "code": "002368",
@@ -5350,7 +5370,9 @@
       },
       "entry_date": null,
       "entry_price": null,
-      "status": "pending_buy"
+      "status": "pending_buy",
+      "last_close": 14.32,
+      "last_date": "2026-12-18"
     },
     {
       "code": "002139",
@@ -5385,7 +5407,9 @@
       },
       "entry_date": null,
       "entry_price": null,
-      "status": "pending_buy"
+      "status": "pending_buy",
+      "last_close": 10.83,
+      "last_date": "2026-12-18"
     },
     {
       "code": "000710",
@@ -5420,7 +5444,9 @@
       },
       "entry_date": null,
       "entry_price": null,
-      "status": "pending_buy"
+      "status": "pending_buy",
+      "last_close": 9.01,
+      "last_date": "2026-12-18"
     },
     {
       "code": "300078",
@@ -5455,7 +5481,9 @@
       },
       "entry_date": null,
       "entry_price": null,
-      "status": "pending_buy"
+      "status": "pending_buy",
+      "last_close": 2.74,
+      "last_date": "2026-12-18"
     },
     {
       "code": "600785",
@@ -5490,7 +5518,9 @@
       },
       "entry_date": null,
       "entry_price": null,
-      "status": "pending_buy"
+      "status": "pending_buy",
+      "last_close": 11.58,
+      "last_date": "2026-12-18"
     },
     {
       "code": "002609",
@@ -5525,7 +5555,9 @@
       },
       "entry_date": null,
       "entry_price": null,
-      "status": "pending_buy"
+      "status": "pending_buy",
+      "last_close": 8.2,
+      "last_date": "2026-12-18"
     },
     {
       "code": "603109",
@@ -5546,21 +5578,23 @@
         "mf_5d_yi": 0.8607,
         "mf_5d_pct": 12.29,
         "mf_10d_yi": 0.7363,
-        "mf_10d_pct": 6.11,
+        "mf_10d_pct": 6.1,
         "mf_20d_yi": 2.1205,
-        "mf_20d_pct": 8.05,
+        "mf_20d_pct": 8.04,
         "mcap_yi": 48.0,
         "t60": 7.44,
         "rps5": 97.7,
         "rps10": 93.8,
         "rps60": 87.9,
-        "rps120": 83.2,
+        "rps120": 83.3,
         "score": 191.5,
         "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延"
       },
       "entry_date": null,
       "entry_price": null,
-      "status": "pending_buy"
+      "status": "pending_buy",
+      "last_close": 17.92,
+      "last_date": "2026-12-18"
     },
     {
       "code": "600103",
@@ -5595,7 +5629,9 @@
       },
       "entry_date": null,
       "entry_price": null,
-      "status": "pending_buy"
+      "status": "pending_buy",
+      "last_close": 3.72,
+      "last_date": "2026-12-18"
     },
     {
       "code": "300215",
@@ -5630,7 +5666,9 @@
       },
       "entry_date": null,
       "entry_price": null,
-      "status": "pending_buy"
+      "status": "pending_buy",
+      "last_close": 6.31,
+      "last_date": "2026-12-18"
     },
     {
       "code": "002480",
@@ -5665,7 +5703,9 @@
       },
       "entry_date": null,
       "entry_price": null,
-      "status": "pending_buy"
+      "status": "pending_buy",
+      "last_close": 5.77,
+      "last_date": "2026-12-18"
     },
     {
       "code": "300709",
@@ -5700,7 +5740,9 @@
       },
       "entry_date": null,
       "entry_price": null,
-      "status": "pending_buy"
+      "status": "pending_buy",
+      "last_close": 38.24,
+      "last_date": "2026-12-18"
     },
     {
       "code": "002724",
@@ -5719,9 +5761,9 @@
         "mf_today_yi": 2.9577,
         "mf_today_pct": 42.45,
         "mf_5d_yi": 5.2083,
-        "mf_5d_pct": 12.74,
+        "mf_5d_pct": 12.75,
         "mf_10d_yi": 8.4987,
-        "mf_10d_pct": 9.2,
+        "mf_10d_pct": 9.21,
         "mf_20d_yi": 15.699,
         "mf_20d_pct": 8.17,
         "mcap_yi": 57.0,
@@ -5735,7 +5777,9 @@
       },
       "entry_date": null,
       "entry_price": null,
-      "status": "pending_buy"
+      "status": "pending_buy",
+      "last_close": 11.59,
+      "last_date": "2026-12-18"
     }
   ],
   "closed": [

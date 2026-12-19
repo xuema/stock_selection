@@ -1,0 +1,33 @@
+{
+  "strategy": "rsi_golden_cross",
+  "strategy_name": "RSI(12,56) 金叉",
+  "screen_date": "2026-12-19",
+  "total_scanned": 4363,
+  "total_matched": 1,
+  "stocks": [
+    {
+      "ticker": "688347",
+      "name": "华虹公司",
+      "date": "2026-12-18",
+      "close": 190.3,
+      "volume": 28638356,
+      "rsi12": 42.57,
+      "rsi_ma56": 39.71,
+      "cross_angle": 2.85,
+      "v_ratio": 1.12,
+      "turnover_yi": 54.5,
+      "score": 14.3,
+      "ret_5_pct": -5.3,
+      "ret_20_pct": 0.4,
+      "ret_60_pct": -14.1,
+      "mcap_yi": 2217.0,
+      "jl_growth_pct": 138.23,
+      "mf_today_yi": 3.9096,
+      "mf_today_pct": 7.12,
+      "mf_5d_yi": -7.8118,
+      "mf_10d_yi": -5.3837,
+      "chg_pct": 4.84,
+      "flow_date": "2026-12-18"
+    }
+  ]
+}
