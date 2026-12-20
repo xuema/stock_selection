@@ -4996,7 +4996,7 @@
         "rps60": 91.2,
         "rps120": 50.1,
         "score": 198.7,
-        "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延"
+        "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延；资金源不可用, r/5日待确认"
       },
       "entry_date": null,
       "entry_price": null,
@@ -5033,7 +5033,7 @@
         "rps60": 81.9,
         "rps120": 84.9,
         "score": 198.0,
-        "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延"
+        "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延；资金源不可用, r/5日待确认"
       },
       "entry_date": null,
       "entry_price": null,
@@ -5070,7 +5070,7 @@
         "rps60": 86.1,
         "rps120": 91.8,
         "score": 198.0,
-        "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延"
+        "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延；资金源不可用, r/5日待确认"
       },
       "entry_date": null,
       "entry_price": null,
@@ -5107,7 +5107,7 @@
         "rps60": 84.5,
         "rps120": 93.1,
         "score": 197.1,
-        "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延"
+        "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延；资金源不可用, r/5日待确认"
       },
       "entry_date": null,
       "entry_price": null,
@@ -5144,7 +5144,7 @@
         "rps60": 88.9,
         "rps120": 86.6,
         "score": 196.8,
-        "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延"
+        "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延；资金源不可用, r/5日待确认"
       },
       "entry_date": null,
       "entry_price": null,
@@ -5181,7 +5181,7 @@
         "rps60": 96.8,
         "rps120": 94.0,
         "score": 195.6,
-        "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延"
+        "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延；资金源不可用, r/5日待确认"
       },
       "entry_date": null,
       "entry_price": null,
@@ -5218,7 +5218,7 @@
         "rps60": 90.1,
         "rps120": 77.8,
         "score": 194.2,
-        "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延"
+        "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延；资金源不可用, r/5日待确认"
       },
       "entry_date": null,
       "entry_price": null,
@@ -5255,7 +5255,7 @@
         "rps60": 99.1,
         "rps120": 93.0,
         "score": 193.8,
-        "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延"
+        "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延；资金源不可用, r/5日待确认"
       },
       "entry_date": null,
       "entry_price": null,
@@ -5292,7 +5292,7 @@
         "rps60": 88.9,
         "rps120": 66.2,
         "score": 193.8,
-        "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延"
+        "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延；资金源不可用, r/5日待确认"
       },
       "entry_date": null,
       "entry_price": null,
@@ -5329,7 +5329,7 @@
         "rps60": 81.1,
         "rps120": 54.6,
         "score": 193.7,
-        "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延"
+        "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延；资金源不可用, r/5日待确认"
       },
       "entry_date": null,
       "entry_price": null,
@@ -5366,7 +5366,7 @@
         "rps60": 90.0,
         "rps120": 59.9,
         "score": 193.1,
-        "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延"
+        "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延；资金源不可用, r/5日待确认"
       },
       "entry_date": null,
       "entry_price": null,
@@ -5403,7 +5403,7 @@
         "rps60": 92.9,
         "rps120": 91.0,
         "score": 193.0,
-        "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延"
+        "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延；资金源不可用, r/5日待确认"
       },
       "entry_date": null,
       "entry_price": null,
@@ -5440,7 +5440,7 @@
         "rps60": 88.1,
         "rps120": 92.0,
         "score": 192.3,
-        "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延"
+        "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延；资金源不可用, r/5日待确认"
       },
       "entry_date": null,
       "entry_price": null,
@@ -5477,7 +5477,7 @@
         "rps60": 85.6,
         "rps120": 58.7,
         "score": 192.3,
-        "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延"
+        "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延；资金源不可用, r/5日待确认"
       },
       "entry_date": null,
       "entry_price": null,
@@ -5514,7 +5514,7 @@
         "rps60": 94.3,
         "rps120": 89.7,
         "score": 192.2,
-        "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延"
+        "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延；资金源不可用, r/5日待确认"
       },
       "entry_date": null,
       "entry_price": null,
@@ -5551,7 +5551,7 @@
         "rps60": 89.6,
         "rps120": 84.6,
         "score": 192.1,
-        "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延"
+        "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延；资金源不可用, r/5日待确认"
       },
       "entry_date": null,
       "entry_price": null,
@@ -5588,7 +5588,7 @@
         "rps60": 87.9,
         "rps120": 83.3,
         "score": 191.5,
-        "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延"
+        "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延；资金源不可用, r/5日待确认"
       },
       "entry_date": null,
       "entry_price": null,
@@ -5625,7 +5625,7 @@
         "rps60": 86.2,
         "rps120": 90.5,
         "score": 190.9,
-        "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延"
+        "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延；资金源不可用, r/5日待确认"
       },
       "entry_date": null,
       "entry_price": null,
@@ -5662,7 +5662,7 @@
         "rps60": 83.3,
         "rps120": 70.6,
         "score": 190.6,
-        "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延"
+        "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延；资金源不可用, r/5日待确认"
       },
       "entry_date": null,
       "entry_price": null,
@@ -5699,7 +5699,7 @@
         "rps60": 92.0,
         "rps120": 89.0,
         "score": 189.5,
-        "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延"
+        "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延；资金源不可用, r/5日待确认"
       },
       "entry_date": null,
       "entry_price": null,
@@ -5736,7 +5736,7 @@
         "rps60": 82.5,
         "rps120": 14.6,
         "score": 188.9,
-        "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延"
+        "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延；资金源不可用, r/5日待确认"
       },
       "entry_date": null,
       "entry_price": null,
@@ -5773,13 +5773,188 @@
         "rps60": 99.7,
         "rps120": 99.9,
         "score": 187.3,
-        "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延"
+        "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延；资金源不可用, r/5日待确认"
       },
       "entry_date": null,
       "entry_price": null,
       "status": "pending_buy",
       "last_close": 11.59,
       "last_date": "2026-12-18"
+    },
+    {
+      "code": "603307",
+      "name": "扬州金泉",
+      "type": "E1",
+      "source": "scan",
+      "signal_date": "2026-12-18",
+      "signal_close": 28.83,
+      "signal_snapshot": {
+        "chg_pct": 10.0,
+        "ret5_pct": 27.85,
+        "ret10_pct": 42.51,
+        "ret20_pct": 30.69,
+        "ret60_pct": 18.59,
+        "vol_ratio": 1.88,
+        "mf_today_yi": null,
+        "mf_today_pct": null,
+        "mf_5d_yi": null,
+        "mf_5d_pct": null,
+        "mf_10d_yi": null,
+        "mf_10d_pct": null,
+        "mf_20d_yi": null,
+        "mf_20d_pct": null,
+        "mcap_yi": 24.0,
+        "t60": 7.98,
+        "rps5": 99.7,
+        "rps10": 99.7,
+        "rps60": 95.4,
+        "rps120": 92.8,
+        "score": 199.4,
+        "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延；资金源不可用, r/5日待确认"
+      },
+      "entry_date": null,
+      "entry_price": null,
+      "status": "pending_buy"
+    },
+    {
+      "code": "603091",
+      "name": "众鑫股份",
+      "type": "E1",
+      "source": "scan",
+      "signal_date": "2026-12-18",
+      "signal_close": 48.2,
+      "signal_snapshot": {
+        "chg_pct": 5.13,
+        "ret5_pct": 10.27,
+        "ret10_pct": 23.56,
+        "ret20_pct": 18.14,
+        "ret60_pct": 4.33,
+        "vol_ratio": 1.42,
+        "mf_today_yi": null,
+        "mf_today_pct": null,
+        "mf_5d_yi": null,
+        "mf_5d_pct": null,
+        "mf_10d_yi": null,
+        "mf_10d_pct": null,
+        "mf_20d_yi": null,
+        "mf_20d_pct": null,
+        "mcap_yi": 75.0,
+        "t60": 6.58,
+        "rps5": 96.5,
+        "rps10": 98.4,
+        "rps60": 86.7,
+        "rps120": 83.2,
+        "score": 194.9,
+        "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延；资金源不可用, r/5日待确认"
+      },
+      "entry_date": null,
+      "entry_price": null,
+      "status": "pending_buy"
+    },
+    {
+      "code": "300415",
+      "name": "伊之密",
+      "type": "E1",
+      "source": "scan",
+      "signal_date": "2026-12-18",
+      "signal_close": 19.34,
+      "signal_snapshot": {
+        "chg_pct": 1.36,
+        "ret5_pct": 11.6,
+        "ret10_pct": 15.05,
+        "ret20_pct": 18.5,
+        "ret60_pct": 2.27,
+        "vol_ratio": 1.73,
+        "mf_today_yi": null,
+        "mf_today_pct": null,
+        "mf_5d_yi": null,
+        "mf_5d_pct": null,
+        "mf_10d_yi": null,
+        "mf_10d_pct": null,
+        "mf_20d_yi": null,
+        "mf_20d_pct": null,
+        "mcap_yi": 127.0,
+        "t60": 3.33,
+        "rps5": 97.4,
+        "rps10": 95.2,
+        "rps60": 84.6,
+        "rps120": 77.7,
+        "score": 192.6,
+        "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延；资金源不可用, r/5日待确认"
+      },
+      "entry_date": null,
+      "entry_price": null,
+      "status": "pending_buy"
+    },
+    {
+      "code": "603727",
+      "name": "博迈科",
+      "type": "E1",
+      "source": "scan",
+      "signal_date": "2026-12-18",
+      "signal_close": 18.59,
+      "signal_snapshot": {
+        "chg_pct": 3.11,
+        "ret5_pct": 8.84,
+        "ret10_pct": 16.92,
+        "ret20_pct": 19.09,
+        "ret60_pct": 9.29,
+        "vol_ratio": 3.17,
+        "mf_today_yi": null,
+        "mf_today_pct": null,
+        "mf_5d_yi": null,
+        "mf_5d_pct": null,
+        "mf_10d_yi": null,
+        "mf_10d_pct": null,
+        "mf_20d_yi": null,
+        "mf_20d_pct": null,
+        "mcap_yi": 49.0,
+        "t60": 2.6,
+        "rps5": 95.4,
+        "rps10": 96.3,
+        "rps60": 90.7,
+        "rps120": 77.3,
+        "score": 191.7,
+        "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延；资金源不可用, r/5日待确认"
+      },
+      "entry_date": null,
+      "entry_price": null,
+      "status": "pending_buy"
+    },
+    {
+      "code": "301398",
+      "name": "星源卓镁",
+      "type": "E1",
+      "source": "scan",
+      "signal_date": "2026-12-18",
+      "signal_close": 46.2,
+      "signal_snapshot": {
+        "chg_pct": 3.36,
+        "ret5_pct": 6.08,
+        "ret10_pct": 13.4,
+        "ret20_pct": 29.34,
+        "ret60_pct": 24.6,
+        "vol_ratio": 2.51,
+        "mf_today_yi": null,
+        "mf_today_pct": null,
+        "mf_5d_yi": null,
+        "mf_5d_pct": null,
+        "mf_10d_yi": null,
+        "mf_10d_pct": null,
+        "mf_20d_yi": null,
+        "mf_20d_pct": null,
+        "mcap_yi": 49.0,
+        "t60": 3.35,
+        "rps5": 92.3,
+        "rps10": 94.0,
+        "rps60": 97.0,
+        "rps120": 97.0,
+        "score": 186.3,
+        "note": "次日开盘买；开盘涨幅≥涨跌幅限制×0.95（一字/大幅高开）顺延；资金源不可用, r/5日待确认"
+      },
+      "entry_date": null,
+      "entry_price": null,
+      "status": "pending_buy"
     }
   ],
   "closed": [

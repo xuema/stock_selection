@@ -1,10 +1,64 @@
 {
   "strategy": "rsi_golden_cross",
   "strategy_name": "RSI(12,56) 金叉",
-  "screen_date": "2026-12-19",
+  "screen_date": "2026-12-20",
   "total_scanned": 4363,
-  "total_matched": 1,
+  "total_matched": 4,
   "stocks": [
+    {
+      "ticker": "000859",
+      "name": "国风新材",
+      "date": "2026-12-18",
+      "close": 7.77,
+      "volume": 51365293,
+      "rsi12": 56.66,
+      "rsi_ma56": 42.4,
+      "cross_angle": 14.26,
+      "v_ratio": 2.42,
+      "turnover_yi": 3.99,
+      "score": 89.6,
+      "ret_5_pct": 1.6,
+      "ret_20_pct": 9.3,
+      "ret_60_pct": -17.7,
+      "mcap_yi": 96.0,
+      "jl_growth_pct": 91.23
+    },
+    {
+      "ticker": "300255",
+      "name": "常山药业",
+      "date": "2026-12-18",
+      "close": 16.4,
+      "volume": 36085869,
+      "rsi12": 46.99,
+      "rsi_ma56": 36.0,
+      "cross_angle": 10.99,
+      "v_ratio": 2.52,
+      "turnover_yi": 5.92,
+      "score": 74.7,
+      "ret_5_pct": 0.1,
+      "ret_20_pct": 3.7,
+      "ret_60_pct": -28.1,
+      "mcap_yi": 351.0,
+      "jl_growth_pct": 15.45
+    },
+    {
+      "ticker": "000815",
+      "name": "美利云",
+      "date": "2026-12-18",
+      "close": 14.45,
+      "volume": 68062198,
+      "rsi12": 57.25,
+      "rsi_ma56": 44.37,
+      "cross_angle": 12.88,
+      "v_ratio": 1.72,
+      "turnover_yi": 9.83,
+      "score": 72.2,
+      "ret_5_pct": 4.0,
+      "ret_20_pct": 7.5,
+      "ret_60_pct": -5.7,
+      "mcap_yi": 117.0,
+      "jl_growth_pct": 60.57
+    },
     {
       "ticker": "688347",
       "name": "华虹公司",
@@ -21,13 +75,7 @@
       "ret_20_pct": 0.4,
       "ret_60_pct": -14.1,
       "mcap_yi": 2217.0,
-      "jl_growth_pct": 138.23,
-      "mf_today_yi": 3.9096,
-      "mf_today_pct": 7.12,
-      "mf_5d_yi": -7.8118,
-      "mf_10d_yi": -5.3837,
-      "chg_pct": 4.84,
-      "flow_date": "2026-12-18"
+      "jl_growth_pct": 138.23
     }
   ]
 }
