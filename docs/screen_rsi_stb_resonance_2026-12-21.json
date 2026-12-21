@@ -1,0 +1,48 @@
+{
+  "strategy": "rsi_stb_resonance",
+  "strategy_name": "RSI 金叉 + 超级顶底 双重共振",
+  "screen_date": "2026-12-21",
+  "total_scanned": 4363,
+  "total_matched": 3,
+  "stocks": [
+    {
+      "ticker": "300133",
+      "name": "华策影视",
+      "date": "2026-12-21",
+      "close": 7.93,
+      "volume": 98533889,
+      "rsi12": 54.73,
+      "rsi_ma56": 53.36,
+      "trend_line": 16.22,
+      "trend_prev": 10.1,
+      "mcap_yi": 149.0,
+      "jl_growth_pct": 0.88
+    },
+    {
+      "ticker": "300253",
+      "name": "卫宁健康",
+      "date": "2026-12-21",
+      "close": 6.39,
+      "volume": 126132963,
+      "rsi12": 66.53,
+      "rsi_ma56": 44.63,
+      "trend_line": 26.36,
+      "trend_prev": 3.43,
+      "mcap_yi": 193.0,
+      "jl_growth_pct": 0.35
+    },
+    {
+      "ticker": "688111",
+      "name": "金山办公",
+      "date": "2026-12-21",
+      "close": 217.98,
+      "volume": 5733176,
+      "rsi12": 56.42,
+      "rsi_ma56": 47.73,
+      "trend_line": 17.59,
+      "trend_prev": 3.49,
+      "mcap_yi": 1242.0,
+      "jl_growth_pct": 123.77
+    }
+  ]
+}
