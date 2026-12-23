@@ -1,0 +1,52 @@
+{
+  "strategy": "screen_super_top_bottom_buy",
+  "strategy_name": "超级顶底 买入信号(Top20+评分)",
+  "signal_type": "buy",
+  "screen_date": "2026-12-23",
+  "total_scanned": 4363,
+  "total_matched": 3,
+  "stocks": [
+    {
+      "ticker": "300581",
+      "name": "晨曦航空",
+      "date": "2026-12-21",
+      "close": 8.94,
+      "trend_line": 13.42,
+      "trend_prev": 7.04,
+      "v_ratio": 1.47,
+      "atr": 0.44,
+      "score": 98.4,
+      "mcap_yi": null,
+      "atr_stop_price": 8.06,
+      "signal_note": "趋势线上穿11 → 买入"
+    },
+    {
+      "ticker": "600363",
+      "name": "联创光电",
+      "date": "2026-12-23",
+      "close": 7.17,
+      "trend_line": 19.48,
+      "trend_prev": 7.1,
+      "v_ratio": 2.46,
+      "atr": 0.36,
+      "score": 96.1,
+      "mcap_yi": null,
+      "atr_stop_price": 6.45,
+      "signal_note": "趋势线上穿11 → 买入"
+    },
+    {
+      "ticker": "601963",
+      "name": "重庆银行",
+      "date": "2026-12-23",
+      "close": 10.5,
+      "trend_line": 14.68,
+      "trend_prev": 5.78,
+      "v_ratio": 1.31,
+      "atr": 0.17,
+      "score": 88.7,
+      "mcap_yi": null,
+      "atr_stop_price": 10.16,
+      "signal_note": "趋势线上穿11 → 买入"
+    }
+  ]
+}

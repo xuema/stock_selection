@@ -1,0 +1,64 @@
+{
+  "strategy": "screen_active_midcap",
+  "strategy_name": "活跃中盘股",
+  "screen_date": "2026-12-23",
+  "total_scanned": 4363,
+  "total_matched": 5,
+  "stocks": [
+    {
+      "ticker": "603395",
+      "name": "红四方",
+      "date": "2026-12-23",
+      "close": 22.23,
+      "pct": 6.98,
+      "turnover_pct": 6.41,
+      "v_ratio": 4.38,
+      "board": "mb",
+      "mcap_yi": 79.0
+    },
+    {
+      "ticker": "002139",
+      "name": "拓邦股份",
+      "date": "2026-12-23",
+      "close": 12.05,
+      "pct": 4.06,
+      "turnover_pct": 9.27,
+      "v_ratio": 2.55,
+      "board": "mb",
+      "mcap_yi": 162.0
+    },
+    {
+      "ticker": "002482",
+      "name": "广田集团",
+      "date": "2026-12-23",
+      "close": 1.1,
+      "pct": 2.8,
+      "turnover_pct": 7.94,
+      "v_ratio": 2.48,
+      "board": "mb",
+      "mcap_yi": 60.0
+    },
+    {
+      "ticker": "300809",
+      "name": "华辰装备",
+      "date": "2026-12-23",
+      "close": 25.1,
+      "pct": 4.06,
+      "turnover_pct": 5.77,
+      "v_ratio": 1.27,
+      "board": "cx",
+      "mcap_yi": 88.0
+    },
+    {
+      "ticker": "000533",
+      "name": "顺钠股份",
+      "date": "2026-12-23",
+      "close": 10.15,
+      "pct": 2.53,
+      "turnover_pct": 6.69,
+      "v_ratio": 1.11,
+      "board": "mb",
+      "mcap_yi": 117.0
+    }
+  ]
+}
