@@ -1,0 +1,22 @@
+{
+  "strategy": "rsi_stb_resonance",
+  "strategy_name": "RSI 金叉 + 超级顶底 双重共振",
+  "screen_date": "2026-12-24",
+  "total_scanned": 4363,
+  "total_matched": 1,
+  "stocks": [
+    {
+      "ticker": "000628",
+      "name": "高新发展",
+      "date": "2026-12-24",
+      "close": 45.41,
+      "volume": 17595053,
+      "rsi12": 51.03,
+      "rsi_ma56": 41.16,
+      "trend_line": 14.52,
+      "trend_prev": 5.64,
+      "mcap_yi": 188.0,
+      "jl_growth_pct": 42.77
+    }
+  ]
+}

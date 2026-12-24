@@ -1,62 +1,74 @@
 [
   {
-    "title": "RSP热门板块 1223",
-    "image": "screen_hot_sectors_1223.png",
+    "title": "RSP热门板块 1224",
+    "image": "screen_hot_sectors_1224.png",
     "count": 50,
     "base": "screen_hot_sectors"
   },
   {
-    "title": "RSP趋势突破 1223",
-    "image": "screen_rsp_trend_break_1223.png",
-    "count": 137,
+    "title": "RSP趋势突破 1224",
+    "image": "screen_rsp_trend_break_1224.png",
+    "count": 110,
     "base": "screen_rsp_trend_break"
   },
   {
-    "title": "RPS中长期龙头 1223",
-    "image": "screen_rps_trend_v2_1223.png",
-    "count": 26,
+    "title": "RPS中长期龙头 1224",
+    "image": "screen_rps_trend_v2_1224.png",
+    "count": 27,
     "base": "screen_rps_trend_v2"
   },
   {
-    "title": "RSI金叉 1223",
-    "image": "screen_rsi_golden_cross_1223.png",
-    "count": 3,
+    "title": "RSI金叉 1224",
+    "image": "screen_rsi_golden_cross_1224.png",
+    "count": 5,
     "base": "screen_rsi_golden_cross"
   },
   {
-    "title": "EXPMA+多因子 1223",
-    "image": "screen_signals_1223.png",
-    "count": 6,
+    "title": "EXPMA+多因子 1224",
+    "image": "screen_signals_1224.png",
+    "count": 1,
     "base": "screen_signals"
   },
   {
-    "title": "超级顶底买入 1223",
-    "image": "screen_super_top_bottom_buy_1223.png",
-    "count": 3,
+    "title": "MA回调 1224",
+    "image": "screen_ma_pullback_1224.png",
+    "count": 2,
+    "base": "screen_ma_pullback"
+  },
+  {
+    "title": "超级顶底买入 1224",
+    "image": "screen_super_top_bottom_buy_1224.png",
+    "count": 14,
     "base": "screen_super_top_bottom_buy"
   },
   {
-    "title": "超级顶底卖出 1223",
-    "image": "screen_super_top_bottom_sell_1223.png",
-    "count": 71,
+    "title": "超级顶底卖出 1224",
+    "image": "screen_super_top_bottom_sell_1224.png",
+    "count": 37,
     "base": "screen_super_top_bottom_sell"
   },
   {
-    "title": "活跃中盘股 1223",
-    "image": "screen_active_midcap_1223.png",
-    "count": 5,
+    "title": "RSI共振 1224",
+    "image": "screen_rsi_stb_resonance_1224.png",
+    "count": 1,
+    "base": "screen_rsi_stb_resonance"
+  },
+  {
+    "title": "活跃中盘股 1224",
+    "image": "screen_active_midcap_1224.png",
+    "count": 14,
     "base": "screen_active_midcap"
   },
   {
-    "title": "RPS池·双策略入选 1223",
-    "image": "screen_rps_pool_dual_1223.png",
-    "count": 2,
+    "title": "RPS池·双策略入选 1224",
+    "image": "screen_rps_pool_dual_1224.png",
+    "count": 3,
     "base": "screen_rps_pool_dual"
   },
   {
-    "title": "RPS池·周线死叉卖出 1223",
-    "image": "screen_rps_pool_sell_1223.png",
-    "count": 42,
+    "title": "RPS池·周线死叉卖出 1224",
+    "image": "screen_rps_pool_sell_1224.png",
+    "count": 36,
     "base": "screen_rps_pool_sell"
   }
 ]
