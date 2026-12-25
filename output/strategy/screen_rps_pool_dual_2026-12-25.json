@@ -1,0 +1,47 @@
+{
+  "total_scanned": 598,
+  "screen_date": "2026-12-25",
+  "rps_passed": 2,
+  "pool_rule": "最新季报 基金持股/流通股 > 3.0% + 北向席位持股市值 > 3000 万 + 上市满 365 天",
+  "strategy": "rps_pool_dual",
+  "strategy_name": "RPS池·双策略入选(S1=周线RSI确认 / S2=接近一年新高)",
+  "total_matched": 2,
+  "stocks": [
+    {
+      "ticker": "603939",
+      "name": "益丰药房",
+      "date": "2026-12-25",
+      "close": 28.75,
+      "rps_120": 98.7,
+      "rps_250": 96.2,
+      "rps_sum": 194.9,
+      "newhigh_pct": 0.9792,
+      "wk_rsi1": 68.2,
+      "wk_rsi2": 65.7,
+      "gold_days": 15,
+      "turnover_pct": 0.72,
+      "fund_pct": 5.12,
+      "north_yi": 21.28,
+      "strat": "S1+S2",
+      "buy_price": 28.75
+    },
+    {
+      "ticker": "002032",
+      "name": "苏泊尔",
+      "date": "2026-12-25",
+      "close": 55.2,
+      "rps_120": 96.2,
+      "rps_250": 93.4,
+      "rps_sum": 189.6,
+      "newhigh_pct": 0.9083,
+      "wk_rsi1": 72.0,
+      "wk_rsi2": 77.1,
+      "gold_days": 68,
+      "turnover_pct": 0.33,
+      "fund_pct": 4.63,
+      "north_yi": 4.06,
+      "strat": "S2",
+      "buy_price": 55.2
+    }
+  ]
+}

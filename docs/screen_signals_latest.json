@@ -1,22 +1,8 @@
 {
   "strategy": "expma_vol_cr_signals",
   "strategy_name": "EXPMA+VOL+CR 多因子信号",
-  "screen_date": "2026-12-24",
+  "screen_date": "2026-12-25",
   "total_scanned": 4363,
-  "total_matched": 1,
-  "stocks": [
-    {
-      "ticker": "600152",
-      "name": "维科技术",
-      "date": "2026-12-24",
-      "close": 6.43,
-      "ema5": 6.2,
-      "ema29": 6.13,
-      "vol_ma8": 24314735,
-      "vol_ma89": 20361102,
-      "cr": 106.38,
-      "mcap_yi": 51.0,
-      "jl_growth_pct": 8.61
-    }
-  ]
+  "total_matched": 0,
+  "stocks": []
 }
