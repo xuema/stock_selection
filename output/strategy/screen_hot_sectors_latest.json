@@ -1,7 +1,7 @@
 {
   "strategy": "screen_hot_sectors",
   "strategy_name": "RSP热门板块",
-  "screen_date": "2026-12-25",
+  "screen_date": "2026-12-27",
   "params": {
     "lookback": 3,
     "min_stocks": 3,
@@ -59,8 +59,8 @@
       "sector_en": "Basic Materials",
       "n_stocks": 167,
       "avg_rsp": -0.0154,
-      "avg_pct": -2.23,
-      "median_pct": -1.81,
+      "avg_pct": -2.22,
+      "median_pct": -1.8,
       "max_pct": 21.0,
       "n_leaders": 83,
       "score": 34.9
@@ -80,12 +80,12 @@
       "sector": "可选消费",
       "sector_en": "Consumer Cyclical",
       "n_stocks": 131,
-      "avg_rsp": -0.0242,
-      "avg_pct": -3.1,
-      "median_pct": -3.23,
+      "avg_rsp": -0.0244,
+      "avg_pct": -3.12,
+      "median_pct": -3.31,
       "max_pct": 16.71,
       "n_leaders": 65,
-      "score": 27.8
+      "score": 27.7
     },
     {
       "sector": "必选消费",
@@ -1546,22 +1546,22 @@
       "name": "西安旅游",
       "sector": "可选消费",
       "sector_en": "Consumer Cyclical",
-      "rsp": -0.0172,
-      "pct": -2.4,
+      "rsp": -0.0387,
+      "pct": -4.55,
       "close": 6.51,
       "mcap_yi": 20.0,
-      "date": "2026-12-24"
+      "date": "2026-12-25"
     },
     {
       "ticker": "000612",
       "name": "焦作万方",
       "sector": "基础材料",
       "sector_en": "Basic Materials",
-      "rsp": 0.0021,
-      "pct": -1.24,
-      "close": 7.95,
+      "rsp": -0.0096,
+      "pct": -1.64,
+      "close": 7.82,
       "mcap_yi": 137.0,
-      "date": "2026-12-23"
+      "date": "2026-12-25"
     },
     {
       "ticker": "000617",
@@ -9312,11 +9312,11 @@
       "name": "司尔特",
       "sector": "基础材料",
       "sector_en": "Basic Materials",
-      "rsp": -0.0217,
-      "pct": -2.86,
-      "close": 6.12,
+      "rsp": -0.0061,
+      "pct": -1.29,
+      "close": 6.14,
       "mcap_yi": 60.0,
-      "date": "2026-12-24"
+      "date": "2026-12-25"
     },
     {
       "ticker": "002539",
@@ -9378,11 +9378,11 @@
       "name": "普天科技",
       "sector": "科技",
       "sector_en": "Technology",
-      "rsp": -0.0068,
-      "pct": -1.36,
-      "close": 14.48,
+      "rsp": -0.0038,
+      "pct": -1.05,
+      "close": 14.1,
       "mcap_yi": 185.0,
-      "date": "2026-12-24"
+      "date": "2026-12-25"
     },
     {
       "ticker": "002545",

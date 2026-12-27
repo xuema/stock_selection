@@ -1,7 +1,7 @@
 {
   "strategy": "screen_active_midcap",
   "strategy_name": "活跃中盘股",
-  "screen_date": "2026-12-25",
+  "screen_date": "2026-12-27",
   "total_scanned": 4363,
   "total_matched": 7,
   "stocks": [
