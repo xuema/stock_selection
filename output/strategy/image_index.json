@@ -44,13 +44,13 @@
   {
     "title": "RPS池·双策略入选 1227",
     "image": "screen_rps_pool_dual_1227.png",
-    "count": 5,
+    "count": 6,
     "base": "screen_rps_pool_dual"
   },
   {
     "title": "RPS池·周线死叉卖出 1227",
     "image": "screen_rps_pool_sell_1227.png",
-    "count": 42,
+    "count": 43,
     "base": "screen_rps_pool_sell"
   }
 ]
