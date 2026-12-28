@@ -1,8 +1,22 @@
 {
   "strategy": "rsi_stb_resonance",
   "strategy_name": "RSI 金叉 + 超级顶底 双重共振",
-  "screen_date": "2026-12-27",
+  "screen_date": "2026-12-28",
   "total_scanned": 4363,
-  "total_matched": 0,
-  "stocks": []
+  "total_matched": 1,
+  "stocks": [
+    {
+      "ticker": "688059",
+      "name": "华锐精密",
+      "date": "2026-12-28",
+      "close": 70.69,
+      "volume": 7968399,
+      "rsi12": 54.91,
+      "rsi_ma56": 43.68,
+      "trend_line": 14.79,
+      "trend_prev": 7.87,
+      "mcap_yi": 117.0,
+      "jl_growth_pct": 129.57
+    }
+  ]
 }
