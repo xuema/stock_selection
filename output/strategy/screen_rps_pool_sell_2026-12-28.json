@@ -40,7 +40,7 @@
       "pick_age": 57,
       "wk_rsi1": 47.5,
       "wk_rsi2": 47.7,
-      "rps_sum": 182.0,
+      "rps_sum": 184.9,
       "was": "S1+S2"
     },
     {
@@ -167,12 +167,12 @@
       "ticker": "000672",
       "name": "上峰材料",
       "date": "2026-12-28",
-      "close": 12.05,
+      "close": 12.09,
       "dead_days": 1,
       "pick_age": 116,
-      "wk_rsi1": 38.7,
-      "wk_rsi2": 38.7,
-      "rps_sum": NaN,
+      "wk_rsi1": 39.0,
+      "wk_rsi2": 38.8,
+      "rps_sum": 105.8,
       "was": "S1"
     },
     {
@@ -184,7 +184,7 @@
       "pick_age": 116,
       "wk_rsi1": 41.4,
       "wk_rsi2": 43.2,
-      "rps_sum": 97.3,
+      "rps_sum": 97.9,
       "was": "S1+S2"
     },
     {
@@ -232,7 +232,7 @@
       "pick_age": 116,
       "wk_rsi1": 30.3,
       "wk_rsi2": 31.5,
-      "rps_sum": 68.0,
+      "rps_sum": 68.5,
       "was": "S1+S2"
     },
     {
@@ -292,7 +292,7 @@
       "pick_age": 62,
       "wk_rsi1": 33.0,
       "wk_rsi2": 34.6,
-      "rps_sum": 54.5,
+      "rps_sum": 52.7,
       "was": "S1"
     },
     {
@@ -419,12 +419,12 @@
       "ticker": "001389",
       "name": "广合科技",
       "date": "2026-12-28",
-      "close": 72.16,
+      "close": 74.02,
       "dead_days": 5,
       "pick_age": 59,
-      "wk_rsi1": 31.3,
-      "wk_rsi2": 33.9,
-      "rps_sum": NaN,
+      "wk_rsi1": 32.4,
+      "wk_rsi2": 34.1,
+      "rps_sum": 79.9,
       "was": "S1"
     },
     {
