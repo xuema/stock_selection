@@ -1,0 +1,29 @@
+{
+  "total_scanned": 598,
+  "screen_date": "2026-12-29",
+  "rps_passed": 1,
+  "pool_rule": "最新季报 基金持股/流通股 > 3.0% + 北向席位持股市值 > 3000 万 + 上市满 365 天",
+  "strategy": "rps_pool_dual",
+  "strategy_name": "RPS池·双策略入选(S1=周线RSI确认 / S2=接近一年新高)",
+  "total_matched": 1,
+  "stocks": [
+    {
+      "ticker": "300759",
+      "name": "康龙化成",
+      "date": "2026-12-29",
+      "close": 47.69,
+      "rps_120": 99.4,
+      "rps_250": 98.4,
+      "rps_sum": 197.8,
+      "newhigh_pct": 0.8902,
+      "wk_rsi1": 60.3,
+      "wk_rsi2": 58.2,
+      "gold_days": 16,
+      "turnover_pct": 1.57,
+      "fund_pct": 21.77,
+      "north_yi": 25.34,
+      "strat": "S1",
+      "buy_price": 47.69
+    }
+  ]
+}

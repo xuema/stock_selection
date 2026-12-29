@@ -1,22 +1,22 @@
 {
   "strategy": "expma_vol_cr_signals",
   "strategy_name": "EXPMA+VOL+CR 多因子信号",
-  "screen_date": "2026-12-28",
+  "screen_date": "2026-12-29",
   "total_scanned": 4363,
   "total_matched": 1,
   "stocks": [
     {
-      "ticker": "603969",
-      "name": "银龙股份",
-      "date": "2026-12-28",
-      "close": 5.69,
-      "ema5": 5.31,
-      "ema29": 5.3,
-      "vol_ma8": 12382829,
-      "vol_ma89": 10641909,
-      "cr": 122.08,
-      "mcap_yi": 84.0,
-      "jl_growth_pct": 19.82
+      "ticker": "603026",
+      "name": "石大胜华",
+      "date": "2026-12-29",
+      "close": 43.95,
+      "ema5": 42.8,
+      "ema29": 42.46,
+      "vol_ma8": 6240842,
+      "vol_ma89": 5399823,
+      "cr": 147.04,
+      "mcap_yi": 175.0,
+      "jl_growth_pct": 982.03
     }
   ]
 }
