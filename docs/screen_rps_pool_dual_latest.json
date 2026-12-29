@@ -1,20 +1,38 @@
 {
   "total_scanned": 598,
   "screen_date": "2026-12-29",
-  "rps_passed": 1,
+  "rps_passed": 4,
   "pool_rule": "最新季报 基金持股/流通股 > 3.0% + 北向席位持股市值 > 3000 万 + 上市满 365 天",
   "strategy": "rps_pool_dual",
   "strategy_name": "RPS池·双策略入选(S1=周线RSI确认 / S2=接近一年新高)",
-  "total_matched": 1,
+  "total_matched": 3,
   "stocks": [
+    {
+      "ticker": "603766",
+      "name": "隆鑫通用",
+      "date": "2026-12-29",
+      "close": 18.3,
+      "rps_120": 97.3,
+      "rps_250": 91.1,
+      "rps_sum": 188.4,
+      "newhigh_pct": 0.9818,
+      "wk_rsi1": 72.8,
+      "wk_rsi2": 70.2,
+      "gold_days": 16,
+      "turnover_pct": 0.56,
+      "fund_pct": 4.12,
+      "north_yi": 28.98,
+      "strat": "S1+S2",
+      "buy_price": 18.3
+    },
     {
       "ticker": "300759",
       "name": "康龙化成",
       "date": "2026-12-29",
       "close": 47.69,
-      "rps_120": 99.4,
-      "rps_250": 98.4,
-      "rps_sum": 197.8,
+      "rps_120": 99.2,
+      "rps_250": 98.1,
+      "rps_sum": 197.3,
       "newhigh_pct": 0.8902,
       "wk_rsi1": 60.3,
       "wk_rsi2": 58.2,
@@ -24,6 +42,24 @@
       "north_yi": 25.34,
       "strat": "S1",
       "buy_price": 47.69
+    },
+    {
+      "ticker": "002032",
+      "name": "苏泊尔",
+      "date": "2026-12-29",
+      "close": 55.01,
+      "rps_120": 94.7,
+      "rps_250": 91.6,
+      "rps_sum": 186.3,
+      "newhigh_pct": 0.9052,
+      "wk_rsi1": 71.3,
+      "wk_rsi2": 77.1,
+      "gold_days": 70,
+      "turnover_pct": 0.26,
+      "fund_pct": 4.63,
+      "north_yi": 4.06,
+      "strat": "S2",
+      "buy_price": 55.01
     }
   ]
 }

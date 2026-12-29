@@ -14,13 +14,13 @@
   {
     "title": "RPS中长期龙头 1229",
     "image": "screen_rps_trend_v2_1229.png",
-    "count": 22,
+    "count": 37,
     "base": "screen_rps_trend_v2"
   },
   {
     "title": "RSI金叉 1229",
     "image": "screen_rsi_golden_cross_1229.png",
-    "count": 8,
+    "count": 11,
     "base": "screen_rsi_golden_cross"
   },
   {
@@ -32,13 +32,13 @@
   {
     "title": "超级顶底买入 1229",
     "image": "screen_super_top_bottom_buy_1229.png",
-    "count": 13,
+    "count": 16,
     "base": "screen_super_top_bottom_buy"
   },
   {
     "title": "超级顶底卖出 1229",
     "image": "screen_super_top_bottom_sell_1229.png",
-    "count": 33,
+    "count": 26,
     "base": "screen_super_top_bottom_sell"
   },
   {
@@ -50,13 +50,13 @@
   {
     "title": "活跃中盘股 1229",
     "image": "screen_active_midcap_1229.png",
-    "count": 14,
+    "count": 11,
     "base": "screen_active_midcap"
   },
   {
     "title": "RPS池·双策略入选 1229",
     "image": "screen_rps_pool_dual_1229.png",
-    "count": 1,
+    "count": 3,
     "base": "screen_rps_pool_dual"
   },
   {
