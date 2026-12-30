@@ -1,0 +1,48 @@
+{
+  "strategy": "expma_vol_cr_signals",
+  "strategy_name": "EXPMA+VOL+CR 多因子信号",
+  "screen_date": "2026-12-30",
+  "total_scanned": 4363,
+  "total_matched": 3,
+  "stocks": [
+    {
+      "ticker": "300769",
+      "name": "德方纳米",
+      "date": "2026-12-30",
+      "close": 32.96,
+      "ema5": 32.01,
+      "ema29": 31.91,
+      "vol_ma8": 10450806,
+      "vol_ma89": 10095028,
+      "cr": 120.57,
+      "mcap_yi": 129.0,
+      "jl_growth_pct": 213.11
+    },
+    {
+      "ticker": "300843",
+      "name": "胜蓝股份",
+      "date": "2026-12-30",
+      "close": 107.81,
+      "ema5": 104.6,
+      "ema29": 104.45,
+      "vol_ma8": 6187082,
+      "vol_ma89": 6126327,
+      "cr": 131.32,
+      "mcap_yi": 94.0,
+      "jl_growth_pct": 83.54
+    },
+    {
+      "ticker": "601106",
+      "name": "中国一重",
+      "date": "2026-12-30",
+      "close": 2.87,
+      "ema5": 2.71,
+      "ema29": 2.7,
+      "vol_ma8": 51822613,
+      "vol_ma89": 41047039,
+      "cr": 114.15,
+      "mcap_yi": 305.0,
+      "jl_growth_pct": 97.64
+    }
+  ]
+}

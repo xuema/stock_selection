@@ -1,0 +1,53 @@
+{
+  "strategy": "screen_active_midcap",
+  "strategy_name": "活跃中盘股",
+  "screen_date": "2026-12-30",
+  "total_scanned": 4363,
+  "total_matched": 4,
+  "stocks": [
+    {
+      "ticker": "002935",
+      "name": "天奥电子",
+      "date": "2026-12-30",
+      "close": 16.11,
+      "pct": 3.34,
+      "turnover_pct": 6.16,
+      "v_ratio": 2.3,
+      "board": "mb",
+      "mcap_yi": 79.0
+    },
+    {
+      "ticker": "002232",
+      "name": "启明信息",
+      "date": "2026-12-30",
+      "close": 16.13,
+      "pct": 3.4,
+      "turnover_pct": 7.19,
+      "v_ratio": 1.81,
+      "board": "mb",
+      "mcap_yi": 73.0
+    },
+    {
+      "ticker": "603169",
+      "name": "兰石重装",
+      "date": "2026-12-30",
+      "close": 7.13,
+      "pct": 3.18,
+      "turnover_pct": 7.5,
+      "v_ratio": 1.38,
+      "board": "mb",
+      "mcap_yi": 146.0
+    },
+    {
+      "ticker": "688225",
+      "name": "亚信安全",
+      "date": "2026-12-30",
+      "close": 19.95,
+      "pct": 3.1,
+      "turnover_pct": 6.72,
+      "v_ratio": 1.09,
+      "board": "cx",
+      "mcap_yi": 75.0
+    }
+  ]
+}

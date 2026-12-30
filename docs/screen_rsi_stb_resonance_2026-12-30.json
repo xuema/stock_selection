@@ -1,0 +1,87 @@
+{
+  "strategy": "rsi_stb_resonance",
+  "strategy_name": "RSI 金叉 + 超级顶底 双重共振",
+  "screen_date": "2026-12-30",
+  "total_scanned": 4363,
+  "total_matched": 6,
+  "stocks": [
+    {
+      "ticker": "000657",
+      "name": "中钨高新",
+      "date": "2026-12-30",
+      "close": 33.77,
+      "volume": 47873837,
+      "rsi12": 44.31,
+      "rsi_ma56": 34.51,
+      "trend_line": 12.53,
+      "trend_prev": 8.05,
+      "mcap_yi": 1171.0,
+      "jl_growth_pct": 227.93
+    },
+    {
+      "ticker": "000807",
+      "name": "云铝股份",
+      "date": "2026-12-30",
+      "close": 19.53,
+      "volume": 41041385,
+      "rsi12": 38.51,
+      "rsi_ma56": 34.61,
+      "trend_line": 12.82,
+      "trend_prev": 6.22,
+      "mcap_yi": 1205.0,
+      "jl_growth_pct": 164.01
+    },
+    {
+      "ticker": "000933",
+      "name": "神火股份",
+      "date": "2026-12-30",
+      "close": 20.8,
+      "volume": 26448252,
+      "rsi12": 43.9,
+      "rsi_ma56": 37.6,
+      "trend_line": 17.39,
+      "trend_prev": 9.88,
+      "mcap_yi": 697.0,
+      "jl_growth_pct": 114.54
+    },
+    {
+      "ticker": "002407",
+      "name": "多氟多",
+      "date": "2026-12-30",
+      "close": 18.89,
+      "volume": 44615987,
+      "rsi12": 37.55,
+      "rsi_ma56": 32.97,
+      "trend_line": 11.11,
+      "trend_prev": 10.21,
+      "mcap_yi": 367.0,
+      "jl_growth_pct": 658.72
+    },
+    {
+      "ticker": "003010",
+      "name": "若羽臣",
+      "date": "2026-12-30",
+      "close": 28.72,
+      "volume": 11126798,
+      "rsi12": 52.21,
+      "rsi_ma56": 47.95,
+      "trend_line": 16.1,
+      "trend_prev": 7.89,
+      "mcap_yi": 92.0,
+      "jl_growth_pct": 120.92
+    },
+    {
+      "ticker": "688536",
+      "name": "思瑞浦",
+      "date": "2026-12-30",
+      "close": 198.99,
+      "volume": 2521360,
+      "rsi12": 42.06,
+      "rsi_ma56": 39.73,
+      "trend_line": 11.41,
+      "trend_prev": 7.58,
+      "mcap_yi": 244.0,
+      "jl_growth_pct": 384.33
+    }
+  ]
+}
