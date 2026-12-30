@@ -2,11 +2,11 @@
   "strategy": "sector_super_top_bottom",
   "strategy_name": "板块超级顶底(东财概念板块)",
   "universe": "eastmoney_concept",
-  "date": null,
-  "session": "final",
-  "bar_time": "2026-12-29 15:23",
-  "intraday": false,
-  "generated_at": "2026-12-29 15:28",
+  "date": "2026-12-30",
+  "session": "intraday",
+  "bar_time": "2026-12-30 14:16",
+  "intraday": true,
+  "generated_at": "2026-12-30 14:18",
   "params": {
     "n_rsv": 27,
     "sma1_n": 5,
@@ -20,12 +20,33 @@
   },
   "coverage": {
     "total": 445,
-    "computed": 444,
+    "computed": 445,
     "no_cache": 0,
     "no_hl": 0,
     "short": 0,
-    "buy_no_vol": 1
+    "buy_no_vol": 0
   },
-  "buys": [],
+  "buys": [
+    {
+      "code": "BK0979",
+      "name": "低碳冶金",
+      "date": "2026-12-30",
+      "close": 811.2,
+      "trend": 18.19,
+      "trend_prev": 10.63,
+      "v_ratio": 1.26,
+      "rps5": 94.4,
+      "rps10": 87.2,
+      "rps20": 93.3,
+      "rps60": 84.0,
+      "ret20": -0.9,
+      "mf5": null,
+      "mf5_pct": null,
+      "money_sig": null,
+      "signal": "buy",
+      "signal_note": "趋势线上穿11 → 买入",
+      "score": 73.0
+    }
+  ],
   "sells": []
 }
