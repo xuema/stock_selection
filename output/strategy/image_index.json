@@ -14,13 +14,13 @@
   {
     "title": "RPS中长期龙头 1230",
     "image": "screen_rps_trend_v2_1230.png",
-    "count": 27,
+    "count": 79,
     "base": "screen_rps_trend_v2"
   },
   {
     "title": "RSI金叉 1230",
     "image": "screen_rsi_golden_cross_1230.png",
-    "count": 4,
+    "count": 7,
     "base": "screen_rsi_golden_cross"
   },
   {
@@ -32,13 +32,13 @@
   {
     "title": "超级顶底买入 1230",
     "image": "screen_super_top_bottom_buy_1230.png",
-    "count": 25,
+    "count": 46,
     "base": "screen_super_top_bottom_buy"
   },
   {
     "title": "超级顶底卖出 1230",
     "image": "screen_super_top_bottom_sell_1230.png",
-    "count": 43,
+    "count": 48,
     "base": "screen_super_top_bottom_sell"
   },
   {
@@ -50,7 +50,7 @@
   {
     "title": "活跃中盘股 1230",
     "image": "screen_active_midcap_1230.png",
-    "count": 4,
+    "count": 6,
     "base": "screen_active_midcap"
   },
   {
