@@ -1,10 +1,47 @@
 {
   "total_scanned": 598,
-  "screen_date": "2026-12-30",
-  "rps_passed": 0,
+  "screen_date": "2026-12-31",
+  "rps_passed": 2,
   "pool_rule": "最新季报 基金持股/流通股 > 3.0% + 北向席位持股市值 > 3000 万 + 上市满 365 天",
   "strategy": "rps_pool_dual",
   "strategy_name": "RPS池·双策略入选(S1=周线RSI确认 / S2=接近一年新高)",
-  "total_matched": 0,
-  "stocks": []
+  "total_matched": 2,
+  "stocks": [
+    {
+      "ticker": "603565",
+      "name": "中谷物流",
+      "date": "2026-12-31",
+      "close": 13.57,
+      "rps_120": 97.4,
+      "rps_250": 95.4,
+      "rps_sum": 192.8,
+      "newhigh_pct": 0.9798,
+      "wk_rsi1": 64.1,
+      "wk_rsi2": 60.6,
+      "gold_days": 4,
+      "turnover_pct": 1.07,
+      "fund_pct": 6.92,
+      "north_yi": 6.41,
+      "strat": "S1+S2",
+      "buy_price": 13.57
+    },
+    {
+      "ticker": "603658",
+      "name": "安图生物",
+      "date": "2026-12-31",
+      "close": 41.65,
+      "rps_120": 96.4,
+      "rps_250": 90.5,
+      "rps_sum": 186.9,
+      "newhigh_pct": 0.9964,
+      "wk_rsi1": 70.2,
+      "wk_rsi2": 66.9,
+      "gold_days": 18,
+      "turnover_pct": 0.6,
+      "fund_pct": 5.27,
+      "north_yi": 1.48,
+      "strat": "S1+S2",
+      "buy_price": 41.65
+    }
+  ]
 }
