@@ -1,0 +1,74 @@
+{
+  "strategy": "expma_vol_cr_signals",
+  "strategy_name": "EXPMA+VOL+CR 多因子信号",
+  "screen_date": "2027-01-01",
+  "total_scanned": 4363,
+  "total_matched": 5,
+  "stocks": [
+    {
+      "ticker": "300302",
+      "name": "同有科技",
+      "date": "2026-12-31",
+      "close": 24.02,
+      "ema5": 21.34,
+      "ema29": 21.14,
+      "vol_ma8": 23168908,
+      "vol_ma89": 19906658,
+      "cr": 152.32,
+      "mcap_yi": 126.0,
+      "jl_growth_pct": 3964.74
+    },
+    {
+      "ticker": "301058",
+      "name": "中粮科工",
+      "date": "2026-12-31",
+      "close": 8.01,
+      "ema5": 7.69,
+      "ema29": 7.6,
+      "vol_ma8": 6318488,
+      "vol_ma89": 6225647,
+      "cr": 145.5,
+      "mcap_yi": 51.0,
+      "jl_growth_pct": 3.37
+    },
+    {
+      "ticker": "600602",
+      "name": "云赛智联",
+      "date": "2026-12-31",
+      "close": 15.22,
+      "ema5": 14.62,
+      "ema29": 14.56,
+      "vol_ma8": 17647969,
+      "vol_ma89": 16253261,
+      "cr": 141.55,
+      "mcap_yi": 310.0,
+      "jl_growth_pct": 14.66
+    },
+    {
+      "ticker": "601899",
+      "name": "紫金矿业",
+      "date": "2026-12-31",
+      "close": 27.05,
+      "ema5": 25.51,
+      "ema29": 25.25,
+      "vol_ma8": 179186789,
+      "vol_ma89": 178080948,
+      "cr": 171.18,
+      "mcap_yi": 8131.0,
+      "jl_growth_pct": 51.93
+    },
+    {
+      "ticker": "688158",
+      "name": "优刻得",
+      "date": "2026-12-31",
+      "close": 29.59,
+      "ema5": 26.54,
+      "ema29": 26.37,
+      "vol_ma8": 14120610,
+      "vol_ma89": 13629001,
+      "cr": 134.84,
+      "mcap_yi": 205.0,
+      "jl_growth_pct": 129.76
+    }
+  ]
+}
