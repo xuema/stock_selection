@@ -5,7 +5,7 @@
   "pool_rule": "最新季报 基金持股/流通股 > 3.0% + 北向席位持股市值 > 3000 万 + 上市满 365 天",
   "strategy": "rps_pool_sell",
   "strategy_name": "RPS池·卖出提示(周线RSI死叉)",
-  "total_matched": 14,
+  "total_matched": 12,
   "stocks": [
     {
       "ticker": "300661",
@@ -16,7 +16,7 @@
       "pick_age": 64,
       "wk_rsi1": 37.1,
       "wk_rsi2": 36.9,
-      "rps_sum": 92.2,
+      "rps_sum": 92.9,
       "was": "S1"
     },
     {
@@ -28,7 +28,7 @@
       "pick_age": 55,
       "wk_rsi1": 45.2,
       "wk_rsi2": 44.2,
-      "rps_sum": 165.2,
+      "rps_sum": 165.7,
       "was": "S1+S2"
     },
     {
@@ -40,7 +40,7 @@
       "pick_age": 118,
       "wk_rsi1": 43.6,
       "wk_rsi2": 42.6,
-      "rps_sum": 94.7,
+      "rps_sum": 95.4,
       "was": "S1+S2"
     },
     {
@@ -92,30 +92,6 @@
       "was": "S1+S2"
     },
     {
-      "ticker": "300480",
-      "name": "光力科技",
-      "date": "2026-12-31",
-      "close": 21.28,
-      "dead_days": 3,
-      "pick_age": 119,
-      "wk_rsi1": 36.4,
-      "wk_rsi2": 36.4,
-      "rps_sum": NaN,
-      "was": "S1"
-    },
-    {
-      "ticker": "300489",
-      "name": "光智科技",
-      "date": "2026-12-31",
-      "close": 148.8,
-      "dead_days": 3,
-      "pick_age": 56,
-      "wk_rsi1": 40.1,
-      "wk_rsi2": 40.1,
-      "rps_sum": NaN,
-      "was": "S1"
-    },
-    {
       "ticker": "603162",
       "name": "海通发展",
       "date": "2026-12-31",
@@ -124,7 +100,7 @@
       "pick_age": 67,
       "wk_rsi1": 50.9,
       "wk_rsi2": 45.7,
-      "rps_sum": 185.3,
+      "rps_sum": 185.5,
       "was": "S1+S2"
     },
     {
@@ -148,7 +124,7 @@
       "pick_age": 91,
       "wk_rsi1": 39.2,
       "wk_rsi2": 36.9,
-      "rps_sum": 98.9,
+      "rps_sum": 99.5,
       "was": "S1"
     },
     {
@@ -160,7 +136,7 @@
       "pick_age": 71,
       "wk_rsi1": 37.4,
       "wk_rsi2": 39.1,
-      "rps_sum": 99.1,
+      "rps_sum": 99.5,
       "was": "S1"
     },
     {

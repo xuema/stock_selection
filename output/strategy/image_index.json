@@ -1,68 +1,68 @@
 [
   {
-    "title": "RSP热门板块 0101",
-    "image": "screen_hot_sectors_0101.png",
+    "title": "RSP热门板块 0102",
+    "image": "screen_hot_sectors_0102.png",
     "count": 50,
     "base": "screen_hot_sectors"
   },
   {
-    "title": "RSP趋势突破 0101",
-    "image": "screen_rsp_trend_break_0101.png",
+    "title": "RSP趋势突破 0102",
+    "image": "screen_rsp_trend_break_0102.png",
     "count": 200,
     "base": "screen_rsp_trend_break"
   },
   {
-    "title": "RPS中长期龙头 0101",
-    "image": "screen_rps_trend_v2_0101.png",
+    "title": "RPS中长期龙头 0102",
+    "image": "screen_rps_trend_v2_0102.png",
     "count": 86,
     "base": "screen_rps_trend_v2"
   },
   {
-    "title": "RSI金叉 0101",
-    "image": "screen_rsi_golden_cross_0101.png",
+    "title": "RSI金叉 0102",
+    "image": "screen_rsi_golden_cross_0102.png",
     "count": 12,
     "base": "screen_rsi_golden_cross"
   },
   {
-    "title": "EXPMA+多因子 0101",
-    "image": "screen_signals_0101.png",
+    "title": "EXPMA+多因子 0102",
+    "image": "screen_signals_0102.png",
     "count": 5,
     "base": "screen_signals"
   },
   {
-    "title": "超级顶底买入 0101",
-    "image": "screen_super_top_bottom_buy_0101.png",
+    "title": "超级顶底买入 0102",
+    "image": "screen_super_top_bottom_buy_0102.png",
     "count": 46,
     "base": "screen_super_top_bottom_buy"
   },
   {
-    "title": "超级顶底卖出 0101",
-    "image": "screen_super_top_bottom_sell_0101.png",
+    "title": "超级顶底卖出 0102",
+    "image": "screen_super_top_bottom_sell_0102.png",
     "count": 13,
     "base": "screen_super_top_bottom_sell"
   },
   {
-    "title": "RSI共振 0101",
-    "image": "screen_rsi_stb_resonance_0101.png",
+    "title": "RSI共振 0102",
+    "image": "screen_rsi_stb_resonance_0102.png",
     "count": 13,
     "base": "screen_rsi_stb_resonance"
   },
   {
-    "title": "活跃中盘股 0101",
-    "image": "screen_active_midcap_0101.png",
+    "title": "活跃中盘股 0102",
+    "image": "screen_active_midcap_0102.png",
     "count": 9,
     "base": "screen_active_midcap"
   },
   {
-    "title": "RPS池·双策略入选 0101",
-    "image": "screen_rps_pool_dual_0101.png",
+    "title": "RPS池·双策略入选 0102",
+    "image": "screen_rps_pool_dual_0102.png",
     "count": 9,
     "base": "screen_rps_pool_dual"
   },
   {
-    "title": "RPS池·周线死叉卖出 0101",
-    "image": "screen_rps_pool_sell_0101.png",
-    "count": 14,
+    "title": "RPS池·周线死叉卖出 0102",
+    "image": "screen_rps_pool_sell_0102.png",
+    "count": 12,
     "base": "screen_rps_pool_sell"
   }
 ]
