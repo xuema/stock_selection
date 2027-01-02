@@ -1,11 +1,11 @@
 {
   "total_scanned": 598,
   "screen_date": "2026-12-31",
-  "rps_passed": 9,
+  "rps_passed": 15,
   "pool_rule": "最新季报 基金持股/流通股 > 3.0% + 北向席位持股市值 > 3000 万 + 上市满 365 天",
   "strategy": "rps_pool_sell",
   "strategy_name": "RPS池·卖出提示(周线RSI死叉)",
-  "total_matched": 12,
+  "total_matched": 11,
   "stocks": [
     {
       "ticker": "300661",
@@ -16,7 +16,7 @@
       "pick_age": 64,
       "wk_rsi1": 37.1,
       "wk_rsi2": 36.9,
-      "rps_sum": 92.9,
+      "rps_sum": 93.2,
       "was": "S1"
     },
     {
@@ -28,7 +28,7 @@
       "pick_age": 55,
       "wk_rsi1": 45.2,
       "wk_rsi2": 44.2,
-      "rps_sum": 165.7,
+      "rps_sum": 166.2,
       "was": "S1+S2"
     },
     {
@@ -40,7 +40,7 @@
       "pick_age": 118,
       "wk_rsi1": 43.6,
       "wk_rsi2": 42.6,
-      "rps_sum": 95.4,
+      "rps_sum": 95.7,
       "was": "S1+S2"
     },
     {
@@ -52,7 +52,7 @@
       "pick_age": 119,
       "wk_rsi1": 37.7,
       "wk_rsi2": 38.5,
-      "rps_sum": 104.1,
+      "rps_sum": 104.4,
       "was": "S1"
     },
     {
@@ -100,19 +100,7 @@
       "pick_age": 67,
       "wk_rsi1": 50.9,
       "wk_rsi2": 45.7,
-      "rps_sum": 185.5,
-      "was": "S1+S2"
-    },
-    {
-      "ticker": "300757",
-      "name": "罗博特科",
-      "date": "2026-12-31",
-      "close": 263.48,
-      "dead_days": 3,
-      "pick_age": 66,
-      "wk_rsi1": 33.8,
-      "wk_rsi2": 33.8,
-      "rps_sum": NaN,
+      "rps_sum": 185.8,
       "was": "S1+S2"
     },
     {
@@ -124,7 +112,7 @@
       "pick_age": 91,
       "wk_rsi1": 39.2,
       "wk_rsi2": 36.9,
-      "rps_sum": 99.5,
+      "rps_sum": 99.9,
       "was": "S1"
     },
     {
@@ -136,7 +124,7 @@
       "pick_age": 71,
       "wk_rsi1": 37.4,
       "wk_rsi2": 39.1,
-      "rps_sum": 99.5,
+      "rps_sum": 99.8,
       "was": "S1"
     },
     {
